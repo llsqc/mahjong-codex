@@ -1,10 +1,10 @@
 # TASK-012 公共牌桌识别
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 vision
 依赖 TASK-010
-工作树 -
+工作树 table
 
 ## 目标
 识别四家牌河、立直、副露、宝牌和拔走的牌。先读 [模块设计](../modules/vision.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
@@ -16,4 +16,4 @@ src/vision/table/ 及 tests/TASK-012/、reports/TASK-012/、本卡和 progress/h
 横置、鸣牌、加杠、末行换行和遮挡测试，避免重复计牌。记录复现命令、环境、实际结果和未覆盖项。人工或真实环境验证不得用模拟结果替代。
 
 ## 进度
-尚未开始。依赖全部合入并验收后方可分配。
+第五批 .worktrees/table。仅使用共享数据包与自建合成输入。处理四向旋转、横置立直牌、鸣牌来源和副露去重、宝牌与遮挡。不得自行抓窗或另建真实标定。 按 docs/10-steam-calibration.md 共享标定。

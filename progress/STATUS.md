@@ -39,4 +39,14 @@
 
 主线复验使用锁定依赖环境和本地 Rust 工具链。重新构建 009 专用离线探针，输出目录 scratch/bench-target，避免与 004 的二进制重名。16 组 Python 共 150 项顶层测试及 Rust 4 项通过。未追加云端请求。
 
-下一批可分配 011、012、013、021、022。优先解决真实 Steam 区域标定和 Codex 请求前的等待。005 只验收了采集；010 的合成锚点不能直接用于实战。详见 KNOWN_ISSUES.md。
+第五批已分配。优先解决真实 Steam 区域标定和 Codex 请求前的等待。005 只验收了采集；010 的合成锚点不能直接用于实战。详见 KNOWN_ISSUES.md。
+
+## 第五批
+
+- TASK-011 · hand · 手牌、摸牌与赤五识别
+- TASK-012 · table · 四家牌河、副露与宝牌
+- TASK-013 · hud · 局况、按钮与倒计时
+- TASK-021 · adapter · Akagi 正式适配器
+- TASK-022 · client · Codex 常驻客户端与延迟优化
+
+共用 docs/10-steam-calibration.md 的校准版本，仅 011 负责采集。真实校准是否可用以主项目 scratch/calibration/steam-v1/current.json 为准。

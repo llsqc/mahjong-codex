@@ -14,9 +14,9 @@
 | [TASK-008 MJAI 逐巡回放](TASK-008.md) | P0 | DONE | replay | TASK-007 |
 | [TASK-009 双路径耗时对照](TASK-009.md) | P0 | DONE | bench | TASK-003 TASK-004 TASK-008 |
 | [TASK-010 分区定位与帧差](TASK-010.md) | P0 | DONE | regions | TASK-005 TASK-007 |
-| [TASK-011 手牌与赤五识别](TASK-011.md) | P0 | READY | - | TASK-010 |
-| [TASK-012 公共牌桌识别](TASK-012.md) | P0 | READY | - | TASK-010 |
-| [TASK-013 局况与操作时钟识别](TASK-013.md) | P0 | READY | - | TASK-010 |
+| [TASK-011 手牌与赤五识别](TASK-011.md) | P0 | ASSIGNED | hand | TASK-010 |
+| [TASK-012 公共牌桌识别](TASK-012.md) | P0 | ASSIGNED | table | TASK-010 |
+| [TASK-013 局况与操作时钟识别](TASK-013.md) | P0 | ASSIGNED | hud | TASK-010 |
 | [TASK-014 事件跟踪与恢复](TASK-014.md) | P0 | WAIT | - | TASK-011 TASK-012 TASK-013 |
 | [TASK-015 赛制与终局状态机](TASK-015.md) | P0 | DONE | match | TASK-007 |
 | [TASK-016 向听计算](TASK-016.md) | P0 | DONE | shanten | TASK-007 |
@@ -24,8 +24,8 @@
 | [TASK-018 合法动作与振听](TASK-018.md) | P0 | DONE | actions | TASK-007 TASK-015 |
 | [TASK-019 番符点数与役种](TASK-019.md) | P0 | DONE | scoring | TASK-007 TASK-015 |
 | [TASK-020 基础防守事实](TASK-020.md) | P0 | DONE | defense | TASK-007 |
-| [TASK-021 Akagi 适配器](TASK-021.md) | P0 | READY | - | TASK-004 TASK-007 TASK-008 TASK-018 |
-| [TASK-022 Codex 决策客户端](TASK-022.md) | P0 | READY | - | TASK-003 TASK-007 TASK-018 |
+| [TASK-021 Akagi 适配器](TASK-021.md) | P0 | ASSIGNED | adapter | TASK-004 TASK-007 TASK-008 TASK-018 |
+| [TASK-022 Codex 决策客户端](TASK-022.md) | P0 | ASSIGNED | client | TASK-003 TASK-007 TASK-018 |
 | [TASK-023 深度模式调度](TASK-023.md) | P0 | WAIT | - | TASK-017 TASK-019 TASK-020 TASK-021 TASK-022 |
 | [TASK-024 理由核验](TASK-024.md) | P0 | WAIT | - | TASK-023 |
 | [TASK-025 置顶悬浮窗](TASK-025.md) | P0 | DONE | overlay | TASK-006 TASK-007 |

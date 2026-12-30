@@ -13,3 +13,14 @@
 主线使用 006 的 Python 3.13 隔离环境及 004 的本机 Rust 缓存运行 scripts/run_tests.py。9 组 Python 共 64 项顶层测试通过，其中 1 项封装两次各 4 项的原生 UI 测试。Rust 动作映射 4 项通过。1000 手合成向听基准首次 P95 0.965ms，重复 P95 0.046ms。以上不代表整机响应速度。
 
 005 已按 Steam 和离线帧源验收。真实窗口 144 DPI 下 30/30 帧有效。网页暂缓，跨不同 DPI 实屏未测。
+
+## 第四批独立分配
+
+- TASK-009 · bench · Codex 双路径耗时对照
+- TASK-010 · regions · Steam 牌桌分区与帧差
+- TASK-017 · ukeire · 有效进张与可见余量
+- TASK-018 · actions · 合法动作与振听
+- TASK-019 · scoring · 役种与番符点数
+- TASK-020 · defense · 基础防守与现物分析
+
+005 合并后主线回归通过 74 项 Python 顶层测试及 4 项 Rust 测试。使用 python scripts/manage.py board 查看各树实际状态，主线卡片在验收前保留 ASSIGNED。

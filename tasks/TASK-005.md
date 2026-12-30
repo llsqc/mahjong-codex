@@ -1,6 +1,6 @@
 # TASK-005 双端窗口捕获原型
 
-状态 ASSIGNED
+状态 BLOCKED
 优先级 P0
 模块 capture
 依赖 TASK-002
@@ -16,4 +16,4 @@ src/capture/ 及 tests/TASK-005/、reports/TASK-005/、本卡和 progress/handof
 合成帧裁切及丢窗测试；双端实测 DPI、最小化、遮挡、耗时，缺客户端单列阻塞。记录复现命令、环境、实际结果和未覆盖项。人工或真实环境验证不得用模拟结果替代。
 
 ## 进度
-首批已分配，尚未执行。读取 prompts/first-capture.md。
+已实现选窗、WGC、网页区域裁切、ReplaySource 和脱敏探针。7 项单测及自建窗口 144 DPI 实测通过。缺用户选定的 Steam 和网页牌桌，双端实测阻塞。见 [报告](../reports/TASK-005/README.md) 和 [交接](../progress/handoffs/TASK-005.md)。

@@ -11,7 +11,7 @@ python tests/TASK-005/probe.py
 
 ## 合成与隔离单测
 
-8/8 OK。新增 WindowSource 最小化和遮挡期间跳过采集、同一实例恢复的回归测试。NumPy 数组、确定时钟和替换的窗口状态用于验证负坐标、独立 BGR 副本、96→192 DPI 缩放、黑帧、越界、丢失与恢复、序号、结束、关闭、句柄复用拒绝、空选择拒绝、遮挡相交和采集中几何变化。无效帧不输出像素。ReplaySource 读取 Sample 可迭代对象，和 WindowSource 共用 read()/close()。
+10/10 OK。网页测试另覆盖两种局部读取的坐标换算，以及非全屏时拒绝启动全屏 WGC 探针。新增 WindowSource 最小化和遮挡期间跳过采集、同一实例恢复的回归测试。NumPy 数组、确定时钟和替换的窗口状态用于验证负坐标、独立 BGR 副本、96→192 DPI 缩放、黑帧、越界、丢失与恢复、序号、结束、关闭、句柄复用拒绝、空选择拒绝、遮挡相交和采集中几何变化。无效帧不输出像素。ReplaySource 读取 Sample 可迭代对象，和 WindowSource 共用 read()/close()。
 
 ## 真实 Windows API，自建合成内容窗口
 
@@ -52,19 +52,26 @@ python tests/TASK-005/live.py $game.Id $game.MainWindowHandle --count 30 --wait 
 python tests/TASK-005/live.py $game.Id $game.MainWindowHandle --monitor --wait 65
 ```
 
-## 剩余阻塞
+## Chrome 网页端探索（按用户要求暂缓）
 
-- 网页端未发现明确的雀魂窗口，未采集浏览器。游戏区裁切、DPI、最小化、遮挡、恢复和耗时均未测。
-- Steam 端缺不同 DPI 实测。未关闭用户窗口，真实关闭与重选未测。自建窗口和合成测试单列。
+独立测试基线 3ce3b54。Chrome 唯一匹配窗口，144 DPI，渲染子窗口 1575×892。用户确认中央 960×540 为游戏区。仅对此区域使用 GDI BitBlt，未调用桌面、整窗或网页 WGC 采集。初始几何检查因渲染区底边超出客户区 1 px 拒绝读取，改为验证实际选区完整落在两个区域内。
 
-在授权的练习牌桌打开后，按 PID 与 HWND 核对并输入序号。网页使用专用窗口，先量取相对客户区左上的物理像素 x y 宽 高，替换下方示例。Steam 默认整个客户区，也支持 --region。将控制台移出牌桌范围。
+|源及相对物理坐标|预期|实际|
+|---|---|---|
+|渲染子窗口 (307,176)|有效游戏帧|首帧 black，11.00 ms，无输出像素|
+|Chrome 客户区 (307,306)|有效游戏帧|首帧 black，6.03 ms，无输出像素|
+
+两次读到黑帧即停止，耗时不能作为有效采样性能。未确定黑帧原因，未验证网页 WGC、重复采样、最小化或遮挡恢复。用户暂缓网页端后停止，未保存或上传原图。测试专用 web.py 保留复现入口。以下命令仅供未来重新授权并核对目标、尺寸及游戏边界后使用，变量为当时重新确认的进程、窗口和渲染子窗口编号。
 
 ```powershell
-python -m src.capture steam --count 60
-python -m src.capture web --region 0 100 1280 720 --count 60
+$env:PYTHONPATH='.;scratch/lib'
+python tests/TASK-005/web.py $browserPid $browserHwnd $rendererHwnd 1575 892 9 child
+python tests/TASK-005/web.py $browserPid $browserHwnd $rendererHwnd 1575 892 9 client
 ```
 
-在不同缩放屏幕上移动和调整窗口，逐次核对输出尺寸、DPI 和耗时。用另一窗口部分遮盖再移开，最小化再恢复，关闭后重新选择。按端记录原因码、尺寸、耗时，不记录标题和图像。真实裁切位置需在本机内存核对，CLI 仅输出摘要。
+## 评审范围及未测项
+
+按用户要求转 REVIEW，网页端暂缓。Steam 验证限 144 DPI，两屏相同，跨缩放未测。未关闭用户窗口，真实关闭与重选未测。自建窗口和合成测试单列。网页探针的 fullscreen 模式未实测，仅适用于用户明确确认整个窗口都是游戏的情形。窗口化浏览器只授权局部时不可使用常规 WGC CLI。
 
 ## 限制
 

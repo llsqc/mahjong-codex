@@ -9,8 +9,8 @@
 | [TASK-003 Codex 连接与延迟探针](TASK-003.md) | P0 | DONE | codex | TASK-002 |
 | [TASK-004 Akagi 独立推理可行性](TASK-004.md) | P0 | DONE | akagi | TASK-002 |
 | [TASK-005 双端窗口捕获原型](TASK-005.md) | P0 | ASSIGNED | capture | TASK-002 |
-| [TASK-006 项目依赖与测试入口](TASK-006.md) | P0 | READY | - | TASK-002 |
-| [TASK-007 领域类型与快照校验](TASK-007.md) | P0 | READY | - | TASK-002 |
+| [TASK-006 项目依赖与测试入口](TASK-006.md) | P0 | ASSIGNED | env | TASK-002 |
+| [TASK-007 领域类型与快照校验](TASK-007.md) | P0 | ASSIGNED | domain | TASK-002 |
 | [TASK-008 MJAI 逐巡回放](TASK-008.md) | P0 | WAIT | - | TASK-007 |
 | [TASK-009 双路径耗时对照](TASK-009.md) | P0 | WAIT | - | TASK-003 TASK-004 TASK-008 |
 | [TASK-010 分区定位与帧差](TASK-010.md) | P0 | WAIT | - | TASK-005 TASK-007 |

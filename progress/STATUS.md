@@ -5,3 +5,10 @@
 - TASK-003 单次合成请求已验证，需预热和批量测试，见 reports/TASK-003/README.md。
 - TASK-004 离线 CPU 推理已验证，工作树已停用。权重不入库，再分发前核实许可，赛制长度交由规则层处理。
 - TASK-005 保留 dev/task-005 与 .worktrees/capture。等待用户打开雀魂并指定窗口后再恢复，禁止重复派单。
+
+## 第二批并行分配
+
+- TASK-006 · .worktrees/env · dev/task-006 · 依赖分组、隔离安装和统一测试入口。005 的候选版本仅作参考。
+- TASK-007 · .worktrees/domain · dev/task-007 · 领域类型、序列化和快照校验，使用标准库保持与 006 解耦。
+
+使用 python scripts/manage.py board 查实际状态。仅验收通过后合并。008 等待 007 合入。003 和 004 的原树只保留历史记录，以主线 DONE 为准。

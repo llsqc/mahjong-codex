@@ -1,6 +1,6 @@
 # TASK-010 分区定位与帧差
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 vision
 依赖 TASK-005 TASK-007
@@ -17,3 +17,4 @@ src/vision/regions/ 及 tests/TASK-010/、reports/TASK-010/、本卡和 progress
 
 ## 进度
 第四批，独立工作树 .worktrees/regions。仅适配 Steam，网页版暂缓。以合成桌面帧、离线帧源验证定位和帧差，遵守 005 到 010 帧边界，覆盖 DPI、缩放、负坐标、遮挡恢复和缓存失效。不截全屏、不操作游戏，不把合成分区当真实校准。
+已完成 Steam 离线分区、帧差、稳定发布及缓存恢复。合成测试 9 项、依赖回归 21 项通过。真实校准未验证，详见[报告](../reports/TASK-010/README.md)与[交接](../progress/handoffs/TASK-010.md)。

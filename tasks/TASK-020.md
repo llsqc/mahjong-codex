@@ -1,6 +1,6 @@
 # TASK-020 基础防守事实
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 math
 依赖 TASK-007
@@ -17,3 +17,5 @@ src/mahjong/defense/ 及 tests/TASK-020/、reports/TASK-020/、本卡和 progres
 
 ## 进度
 第四批，独立工作树 .worktrees/defense。按对手独立给出现物和可见事实，区分赤五实体与同种牌安全性；禁止将筋或壁当绝对安全，覆盖立直时序、被鸣牌、多人和未知历史。
+
+已完成逐家防守事实与事件核对。合成测试 11 项、领域回归 18 项通过。未测 Steam 实局。见 [报告](../reports/TASK-020/README.md) 和 [交接](../progress/handoffs/TASK-020.md)。

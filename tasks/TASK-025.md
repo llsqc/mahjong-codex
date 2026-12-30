@@ -1,6 +1,6 @@
 # TASK-025 置顶悬浮窗
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-006 TASK-007
@@ -17,3 +17,5 @@ src/overlay/ 及 tests/TASK-025/、reports/TASK-025/、本卡和 progress/handof
 
 ## 进度
 第三批，独立工作树 .worktrees/overlay。实现可独立运行的 PySide6 标准悬浮窗和合成数据演示，测试置顶、DPI、拖动、穿透、失焦清除及不抢焦点。只用自建测试窗口，不能干扰005或捕获游戏。可只读调用主项目 .worktrees/env/.venv/Scripts/python.exe，不更改环境。
+
+已实现标准悬浮窗及合成演示。隔离桌面两组 Qt 缩放各 4 项通过。物理触摸及混合 DPI 跨屏实拖未测。见[报告](../reports/TASK-025/README.md)与[交接](../progress/handoffs/TASK-025.md)。

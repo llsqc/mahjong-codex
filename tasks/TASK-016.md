@@ -1,6 +1,6 @@
 # TASK-016 向听计算
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 math
 依赖 TASK-007
@@ -17,3 +17,4 @@ src/mahjong/shanten/ 及 tests/TASK-016/、reports/TASK-016/、本卡和 progres
 
 ## 进度
 第三批，独立工作树 .worktrees/shanten。实现普通形、七对子、国士、赤五和副露处理，覆盖和牌与听牌边界、牌序不变性及性能基准。用独立样例验证。
+已完成三形计算、领域快照接入、独立枚举与性能基准。9 项测试通过，详见 [报告](../reports/TASK-016/README.md) 与 [交接](../progress/handoffs/TASK-016.md)。

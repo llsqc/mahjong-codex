@@ -1,6 +1,6 @@
 # TASK-018 合法动作与振听
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 math
 依赖 TASK-007 TASK-015
@@ -17,3 +17,5 @@ src/mahjong/actions/ 及 tests/TASK-018/、reports/TASK-018/、本卡和 progres
 
 ## 进度
 第四批，独立工作树 .worktrees/actions。按 007 契约结合牌局、规则和按钮给出动作及可核验状态，区分赤五、摸切、吃碰杠、立直、过水与振听。019 并行中，借助明确可注入的和牌资格接口独立测试，未知时禁止将候选宣称完整。
+
+已完成局内动作枚举、过水与振听核验和三态和牌资格接口。18 项合成测试与 36 项回归通过。真实 Steam 和 019 联调未测。见 [验证报告](../reports/TASK-018/README.md) 及 [交接](../progress/handoffs/TASK-018.md)。

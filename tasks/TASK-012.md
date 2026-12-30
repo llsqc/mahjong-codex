@@ -1,6 +1,6 @@
 # TASK-012 公共牌桌识别
 
-状态 ASSIGNED
+状态 BLOCKED
 优先级 P0
 模块 vision
 依赖 TASK-010
@@ -17,3 +17,5 @@ src/vision/table/ 及 tests/TASK-012/、reports/TASK-012/、本卡和 progress/h
 
 ## 进度
 第五批 .worktrees/table。仅使用共享数据包与自建合成输入。处理四向旋转、横置立直牌、鸣牌来源和副露去重、宝牌与遮挡。不得自行抓窗或另建真实标定。 按 docs/10-steam-calibration.md 共享标定。
+
+已接入 010 Scan 和领域 Observation，11 项合成与 9 项上游回归通过。共享 current.json 未发布，真实模板、校准与独立留出验证待补。见 [报告](../reports/TASK-012/README.md) 和 [交接](../progress/handoffs/TASK-012.md)。

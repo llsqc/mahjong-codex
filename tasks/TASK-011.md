@@ -1,6 +1,6 @@
 # TASK-011 手牌与赤五识别
 
-状态 ASSIGNED
+状态 BLOCKED
 优先级 P0
 模块 vision
 依赖 TASK-010
@@ -17,3 +17,5 @@ src/vision/hand/ 及 tests/TASK-011/、reports/TASK-011/、本卡和 progress/ha
 
 ## 进度
 第五批 .worktrees/hand。你是唯一采集负责人。除本卡外授权向共享目录写本地数据包。实现手牌识别和可复用的选窗、脱敏裁切与校准发布工具。检查共享目录 CAPTURE_READY 标记，存在后才采集；没有标记先离线开发，结束前再查。实测受阻向总控报告，勿让用户重复开窗。 按 docs/10-steam-calibration.md 共享标定。
+
+已完成离线识别、采集发布工具与验证入口。12 项测试通过，合成整手 36/37 正确、1/37 拒识。未见 CAPTURE_READY 或真实批次，未采集。真实校准与独立对局验证阻塞，见 reports/TASK-011/README.md 和 progress/handoffs/TASK-011.md。

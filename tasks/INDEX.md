@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | [TASK-001 管理仓库与开发入口](TASK-001.md) | P0 | DONE | - | - |
 | [TASK-002 冻结首轮公共契约](TASK-002.md) | P0 | DONE | - | TASK-001 |
-| [TASK-003 Codex 连接与延迟探针](TASK-003.md) | P0 | ASSIGNED | codex | TASK-002 |
+| [TASK-003 Codex 连接与延迟探针](TASK-003.md) | P0 | DONE | codex | TASK-002 |
 | [TASK-004 Akagi 独立推理可行性](TASK-004.md) | P0 | ASSIGNED | akagi | TASK-002 |
 | [TASK-005 双端窗口捕获原型](TASK-005.md) | P0 | ASSIGNED | capture | TASK-002 |
 | [TASK-006 项目依赖与测试入口](TASK-006.md) | P0 | READY | - | TASK-002 |

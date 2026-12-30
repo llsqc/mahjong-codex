@@ -13,10 +13,10 @@
 | [TASK-007 领域类型与快照校验](TASK-007.md) | P0 | DONE | domain | TASK-002 |
 | [TASK-008 MJAI 逐巡回放](TASK-008.md) | P0 | DONE | replay | TASK-007 |
 | [TASK-009 双路径耗时对照](TASK-009.md) | P0 | DONE | bench | TASK-003 TASK-004 TASK-008 |
-| [TASK-010 分区定位与帧差](TASK-010.md) | P0 | ASSIGNED | regions | TASK-005 TASK-007 |
-| [TASK-011 手牌与赤五识别](TASK-011.md) | P0 | WAIT | - | TASK-010 |
-| [TASK-012 公共牌桌识别](TASK-012.md) | P0 | WAIT | - | TASK-010 |
-| [TASK-013 局况与操作时钟识别](TASK-013.md) | P0 | WAIT | - | TASK-010 |
+| [TASK-010 分区定位与帧差](TASK-010.md) | P0 | DONE | regions | TASK-005 TASK-007 |
+| [TASK-011 手牌与赤五识别](TASK-011.md) | P0 | READY | - | TASK-010 |
+| [TASK-012 公共牌桌识别](TASK-012.md) | P0 | READY | - | TASK-010 |
+| [TASK-013 局况与操作时钟识别](TASK-013.md) | P0 | READY | - | TASK-010 |
 | [TASK-014 事件跟踪与恢复](TASK-014.md) | P0 | WAIT | - | TASK-011 TASK-012 TASK-013 |
 | [TASK-015 赛制与终局状态机](TASK-015.md) | P0 | DONE | match | TASK-007 |
 | [TASK-016 向听计算](TASK-016.md) | P0 | DONE | shanten | TASK-007 |

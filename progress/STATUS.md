@@ -26,3 +26,5 @@
 005 合并后主线回归通过 74 项 Python 顶层测试及 4 项 Rust 测试。使用 python scripts/manage.py board 查看各树实际状态，主线卡片在验收前保留 ASSIGNED。
 
 - TASK-009 已验收。复核 30 对脱敏实测，预检计入后未达五秒目标。
+
+- TASK-010 已验收。离线区域定位和帧差测试通过，真实 Steam 布局待校准。

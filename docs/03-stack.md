@@ -4,7 +4,7 @@
 |---|---|---|
 | 业务层 | Python，项目独立虚拟环境 | TASK-006 检查 Qt、视觉、捕获和打包工具兼容性；管理脚本不依赖它们 |
 | 桌面 | PySide6 | 通过 DPI、透明穿透、退出释放实测 |
-| 捕获与识别 | Windows 窗口捕获、OpenCV、局部 OCR | 双端可用、仅采集授权区域，实测延迟与误识别 |
+| 捕获与识别 | Windows 窗口捕获、OpenCV、局部 OCR | Steam 可用、仅采集授权区域，实测延迟与误识别 |
 | 备用引擎 | 原生 Rust CPU 组件或独立子进程 | 对应版本来源、权重、授权及离线推理均核实 |
 | 云端 | Codex App Server | 当前安装协议及 ChatGPT 登录实测，不要求 API 密钥 |
 | 打包 | PyInstaller 目录模式 | 依赖齐全，干净 Windows x64 实测 |

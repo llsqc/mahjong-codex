@@ -24,3 +24,7 @@
 
 采用 [领域对象规范](../contracts/domain-v1.md)。Akagi ranked 允许非空无重复子集，首项须是首选。不得仅据此排除其他合法动作。完整性校验必须使用独立的规则枚举。003 的固定样例探针仍校验该样例的全排序。
 按 called_by 去重被鸣牌。加杠的 tile 为新增牌，consumed 为原碰三张，快照保留原提供者。事实字段含 text、precision、actor、action_id。回放的局界信息与领域动作事件分离，暂不向 Event 传入未定义类型。
+
+## 005 到 010 的帧边界
+
+采集层 src.capture.Frame 使用 NumPy uint8 BGR 数组，保留本地 reason。010 先检查 valid，无效时停止识别并清空缓存，不将空矩形或零 DPI 转为领域帧。若需跨层传递 src.domain.Frame，按字段名赋值并把有效帧转为连续 BGR bytes，禁止按位置互换两种对象。矩形为屏幕物理坐标，帧内裁切使用相对坐标。

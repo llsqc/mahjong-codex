@@ -11,6 +11,6 @@
 
 ## 对应任务
 - [TASK-029 便携包与依赖声明](../tasks/TASK-029.md)
-- [TASK-030 双端验收与净机测试](../tasks/TASK-030.md)
+- [TASK-030 Steam 双赛制验收与净机测试](../tasks/TASK-030.md)
 
 共享输入见 [契约](../docs/04-contracts.md)。遇到接口差异时提交兼容性说明，保留原始失败证据并脱敏。

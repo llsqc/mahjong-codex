@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "decision_id": "sample/1/8",
+  "mode": "deep",
+  "play_style": "balanced",
+  "state": {
+    "match_format": "hanchan",
+    "round_wind": "E",
+    "round_number": 4,
+    "honba": 0,
+    "sticks": 0,
+    "self": 0,
+    "dealer": 3,
+    "scores": [
+      25000,
+      25000,
+      25000,
+      25000
+    ],
+    "hand": [
+      "1m",
+      "2m",
+      "3m",
+      "4m",
+      "5m",
+      "6m",
+      "3p",
+      "4p",
+      "5p",
+      "6s",
+      "7s",
+      "5z",
+      "5z",
+      "9m"
+    ],
+    "draw": "9m",
+    "discards": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "melds": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "dora_indicators": [
+      "2p"
+    ],
+    "remaining": null
+  },
+  "actions": [
+    {
+      "id": "a",
+      "kind": "discard",
+      "tile": "9m",
+      "tsumogiri": true
+    },
+    {
+      "id": "b",
+      "kind": "discard",
+      "tile": "6s",
+      "tsumogiri": false
+    }
+  ],
+  "facts": {
+    "f1": "打九万可保留六七索两面搭子"
+  },
+  "akagi": {
+    "decision_id": "sample/1/8",
+    "action_id": "a",
+    "ranked": [
+      "a",
+      "b"
+    ]
+  },
+  "answer": {
+    "decision_id": "sample/1/8",
+    "action_id": "a",
+    "fact_ids": [
+      "f1"
+    ],
+    "reason": "保留六七索两面搭子。"
+  }
+}

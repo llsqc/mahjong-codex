@@ -11,7 +11,7 @@ python tests/TASK-005/probe.py
 
 ## 合成与隔离单测
 
-7/7 OK。NumPy 数组、确定时钟和替换的窗口状态用于验证负坐标、独立 BGR 副本、96→192 DPI 缩放、黑帧、越界、丢失与恢复、序号、结束、关闭、句柄复用拒绝、空选择拒绝、遮挡相交和采集中几何变化。无效帧不输出像素。ReplaySource 读取 Sample 可迭代对象，和 WindowSource 共用 read()/close()。
+8/8 OK。新增 WindowSource 最小化和遮挡期间跳过采集、同一实例恢复的回归测试。NumPy 数组、确定时钟和替换的窗口状态用于验证负坐标、独立 BGR 副本、96→192 DPI 缩放、黑帧、越界、丢失与恢复、序号、结束、关闭、句柄复用拒绝、空选择拒绝、遮挡相交和采集中几何变化。无效帧不输出像素。ReplaySource 读取 Sample 可迭代对象，和 WindowSource 共用 read()/close()。
 
 ## 真实 Windows API，自建合成内容窗口
 
@@ -27,14 +27,35 @@ python tests/TASK-005/probe.py
 |还原、移动并扩大到 480×300|240×150 全匹配|189.62|
 |销毁|lost，无像素|0.06|
 
-## 双端实测阻塞
+## Steam 真实窗口复测（基线 e0852f8）
 
-没有用户明确选定的两个目标窗口。未采集任何游戏或浏览器画面。各端均未验证以下项目，不能用上表估算游戏表现。
+同上环境，宿主交互桌面。按 Steam 安装路径、Jantama_MahjongSoul 进程和唯一主窗口核对 PID、HWND、线程。初始最小化窗口不会出现在 windows() 中，使用进程主句柄核对。未读取其他窗口图像，未保存或上传像素。未人工确认游戏处于对局还是大厅，以下只验证窗口捕获。
 
-|端|客户区与牌桌裁切|不同 DPI 与跨屏|最小化、遮挡、关闭及恢复|首次与后续耗时|
-|---|---|---|---|---|
-|Steam|未测|未测|未测|未测|
-|网页|未测|未测|未测|未测|
+|检查|实际结果|
+|---|---|
+|最小化后还原|初始每秒轮询一次，58 次 minimized 均无像素。同一实例第 59 次有效，1536×864、144 DPI，该次 read 307.25 ms|
+|独立进程连续读取|30/30 有效。首帧 295.40 ms。后 29 次最小 196.78、中位 199.69、P95 203.36、最大 213.72 ms|
+|裁切|客户区 1536×864，中心选区相对左上 (384,216)，768×432。通过 ClientToScreen、GetClientRect 和 GetDpiForWindow 复核位置、尺寸和 DPI|
+|遮挡后恢复|65 秒观察，每次读取后等 250 ms。第 1–71 次 occluded 且无像素，第 72–176 次均有效，恢复后尺寸和 DPI 一致。未确认遮挡物种类或覆盖比例|
+|显示器|两块显示器有效 DPI 均为 144。未改变系统缩放，未验证跨屏移动或不同 DPI 切换|
+
+连续读取检查序号、非递减时间、独立 uint8 三通道数组、非黑及非恒定值。P95 取升序第 ceil(0.95×29) 项。计时只包围 read，含每帧 WGC 会话开销，不含后续断言。中心裁切为单独一帧，未做动态内容逐像素比对。恢复读耗时不等于用户还原至首帧的延迟。最小化和遮挡使用同一目标各自独立轮询，监测逻辑已整理为 live.py，另以 --monitor --wait 3 复测 7/7 有效。
+
+复现时仅使用已核对的 Steam 游戏窗口。先保持无遮挡，再分轮从最小化、遮挡状态开始监测，手动还原或移开遮挡。
+
+```powershell
+$env:PYTHONPATH='.;scratch/lib'
+$game = Get-Process -Name Jantama_MahjongSoul
+$game | Select-Object Id,MainWindowHandle,ProcessName
+if (@($game).Count -ne 1 -or !$game.MainWindowHandle -or $game.Path -notmatch 'steamapps') { throw 'Verify Steam window' }
+python tests/TASK-005/live.py $game.Id $game.MainWindowHandle --count 30 --wait 45
+python tests/TASK-005/live.py $game.Id $game.MainWindowHandle --monitor --wait 65
+```
+
+## 剩余阻塞
+
+- 网页端未发现明确的雀魂窗口，未采集浏览器。游戏区裁切、DPI、最小化、遮挡、恢复和耗时均未测。
+- Steam 端缺不同 DPI 实测。未关闭用户窗口，真实关闭与重选未测。自建窗口和合成测试单列。
 
 在授权的练习牌桌打开后，按 PID 与 HWND 核对并输入序号。网页使用专用窗口，先量取相对客户区左上的物理像素 x y 宽 高，替换下方示例。Steam 默认整个客户区，也支持 --region。将控制台移出牌桌范围。
 

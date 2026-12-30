@@ -27,6 +27,22 @@ class WindowTests(unittest.TestCase):
             self.assertEqual(f.reason, "changed")
             self.assertIsNone(f.pixels)
 
+    def test_transient_failures_recover_without_reselection(self):
+        import numpy as np
+        from src.capture import Sample
+        rect = (10, 20, 4, 2)
+        ok = Sample(np.full((2, 4, 3), 42, np.uint8), rect, rect, 144)
+        states = [self.win.Unavailable("minimized"), 1, 1,
+                  self.win.Unavailable("occluded"), 2, 2]
+        with patch.object(self.src, "_inspect", side_effect=states), \
+                patch.object(self.src, "_capture", return_value=ok) as capture:
+            for seq, reason in enumerate(("minimized", "", "occluded", ""), 1):
+                frame = self.src.read()
+                self.assertEqual((frame.seq, frame.reason), (seq, reason))
+                self.assertEqual(frame.valid, not reason)
+                self.assertEqual(frame.pixels is None, bool(reason))
+            self.assertEqual(capture.call_count, 2)
+
     def test_no_monitor_default(self):
         with self.assertRaises(ValueError):
             self.win.WindowSource(self.win.Window(0, 0, 0, ""))

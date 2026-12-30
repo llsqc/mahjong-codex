@@ -15,3 +15,5 @@
 |027|metrics|分组性能与质量统计|
 
 在 main 运行 python scripts/manage.py board 查看活动树的实际状态。主线卡片保留分配状态直至验收。每个会话只提交本地分支，总控按交接和可复现证据逐项复核。已知限制见 KNOWN_ISSUES.md。
+
+- TASK-008 已验收。MJAI 可见前缀回放，统一斜杠决策编号并增加回归。

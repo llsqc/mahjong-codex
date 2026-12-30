@@ -1,6 +1,6 @@
 # TASK-008 MJAI 逐巡回放
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-007
@@ -17,3 +17,7 @@ src/replay/ 及 tests/TASK-008/、reports/TASK-008/、本卡和 progress/handoff
 
 ## 进度
 第三批，独立工作树 .worktrees/replay。实现指定座位逐巡回放、可见前缀投影和未来信息隔离。使用合成或脱敏输入，不上传私人牌谱。局界数据单独建模，不能伪造未知事件。
+
+已完成指定视角的流式前缀投影。7 项合成测试通过，详见 reports/TASK-008/README.md 和 progress/handoffs/TASK-008.md。待总控验收。
+
+总控验收通过。MJAI 可见前缀回放，统一斜杠决策编号并增加回归。

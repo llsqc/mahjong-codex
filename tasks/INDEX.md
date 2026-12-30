@@ -11,8 +11,8 @@
 | [TASK-005 双端窗口捕获原型](TASK-005.md) | P0 | ASSIGNED | capture | TASK-002 |
 | [TASK-006 项目依赖与测试入口](TASK-006.md) | P0 | DONE | env | TASK-002 |
 | [TASK-007 领域类型与快照校验](TASK-007.md) | P0 | DONE | domain | TASK-002 |
-| [TASK-008 MJAI 逐巡回放](TASK-008.md) | P0 | ASSIGNED | replay | TASK-007 |
-| [TASK-009 双路径耗时对照](TASK-009.md) | P0 | WAIT | - | TASK-003 TASK-004 TASK-008 |
+| [TASK-008 MJAI 逐巡回放](TASK-008.md) | P0 | DONE | replay | TASK-007 |
+| [TASK-009 双路径耗时对照](TASK-009.md) | P0 | READY | - | TASK-003 TASK-004 TASK-008 |
 | [TASK-010 分区定位与帧差](TASK-010.md) | P0 | WAIT | - | TASK-005 TASK-007 |
 | [TASK-011 手牌与赤五识别](TASK-011.md) | P0 | WAIT | - | TASK-010 |
 | [TASK-012 公共牌桌识别](TASK-012.md) | P0 | WAIT | - | TASK-010 |

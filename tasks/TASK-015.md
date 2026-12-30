@@ -1,6 +1,6 @@
 # TASK-015 赛制与终局状态机
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 state
 依赖 TASK-007
@@ -17,3 +17,7 @@ src/rules/match/ 及 tests/TASK-015/、reports/TASK-015/、本卡和 progress/ha
 
 ## 进度
 第三批，独立工作树 .worktrees/match。对东风战、半庄战使用可配置规则，处理东四局差异、南四局、连庄、流局、延长、击飞、供托和同分顺位。未知规则返回不确定，不硬编码推断。
+
+已完成赛程与局末转移，复用 State。9 项合成测试通过，真实客户端未测。详见 reports/TASK-015/README.md 与 progress/handoffs/TASK-015.md。
+
+总控验收通过。参数化四麻终局规则，未确认规则保持未知。

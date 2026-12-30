@@ -1,0 +1,163 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import cv2
+import numpy as np
+
+from src.capture import Frame
+from src.vision.hud import Hud, Templates, REGIONS
+from src.vision.hud.verify import verify
+from src.vision.regions import SteamRegions, Anchor
+
+
+def render(text, width=260):
+    image = np.zeros((40, width, 3), np.uint8)
+    cv2.putText(image, text, (5, 30), cv2.FONT_HERSHEY_SIMPLEX, .86,
+                (255, 255, 255), 2, cv2.LINE_8)
+    return image
+
+
+def templates():
+    return Templates(digits={k: render(k) for k in "0123456789-"},
+                     rounds={(w, i): render(w + str(i)) for w in "ESWN" for i in range(1, 5)},
+                     formats={"east_only": render("EAST"), "hanchan": render("HALF")},
+                     buttons={k: render(k) for k in ("chi", "pon", "ron", "pass")},
+                     idle=render(""))
+
+
+LAYOUT = {key: (0, 40*i, 260, 40) for i, key in enumerate(REGIONS)}
+RECT = (0, 0, 260, 40*len(REGIONS))
+
+
+def table(center="E2   HALF", buttons="pon   pass", timer="8"):
+    return np.vstack([render(x) for x in
+                      (center, "25000", "14700", "-3600", "63900", buttons, timer)])
+
+
+class HudTest(unittest.TestCase):
+    def setUp(self):
+        self.hud = Hud(templates())
+        self.tracker = SteamRegions(RECT[2:], LAYOUT, lambda _: Anchor(RECT, .96), full_interval=5)
+        self.seq = 0
+
+    def step(self, ms, batch="steam-001", **kwargs):
+        self.seq += 1
+        frame = Frame(self.seq, ms, RECT, 144, table(**kwargs), True)
+        self.scan = self.tracker.scan(frame)
+        self.obs = self.hud.observe(self.scan, ms, batch)
+        return {k: o.value for k, o in self.obs.items()}
+
+    def stable(self, ms=0, **kwargs):
+        self.step(ms, **kwargs)
+        return self.step(ms + 20, **kwargs)
+
+    def test_fields_refresh_and_contract(self):
+        self.assertTrue(all(x is None for x in self.step(0).values()))
+        for t in range(1, 8):
+            got = self.step(t)
+            self.assertEqual(got, dict(round_wind="E", round_number=2, match_format="hanchan",
+                                       score_0=25000, score_1=14700, score_2=-3600, score_3=63900,
+                                       buttons=("pon", "pass"), timer=8))
+            for key, obs in self.obs.items():
+                self.assertEqual((obs.region, obs.frame_seq, obs.calibration_id),
+                                 (key, self.seq, "steam-001"))
+                self.assertTrue(.88 <= obs.confidence <= .96)
+
+    def test_independent_format_and_round(self):
+        got = self.stable(center="E1   ???")
+        self.assertIsNone(got["match_format"])
+        self.assertEqual(got["round_number"], 1)
+        got = self.stable(100, center="S4   EAST")
+        self.assertEqual(got["match_format"], "east_only")
+        self.assertEqual(got["round_wind"], "S")
+        self.assertIsNone(self.stable(200, center="???")["round_wind"])
+
+    def test_numbers(self):
+        bank = self.hud.templates
+        for i in range(100):
+            self.assertEqual(bank.number(render(str(i)), True)[0], i)
+        for bad in ("", "?", "1+2", "-1", "123"):
+            self.assertIsNone(bank.number(render(bad), True)[0])
+
+    def test_partial_and_ambiguous_buttons(self):
+        self.assertIsNone(self.stable(buttons="pon   ???")["buttons"])
+        self.assertIsNone(self.stable(100, buttons="pon   pon")["buttons"])
+        bank = Templates(buttons={"ron": render("x"), "pon": render("x")})
+        self.assertIsNone(bank.actions(render("x"))[0])
+
+    def test_disappear_and_reopen(self):
+        self.stable()
+        pending = self.step(50, buttons="")
+        self.assertIsNone(pending["buttons"])
+        self.assertIsNone(pending["timer"])
+        self.assertEqual(self.step(70, buttons="")["buttons"], ())
+        self.assertEqual(self.stable(100, timer="10")["timer"], 10)
+
+    def test_clock_jitter_and_stall(self):
+        self.stable()
+        self.assertIsNone(self.step(50, timer="2")["timer"])
+        self.assertIsNone(self.step(70, timer="2")["timer"])
+        self.assertIsNone(self.stable(100, timer="9")["timer"])
+        self.assertEqual(self.stable(900, timer="7")["timer"], 7)
+        self.assertIsNone(self.step(2500, timer="7")["timer"])
+        self.assertIsNone(self.stable(2600, timer="")["timer"])
+        self.assertEqual(self.stable(2700, timer="5")["timer"], 5)
+
+    def test_repeated_fast_drops(self):
+        self.stable()
+        self.assertEqual(self.stable(100, timer="7")["timer"], 7)
+        self.assertIsNone(self.stable(200, timer="6")["timer"])
+        self.assertEqual(self.stable(1400, timer="6")["timer"], 6)
+
+    def test_missing_templates_and_scaled_digits(self):
+        self.hud = Hud(Templates())
+        self.assertTrue(all(x is None for x in self.stable().values()))
+        image = cv2.resize(render("25000"), None, fx=2, fy=2, interpolation=cv2.INTER_NEAREST)
+        self.assertEqual(templates().number(image, False)[0], 25000)
+
+    def test_version_order_and_capture_loss(self):
+        self.stable()
+        self.assertEqual(self.hud.observe(self.scan, 30, "steam-001"), {})
+        self.assertEqual(self.stable(80, timer="12", batch="steam-002")["timer"], 12)
+        bad = self.tracker.scan(Frame(5, 200, RECT, 144, None, False))
+        self.assertEqual(self.hud.observe(bad, 200), {})
+        self.seq = 5
+        self.assertIsNone(self.step(300)["timer"])
+        self.assertEqual(self.step(320)["timer"], 8)
+
+
+class ReplayTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.batch = self.root / "steam-001"
+        self.batch.mkdir()
+        (self.batch / "frame-001.png").write_bytes(cv2.imencode(".png", table())[1].tobytes())
+        self.meta = dict(schema=1, source="steam", calibration_id="steam-001",
+                         base=RECT[2:], dpi=144, regions=LAYOUT, frames=["steam-001/frame-001.png"])
+
+    def replay(self):
+        for path in (self.root / "current.json", self.batch / "manifest.json"):
+            path.write_text(json.dumps(self.meta), encoding="utf8")
+        return verify(self.root, templates())
+
+    def test_synthetic_package(self):
+        result = self.replay()
+        self.assertEqual(result["regions"], sorted(REGIONS))
+        self.assertEqual(result["non_null"]["timer"], 1)
+        self.meta["regions"] = {"timer": LAYOUT["timer"]}
+        self.assertEqual(self.replay()["non_null"]["buttons"], 0)
+
+    def test_unsafe_paths(self):
+        for path in ("steam-002/frame.png", "steam-001/../x.png", "C:/x.png", "/x.png"):
+            self.meta["frames"] = [path]
+            with self.assertRaises(ValueError):
+                self.replay()
+
+    def test_geometry(self):
+        self.meta["base"] = [261, 280]
+        with self.assertRaises(ValueError):
+            self.replay()

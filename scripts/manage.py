@@ -59,6 +59,8 @@ def check_sample():
         require(m["decision_id"]==x["decision_id"] and m["action_id"] in a,"过期或非法建议")
     require(set(x["answer"]["fact_ids"])<=set(x["facts"]),"无效事实")
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
     p=argparse.ArgumentParser()
     p.add_argument("command",choices=["check","board","refresh","verify","open"])
     p.add_argument("task",nargs="?")

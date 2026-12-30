@@ -30,7 +30,7 @@
 | [TASK-024 理由核验](TASK-024.md) | P0 | WAIT | - | TASK-023 |
 | [TASK-025 置顶悬浮窗](TASK-025.md) | P0 | DONE | overlay | TASK-006 TASK-007 |
 | [TASK-026 识别调试视图](TASK-026.md) | P0 | WAIT | - | TASK-014 TASK-025 |
-| [TASK-027 诊断与质量指标](TASK-027.md) | P0 | ASSIGNED | metrics | TASK-007 |
+| [TASK-027 诊断与质量指标](TASK-027.md) | P0 | DONE | metrics | TASK-007 |
 | [TASK-028 桌面主流程联调](TASK-028.md) | P0 | WAIT | - | TASK-009 TASK-014 TASK-015 TASK-024 TASK-025 TASK-026 TASK-027 |
 | [TASK-029 便携包与依赖声明](TASK-029.md) | P0 | WAIT | - | TASK-028 |
 | [TASK-030 双端验收与净机测试](TASK-030.md) | P0 | WAIT | - | TASK-029 |

@@ -1,6 +1,6 @@
 # TASK-006 项目依赖与测试入口
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 control
 依赖 TASK-002
@@ -17,3 +17,7 @@ pyproject.toml scripts/ 及 tests/TASK-006/、reports/TASK-006/、本卡和 prog
 
 ## 进度
 第二批独立开发，工作树 .worktrees/env 。总控授权该卡内文件，包括其列出的配置或契约文件。保留管理脚本与旧样例兼容性。
+
+已完成 Windows x64 Python 3.13 隔离安装、依赖锁和跨任务测试入口。两环境各 10 项通过，目录包冒烟通过。缺上游依赖，Rust 未跑。见 [报告](../reports/TASK-006/README.md) 和 [交接](../progress/handoffs/TASK-006.md)。
+
+总控验收通过。Windows 依赖锁与测试入口，主线补跑 Rust 通过。

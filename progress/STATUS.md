@@ -12,3 +12,5 @@
 - TASK-007 · .worktrees/domain · dev/task-007 · 领域类型、序列化和快照校验，使用标准库保持与 006 解耦。
 
 使用 python scripts/manage.py board 查实际状态。仅验收通过后合并。008 等待 007 合入。003 和 004 的原树只保留历史记录，以主线 DONE 为准。
+
+- TASK-006 已验收。Windows 依赖锁与测试入口，主线补跑 Rust 通过。

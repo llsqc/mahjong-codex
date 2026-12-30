@@ -1,6 +1,6 @@
 # TASK-009 双路径耗时对照
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-003 TASK-004 TASK-008
@@ -17,3 +17,7 @@ scripts/bench/ 及 tests/TASK-009/、reports/TASK-009/、本卡和 progress/hand
 
 ## 进度
 第四批，独立工作树 .worktrees/bench。用同一批30个合成四麻局面，分别用合成牌桌图及结构化数据做配对基准，使用同一真实 Akagi 参考。先验证单对再跑批量，按卡报告冷暖、P50/P95、失败和额度。仅用已登录的 ChatGPT Pro 套餐内额度，不启用付费回退或额外额度，限本轮最多60次模型请求，遇额度或持续协议错误停止批量，记录真实完成数。不上传用户截图或牌谱。003、004 是固定输入探针，按需在 scripts/bench 内实现适配，禁止伪造真实参考。
+
+2026-12-30 已完成 30 对真实 Akagi 与 ChatGPT Pro 对照，60 次预算已用完，均通过契约校验，无超时。含预检 5 秒内图像 15/30、JSON 13/30。7 项测试通过，见[报告](../reports/TASK-009/README.md)和[交接](../progress/handoffs/TASK-009.md)。待总控验收。
+
+总控验收通过。复核 30 对脱敏实测，预检计入后未达五秒目标。

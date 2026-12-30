@@ -19,8 +19,8 @@
 | [TASK-013 局况与操作时钟识别](TASK-013.md) | P0 | WAIT | - | TASK-010 |
 | [TASK-014 事件跟踪与恢复](TASK-014.md) | P0 | WAIT | - | TASK-011 TASK-012 TASK-013 |
 | [TASK-015 赛制与终局状态机](TASK-015.md) | P0 | DONE | match | TASK-007 |
-| [TASK-016 向听计算](TASK-016.md) | P0 | ASSIGNED | shanten | TASK-007 |
-| [TASK-017 进张与可见余量](TASK-017.md) | P0 | WAIT | - | TASK-016 |
+| [TASK-016 向听计算](TASK-016.md) | P0 | DONE | shanten | TASK-007 |
+| [TASK-017 进张与可见余量](TASK-017.md) | P0 | READY | - | TASK-016 |
 | [TASK-018 合法动作与振听](TASK-018.md) | P0 | READY | - | TASK-007 TASK-015 |
 | [TASK-019 番符点数与役种](TASK-019.md) | P0 | READY | - | TASK-007 TASK-015 |
 | [TASK-020 基础防守事实](TASK-020.md) | P0 | READY | - | TASK-007 |

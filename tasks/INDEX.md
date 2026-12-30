@@ -10,27 +10,27 @@
 | [TASK-004 Akagi 独立推理可行性](TASK-004.md) | P0 | DONE | akagi | TASK-002 |
 | [TASK-005 双端窗口捕获原型](TASK-005.md) | P0 | ASSIGNED | capture | TASK-002 |
 | [TASK-006 项目依赖与测试入口](TASK-006.md) | P0 | DONE | env | TASK-002 |
-| [TASK-007 领域类型与快照校验](TASK-007.md) | P0 | ASSIGNED | domain | TASK-002 |
-| [TASK-008 MJAI 逐巡回放](TASK-008.md) | P0 | WAIT | - | TASK-007 |
+| [TASK-007 领域类型与快照校验](TASK-007.md) | P0 | DONE | domain | TASK-002 |
+| [TASK-008 MJAI 逐巡回放](TASK-008.md) | P0 | READY | - | TASK-007 |
 | [TASK-009 双路径耗时对照](TASK-009.md) | P0 | WAIT | - | TASK-003 TASK-004 TASK-008 |
 | [TASK-010 分区定位与帧差](TASK-010.md) | P0 | WAIT | - | TASK-005 TASK-007 |
 | [TASK-011 手牌与赤五识别](TASK-011.md) | P0 | WAIT | - | TASK-010 |
 | [TASK-012 公共牌桌识别](TASK-012.md) | P0 | WAIT | - | TASK-010 |
 | [TASK-013 局况与操作时钟识别](TASK-013.md) | P0 | WAIT | - | TASK-010 |
 | [TASK-014 事件跟踪与恢复](TASK-014.md) | P0 | WAIT | - | TASK-011 TASK-012 TASK-013 |
-| [TASK-015 赛制与终局状态机](TASK-015.md) | P0 | WAIT | - | TASK-007 |
-| [TASK-016 向听计算](TASK-016.md) | P0 | WAIT | - | TASK-007 |
+| [TASK-015 赛制与终局状态机](TASK-015.md) | P0 | READY | - | TASK-007 |
+| [TASK-016 向听计算](TASK-016.md) | P0 | READY | - | TASK-007 |
 | [TASK-017 进张与可见余量](TASK-017.md) | P0 | WAIT | - | TASK-016 |
 | [TASK-018 合法动作与振听](TASK-018.md) | P0 | WAIT | - | TASK-007 TASK-015 |
 | [TASK-019 番符点数与役种](TASK-019.md) | P0 | WAIT | - | TASK-007 TASK-015 |
-| [TASK-020 基础防守事实](TASK-020.md) | P0 | WAIT | - | TASK-007 |
+| [TASK-020 基础防守事实](TASK-020.md) | P0 | READY | - | TASK-007 |
 | [TASK-021 Akagi 适配器](TASK-021.md) | P0 | WAIT | - | TASK-004 TASK-007 TASK-008 TASK-018 |
 | [TASK-022 Codex 决策客户端](TASK-022.md) | P0 | WAIT | - | TASK-003 TASK-007 TASK-018 |
 | [TASK-023 深度模式调度](TASK-023.md) | P0 | WAIT | - | TASK-017 TASK-019 TASK-020 TASK-021 TASK-022 |
 | [TASK-024 理由核验](TASK-024.md) | P0 | WAIT | - | TASK-023 |
-| [TASK-025 置顶悬浮窗](TASK-025.md) | P0 | WAIT | - | TASK-006 TASK-007 |
+| [TASK-025 置顶悬浮窗](TASK-025.md) | P0 | READY | - | TASK-006 TASK-007 |
 | [TASK-026 识别调试视图](TASK-026.md) | P0 | WAIT | - | TASK-014 TASK-025 |
-| [TASK-027 诊断与质量指标](TASK-027.md) | P0 | WAIT | - | TASK-007 |
+| [TASK-027 诊断与质量指标](TASK-027.md) | P0 | READY | - | TASK-007 |
 | [TASK-028 桌面主流程联调](TASK-028.md) | P0 | WAIT | - | TASK-009 TASK-014 TASK-015 TASK-024 TASK-025 TASK-026 TASK-027 |
 | [TASK-029 便携包与依赖声明](TASK-029.md) | P0 | WAIT | - | TASK-028 |
 | [TASK-030 双端验收与净机测试](TASK-030.md) | P0 | WAIT | - | TASK-029 |

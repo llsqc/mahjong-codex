@@ -23,7 +23,7 @@
 | [TASK-017 进张与可见余量](TASK-017.md) | P0 | DONE | ukeire | TASK-016 |
 | [TASK-018 合法动作与振听](TASK-018.md) | P0 | DONE | actions | TASK-007 TASK-015 |
 | [TASK-019 番符点数与役种](TASK-019.md) | P0 | DONE | scoring | TASK-007 TASK-015 |
-| [TASK-020 基础防守事实](TASK-020.md) | P0 | ASSIGNED | defense | TASK-007 |
+| [TASK-020 基础防守事实](TASK-020.md) | P0 | DONE | defense | TASK-007 |
 | [TASK-021 Akagi 适配器](TASK-021.md) | P0 | READY | - | TASK-004 TASK-007 TASK-008 TASK-018 |
 | [TASK-022 Codex 决策客户端](TASK-022.md) | P0 | READY | - | TASK-003 TASK-007 TASK-018 |
 | [TASK-023 深度模式调度](TASK-023.md) | P0 | WAIT | - | TASK-017 TASK-019 TASK-020 TASK-021 TASK-022 |

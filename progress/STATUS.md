@@ -8,6 +8,6 @@
 | TASK-004 | .worktrees/akagi | 本地四麻推理及分发可行性 |
 | TASK-005 | .worktrees/capture | Steam 与网页捕获验证 |
 
-三项已分配，等待开发会话启动。请运行 python scripts/manage.py board 获取分支实际状态。未分配的 006 和 007 可独立准备，默认先审首批结果再固化技术栈。不要将同一张卡交给两个会话。
+首批三个开发会话均已从 ad0fece 启动。按 TASK-003、TASK-004、TASK-005 查找对应会话，分别在原工作树恢复，勿重复派单。主线卡片保留分配时状态，运行 python scripts/manage.py board 获取各分支实际进度。未分配的 006 和 007 可独立准备，默认先审首批结果再固化技术栈。
 
-下一步见 [首批指南](../prompts/FIRST-BATCH.md)。总控复核后更新本页、任务索引和变更记录。
+下一步由 main 总控按 [集成流程](../docs/05-workflow.md) 检查三份交接、复跑测试并逐项验收。缺真实验证的任务保留阻塞状态，不自动合并或推送。

@@ -1,6 +1,6 @@
 # TASK-123 杠牌与岭上
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P1
 模块 replay
 依赖 TASK-115 TASK-116 TASK-117 TASK-119 TASK-121

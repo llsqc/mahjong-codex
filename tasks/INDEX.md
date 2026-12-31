@@ -158,3 +158,7 @@
 | [TASK-226 复杂合成日志回放](TASK-226.md) | P0 | DONE | cs-longlog | TASK-222 TASK-103 TASK-106 |
 | [TASK-227 离线整体装配与验收](TASK-227.md) | P0 | DONE | cs-accept | TASK-221 TASK-224 TASK-225 TASK-226 TASK-121 |
 | [TASK-228 便携 EXE 离线交付](TASK-228.md) | P0 | DONE | cs-portable | TASK-227 TASK-098 TASK-113 |
+| [TASK-229 合成对局逐巡游标](TASK-229.md) | P0 | DONE | cs-cursor | TASK-228 |
+| [TASK-300 离线视觉证据配对与复验准备](TASK-300.md) | P0 | DONE | vis-compare | - |
+| [TASK-400 完整离线对局存档与复盘重开](TASK-400.md) | P0 | DONE | feat-journal | TASK-228 |
+| [TASK-600 冻结合成对局事件源](TASK-600.md) | P0 | DONE | frozen600 | - |

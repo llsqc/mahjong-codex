@@ -1,0 +1,7 @@
+{
+  "route":"desktop",
+  "goal":"按 docs/batch23b.md 和只读 IControl 实现独立中文验证中心及合成宿主，不接入真实源。",
+  "paths":["dotnet/src/Desktop/Validation/"],
+  "ui":true,
+  "reviews":["visual"]
+}

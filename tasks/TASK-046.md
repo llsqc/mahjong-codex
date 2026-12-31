@@ -1,6 +1,6 @@
 # TASK-046 复杂副露与振听回放
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-008 TASK-018 TASK-019 TASK-032 TASK-044
@@ -17,3 +17,6 @@ src/replay/simulation/melds/ 及 tests/TASK-046/、reports/TASK-046/、本卡和
 
 ## 进度
 第八批独立工作树 .worktrees/melds，以第七批已验收接口为准。
+已完成 11 个合成场景及 9 项离线测试，详见[报告](../reports/TASK-046/README.md)和[交接](../progress/handoffs/TASK-046.md)。抢杠资格标记和过荣选择为模拟输入。
+
+总控离线验收通过。9 项通过，合成副露和振听回放，抢杠时机由场景给定。

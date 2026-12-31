@@ -1,6 +1,6 @@
 # TASK-402 离线对局历史、指定重开与单条交换
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-400
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+四接口完成，锁定还原和定向合成 15/15 通过，features 独立与合并候选复测各 15/15，20 场冻结库、21 条旧档跨进程往返和 7 次拒绝不落盘通过。见 [复验报告](../management/reviews/features/TASK-402/ede9c98995bb7f7d850f972f939d05a1082a5d58.md)。交叉复验由一级协调。见 reports/TASK-402/verification.md 及 progress/handoffs/TASK-402.md。

@@ -8,12 +8,12 @@
 | [TASK-080 行为基线与样本](../../tasks/TASK-080.md) | P0 | DONE | cs-fixtures | - |
 | [TASK-081 领域模型和接口](../../tasks/TASK-081.md) | P0 | DONE | cs-domain | TASK-079 TASK-080 |
 | [TASK-082 跨语言对照工具](../../tasks/TASK-082.md) | P0 | DONE | cs-parity | TASK-081 |
-| [TASK-083 基础牌效](../../tasks/TASK-083.md) | P0 | REVIEW | cs-tiles | TASK-081 TASK-082 |
+| [TASK-083 基础牌效](../../tasks/TASK-083.md) | P0 | DONE | cs-tiles | TASK-081 TASK-082 |
 | [TASK-084 网页文件与同步](../../tasks/TASK-084.md) | P0 | REVIEW | cs-stream | TASK-081 TASK-082 |
 | [TASK-085 本地引擎适配](../../tasks/TASK-085.md) | P0 | REVIEW | cs-worker | TASK-081 TASK-082 |
 | [TASK-086 云端客户端](../../tasks/TASK-086.md) | P0 | REVIEW | cs-client | TASK-081 TASK-082 |
-| [TASK-087 规则和计分](../../tasks/TASK-087.md) | P0 | WAIT | - | TASK-083 |
-| [TASK-088 搜索与风险](../../tasks/TASK-088.md) | P0 | WAIT | - | TASK-083 |
+| [TASK-087 规则和计分](../../tasks/TASK-087.md) | P0 | READY | - | TASK-083 |
+| [TASK-088 搜索与风险](../../tasks/TASK-088.md) | P0 | READY | - | TASK-083 |
 | [TASK-089 事件和牌局状态](../../tasks/TASK-089.md) | P0 | WAIT | - | TASK-087 |
 | [TASK-090 回放与诊断](../../tasks/TASK-090.md) | P0 | WAIT | - | TASK-089 |
 | [TASK-091 决策与校验](../../tasks/TASK-091.md) | P0 | WAIT | - | TASK-088 TASK-089 |

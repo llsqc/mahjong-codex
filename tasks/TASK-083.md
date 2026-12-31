@@ -1,6 +1,6 @@
 # TASK-083 基础牌效
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 math
 依赖 TASK-081 TASK-082
@@ -17,3 +17,6 @@ dotnet/src/Tiles/、dotnet/tests/Tiles.Tests/、tests/TASK-083/、reports/TASK-0
 
 ## 验收
 赤五归一、已见张、副露、四枚上限、冷热缓存同值。按迁移方案执行本卡限定验证，记录命令、基线、通过数、差异与未验项。仅正式分配后执行，未经单独放行不得实测、调用外部服务或发布。
+
+## 进度
+已实现三类向听、有效牌、已见牌、实体候选及缓存。本卡 Release 两轮各 20/20，080 合成样本 6 条冷热对照无差异。副露精确计算请使用快照入口，详见[报告](../reports/TASK-083/README.md)和[交接](../progress/handoffs/TASK-083.md)。

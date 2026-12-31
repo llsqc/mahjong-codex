@@ -3,11 +3,11 @@
 状态 TODO
 优先级 P0
 模块 release
-依赖 TASK-028 TASK-050 TASK-051 TASK-057 TASK-063
+依赖 TASK-028 TASK-050 TASK-051 TASK-057 TASK-063 TASK-069
 工作树 -
 
 ## 目标
-构建 Windows x64 目录包，检查依赖及许可。重建 057 体验包并验证命令行兼容和手动存档。验证 063 可选本地参考入口及未配置时的降级，不捆绑模型。先读 [模块设计](../modules/release.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
+构建 Windows x64 目录包，检查依赖及许可。重建 057 体验包并验证命令行兼容和手动存档。验证 063 可选本地参考入口及未配置时的降级，不捆绑模型。复用 069 预检入口，另行完成正式分发核查。先读 [模块设计](../modules/release.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
 
 ## 写入范围
 packaging/ scripts/package/ 及 tests/TASK-029/、reports/TASK-029/、本卡和 progress/handoffs/TASK-029.md。需要更改共享接口时在交接中提出，交由总控整合。

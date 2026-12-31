@@ -28,3 +28,4 @@
 - [TASK-059 决策复盘与错误分析](../tasks/TASK-059.md)
 - [TASK-062 决策生命周期复盘接入](../tasks/TASK-062.md)
 - [TASK-064 统一决策质量评估与跨模块回归](../tasks/TASK-064.md)
+- [TASK-065 真实 Akagi 离线质量评估](../tasks/TASK-065.md)

@@ -14,3 +14,4 @@
 - [TASK-022 Codex 决策客户端](../tasks/TASK-022.md)
 
 共享输入见 [契约](../docs/04-contracts.md)。遇到接口差异时提交兼容性说明，保留原始失败证据并脱敏。
+- [TASK-068 Codex 决策输入压缩](../tasks/TASK-068.md)

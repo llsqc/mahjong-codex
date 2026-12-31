@@ -6,3 +6,6 @@
 - 092、093 使用 MahjongCodex.WebStream.Tail(path) 和 Guard()，按文件顺序处理，重放只重建。下游失同步用 Desync，换流才 Reset。Windows 文件身份检查、末尾摘要局限和未测竞态见报告。
 - 无阻塞。仅合成临时文件，无实机、真实日志、网络、账号额度、推理、全局测试或发布。
 - 恢复目录 D:/tools/MahjongCopilot/MahjongCodex/.worktrees/cs-stream，先 git status -sb。请子总控核对提交范围，按报告复验后合入。
+
+## C# 路线验收 DONE
+审核 1dc1578e，开发树与集成树分别复验。WebStream Release 24/24，仅限任务卡范围。 仅离线，无实机或云端验证。

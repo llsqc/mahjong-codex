@@ -1,0 +1,1114 @@
+[
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "AkagiLog": {
+        "actions": [
+          {
+            "id": "a0",
+            "kind": "discard",
+            "tile": "0m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "1m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a2",
+            "kind": "discard",
+            "tile": "2m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a3",
+            "kind": "discard",
+            "tile": "3p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a4",
+            "kind": "discard",
+            "tile": "4m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a5",
+            "kind": "discard",
+            "tile": "4p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a6",
+            "kind": "discard",
+            "tile": "6p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a7",
+            "kind": "discard",
+            "tile": "6s",
+            "tsumogiri": false
+          },
+          {
+            "id": "a8",
+            "kind": "discard",
+            "tile": "7s",
+            "tsumogiri": false
+          },
+          {
+            "id": "a9",
+            "kind": "discard",
+            "tile": "8m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a10",
+            "kind": "discard",
+            "tile": "9p",
+            "tsumogiri": false
+          }
+        ],
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [
+              {
+                "called_by": 1,
+                "tile": "5z",
+                "tsumogiri": true
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": null,
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "east_only",
+          "melds": [
+            [],
+            [
+              {
+                "consumed": [
+                  "5z",
+                  "5z"
+                ],
+                "kind": "pon",
+                "target": 0,
+                "tile": "5z"
+              }
+            ],
+            [],
+            []
+          ],
+          "remaining": 69,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "E",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 1,
+          "sticks": 0
+        }
+      },
+      "SteamVision": {
+        "actions": [
+          {
+            "id": "a0",
+            "kind": "discard",
+            "tile": "0m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "1m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a2",
+            "kind": "discard",
+            "tile": "2m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a3",
+            "kind": "discard",
+            "tile": "3p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a4",
+            "kind": "discard",
+            "tile": "4m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a5",
+            "kind": "discard",
+            "tile": "4p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a6",
+            "kind": "discard",
+            "tile": "6p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a7",
+            "kind": "discard",
+            "tile": "6s",
+            "tsumogiri": false
+          },
+          {
+            "id": "a8",
+            "kind": "discard",
+            "tile": "7s",
+            "tsumogiri": false
+          },
+          {
+            "id": "a9",
+            "kind": "discard",
+            "tile": "8m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a10",
+            "kind": "discard",
+            "tile": "9p",
+            "tsumogiri": false
+          }
+        ],
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [
+              {
+                "called_by": 1,
+                "tile": "5z",
+                "tsumogiri": true
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": null,
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "east_only",
+          "melds": [
+            [],
+            [
+              {
+                "consumed": [
+                  "5z",
+                  "5z"
+                ],
+                "kind": "pon",
+                "target": 0,
+                "tile": "5z"
+              }
+            ],
+            [],
+            []
+          ],
+          "remaining": 69,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "E",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 1,
+          "sticks": 0
+        }
+      }
+    },
+    "id": "sources.pon_east_only",
+    "input": {
+      "AkagiLog": {
+        "match_format": "east_only",
+        "match_id": "synthetic",
+        "now": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "rows": [
+          {
+            "data": {
+              "event": {
+                "id": 1,
+                "type": "start_game"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 100
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 1
+          },
+          {
+            "data": {
+              "event": {
+                "bakaze": "E",
+                "dora_marker": "2p",
+                "honba": 0,
+                "kyoku": 1,
+                "kyotaku": 0,
+                "oya": 0,
+                "scores": [
+                  28000,
+                  23000,
+                  27000,
+                  22000
+                ],
+                "tehais": [
+                  [
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "1m",
+                    "2m",
+                    "4m",
+                    "5mr",
+                    "8m",
+                    "3p",
+                    "4p",
+                    "6p",
+                    "9p",
+                    "6s",
+                    "7s",
+                    "P",
+                    "P"
+                  ],
+                  [
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?"
+                  ]
+                ],
+                "type": "start_kyoku"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 200
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 2
+          },
+          {
+            "data": {
+              "event": {
+                "actor": 0,
+                "pai": "?",
+                "type": "tsumo"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 300
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 3
+          },
+          {
+            "data": {
+              "event": {
+                "actor": 0,
+                "pai": "P",
+                "tsumogiri": true,
+                "type": "dahai"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 400
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 4
+          },
+          {
+            "data": {
+              "event": {
+                "actor": 1,
+                "consumed": [
+                  "P",
+                  "P"
+                ],
+                "pai": "P",
+                "target": 0,
+                "type": "pon"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 500
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 5
+          }
+        ],
+        "ttl": 5
+      },
+      "SteamVision": {
+        "passed": "clear",
+        "rules": {
+          "kuikae": "strict",
+          "profile": "web",
+          "riichi_kan": "waits",
+          "riichi_min_remaining": 4,
+          "riichi_min_score": 1000
+        },
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [
+              {
+                "called_by": 1,
+                "tile": "5z",
+                "tsumogiri": true
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": null,
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "east_only",
+          "melds": [
+            [],
+            [
+              {
+                "consumed": [
+                  "5z",
+                  "5z"
+                ],
+                "kind": "pon",
+                "target": 0,
+                "tile": "5z"
+              }
+            ],
+            [],
+            []
+          ],
+          "remaining": 69,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "E",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 1,
+          "sticks": 0
+        },
+        "window": {
+          "buttons": [],
+          "phase": "after_call"
+        }
+      }
+    },
+    "module": "sources",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.web.state.Tracker.feed + src.mahjong.actions.enumerate_actions",
+    "tags": [
+      "sources",
+      "pon_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "AkagiLog": {
+        "actions": [
+          {
+            "id": "a0",
+            "kind": "discard",
+            "tile": "0m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "1m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a2",
+            "kind": "discard",
+            "tile": "2m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a3",
+            "kind": "discard",
+            "tile": "3p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a4",
+            "kind": "discard",
+            "tile": "4m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a5",
+            "kind": "discard",
+            "tile": "4p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a6",
+            "kind": "discard",
+            "tile": "6p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a7",
+            "kind": "discard",
+            "tile": "6s",
+            "tsumogiri": false
+          },
+          {
+            "id": "a8",
+            "kind": "discard",
+            "tile": "7s",
+            "tsumogiri": false
+          },
+          {
+            "id": "a9",
+            "kind": "discard",
+            "tile": "8m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a10",
+            "kind": "discard",
+            "tile": "9p",
+            "tsumogiri": false
+          }
+        ],
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [
+              {
+                "called_by": 1,
+                "tile": "5z",
+                "tsumogiri": true
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": null,
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [
+              {
+                "consumed": [
+                  "5z",
+                  "5z"
+                ],
+                "kind": "pon",
+                "target": 0,
+                "tile": "5z"
+              }
+            ],
+            [],
+            []
+          ],
+          "remaining": 69,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "S",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 1,
+          "sticks": 0
+        }
+      },
+      "SteamVision": {
+        "actions": [
+          {
+            "id": "a0",
+            "kind": "discard",
+            "tile": "0m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "1m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a2",
+            "kind": "discard",
+            "tile": "2m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a3",
+            "kind": "discard",
+            "tile": "3p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a4",
+            "kind": "discard",
+            "tile": "4m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a5",
+            "kind": "discard",
+            "tile": "4p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a6",
+            "kind": "discard",
+            "tile": "6p",
+            "tsumogiri": false
+          },
+          {
+            "id": "a7",
+            "kind": "discard",
+            "tile": "6s",
+            "tsumogiri": false
+          },
+          {
+            "id": "a8",
+            "kind": "discard",
+            "tile": "7s",
+            "tsumogiri": false
+          },
+          {
+            "id": "a9",
+            "kind": "discard",
+            "tile": "8m",
+            "tsumogiri": false
+          },
+          {
+            "id": "a10",
+            "kind": "discard",
+            "tile": "9p",
+            "tsumogiri": false
+          }
+        ],
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [
+              {
+                "called_by": 1,
+                "tile": "5z",
+                "tsumogiri": true
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": null,
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [
+              {
+                "consumed": [
+                  "5z",
+                  "5z"
+                ],
+                "kind": "pon",
+                "target": 0,
+                "tile": "5z"
+              }
+            ],
+            [],
+            []
+          ],
+          "remaining": 69,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "S",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 1,
+          "sticks": 0
+        }
+      }
+    },
+    "id": "sources.pon_hanchan",
+    "input": {
+      "AkagiLog": {
+        "match_format": "hanchan",
+        "match_id": "synthetic",
+        "now": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "rows": [
+          {
+            "data": {
+              "event": {
+                "id": 1,
+                "type": "start_game"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 100
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 1
+          },
+          {
+            "data": {
+              "event": {
+                "bakaze": "S",
+                "dora_marker": "2p",
+                "honba": 0,
+                "kyoku": 1,
+                "kyotaku": 0,
+                "oya": 0,
+                "scores": [
+                  28000,
+                  23000,
+                  27000,
+                  22000
+                ],
+                "tehais": [
+                  [
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "1m",
+                    "2m",
+                    "4m",
+                    "5mr",
+                    "8m",
+                    "3p",
+                    "4p",
+                    "6p",
+                    "9p",
+                    "6s",
+                    "7s",
+                    "P",
+                    "P"
+                  ],
+                  [
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?"
+                  ],
+                  [
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?",
+                    "?"
+                  ]
+                ],
+                "type": "start_kyoku"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 200
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 2
+          },
+          {
+            "data": {
+              "event": {
+                "actor": 0,
+                "pai": "?",
+                "type": "tsumo"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 300
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 3
+          },
+          {
+            "data": {
+              "event": {
+                "actor": 0,
+                "pai": "P",
+                "tsumogiri": true,
+                "type": "dahai"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 400
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 4
+          },
+          {
+            "data": {
+              "event": {
+                "actor": 1,
+                "consumed": [
+                  "P",
+                  "P"
+                ],
+                "pai": "P",
+                "target": 0,
+                "type": "pon"
+              },
+              "kind": "mjai_event",
+              "ts_ms": 500
+            },
+            "epoch": 1,
+            "kind": "mjai_event",
+            "live": true,
+            "seen": 10,
+            "seq": 5
+          }
+        ],
+        "ttl": 5
+      },
+      "SteamVision": {
+        "passed": "clear",
+        "rules": {
+          "kuikae": "strict",
+          "profile": "web",
+          "riichi_kan": "waits",
+          "riichi_min_remaining": 4,
+          "riichi_min_score": 1000
+        },
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [
+              {
+                "called_by": 1,
+                "tile": "5z",
+                "tsumogiri": true
+              }
+            ],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": null,
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [
+              {
+                "consumed": [
+                  "5z",
+                  "5z"
+                ],
+                "kind": "pon",
+                "target": 0,
+                "tile": "5z"
+              }
+            ],
+            [],
+            []
+          ],
+          "remaining": 69,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "S",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 1,
+          "sticks": 0
+        },
+        "window": {
+          "buttons": [],
+          "phase": "after_call"
+        }
+      }
+    },
+    "module": "sources",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.web.state.Tracker.feed + src.mahjong.actions.enumerate_actions",
+    "tags": [
+      "sources",
+      "pon_hanchan"
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # TASK-079 工程与依赖基线
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 control
 依赖 -

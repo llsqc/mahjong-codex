@@ -26,6 +26,21 @@ def require(condition):
         raise ValueError("ambiguous table")
 
 
+def mask_quality(image):
+    """Return the black fraction and an optional reason to withhold a crop."""
+    h, w = image.shape[:2]
+    black_mask = (~image.any(axis=2)).astype(np.uint8)
+    black = np.count_nonzero(black_mask)
+    if black == w * h:
+        return 1., "masked"
+    block = min(8, h, w)
+    if black >= block**2 and cv2.erode(
+            black_mask, np.ones((block, block), np.uint8),
+            borderType=cv2.BORDER_CONSTANT, borderValue=0).any():
+        return black / (w*h), "partial"
+    return black / (w*h), None
+
+
 class Faces:
     """One scale and background per ROI. Templates include the whole upright face."""
 
@@ -45,7 +60,14 @@ class Faces:
 
     def detect(self, image):
         require(self.background.shape in ((3,), image.shape))
-        mask = np.any(np.abs(image.astype(np.int16) - self.background) > 24, axis=2)
+        require(max(image.shape[:2]) >= self.height and min(image.shape[:2]) >= self.width)
+        require(mask_quality(image)[1] is None)
+        difference = np.abs(image.astype(np.int16) - self.background)
+        mask = np.any(difference > 24, axis=2)
+        # No component above threshold does not establish a known empty region.
+        if not mask.any():
+            require(not difference.any())
+            return []
         stats = cv2.connectedComponentsWithStats(mask.astype(np.uint8))[2]
         faces = []
         for x, y, w, h, area in stats[1:].tolist():
@@ -183,7 +205,7 @@ class TableReader:
         result = {}
         for name in REGIONS:
             region = scan.regions.get(name)
-            if region is None or name in scan.pending or name not in self.models:
+            if region is None or name in scan.pending or self.models.get(name) is None:
                 self.cache.pop(name, None)
             elif name in scan.refresh or name not in self.cache:
                 try:

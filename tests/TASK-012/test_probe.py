@@ -9,7 +9,8 @@ import cv2
 import numpy as np
 
 from src.vision.table import REGIONS, probe
-from test_table import model, render
+from test_table import model, render, tiles
+from src.vision.table import Faces
 
 
 class PackTests(unittest.TestCase):
@@ -64,6 +65,40 @@ class PackTests(unittest.TestCase):
         self.publish()
         with self.assertRaises(ValueError):
             probe.inspect_pack(self.root)
+
+    def test_mixed_regions_keep_independent_status(self):
+        self.data["frames"] = []
+        self.data["base"] = [320, 528]
+        self.data["regions"] = {name: [0, i*132, 320, 132] for i, name in enumerate(
+            ("river_0", "river_2", "meld_0", "dora"))}
+        image = np.vstack([render(["1m"]), render(["1p"], 2), render(["1s"]), render(["2z"])])
+        self.frame(image)
+        self.frame(image)
+        self.publish()
+        result = probe.inspect_pack(self.root, {"river_0": model, "river_2": None,
+                                               "meld_0": model})
+        status = result["diagnostics"]
+        self.assertEqual(status["river_0"]["counts"], {"pending": 1, "recognized": 1})
+        self.assertEqual(status["river_2"]["latest"], "unmodeled")
+        self.assertEqual(status["dora"]["latest"], "unmodeled")
+        self.assertEqual(status["meld_0"]["latest"], "rejected")
+        self.assertEqual(status["meld_1"]["counts"], {"missing": 2})
+        self.assertEqual(result["recognized"], {"river_0": 1, "meld_0": 0})
+        self.assertEqual(set(status), set(REGIONS))
+        self.assertTrue(all(sum(item["counts"].values()) == 2 for item in status.values()))
+
+    def test_known_empty_then_masked(self):
+        background = render([])
+        background[0, 0] += 1
+        self.data["frames"] = []
+        for image in (background, background, background + 1, background + 1,
+                      np.zeros_like(background)):
+            self.frame(image)
+        self.publish()
+        result = probe.inspect_pack(self.root, {"river_0": Faces(tiles, background)})
+        status = result["diagnostics"]["river_0"]
+        self.assertEqual(status["counts"], {"pending": 2, "empty": 1, "rejected": 1, "masked": 1})
+        self.assertEqual(status["latest"], "masked")
 
     def test_only_hand(self):
         self.data["regions"] = {"hand": [0, 0, 320, 132]}

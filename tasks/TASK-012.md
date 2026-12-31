@@ -21,3 +21,5 @@ src/vision/table/ 及 tests/TASK-012/、reports/TASK-012/、本卡和 progress/h
 已接入 010 Scan 和领域 Observation，11 项合成与 9 项上游回归通过。共享 current.json 未发布，真实模板、校准与独立留出验证待补。见 [报告](../reports/TASK-012/README.md) 和 [交接](../progress/handoffs/TASK-012.md)。
 
 第十四批从 4aa4e96 恢复，补充同版锁定、区域可用性与脱敏诊断，TASK-012 合成 22/22 通过。011 本轮审核中断未发布，九区真实校准与独立留出仍阻塞。
+
+第十四批离线补充，九区逐帧诊断和严格判空已完成。TASK-012 合成 26/26 通过，真实验收维持 BLOCKED。

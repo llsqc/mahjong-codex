@@ -155,6 +155,24 @@ class TableTests(unittest.TestCase):
         self.assertIsNone(called_discard(before, self.stable("3s", ">3s 4s 5s | >3s 4s 5s",
                                                             dpi=144), 1))
 
+    def test_missing_meld_cannot_link_a_disappearing_tile(self):
+        before = self.stable("1p")
+        self.reader.models.pop("meld_1")
+        after = self.stable("", ">1p 1p 1p")
+        self.assertIsNone(after["meld_1"].value)
+        self.assertEqual(after["meld_1"].confidence, 0.)
+        self.assertEqual(after["river_0"].value["discards"], ())
+        self.assertIsNone(called_discard(before, after, 1))
+
+    def test_empty_requires_matching_unmasked_background(self):
+        for image in (render([]) + 1, render([])[:4]):
+            with self.assertRaises(ValueError):
+                read_region("meld_0", image, model)
+        image = render([])
+        image[:8, :8] = 0
+        with self.assertRaises(ValueError):
+            read_region("river_0", image, Faces(tiles, image))
+
     def test_pending_occlusion_loss_and_geometry(self):
         first = self.stable("1m")
         self.assertEqual(first["river_0"].confidence, .96)

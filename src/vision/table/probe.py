@@ -11,7 +11,7 @@ import numpy as np
 
 from src.capture import Frame
 from src.vision.regions import Anchor, SteamRegions
-from . import REGIONS, TableReader, require
+from . import REGIONS, TableReader, mask_quality, require
 
 PROJECT = Path(__file__).resolve().parents[3]
 if PROJECT.parent.name == ".worktrees":
@@ -70,13 +70,15 @@ def inspect_pack(root, models=None, *, expected_id=None):
     present = sorted(set(layout).intersection(REGIONS))
     public = {name: layout[name] for name in present}
     tracker = SteamRegions((width, height), public, locate) if present else None
-    reader = TableReader(models or {})
+    reader = TableReader({k: v for k, v in (models or {}).items() if v is not None})
     frames = data["frames"]
     require(isinstance(frames, list) and frames and all(isinstance(f, str) for f in frames)
             and len({f.casefold() for f in frames}) == len(frames))
     stable = dict.fromkeys(present, 0)
     usable = stable.copy()
-    recognized = stable.copy()
+    recognized = {name: 0 for name in present if name in reader.models}
+    diagnostics = {name: {"latest": "missing", "counts": {"missing": len(frames)}
+                         if name not in public else {}} for name in REGIONS}
     masked = stable.copy()
     partial = stable.copy()
     uniform = stable.copy()
@@ -94,31 +96,42 @@ def inspect_pack(root, models=None, *, expected_id=None):
         accepted = {}
         for name, (x, y, w, h) in public.items():
             pixels = image[y:y+h, x:x+w]
-            black_mask = (~pixels.any(axis=2)).astype(np.uint8)
-            black = np.count_nonzero(black_mask)
-            max_black[name] = max(max_black[name], round(black / (w*h), 4))
-            # A contiguous black block can hide a tile. Ignore isolated black ink.
-            block = min(8, h, w)
-            covered = black >= block**2 and bool(cv2.erode(
-                black_mask, np.ones((block, block), np.uint8),
-                borderType=cv2.BORDER_CONSTANT, borderValue=0).any())
-            partial[name] += int(covered and black < w*h)
+            fraction, reason = mask_quality(pixels)
+            max_black[name] = max(max_black[name], round(fraction, 4))
+            partial[name] += int(reason == "partial")
             flat = not np.any(pixels != pixels[0, 0])
-            masked[name] += int(black == w*h)
+            masked[name] += int(reason == "masked")
             uniform[name] += int(flat)
             stable[name] += int(name in scan.regions)
             # Exact equality of two redaction masks isn't usable table evidence.
-            if name in scan.regions and not flat and not covered:
+            if reason or flat:
+                diagnostics[name]["latest"] = reason or "uniform"
+            elif name not in scan.regions:
+                diagnostics[name]["latest"] = "pending"
+            else:
                 accepted[name] = scan.regions[name]
                 usable[name] += 1
         observations = reader.read(replace(scan, calibration_id=version, regions=accepted))
-        for name in accepted:
-            recognized[name] += int(observations[name].value is not None)
+        for name in present:
+            entry = diagnostics[name]
+            if name in accepted:
+                value = observations[name].value
+                if name not in reader.models:
+                    entry["latest"] = "unmodeled"
+                elif value is None:
+                    entry["latest"] = "rejected"
+                else:
+                    recognized[name] += 1
+                    items = value["discards"] if name.startswith("river") else value
+                    entry["latest"] = "recognized" if items else "empty"
+            status = entry["latest"]
+            counts = entry["counts"]
+            counts[status] = counts.get(status, 0) + 1
     return dict(calibration_id=version, base=data["base"], dpi=dpi, frames=len(frames),
                 present=present, missing=sorted(set(REGIONS) - set(present)),
                 stable=stable, usable=usable, masked=masked, partial=partial, uniform=uniform,
-                max_black_fraction=max_black, recognized=recognized if models else None,
-                unmodeled=sorted(set(present) - set(models or {})))
+                max_black_fraction=max_black, recognized=recognized or None, diagnostics=diagnostics,
+                unmodeled=sorted(set(present) - set(reader.models)))
 
 
 if __name__ == "__main__":

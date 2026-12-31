@@ -1,0 +1,36 @@
+<Window x:Class="MahjongCodex.Desktop.SettingsWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="MahjongCodex · 设置" Width="430" SizeToContent="Height" ResizeMode="NoResize"
+ Background="#F4F7FA" FontFamily="Microsoft YaHei UI" FontSize="14">
+ <Window.Resources>
+  <Style TargetType="ComboBox"><Setter Property="Padding" Value="8,5"/><Setter Property="Margin" Value="0,5,0,12"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Padding" Value="6"/><Setter Property="Margin" Value="0,5,0,12"/></Style>
+ </Window.Resources>
+ <StackPanel Margin="24">
+  <TextBlock FontSize="21" FontWeight="SemiBold" Text="选择牌局来源"/>
+  <TextBlock Margin="0,10">Steam 视觉 · <Run Text="{Binding SteamStatus, Mode=OneWay}"/>　　 Akagi 日志 · <Run Text="{Binding LogStatus, Mode=OneWay}"/></TextBlock>
+  <ComboBox SelectedIndex="{Binding SourceIndex}">
+   <ComboBoxItem>Steam 视觉</ComboBoxItem><ComboBoxItem>Akagi 日志</ComboBoxItem>
+  </ComboBox>
+  <TextBlock Text="赛制"/>
+  <ComboBox SelectedIndex="{Binding FormatIndex}">
+   <ComboBoxItem>东风战</ComboBoxItem><ComboBoxItem>半庄战</ComboBoxItem>
+  </ComboBox>
+  <TextBlock Text="Akagi 本地路径（可选）"/>
+  <TextBox Text="{Binding PathText, UpdateSourceTrigger=PropertyChanged}"/>
+  <TextBlock Text="决策时限（1–5000 毫秒）"/>
+  <TextBox Text="{Binding Timeout, UpdateSourceTrigger=PropertyChanged}"/>
+  <TextBlock Text="模式与风格偏好（当前仅启用深度、均衡）"/>
+  <UniformGrid Columns="2">
+   <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Mode}" Margin="0,5,6,12">
+    <ComboBoxItem Tag="deep">深度</ComboBoxItem><ComboBoxItem Tag="smart">智能</ComboBoxItem><ComboBoxItem Tag="fast">快速</ComboBoxItem>
+   </ComboBox>
+   <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Style}">
+    <ComboBoxItem Tag="balanced">均衡</ComboBoxItem><ComboBoxItem Tag="safe">安全</ComboBoxItem><ComboBoxItem Tag="high_value">高打点</ComboBoxItem>
+   </ComboBox>
+  </UniformGrid>
+  <TextBlock x:Name="Error" Foreground="#A23524" Margin="0,0,0,8"/>
+  <Button IsDefault="True" Padding="10" Click="Confirm" Content="下一步 · 确认窗口或会话"/>
+ </StackPanel>
+</Window>

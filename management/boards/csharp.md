@@ -19,7 +19,7 @@
 | [TASK-091 决策与校验](../../tasks/TASK-091.md) | P0 | WAIT | - | TASK-088 TASK-089 |
 | [TASK-092 网页建议匹配](../../tasks/TASK-092.md) | P0 | WAIT | - | TASK-084 TASK-089 |
 | [TASK-093 网页离线闭环](../../tasks/TASK-093.md) | P0 | WAIT | - | TASK-086 TASK-091 TASK-092 |
-| [TASK-094 设置与桌面外壳](../../tasks/TASK-094.md) | P0 | REVIEW | cs-shell | TASK-081 TASK-082 |
+| [TASK-094 设置与桌面外壳](../../tasks/TASK-094.md) | P0 | DONE | cs-shell | TASK-081 TASK-082 |
 | [TASK-095 捕获和视觉边界](../../tasks/TASK-095.md) | P0 | REVIEW | cs-vision | TASK-081 TASK-082 |
 | [TASK-096 Windows 应用组装](../../tasks/TASK-096.md) | P0 | WAIT | - | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
 | [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | WAIT | - | TASK-096 |

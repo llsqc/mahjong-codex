@@ -15,3 +15,4 @@
 
 共享输入见 [契约](../docs/04-contracts.md)。遇到接口差异时提交兼容性说明，保留原始失败证据并脱敏。
 - [TASK-068 Codex 决策输入压缩](../tasks/TASK-068.md)
+- [TASK-070 真实 Codex 与 Akagi 限次联测](../tasks/TASK-070.md)

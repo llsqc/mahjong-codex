@@ -27,3 +27,5 @@
 - [TASK-060 终局策略接入决策调度器](../tasks/TASK-060.md)
 - [TASK-063 离线体验版接入本机 Akagi](../tasks/TASK-063.md)
 - [TASK-067 完整离线决策链路整合](../tasks/TASK-067.md)
+- [TASK-071 体验版启用常驻 Akagi](../tasks/TASK-071.md)
+- [TASK-072 统一体验版与桌面决策入口](../tasks/TASK-072.md)

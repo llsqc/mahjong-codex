@@ -3,6 +3,7 @@ import json
 from time import monotonic
 
 from src import akagi
+from src.akagi.resident import ResidentClient
 from src.domain import Action, State
 from src.mahjong.actions import PassedWin, Window, enumerate_actions
 from src.mahjong.actions.eligibility import scoring_eligibility
@@ -42,11 +43,11 @@ def _check(ok):
         raise InputError("请检查开局、连续序号、摸舍顺序和对手遮蔽。")
 
 
-def prepare(doc):
+def prepare(doc, match_id="practice"):
     _check(type(doc) is dict and doc.keys() == {"version", "match_format", "seat", "rows", "buttons"})
     fmt, me, rows = doc["match_format"], doc["seat"], doc["rows"]
     _check(doc["version"] == "turn-v1" and fmt in FORMATS)
-    replay = Replay("practice", me, fmt)
+    replay = Replay(match_id, me, fmt)
     _check(type(rows) is list and 2 <= len(rows) <= 140 and len(rows) % 2 == 0)
     first = rows[0]
     _check(type(first) is dict and first.keys() == {
@@ -117,13 +118,34 @@ def _local_choice(state, actions):
           f"{u.shanten.minimum} 向听，进张未见上限 {u.total_unseen} 张。")
 
 
-def _reference(p, legal, worker, timeout):
+class _Worker:
+    def __init__(self, name, timeout, resident):
+        self.name = name
+        self.timeout = timeout
+        self.resident = resident
+        self.client = None
+
+    def close(self):
+        if self.client is not None:
+            self.client.close()
+            self.client = None
+
+    def decide(self, p, legal):
+        args = p, p.decision_id, legal
+        if self.client is None:
+            path = _local(self.name)
+            if path.name.lower() not in ("akagi-worker.exe", "akagi-worker") or not path.is_file():
+                raise akagi.AdapterError("unavailable")
+            if not self.resident:
+                return akagi.decide(*args, worker=path, timeout_ms=self.timeout)
+            self.client = ResidentClient(worker=path)
+        return self.client.decide(*args, timeout_ms=self.timeout)
+
+
+def _reference(p, legal, worker):
     started = monotonic()
     try:
-        path = _local(worker)
-        if path.name.lower() not in ("akagi-worker.exe", "akagi-worker") or not path.is_file():
-            raise akagi.AdapterError("unavailable")
-        ref = akagi.decide(p, p.decision_id, legal, worker=path, timeout_ms=timeout)
+        ref = worker.decide(p, legal)
         actions = {a.id: a for a in legal.require_complete()}
         if ref.decision_id != p.decision_id or ref.action_id not in actions:
             raise akagi.AdapterError("invalid")
@@ -131,26 +153,16 @@ def _reference(p, legal, worker, timeout):
     except (akagi.AdapterError, OSError, ValueError) as exc:
         code = exc.code if isinstance(exc, akagi.AdapterError) else "unavailable"
         message = f"不可用（{code}），回退至本地牌效。"
+        if worker.resident:
+            message += " 请检查路径、时限和常驻支持，旧版可用 --turn-file 单次运行。"
     print(f"【Akagi 参考 · 本机 CPU】{message} ｜ {(monotonic()-started)*1000:.0f} ms")
 
 
-def run(argv):
-    if len(argv) not in (2, 4, 6) or (len(argv) >= 4 and argv[2] != "--akagi-worker"
-                                     or len(argv) == 6 and argv[4] != "--timeout-ms"):
-        raise InputError("请检查逐巡参数顺序。")
+def _turn(demo, value, worker, match_id="practice"):
     try:
-        timeout = int(argv[5]) if len(argv) == 6 else 5000
-        if not 1 <= timeout <= 60000:
-            raise InputError("超时须为 1–60000 毫秒。")
-        if argv[0] == "--turn-template":
-            if len(argv) != 2:
-                raise InputError("模板只需指定赛制。")
-            print(json.dumps(example(match_format(argv[1])), indent=2))
-            return 0
-        demo = argv[0] == "--turn-demo"
-        doc = example(match_format(argv[1])) if demo else _read(argv[1])
+        doc = example(match_format(value)) if demo else _read(value)
         start = monotonic()
-        p, state, legal = prepare(doc)
+        p, state, legal = prepare(doc, match_id)
     except InputError:
         raise
     except (ValueError, OSError, TypeError, RecursionError, OverflowError) as exc:
@@ -158,8 +170,66 @@ def run(argv):
     print("合成示例" if demo else "本人视角导入", FORMATS[state.match_format], p.decision_id,
           f"摸牌 {state.draw} ｜ 合法动作 {len(legal.actions)} 项 ｜ 校验 {(monotonic()-start)*1000:.0f} ms")
     _local_choice(state, legal.require_complete())
-    if len(argv) >= 4:
-        _reference(p, legal, argv[3], timeout)
+    if worker:
+        _reference(p, legal, worker)
     else:
         print("Akagi 未启用。")
+
+
+def _session(worker):
+    print("多轮逐巡 ｜", "本机 Akagi 常驻，首次有效输入后启动" if worker else "Akagi 未启用")
+    print('每轮提供完整历史。输入 file "逐巡.json"、demo east_only、demo hanchan、reset 重置或 q 退出。')
+    serial = 0
+    try:
+        while True:
+            line = input("逐巡 > ").strip()
+            if line.lower() in ("q", "quit", "exit", "退出"):
+                break
+            if line.lower() == "reset":
+                if worker:
+                    worker.close()
+                print("已重置。")
+                continue
+            command, _, value = line.partition(" ")
+            value = value.strip()
+            if command == "file" and len(value) >= 2 and value[0] == value[-1] == '"':
+                value = value[1:-1]
+            if command not in ("demo", "file") or not value:
+                print("请输入 file 路径、demo 赛制、reset 或 q。")
+                continue
+            serial += 1
+            try:
+                _turn(command == "demo", value, worker, f"practice-{serial}")
+            except InputError as exc:
+                print(f"输入错误，{exc} 请提供从开局开始的完整逐巡记录。")
+    except (EOFError, KeyboardInterrupt):
+        pass
+    finally:
+        if worker:
+            worker.close()
+    print("已退出逐巡。")
+
+
+def run(argv):
+    session = argv[0] == "--turn-session"
+    options = argv[1 if session else 2:]
+    if (not session and len(argv) < 2 or len(options) not in (0, 2, 4)
+            or options and options[0] != "--akagi-worker"
+            or len(options) == 4 and options[2] != "--timeout-ms"):
+        raise InputError("请检查逐巡参数顺序。")
+    try:
+        timeout = int(options[3]) if len(options) == 4 else 5000
+    except ValueError:
+        raise InputError("超时须为整数毫秒。") from None
+    if not 1 <= timeout <= 60000:
+        raise InputError("超时须为 1–60000 毫秒。")
+    worker = _Worker(options[1], timeout, session) if options else None
+    if session:
+        _session(worker)
+    elif argv[0] == "--turn-template":
+        if worker:
+            raise InputError("模板只需指定赛制。")
+        print(json.dumps(example(match_format(argv[1])), indent=2))
+    else:
+        _turn(argv[0] == "--turn-demo", argv[1], worker)
     return 0

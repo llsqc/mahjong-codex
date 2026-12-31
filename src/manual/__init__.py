@@ -29,7 +29,11 @@ chi 吃、pon 碰、daiminkan 大明杠。kakan 加杠填原来源、新增牌�
 从 seq=0 配牌逐条写到本人摸牌。对手起手与摸牌用 ?，赤五用 5mr/5pr/5sr，
 字牌用 E/S/W/N/P/F/C。buttons 填当前特殊动作（riichi、ankan、tsumo、pass），无则 []。
 在 --turn-demo 或 --turn-file 后加 --akagi-worker "可信本机 akagi-worker.exe 路径"
-才启动本机 Akagi，可另加 --timeout-ms 5000。手牌快照不能补作历史。"""
+才启动本机 Akagi，可另加 --timeout-ms 5000。手牌快照不能补作历史。
+--turn-session 进入多轮逐巡，默认仅本地牌效。启用常驻 CPU 示例
+--turn-session --akagi-worker "可信本机 akagi-worker.exe 路径" --timeout-ms 5000
+输入 demo east_only、demo hanchan 或 file 逐巡.json，每轮从开局重放完整文件。
+reset 释放常驻进程，下轮重新启动。q 退出。旧版 worker 请使用单次命令。"""
 
 
 def _rank_discards(state, actions):
@@ -142,7 +146,9 @@ def _interactive():
 
 def main(argv: list[str]) -> int:
     """Return an exit code without terminating the host console."""
-    streams = (sys.stdout, sys.stderr) if argv else (sys.stdout, sys.stdin)
+    streams = [sys.stdout, sys.stderr]
+    if not argv or argv[0] == "--turn-session":
+        streams.append(sys.stdin)
     for stream in streams:
         if hasattr(stream, "reconfigure") and stream.encoding != "utf-8":
             stream.reconfigure(encoding="utf-8")
@@ -155,7 +161,7 @@ def main(argv: list[str]) -> int:
         print("合成样例")
         return _run({"--hand": _SAMPLE, "--draw": "1z"})
     try:
-        if argv[0] in ("--turn-demo", "--turn-template", "--turn-file"):
+        if argv[0] in ("--turn-demo", "--turn-template", "--turn-file", "--turn-session"):
             from .turns import run
             return run(argv)
         options = {}

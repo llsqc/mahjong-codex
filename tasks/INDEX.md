@@ -82,7 +82,7 @@
 | [TASK-076 网页日志断线恢复与时效控制](TASK-076.md) | P0 | DONE | webguard | TASK-008 TASK-023 TASK-060 |
 | [TASK-077 网页协同与统一决策入口集成](TASK-077.md) | P0 | DONE | webflow | TASK-023 TASK-056 TASK-060 TASK-062 TASK-067 TASK-072 |
 | [TASK-078 网页协同五模块整链路验收](TASK-078.md) | P0 | BLOCKED | webcheck | TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
-| [TASK-079 工程与依赖基线](TASK-079.md) | P0 | ASSIGNED | cs-build | - |
+| [TASK-079 工程与依赖基线](TASK-079.md) | P0 | ACTIVE | cs-build | - |
 | [TASK-080 行为基线与样本](TASK-080.md) | P0 | ASSIGNED | cs-fixtures | - |
 | [TASK-081 领域模型和接口](TASK-081.md) | P0 | WAIT | - | TASK-079 TASK-080 |
 | [TASK-082 跨语言对照工具](TASK-082.md) | P0 | WAIT | - | TASK-081 |

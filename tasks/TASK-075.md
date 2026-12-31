@@ -1,6 +1,6 @@
 # TASK-075 Akagi 参考动作与触发事件匹配
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 akagi
 依赖 TASK-007 TASK-008 TASK-018 TASK-021 TASK-056
@@ -17,3 +17,7 @@ src/web/match/、tests/TASK-075/、reports/TASK-075/、本卡和 progress/handof
 
 ## 进度
 第十五批独立工作树 .worktrees/webmatch，只用合成数据和模拟客户端，不读真实日志，不调用其他同批分支。
+
+已完成 Matcher 和 20 项合成离线测试，全部通过。等待总控验收。[报告](../reports/TASK-075/README.md) · [交接](../progress/handoffs/TASK-075.md)
+
+总控离线验收通过。触发事件与合法动作匹配 20 项通过。 真实联调待 078。

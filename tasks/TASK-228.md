@@ -1,6 +1,6 @@
 # TASK-228 便携 EXE 离线交付
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 release
 依赖 TASK-227 TASK-098 TASK-113
@@ -23,3 +23,9 @@
 
 ## 装配补充
 按 3980c50 的 prototypes/desktop/index.html 与 217，参考 ../control/scratch/visual-v31/html-*-150.png，合成库只读 ../csharp/scratch/demo-v1 复制到本树，禁止运行时跨树引用。可参考 ../cs-render/scratch/window.ps1 进程限定 PrintWindow。仅本应用与离线原型窗口，不截桌面或其他应用，按 docs/05-workflow.md 保留证据、未验项和目标进程退出记录。验收人为迁移子总控。直接复用 R2 隔离构建，候选新名 MahjongCodex-V31-Portable-win-x64-228，使用本地 ../csharp/scratch/packages 的绝对路径。可参考 ../cs-accept/scratch/ui.ps1 和 window.ps1 仅按路径 PID 定位，先读脚本并在自己树 scratch 适配。默认、--synthetic-log 需解压后实启，复验截图布局及联调。复用 tests/TASK-098/Verify.ps1、../cs-render/scratch/MahjongCodex-V31-win-x64-217rc3.zip，程序已授权仅本项目离线。测试可用 PowerShell 代替无关 xUnit。明确解压和启动方法、模拟边界、产物及证据位置。
+
+## 开发交接
+已完成独立 ZIP、全量校验、中文路径双模式实启、配置隔离、私有模块及 RC3 回退。150% 对照见 [报告](../reports/TASK-228/README.md)，净机、125% 未测，交迁移子总控复核。无生产改动。
+
+## 迁移线验收
+已审 097db54265e8669362f7fa92788c7b33444fbf9e。开发树与集成树离线 Release 复验。独立双模式启动、配置与回退通过，同源重建 523 项零差异，正式 ZIP 0F625760，截图对照及边界见报告。仅本机 150%，未验净机或实机。

@@ -2,6 +2,7 @@
 [CmdletBinding()]
 param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Name,
       [Parameter(Mandatory)][string]$Feed,
+      [switch]$Task228,
       [string]$DotNetHome = "$env:ProgramFiles\dotnet")
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
@@ -20,13 +21,30 @@ $dotnet = Join-Path $source 'dotnet.exe'
 # Never reuse the normal build/test obj, including SDK apphost intermediate files.
 $artifacts = Join-Path $scratch ('build098-' + [guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
-Push-Location "$root/dotnet"
-try {
-    & $dotnet restore src/App --artifacts-path $artifacts --source $Feed --locked-mode -p:NuGetAudit=false -v:q
-    if ($LASTEXITCODE) { throw 'Locked restore failed' }
-    & $dotnet publish src/App --artifacts-path $artifacts -c Release --no-restore --no-self-contained -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Portable.targets" -o $out -v:q
-    if ($LASTEXITCODE) { throw 'Release build failed' }
-} finally { Pop-Location }
+if ($Task228) {
+    # Restore the test graph once. Keep generated files separate even after local tests.
+    $previousArtifacts = $env:ArtifactsPath
+    Push-Location $root
+    try {
+        $env:ArtifactsPath = $artifacts
+        & $dotnet restore dotnet/tests/App.Tests/App.Tests.csproj --locked-mode --source $Feed -p:NuGetAudit=false
+        if ($LASTEXITCODE) { throw 'Locked test graph restore failed' }
+        & $dotnet build dotnet/src/App -c Release --no-restore --artifacts-path $artifacts -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Task228.targets" -v:q
+        if ($LASTEXITCODE) { throw 'Portable build failed' }
+        Copy-Item -LiteralPath "$artifacts/bin/App/release" -Destination $out -Recurse
+    } finally {
+        $env:ArtifactsPath = $previousArtifacts
+        Pop-Location
+    }
+} else {
+    Push-Location "$root/dotnet"
+    try {
+        & $dotnet restore src/App --artifacts-path $artifacts --source $Feed --locked-mode -p:NuGetAudit=false -v:q
+        if ($LASTEXITCODE) { throw 'Locked restore failed' }
+        & $dotnet publish src/App --artifacts-path $artifacts -c Release --no-restore --no-self-contained -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Portable.targets" -o $out -v:q
+        if ($LASTEXITCODE) { throw 'Release build failed' }
+    } finally { Pop-Location }
+}
 $modules = 'Akagi App Codex Decision Desktop Domain GameState Replay Scoring Strategy Tiles Vision WebFlow WebMatch WebStream'.Split(' ')
 $allowed = @($modules | ForEach-Object { "MahjongCodex.$_.dll" }) + @('MahjongCodex.App.exe','MahjongCodex.App.deps.json','MahjongCodex.App.runtimeconfig.json')
 if (Compare-Object $allowed @(Get-ChildItem -LiteralPath $out -Force -Name)) { throw 'Unexpected app output' }

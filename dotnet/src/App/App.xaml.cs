@@ -31,6 +31,7 @@ public partial class App : Application
                 async (directory, token) =>
                 {
                     var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, token), token);
+                    Batch23.MatchComposition.Configure(AppContext.BaseDirectory);
                     ShowPlayback(matches);
                 }, () => ShowAssistantAsync(null), synthetic, token: CancellationToken.None);
             if (mode is StartupMode.Unavailable or StartupMode.InvalidArguments)

@@ -1,10 +1,10 @@
 # TASK-700 离线整场验收工具与故障回归
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 -
-工作树 -
+工作树 qa-700
 
 ## 归属
 qa，integration/qa，由 QA 子总控独立验收工具。一级提供整合候选后另验实包。

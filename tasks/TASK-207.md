@@ -1,6 +1,6 @@
 # TASK-207 桌面演示牌谱加载
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-206
@@ -15,3 +15,6 @@
 dotnet/src/App/DemoLibrary/、dotnet/tests/App.Tests/Demo/Task207/、tests/TASK-207/、reports/TASK-207/、本卡和 progress/handoffs/TASK-207.md。工作树 cs-library，其他卡与公共工程只读。
 ## 验收
 从 dotnet 离线还原，dotnet test tests/App.Tests --no-restore -c Release --filter FullyQualifiedName~Task207。仅限定无窗口测试，禁开窗、截图、游戏、真实数据、联网、推理、额度、全局测试、推送、发布、提交产物。记录覆盖、重现与未验项。
+
+## 进度
+固定库加载与逐巡投影完成。限定 Release 测试 8/8 通过，详见[报告](../reports/TASK-207/README.md)与[交接](../progress/handoffs/TASK-207.md)。

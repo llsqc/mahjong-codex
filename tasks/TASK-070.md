@@ -1,6 +1,6 @@
 # TASK-070 真实 Codex 与 Akagi 限次联测
 
-状态 ASSIGNED
+状态 BLOCKED
 优先级 P0
 模块 codex
 依赖 TASK-009 TASK-021 TASK-022 TASK-023 TASK-056 TASK-060 TASK-062 TASK-067
@@ -17,3 +17,5 @@ benchmarks/joint/ 及 tests/TASK-070/、reports/TASK-070/、本卡和 progress/h
 
 ## 进度
 第十三批独立工作树 .worktrees/joint，基于第十二批已验收接口，不依赖同批分支。
+
+2026-12-31 默认离线入口和固定账本完成，模拟 17 项通过。唯一一次显式联测在东风战额度预检时触发 4.5 秒兜底，半庄战停止云端流程。合计占位 0，turn/start 0。双赛制真实 Akagi 均在 5 秒内交付。真实推理验证阻塞，本批禁止重试，恢复需另获新批次授权。见[报告](../reports/TASK-070/README.md)与[交接](../progress/handoffs/TASK-070.md)。

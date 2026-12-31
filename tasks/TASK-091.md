@@ -1,10 +1,10 @@
 # TASK-091 决策与校验
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 decision
 依赖 TASK-088 TASK-089
-工作树 -
+工作树 cs-decision
 
 ## 目标
 C#。实现事实、终局、离线与深度调度，依赖注入参考源和云客户端。

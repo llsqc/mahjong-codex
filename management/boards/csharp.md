@@ -15,9 +15,9 @@
 | [TASK-087 规则和计分](../../tasks/TASK-087.md) | P0 | DONE | cs-score | TASK-083 |
 | [TASK-088 搜索与风险](../../tasks/TASK-088.md) | P0 | DONE | cs-search | TASK-083 |
 | [TASK-089 事件和牌局状态](../../tasks/TASK-089.md) | P0 | DONE | cs-state | TASK-087 |
-| [TASK-090 回放与诊断](../../tasks/TASK-090.md) | P0 | READY | - | TASK-089 |
-| [TASK-091 决策与校验](../../tasks/TASK-091.md) | P0 | READY | - | TASK-088 TASK-089 |
-| [TASK-092 网页建议匹配](../../tasks/TASK-092.md) | P0 | READY | - | TASK-084 TASK-089 |
+| [TASK-090 回放与诊断](../../tasks/TASK-090.md) | P0 | ASSIGNED | cs-replay | TASK-089 |
+| [TASK-091 决策与校验](../../tasks/TASK-091.md) | P0 | ASSIGNED | cs-decision | TASK-088 TASK-089 |
+| [TASK-092 网页建议匹配](../../tasks/TASK-092.md) | P0 | ASSIGNED | cs-match | TASK-084 TASK-089 |
 | [TASK-093 网页离线闭环](../../tasks/TASK-093.md) | P0 | WAIT | - | TASK-086 TASK-091 TASK-092 |
 | [TASK-094 设置与桌面外壳](../../tasks/TASK-094.md) | P0 | DONE | cs-shell | TASK-081 TASK-082 |
 | [TASK-095 捕获和视觉边界](../../tasks/TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |

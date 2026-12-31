@@ -1,10 +1,10 @@
 # TASK-090 回放与诊断
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-089
-工作树 -
+工作树 cs-replay
 
 ## 目标
 C#。迁移离线模拟、复盘和分段统计，使用合成事件。

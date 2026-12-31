@@ -1,6 +1,6 @@
 # TASK-206 V3.1 数据接线与整体离线验收
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-201 TASK-202 TASK-203 TASK-204 TASK-205

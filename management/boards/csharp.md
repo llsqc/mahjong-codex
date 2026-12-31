@@ -31,4 +31,4 @@
 | [TASK-203 V3.1 三家危险度、候选与 AI 分歧](../../tasks/TASK-203.md) | P0 | DONE | cs-evidence | TASK-200 |
 | [TASK-204 V3.1 设置、透明度与快捷键](../../tasks/TASK-204.md) | P0 | DONE | cs-preferences | TASK-200 |
 | [TASK-205 V3.1 逐巡复盘](../../tasks/TASK-205.md) | P0 | DONE | cs-history | TASK-200 |
-| [TASK-206 V3.1 数据接线与整体离线验收](../../tasks/TASK-206.md) | P0 | ASSIGNED | cs-ui | TASK-201 TASK-202 TASK-203 TASK-204 TASK-205 |
+| [TASK-206 V3.1 数据接线与整体离线验收](../../tasks/TASK-206.md) | P0 | REVIEW | cs-ui | TASK-201 TASK-202 TASK-203 TASK-204 TASK-205 |

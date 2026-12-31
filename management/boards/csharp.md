@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | [TASK-079 工程与依赖基线](../../tasks/TASK-079.md) | P0 | DONE | cs-build | - |
 | [TASK-080 行为基线与样本](../../tasks/TASK-080.md) | P0 | DONE | cs-fixtures | - |
-| [TASK-081 领域模型和接口](../../tasks/TASK-081.md) | P0 | READY | - | TASK-079 TASK-080 |
+| [TASK-081 领域模型和接口](../../tasks/TASK-081.md) | P0 | ASSIGNED | cs-domain | TASK-079 TASK-080 |
 | [TASK-082 跨语言对照工具](../../tasks/TASK-082.md) | P0 | WAIT | - | TASK-081 |
 | [TASK-083 基础牌效](../../tasks/TASK-083.md) | P0 | WAIT | - | TASK-081 TASK-082 |
 | [TASK-084 网页文件与同步](../../tasks/TASK-084.md) | P0 | WAIT | - | TASK-081 TASK-082 |

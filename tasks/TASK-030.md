@@ -3,7 +3,7 @@
 状态 TODO
 优先级 P0
 模块 release
-依赖 TASK-029 TASK-053 TASK-054 TASK-064 TASK-065 TASK-070
+依赖 TASK-029 TASK-053 TASK-054 TASK-064 TASK-065 TASK-070 TASK-100 TASK-103
 工作树 -
 
 ## 目标
@@ -17,3 +17,5 @@ scripts/acceptance/ 及 tests/TASK-030/、reports/TASK-030/、本卡和 progress
 
 ## 进度
 尚未开始。依赖全部合入并验收后方可分配。
+
+完整交付前核对网页特殊动作与长时异常报告。100、103 的离线证据不能抵扣 Steam 实测局数或 078 双赛制实测。

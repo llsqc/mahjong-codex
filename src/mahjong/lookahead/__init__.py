@@ -9,6 +9,8 @@ from src.mahjong.defense import visible_counts
 from src.mahjong.shanten import calculate
 from src.mahjong.ukeire import unseen_counts
 
+from ._distance import make_distance
+
 
 @dataclass(frozen=True, slots=True)
 class Supply:
@@ -110,9 +112,11 @@ class _Stop(Exception):
 def search(state: State, legal_actions: Sequence[Action], *, max_probes: int = 0,
            deadline: float | None = None, cancelled: Callable[[], bool] = lambda: False,
            clock: Callable[[], float] = monotonic,
-           reds: tuple[int, int, int] | None = None) -> Result:
+           reds: tuple[int, int, int] | None = None,
+           on_progress: Callable[[Result], None] | None = None) -> Result:
     """Call off the decision thread. Deadline is absolute monotonic seconds.
 
+    on_progress receives immutable running prefixes on the calling thread.
     Count every shanten query, including local cache hits. Consume trusted
     discard/riichi actions in caller order. With no interruptions to turn
     order, each further own draw requires four remaining wall tiles.
@@ -129,7 +133,7 @@ def search(state: State, legal_actions: Sequence[Action], *, max_probes: int = 0
     done = []
     groups = state.melds[state.self]
     flags = getattr(state, "riichi", None)
-    cache = {}
+    minimum = make_distance(groups)
 
     def check():
         if cancelled():
@@ -144,9 +148,10 @@ def search(state: State, legal_actions: Sequence[Action], *, max_probes: int = 0
             raise _Stop("budget")
         probes += 1
         key = tuple(sorted(bases[t] for t in hand))
-        if key not in cache:
-            cache[key] = calculate(key, groups).minimum
-        return cache[key]
+        # Validate the initial kept hand via TASK-016 before using the fast path.
+        if probes == 1:
+            return calculate(key, groups).minimum
+        return minimum(key)
 
     def evaluate(hand, discard, pool):
         kept = _remove(hand, discard)
@@ -192,6 +197,8 @@ def search(state: State, legal_actions: Sequence[Action], *, max_probes: int = 0
             branches = tuple(expand(kept, pool, locked)) if horizon else ()
             check()
             done.append(Projection(action.id, current, branches))
+            if on_progress is not None:
+                on_progress(Result("running", probes, horizon, tuple(done)))
         check()
     except _Stop as stop:
         return Result(str(stop), probes, horizon, tuple(done))

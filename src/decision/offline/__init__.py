@@ -168,11 +168,15 @@ class Offline:
         if (self._parent and self._parent[0] != p and self._parent[1] == rules
                 and p.events[-1].payload["tile"] == state.draw and legal.complete):
             entry = self._cache.lookup(self._version, state, window, eligible=eligible)
-            if entry and entry.result == legal and self._cache.current(entry.version):
+            # A projection from an empty prefix omits the draw event. With
+            # nonempty rivers that would skip defense's history validation.
+            if (entry and entry.version == self._version and entry.state == state
+                    and entry.result == legal and self._cache.current(entry.version)
+                    and (self._parent[0].events or not any(state.discards))):
                 hit = entry
         self._invalidate()
-        ticket = self._scheduler.start(p, state, legal, started=started, deadline=deadline,
-                                       scoring_events=scoring_events, style=style)
+        ticket = self._scheduler._start(p, state, legal, started=started, deadline=deadline,
+                                        scoring_events=scoring_events, style=style, confirmed=hit)
         analysis = hit or _optional(_full, self._version, state, legal, p.events)
         placements = _optional(scenarios, state, match_rules) if match_rules else None
         risks = _optional(assess, state, legal.actions, p.events) if legal.complete else None

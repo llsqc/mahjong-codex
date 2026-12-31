@@ -4,14 +4,19 @@ from src.mahjong.scoring import score
 from src.mahjong.ukeire import for_discards
 
 
-def collect(state, actions, events, scoring_events):
-    facts = {k: v.to_dict() for k, v in defense_facts(state, actions, events).items()}
+def collect(state, actions, events, scoring_events, confirmed=None):
+    if confirmed is None:
+        defense = defense_facts(state, actions, events)
+        ukeire = for_discards(state, actions)
+    else:
+        defense, ukeire = confirmed.defense, confirmed.ukeire
+    facts = {k: v.to_dict() for k, v in defense.items()}
 
     def add(key, action_id, text):
         facts[f"{key}.{action_id}"] = dict(actor=state.self, action_id=action_id,
                                            precision="exact", text=text)
 
-    for key, value in for_discards(state, actions).items():
+    for key, value in ukeire.items():
         add("ukeire", key, f"舍牌后向听数为{value.shanten.minimum}，"
                            f"改善牌中未见{value.total_unseen}张（含他家暗手等）。")
     # Situational yaku cannot be inferred from the hand alone.

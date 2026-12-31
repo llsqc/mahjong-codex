@@ -5,4 +5,4 @@
 | 任务 | 优先级 | 状态 | 分工 | 依赖 |
 |---|---|---|---|---|
 | [TASK-300 离线视觉证据配对与复验准备](../../tasks/TASK-300.md) | P0 | DONE | vis-compare | - |
-| [TASK-301 验证中心布局与 DPI 离线检查](../../tasks/TASK-301.md) | P0 | READY | - | TASK-300 |
+| [TASK-301 验证中心布局与 DPI 离线检查](../../tasks/TASK-301.md) | P0 | ASSIGNED | vis-dpi | TASK-300 |

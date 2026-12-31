@@ -1,10 +1,10 @@
 # TASK-301 验证中心布局与 DPI 离线检查
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 ui
 依赖 TASK-300
-工作树 -
+工作树 vis-dpi
 
 ## 归属与委托
 第23批第二阶段，visual 子总控在 integration/visual 验收，见 management/orders/TASK-301.json 与 docs/batch23b.md。仅非生产工具，无可见改动，无跨线依赖。desktop 独立审核由子总控待一级通知另行执行。

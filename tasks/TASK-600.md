@@ -1,6 +1,6 @@
 # TASK-600 冻结合成对局事件源
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 -
@@ -28,4 +28,4 @@
 
 ## 进度
 
-待分配。
+已完成合成事件源与 13 项定向测试，20 场共 13,826 条事件，完整夹具零失败零跳过。详见 reports/TASK-600/README.md。待 integration-game 独立复验。

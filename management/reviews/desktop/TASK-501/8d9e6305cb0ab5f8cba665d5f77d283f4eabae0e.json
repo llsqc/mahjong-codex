@@ -1,0 +1,9 @@
+{
+  "untested": "independent visual review, actual DPI combinations, cross-module assembly, live source, performance and delivery",
+  "sha": "8d9e6305cb0ab5f8cba665d5f77d283f4eabae0e",
+  "result": "PASS",
+  "reviewer": "desktop",
+  "checks": "audit, Release build, 64 host checks, 25 independent checks, 80 background updates, 4 window sizes, no failures",
+  "task": "TASK-501",
+  "report": "management/reviews/desktop/TASK-501/8d9e6305cb0ab5f8cba665d5f77d283f4eabae0e.md"
+}

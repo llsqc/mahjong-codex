@@ -1,0 +1,180 @@
+{
+  "partial": true,
+  "clips": [
+    {
+      "clip_id": "east-pressure",
+      "format": "east_only",
+      "title": "两家立直后的共同现物",
+      "file": "east-pressure.json",
+      "triggers": [
+        13
+      ]
+    },
+    {
+      "clip_id": "east-chi",
+      "format": "east_only",
+      "title": "赤五吃牌与筋食替",
+      "file": "east-chi.json",
+      "triggers": [
+        4,
+        5
+      ]
+    },
+    {
+      "clip_id": "east-seat",
+      "format": "east_only",
+      "title": "对家来牌不能吃",
+      "file": "east-seat.json",
+      "triggers": [
+        4
+      ]
+    },
+    {
+      "clip_id": "east-pon",
+      "format": "east_only",
+      "title": "役牌碰后选打",
+      "file": "east-pon.json",
+      "triggers": [
+        4,
+        5
+      ]
+    },
+    {
+      "clip_id": "east-kan",
+      "format": "east_only",
+      "title": "杠后补摸",
+      "file": "east-kan.json",
+      "triggers": [
+        4,
+        7
+      ]
+    },
+    {
+      "clip_id": "east-pass",
+      "format": "east_only",
+      "title": "临时振听解除",
+      "file": "east-pass.json",
+      "triggers": [
+        6,
+        8,
+        14
+      ]
+    },
+    {
+      "clip_id": "east-pairs",
+      "format": "east_only",
+      "title": "七对单骑与赤五",
+      "file": "east-pairs.json",
+      "triggers": [
+        4,
+        6
+      ]
+    },
+    {
+      "clip_id": "east-orphans",
+      "format": "east_only",
+      "title": "国士无双抢暗杠",
+      "file": "east-orphans.json",
+      "triggers": [
+        4
+      ]
+    },
+    {
+      "clip_id": "east-placement",
+      "format": "east_only",
+      "title": "东四直击争一",
+      "file": "east-placement.json",
+      "triggers": [
+        4
+      ]
+    },
+    {
+      "clip_id": "south-pressure",
+      "format": "hanchan",
+      "title": "两家立直后的共同现物",
+      "file": "south-pressure.json",
+      "triggers": [
+        13
+      ]
+    },
+    {
+      "clip_id": "south-chi",
+      "format": "hanchan",
+      "title": "赤五吃牌与筋食替",
+      "file": "south-chi.json",
+      "triggers": [
+        4,
+        5
+      ]
+    },
+    {
+      "clip_id": "south-seat",
+      "format": "hanchan",
+      "title": "对家来牌不能吃",
+      "file": "south-seat.json",
+      "triggers": [
+        4
+      ]
+    },
+    {
+      "clip_id": "south-pon",
+      "format": "hanchan",
+      "title": "役牌碰后选打",
+      "file": "south-pon.json",
+      "triggers": [
+        4,
+        5
+      ]
+    },
+    {
+      "clip_id": "south-kan",
+      "format": "hanchan",
+      "title": "杠后补摸",
+      "file": "south-kan.json",
+      "triggers": [
+        3,
+        6
+      ]
+    },
+    {
+      "clip_id": "south-pass",
+      "format": "hanchan",
+      "title": "立直后过荣",
+      "file": "south-pass.json",
+      "triggers": [
+        3,
+        8,
+        10,
+        16
+      ]
+    },
+    {
+      "clip_id": "south-pairs",
+      "format": "hanchan",
+      "title": "七对单骑与赤五",
+      "file": "south-pairs.json",
+      "triggers": [
+        4,
+        6
+      ]
+    },
+    {
+      "clip_id": "south-orphans",
+      "format": "hanchan",
+      "title": "国士无双抢暗杠",
+      "file": "south-orphans.json",
+      "triggers": [
+        4
+      ]
+    },
+    {
+      "clip_id": "south-placement",
+      "format": "hanchan",
+      "title": "南四避四",
+      "file": "south-placement.json",
+      "triggers": [
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "partial": true,
+  "clip_id": "east-kan",
+  "format": "east_only",
+  "title": "杠后补摸",
+  "events": [
+    {
+      "type": "start_game",
+      "id": 0
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "E",
+      "kyoku": 3,
+      "oya": 2,
+      "honba": 0,
+      "kyotaku": 0,
+      "scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "dora_marker": "9p",
+      "tehais": [
+        [
+          "5m",
+          "5m",
+          "5m",
+          "1p",
+          "4p",
+          "8p",
+          "2s",
+          "6s",
+          "9s",
+          "E",
+          "S",
+          "W",
+          "N"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "5mr",
+      "tsumogiri": true
+    },
+    {
+      "type": "daiminkan",
+      "actor": 0,
+      "target": 2,
+      "pai": "5mr",
+      "consumed": [
+        "5m",
+        "5m",
+        "5m"
+      ]
+    },
+    {
+      "type": "dora",
+      "dora_marker": "8s"
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3p"
+    }
+  ],
+  "checkpoints": [
+    {
+      "seq": 4,
+      "expected": [
+        "pon",
+        "daiminkan",
+        "pass"
+      ],
+      "text": "对家打赤五，可碰或大明杠。"
+    },
+    {
+      "seq": 7,
+      "expected": [
+        "discard"
+      ],
+      "text": "杠宝指示牌公开后补摸，手中十一张可选打。"
+    }
+  ]
+}

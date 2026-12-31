@@ -1,6 +1,6 @@
 # TASK-118 特殊牌型与攻守主题补充库
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P1
 模块 replay
 依赖 TASK-046 TASK-100 TASK-105
@@ -17,3 +17,6 @@
 
 ## 验收
 python -B -m unittest discover -s tests/TASK-118 -v 全部通过且无跳过。记录正反例、复现命令、来源、限制和接入方法。报告及交接不得包含私人数据。
+
+## 进度
+ACTIVE 616b900。双赛制各 9 段 partial，共 125 事件、31 检查点。10 项离线测试通过，无跳过。090 仅只读核对，整场归 117/121。见[报告](../reports/TASK-118/README.md)及[交接](../progress/handoffs/TASK-118.md)。

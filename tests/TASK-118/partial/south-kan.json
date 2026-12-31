@@ -1,0 +1,130 @@
+{
+  "partial": true,
+  "clip_id": "south-kan",
+  "format": "hanchan",
+  "title": "杠后补摸",
+  "events": [
+    {
+      "type": "start_game",
+      "id": 0
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "S",
+      "kyoku": 1,
+      "oya": 0,
+      "honba": 0,
+      "kyotaku": 0,
+      "scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "dora_marker": "9p",
+      "tehais": [
+        [
+          "5m",
+          "5m",
+          "5m",
+          "1p",
+          "4p",
+          "8p",
+          "2s",
+          "6s",
+          "9s",
+          "E",
+          "S",
+          "W",
+          "N"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5mr"
+    },
+    {
+      "type": "ankan",
+      "actor": 0,
+      "consumed": [
+        "5m",
+        "5m",
+        "5m",
+        "5mr"
+      ]
+    },
+    {
+      "type": "dora",
+      "dora_marker": "8s"
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3p"
+    }
+  ],
+  "checkpoints": [
+    {
+      "seq": 3,
+      "expected": [
+        "discard",
+        "ankan"
+      ],
+      "text": "摸赤五凑齐四张，可暗杠。"
+    },
+    {
+      "seq": 6,
+      "expected": [
+        "discard"
+      ],
+      "text": "杠宝指示牌公开后补摸，手中十一张可选打。"
+    }
+  ]
+}

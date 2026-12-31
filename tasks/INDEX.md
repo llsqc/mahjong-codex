@@ -76,7 +76,7 @@
 | [TASK-070 真实 Codex 与 Akagi 限次联测](TASK-070.md) | P0 | BLOCKED | joint | TASK-009 TASK-021 TASK-022 TASK-023 TASK-056 TASK-060 TASK-062 TASK-067 |
 | [TASK-071 体验版启用常驻 Akagi](TASK-071.md) | P0 | DONE | residentcli | TASK-021 TASK-050 TASK-052 TASK-057 TASK-063 TASK-066 |
 | [TASK-072 统一体验版与桌面决策入口](TASK-072.md) | P0 | DONE | unified | TASK-023 TASK-042 TASK-056 TASK-060 TASK-061 TASK-062 TASK-066 TASK-067 TASK-068 |
-| [TASK-073 Akagi 普通日志增量监听](TASK-073.md) | P0 | ASSIGNED | webtail | TASK-004 TASK-006 |
+| [TASK-073 Akagi 普通日志增量监听](TASK-073.md) | P0 | DONE | webtail | TASK-004 TASK-006 |
 | [TASK-074 网页 MJAI 事件与牌局状态同步](TASK-074.md) | P0 | ASSIGNED | webstate | TASK-007 TASK-008 TASK-015 TASK-018 TASK-072 |
 | [TASK-075 Akagi 参考动作与触发事件匹配](TASK-075.md) | P0 | ASSIGNED | webmatch | TASK-007 TASK-008 TASK-018 TASK-021 TASK-056 |
 | [TASK-076 网页日志断线恢复与时效控制](TASK-076.md) | P0 | ASSIGNED | webguard | TASK-008 TASK-023 TASK-060 |

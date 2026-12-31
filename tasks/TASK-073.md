@@ -1,6 +1,6 @@
 # TASK-073 Akagi 普通日志增量监听
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 akagi
 依赖 TASK-004 TASK-006
@@ -17,3 +17,7 @@ src/web/tail/、tests/TASK-073/、reports/TASK-073/、本卡和 progress/handoff
 
 ## 进度
 第十五批独立工作树 .worktrees/webtail，只用合成数据和模拟客户端，不读真实日志，不调用其他同批分支。
+
+已完成增量监听、历史隔离、换代恢复与字段清洗。本卡 15 项离线测试通过，待总控验收。见 [报告](../reports/TASK-073/README.md) 和 [交接](../progress/handoffs/TASK-073.md)。
+
+总控离线验收通过。只读增量监听、清洗及历史隔离 15 项通过。 真实联调待 078。

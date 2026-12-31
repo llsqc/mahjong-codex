@@ -1,5 +1,5 @@
 {
-  "dispatch": ["features", "qa"],
+  "dispatch": [],
   "frozen": {
     "TASK-070": "真实联合推理封存，禁止重建账本",
     "TASK-078": "按用户先 Steam，网页待指定练习桌",

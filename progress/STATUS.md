@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第 23 批第四阶段 · 离线复盘与可靠性
+
+仅 features、qa 各派一名三级，402 与 702 验收完成。168 项中 150 DONE、5 BLOCKED、1 READY、12 WAIT。本轮停派，未解冻实机及真实推理。一级完成便携历史工具及两线交叉复验，见[第四阶段报告](../reports/batch23d/README.md)和[使用说明](../docs/history.md)。只在本地 integration/control，未推送，main 仍为 228 基线。
+
 ## 第 23 批第三阶段 · Steam 采集离线校准
 
 一级总控直接完成采集暂停策略、重定位去重、V2 日志和可选本地标注，见[离线验收报告](../reports/batch23c/README.md)。未新增派单，任务计数不变。仅本地 integration/control，未推送。实窗复测待确认，真实 Codex 联合推理继续暂停。

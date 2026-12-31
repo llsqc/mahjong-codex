@@ -1,6 +1,6 @@
 # TASK-115 展示牌谱契约校验与索引
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-044 TASK-080 TASK-106
@@ -17,3 +17,6 @@
 
 ## 验收
 python -B -m unittest discover -s tests/TASK-115 -v 全部通过且无跳过。记录正反例、复现命令、来源、限制和接入方法。报告及交接不得包含私人数据。
+
+## 进度
+已交付单场校验、严格 JSON 加载和目录索引。离线测试 12 项通过，无跳过。044 转换及自造 20 份索引通过。正式 117 库和 090 实跑待 121 集成复验。见 [报告](../reports/TASK-115/README.md) 与 [交接](../progress/handoffs/TASK-115.md)。

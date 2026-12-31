@@ -1,6 +1,6 @@
 # TASK-120 决策对比与复盘注释生成
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-064 TASK-107 TASK-110 TASK-111 TASK-114

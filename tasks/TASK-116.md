@@ -1,6 +1,6 @@
 # TASK-116 确定性牌山及合成比赛生成
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-044 TASK-046 TASK-105

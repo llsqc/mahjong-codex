@@ -1,6 +1,6 @@
 # TASK-117 20 场精选完整展示牌局
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-044 TASK-046 TASK-105 TASK-106 TASK-107

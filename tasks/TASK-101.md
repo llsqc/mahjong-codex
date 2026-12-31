@@ -1,6 +1,6 @@
 # TASK-101 网页决策与悬浮窗展示适配
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 ui
 依赖 TASK-025 TASK-047 TASK-062 TASK-072 TASK-077

@@ -1,10 +1,10 @@
 # TASK-219 Akagi 日志发现与会话绑定
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 TASK-218 TASK-084 TASK-102
-工作树 -
+工作树 cs-discover
 
 ## 归属与技术选型
 第二十二批，C# 迁移线 integration/csharp 子总控验收。C# 生产功能与测试，Windows x64，net10.0-windows / WPF，核心库 net10.0，dotnet/src/App 与 dotnet/tests/App.Tests。Python 仅只读对照，无新增依赖。先读 docs/migration/gaps-218.md、modules/state.md、docs/12-web-contract.md 和相关卡。基准 353ff57 含 d9c1f49，按当前开发树已验前置实施。
@@ -20,3 +20,6 @@
 
 仅分配后改 ACTIVE。用本地 ../csharp/scratch/packages 锁定还原，禁联网。定向 dotnet test dotnet/tests/App.Tests -c Release --no-restore --filter FullyQualifiedName~Task219，新增测试命名含 Task219。记录实际命令、差异和未验项，交接 REVIEW 前 python scripts/manage.py check 和 git diff --check，限本卡提交。
 仅合成与模拟子进程。禁止真实日志、自动扫描、账号额度、真实 Codex 或 Akagi、真实推理、游戏、抓窗、外部服务、计划任务、全局测试、发布推送和 099。视觉仅 225、227、228 按 AGENTS.md 对本应用与离线原型目标窗口，禁截桌面。禁止提交产物。
+
+## 补充授权
+根据 218 风险，允许在 dotnet/src/WebStream/SessionFile.cs、Tail.cs 增加可选身份保护，保留旧构造。对每次重开后的实际句柄、读内容前验证预期身份，或持有防替换租约。写出 223 如何接入，测试选择后、复核后替换均无错误读取。

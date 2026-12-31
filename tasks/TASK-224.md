@@ -1,10 +1,10 @@
 # TASK-224 五秒响应预算与降级
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 decision
 依赖 TASK-218 TASK-091 TASK-108
-工作树 -
+工作树 cs-budget
 
 ## 归属与技术选型
 第二十二批，C# 迁移线 integration/csharp 子总控验收。C# 生产功能与测试，Windows x64，net10.0，dotnet/src/Decision 与 dotnet/tests/Decision.Tests。Python 仅只读对照，无新增依赖。先读 docs/migration/gaps-218.md、modules/decision.md、docs/12-web-contract.md 和相关卡。基准 353ff57 含 d9c1f49，按当前开发树已验前置实施。

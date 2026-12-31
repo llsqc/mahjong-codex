@@ -22,7 +22,7 @@
 | [TASK-094 设置与桌面外壳](../../tasks/TASK-094.md) | P0 | DONE | cs-shell | TASK-081 TASK-082 |
 | [TASK-095 捕获和视觉边界](../../tasks/TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |
 | [TASK-096 Windows 应用组装](../../tasks/TASK-096.md) | P0 | DONE | cs-host | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
-| [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | WAIT | - | TASK-096 TASK-206 TASK-209 TASK-217 |
+| [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | READY | - | TASK-096 TASK-206 TASK-209 TASK-217 |
 | [TASK-098 打包与回退演练](../../tasks/TASK-098.md) | P0 | WAIT | - | TASK-097 |
 | [TASK-099 实机与切换评审](../../tasks/TASK-099.md) | P0 | WAIT | - | TASK-098 |
 | [TASK-200 V3.1 主题、麻将牌组件与展示数据契约](../../tasks/TASK-200.md) | P0 | DONE | cs-theme | TASK-096 |
@@ -42,4 +42,4 @@
 | [TASK-214 复盘页还原](../../tasks/TASK-214.md) | P0 | DONE | cs-review | TASK-209 |
 | [TASK-215 建议与三家风险双卡](../../tasks/TASK-215.md) | P0 | DONE | cs-cards | TASK-209 |
 | [TASK-216 正式主页演示控制器](../../tasks/TASK-216.md) | P0 | DONE | cs-sim | TASK-209 |
-| [TASK-217 正式主页入口与实窗验收](../../tasks/TASK-217.md) | P0 | REVIEW | cs-render | TASK-210 TASK-211 TASK-212 TASK-213 TASK-214 TASK-215 TASK-216 |
+| [TASK-217 正式主页入口与实窗验收](../../tasks/TASK-217.md) | P0 | DONE | cs-render | TASK-210 TASK-211 TASK-212 TASK-213 TASK-214 TASK-215 TASK-216 |

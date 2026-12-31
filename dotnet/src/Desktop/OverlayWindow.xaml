@@ -67,7 +67,7 @@
          </GeometryGroup>
         </Path.Data>
        </Path>
-       <TextBlock Text="{Binding Caption}" Foreground="#C1D7CF"/>
+       <TextBlock Text="{Binding Caption}" Margin="0,0,8,0" Foreground="#C1D7CF"/>
       </DockPanel>
      </DockPanel>
     </Border>
@@ -113,7 +113,7 @@
       </DockPanel>
       <TextBlock Text="{Binding Explanation}" Foreground="#ECDFBD" Margin="0,9,0,12" LineHeight="21"/>
       <TextBlock Text="{Binding Goal}" Foreground="#B5CFC9" FontSize="12" LineHeight="19"/>
-      <ItemsControl ItemsSource="{Binding Three}">
+      <ItemsControl ItemsSource="{Binding Three}" HorizontalContentAlignment="Stretch">
        <ItemsControl.ItemTemplate>
         <DataTemplate>
          <TextBlock Text="{Binding Evidence}" Foreground="#B5CFC9" FontSize="12" Margin="0,3,0,0"/>

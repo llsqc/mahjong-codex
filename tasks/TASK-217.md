@@ -1,6 +1,6 @@
 # TASK-217 正式主页入口与实窗验收
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-210 TASK-211 TASK-212 TASK-213 TASK-214 TASK-215 TASK-216

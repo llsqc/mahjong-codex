@@ -50,6 +50,7 @@ public sealed partial record OverlayPanel
         };
         var flag = (Riichi(state, seat) ?? risk?.Riichi) == true ? "⚑ " : "";
         var evidence = Join(risk?.RiverEvidence, risk?.Estimate is { } estimate ? "估计 " + estimate : null);
+        if (risk?.Brief is { } brief) evidence = brief;
         return new(flag + Seats[seat], risk?.Text ?? "未知", color,
             evidence.Length == 0 ? null : Seats[seat] + " · " + evidence);
     }
@@ -62,7 +63,10 @@ public sealed partial record OverlayPanel
         var caption = demo == null ? Join(snapshot.Session!.Source == TableSourceKind.AkagiLog
             ? "Akagi 日志" : "Steam 视觉", response ? "应答" : "已同步")
             : (response ? "鸣牌示例" : $"{demo.HandLabel} · 第 {demo.TurnNumber} 巡") + "　/ 模拟";
+        if (snapshot.IsPlayback && !response)
+            caption = $"{state.RoundWind switch { "E" => "东", "S" => "南", "W" => "西", "N" => "北", _ => "？" }}{"？一二三四"[state.RoundNumber ?? 0]}局 · 第 {demo!.TurnNumber} 巡 / 模拟";
         var primary = turn.Primary;
+        if (snapshot.IsPlayback && primary != null && primary == turn.Codex) origin = "Codex";
         var label = primary == null ? "等待建议" : Label(primary.Action);
         var tile = Tile;
         if (response)
@@ -80,7 +84,7 @@ public sealed partial record OverlayPanel
         }
 
         var watch = Enumerable.Range(0, 3).FirstOrDefault(i => Riichi(state, i) == true);
-        var split = turn.HasDisagreement(now);
+        var split = snapshot.Split(now);
         var metrics = Stats(evidence);
         if (evidence?.Improvements is { IsDefaultOrEmpty: false } outs)
         {

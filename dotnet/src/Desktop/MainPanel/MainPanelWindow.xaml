@@ -61,7 +61,7 @@
                 </Style.Triggers>
             </Style>
             <Style TargetType="TabItem" x:Key="Page">
-                <Setter Property="Width" Value="90"/>
+                <Setter Property="Width" Value="96"/>
                 <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                 <Setter Property="Margin" Value="14,0"/>
                 <Setter Property="Foreground" Value="#69766F"/>
@@ -70,7 +70,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="TabItem">
-                            <Border BorderThickness="0,0,0,3" BorderBrush="{TemplateBinding BorderBrush}">
+                            <Border Background="Transparent" BorderThickness="0,0,0,3" BorderBrush="{TemplateBinding BorderBrush}">
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
                                           Stroke="{TemplateBinding Foreground}" StrokeThickness="1.4" Margin="0,2,8,0"/>
@@ -125,7 +125,7 @@
                                 <Grid/>
                             </DockPanel>
                             <Viewbox x:Name="Nav" StretchDirection="DownOnly" HorizontalAlignment="Center" Margin="108,0,0,0">
-                                <TabPanel x:Name="Tabs" IsItemsHost="True" Height="64" KeyboardNavigation.TabIndex="1"/>
+                                <StackPanel Orientation="Horizontal" x:Name="Tabs" IsItemsHost="True" Height="64" KeyboardNavigation.TabIndex="1"/>
                             </Viewbox>
                         </Grid>
                     </Border>
@@ -167,7 +167,7 @@
                                 </StackPanel>
                             </Border>
                             <Button Style="{StaticResource ControlButton}" Content="{Binding PlayLabel}" Command="{Binding Commands.DemoCommand}" CommandParameter="play"/>
-                            <Button Style="{StaticResource ControlButton}" Content="▣  悬浮窗 · V" Command="{Binding Commands.DemoCommand}" CommandParameter="overlay"/>
+                            <Button Style="{StaticResource ControlButton}" Content="{Binding OverlayLabel}" Command="{Binding Commands.DemoCommand}" CommandParameter="overlay"/>
                             <Button Style="{StaticResource PrimaryButton}" Content="下一局面  →" Command="{Binding Commands.DemoCommand}" CommandParameter="next"/>
                         </StackPanel>
                     </Viewbox>
@@ -227,7 +227,7 @@
                                     <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><TextBlock Text="{Binding TableInfo}"/></Viewbox>
                                 </DockPanel>
                                 <Viewbox StretchDirection="DownOnly" Width="{Binding TileRowWidth}" VerticalAlignment="Bottom" Margin="0,0,0,11">
-                                    <ItemsControl ItemsSource="{Binding Tiles}" AutomationProperties.Name="手牌与摸牌">
+                                    <ItemsControl ItemsSource="{Binding DisplayTiles}" AutomationProperties.Name="手牌与摸牌">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
                                         </ItemsControl.ItemsPanel>
@@ -249,22 +249,14 @@
                                                             <Style TargetType="Button">
                                                                 <Style.Triggers>
                                                                     <DataTrigger Binding="{Binding Mark}" Value="Primary">
-                                                                        <Setter Property="Margin" Value="0,0,0,13"/>
+
                                                                         <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#FFD369" BlurRadius="17" ShadowDepth="0" Opacity=".5"/></Setter.Value></Setter>
                                                                     </DataTrigger>
-                                                                    <DataTrigger Binding="{Binding Mark}" Value="Candidate"><Setter Property="Margin" Value="0,0,0,9"/></DataTrigger>
+
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Button.Style>
                                                         <StackPanel>
-                                                            <Path Data="M0,0 H12 L6,8 Z" Fill="#FFD369" HorizontalAlignment="Center" Margin="0,0,0,5">
-                                                                <Path.Style>
-                                                                    <Style TargetType="Path">
-                                                                        <Setter Property="Visibility" Value="Collapsed"/>
-                                                                        <Style.Triggers><DataTrigger Binding="{Binding Mark}" Value="Primary"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers>
-                                                                    </Style>
-                                                                </Path.Style>
-                                                            </Path>
                                                             <Viewbox Width="64" Height="93"><ContentControl Loaded="LoadTile" Focusable="False"/></Viewbox>
                                                         </StackPanel>
                                                     </Button>
@@ -312,16 +304,46 @@
                 </Border>
                 <Border Style="{StaticResource Card}" Visibility="{Binding Call, Converter={StaticResource Visible}}">
                     <StackPanel>
-                        <TextBlock Text="鸣牌练习 · 离线模拟" FontSize="19" FontWeight="Bold"/>
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Foreground="#116347" Text="独立牌例 · 离线模拟"/>
+                            <TextBlock Text="鸣牌练习" FontSize="19" FontWeight="Bold"/>
+                        </DockPanel>
+                        <WrapPanel Margin="-8,14,0,0" Visibility="{Binding Exercise, Converter={StaticResource Visible}}">
+                            <Button Style="{StaticResource ControlButton}" Content="吃牌机会" Command="{Binding Commands.DemoCommand}" CommandParameter="chi"/>
+                            <Button Style="{StaticResource ControlButton}" Content="碰牌机会" Command="{Binding Commands.DemoCommand}" CommandParameter="pon"/>
+                            <Button Style="{StaticResource ControlButton}" Content="杠牌机会" Command="{Binding Commands.DemoCommand}" CommandParameter="daiminkan"/>
+                        </WrapPanel>
                         <DockPanel Margin="0,16,0,12">
                             <Viewbox Width="50" Height="70" Margin="0,0,16,0" Visibility="{Binding HasOffer, Converter={StaticResource Visible}}">
                                 <ContentControl DataContext="{Binding OfferedTile}" Loaded="LoadTile" Focusable="False"/>
                             </Viewbox>
-                            <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding CallAdvice}" FontSize="22" FontWeight="Bold"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="上家打出五万" Foreground="#687770" Visibility="{Binding Exercise, Converter={StaticResource Visible}}"/>
+                                <TextBlock TextWrapping="Wrap" Text="{Binding CallAdvice}" FontSize="22" FontWeight="Bold"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,12" Visibility="{Binding Exercise, Converter={StaticResource Visible}}">
+                            <TextBlock Text="{Binding ExerciseTitle}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <ItemsControl ItemsSource="{Binding ExerciseTiles}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate><DataTemplate>
+                                    <Viewbox Width="28" Height="40" Margin="0,0,3,0"><ContentControl Loaded="LoadTile"/></Viewbox>
+                                </DataTemplate></ItemsControl.ItemTemplate>
+                            </ItemsControl>
                         </DockPanel>
                         <Border CornerRadius="10" Background="#F3F7F2" Padding="12" Visibility="{Binding ShowCallOptions, Converter={StaticResource Visible}}">
                             <TextBlock Text="{Binding Reason}" TextWrapping="Wrap"/>
                         </Border>
+                        <WrapPanel Margin="-8,14,0,0" Visibility="{Binding Exercise, Converter={StaticResource Visible}}">
+                            <ItemsControl ItemsSource="{Binding ExerciseOptions}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate><DataTemplate>
+                                    <Button Style="{StaticResource ControlButton}" Content="{Binding Label}" CommandParameter="{Binding Selection}"
+                                        Command="{Binding DataContext.Commands.SelectTrial, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                </DataTemplate></ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" Text="{Binding ExerciseResult}" Foreground="#116347"/>
+                        </WrapPanel>
                         <ItemsControl ItemsSource="{Binding Options}" DisplayMemberPath="Label" Margin="0,10,0,0"
                                       Visibility="{Binding ReadOnlyCall, Converter={StaticResource Visible}}"/>
                     </StackPanel>

@@ -328,10 +328,11 @@
                     </ItemsControl>
                     <DockPanel Margin="0,9,0,0" MinHeight="21">
                         <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Risk}" Margin="0,0,12,0"/>
-                        <TextBlock Text="{Binding Evidence}" FontSize="13"/>
+                        <TextBlock Text="{Binding Brief}" FontSize="13"/>
                     </DockPanel>
                     <StackPanel Margin="0,8,0,0" Visibility="{Binding IsChecked, ElementName=Evidence, Converter={StaticResource Visible}}">
                         <TextBlock Text="{Binding River}"/>
+                        <TextBlock Text="{Binding Evidence}"/>
                         <TextBlock><Run Text="{Binding Seat, Mode=OneWay}"/> · <Run Text="{Binding Riichi, Mode=OneWay}"/> · <Run Text="{Binding Risk, Mode=OneWay}"/></TextBlock>
                         <TextBlock Style="{StaticResource Small}" Text="风险分级不代表放铳概率。进张张数为未见上限。"/>
                     </StackPanel>

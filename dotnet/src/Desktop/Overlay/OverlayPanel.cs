@@ -51,7 +51,7 @@ public sealed partial record OverlayPanel(string Header, string? Primary = null,
 
         var detail = mode == DisplayMode.Detailed;
         var header = Join(detail ? AdvicePanel.ContextFor(state) : null, source, "已同步", turn.IsResponse ? "应答" : "自己回合", alerts,
-            turn.HasDisagreement(now) ? "建议分歧" : null);
+            snapshot.Split(now) ? "建议分歧" : null);
         string ActionText(GameAction a) => Describe(a, state);
         string? Side(string label, Suggestion? suggestion) =>
             suggestion == null ? null : Join(label, ActionText(suggestion.Action), suggestion.Reason);

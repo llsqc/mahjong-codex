@@ -1,6 +1,6 @@
 # TASK-401 验证中心合成会话记录与重放
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-400
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+已实现 ValidationJournal，Windows x64 离线定向 9/9 通过，待 features 独立复验。调用约定、限制与复测见 reports/TASK-401/verification.md。

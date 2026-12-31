@@ -3,6 +3,7 @@ name = "akagi-probe"
 version = "0.1.0"
 edition = "2021"
 publish = false
+default-run = "akagi-probe"
 
 [dependencies]
 native_bot = { path = "../../scratch/upstream/native_bot" }
@@ -15,3 +16,7 @@ path = "main.rs"
 [[test]]
 name = "codec"
 path = "../../tests/TASK-004/codec.rs"
+
+[[bin]]
+name = "akagi-worker"
+path = "worker.rs"

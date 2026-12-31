@@ -14,3 +14,4 @@
 - [TASK-021 Akagi 适配器](../tasks/TASK-021.md)
 
 共享输入见 [契约](../docs/04-contracts.md)。遇到接口差异时提交兼容性说明，保留原始失败证据并脱敏。
+- [TASK-066 Akagi 常驻进程优化](../tasks/TASK-066.md)

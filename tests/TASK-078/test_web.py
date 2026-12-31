@@ -177,6 +177,49 @@ class Web(unittest.TestCase):
         self.assertEqual(self.tail.poll(now=self.now), [])
         self.assertTrue(self.flow.reviews[0].report()["turns"][0]["cancelled"])
 
+    def test_same_tile_three_distinct_turns(self):
+        for fmt, wind in (("east_only", "E"), ("hanchan", "S")):
+            with self.subTest(fmt=fmt):
+                self.start(fmt)
+                self.push(*opening(wind=wind))
+                ids = set()
+                for i in range(3):
+                    if i:
+                        self.now += 1
+                        self.assertEqual(self.push(*cycle()), [])
+                    self.assertEqual(self.push(DRAW), [])
+                    if i:
+                        # Same shape and legal action, but from before this draw.
+                        old = dict(reply(), ts_ms=self.ts - 1)
+                        self.assertEqual(self.push(raw=(json.dumps(old)+"\n").encode()), [])
+                        self.assertIsNone(self.flow._slot.reference)
+                    line = self.lines(reply())
+                    result = self.shown(self.push(raw=line * 2))
+                    self.assertEqual(result.decision_id, self.client.requests[-1].akagi.decision_id)
+                    ids.add(result.decision_id)
+                    self.assertEqual(self.push(reply()), [])
+                self.assertEqual((len(ids), len(self.client.requests)), (3, 3))
+                self.flow.close()
+
+    def test_sixteen_draws_with_four_nonadjacent_repeats(self):
+        # Synthetic counts only. No tiles or actions copied from a real game.
+        self.start()
+        self.push(*opening())
+        draws = "5m 6m 7m 9m 1p 5p 7p 8p 1s 2s 8s 9s 5m 1p 1s 9m".split()
+        others = iter("E S W N F C 3m 1m 2m 4m 8m 3p 4p 6p 9p".split() * 3)
+        for i, tile in enumerate(draws):
+            draw, play = dict(DRAW, pai=tile), dict(PLAY, pai=tile)
+            self.now += 1
+            self.shown(self.push(draw, reply(draw, play)))
+            if i + 1 < len(draws):
+                rows = [play]
+                for actor in range(1, 4):
+                    rows.extend((dict(DRAW, actor=actor, pai="?"),
+                                 dict(PLAY, actor=actor, pai=next(others))))
+                self.assertEqual(self.push(*rows), [])
+        self.assertEqual(len(self.client.requests), 16)
+        self.assertEqual(len({r.akagi.decision_id for r in self.client.requests}), 16)
+
     def test_same_trigger_after_cancel(self):
         self.start()
         self.assertEqual(self.push(*opening(), DRAW, *cycle(), DRAW, reply()), [])

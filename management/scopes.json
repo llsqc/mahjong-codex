@@ -1,9 +1,146 @@
 {
-  "control": {"role": "controller", "ranges": [[1, 78], [100, 199]], "paths": []},
-  "csharp": {"role": "subcontroller", "ranges": [[79, 99], [200, 299]], "paths": ["dotnet/src/Domain/", "dotnet/tests/Domain.Tests/", "dotnet/src/Parity/", "dotnet/tests/Parity.Tests/", "dotnet/src/App/Runtime/Contracts/", "dotnet/src/App/Runtime/Composition/", "migration/export/", "migration/fixtures/", "migration/demo/", "migration/bench/"], "exceptions": {"TASK-079": [".gitignore"]}},
-  "visual": {"role": "subcontroller", "ranges": [[300, 399]], "paths": ["visual/"], "enabled": false},
-  "features": {"role": "subcontroller", "ranges": [[400, 499]], "paths": ["dotnet/src/Decision/", "dotnet/tests/Decision.Tests/", "dotnet/src/Replay/", "dotnet/tests/Replay.Tests/", "dotnet/src/Scoring/", "dotnet/tests/Scoring.Tests/", "dotnet/src/Strategy/", "dotnet/tests/Strategy.Tests/", "dotnet/src/Tiles/", "dotnet/tests/Tiles.Tests/", "dotnet/src/GameState/", "dotnet/tests/GameState.Tests/"], "enabled": false},
-  "desktop": {"role": "subcontroller", "ranges": [[500, 599]], "paths": ["dotnet/src/Desktop/", "dotnet/tests/Desktop.Tests/", "dotnet/src/App/UI/", "dotnet/src/App/Demo/", "dotnet/src/App/DemoDelivery/", "dotnet/src/App/DemoLibrary/", "dotnet/src/App/DemoPlayer/", "dotnet/src/App/IntegratedDemo/", "dotnet/src/App/Runtime/Presentation/"], "enabled": false},
-  "integration-game": {"role": "subcontroller", "ranges": [[600, 699]], "paths": ["dotnet/src/Akagi/", "dotnet/tests/Akagi.Tests/", "dotnet/src/Codex/", "dotnet/tests/Codex.Tests/", "dotnet/src/Vision/", "dotnet/tests/Vision.Tests/", "dotnet/src/WebFlow/", "dotnet/tests/WebFlow.Tests/", "dotnet/src/WebMatch/", "dotnet/tests/WebMatch.Tests/", "dotnet/src/WebStream/", "dotnet/tests/WebStream.Tests/", "dotnet/src/App/Runtime/Discovery/", "dotnet/src/App/Runtime/Sessions/", "dotnet/src/App/Runtime/Modes/"], "enabled": false},
-  "qa": {"role": "subcontroller", "ranges": [[700, 799]], "paths": ["qa/", "migration/package/"], "enabled": false}
+  "control": {
+    "role": "controller",
+    "ranges": [
+      [
+        1,
+        78
+      ],
+      [
+        100,
+        199
+      ]
+    ],
+    "paths": []
+  },
+  "csharp": {
+    "role": "subcontroller",
+    "ranges": [
+      [
+        79,
+        99
+      ],
+      [
+        200,
+        299
+      ]
+    ],
+    "paths": [
+      "dotnet/src/Domain/",
+      "dotnet/tests/Domain.Tests/",
+      "dotnet/src/Parity/",
+      "dotnet/tests/Parity.Tests/",
+      "dotnet/src/App/Runtime/Contracts/",
+      "dotnet/src/App/Runtime/Composition/",
+      "migration/export/",
+      "migration/fixtures/",
+      "migration/demo/",
+      "migration/bench/"
+    ],
+    "exceptions": {
+      "TASK-079": [
+        ".gitignore"
+      ]
+    },
+    "enabled": true
+  },
+  "visual": {
+    "role": "subcontroller",
+    "ranges": [
+      [
+        300,
+        399
+      ]
+    ],
+    "paths": [
+      "visual/"
+    ],
+    "enabled": true
+  },
+  "features": {
+    "role": "subcontroller",
+    "ranges": [
+      [
+        400,
+        499
+      ]
+    ],
+    "paths": [
+      "dotnet/src/Decision/",
+      "dotnet/tests/Decision.Tests/",
+      "dotnet/src/Replay/",
+      "dotnet/tests/Replay.Tests/",
+      "dotnet/src/Scoring/",
+      "dotnet/tests/Scoring.Tests/",
+      "dotnet/src/Strategy/",
+      "dotnet/tests/Strategy.Tests/",
+      "dotnet/src/Tiles/",
+      "dotnet/tests/Tiles.Tests/",
+      "dotnet/src/GameState/",
+      "dotnet/tests/GameState.Tests/"
+    ],
+    "enabled": true
+  },
+  "desktop": {
+    "role": "subcontroller",
+    "ranges": [
+      [
+        500,
+        599
+      ]
+    ],
+    "paths": [
+      "dotnet/src/Desktop/",
+      "dotnet/tests/Desktop.Tests/",
+      "dotnet/src/App/UI/",
+      "dotnet/src/App/Demo/",
+      "dotnet/src/App/DemoDelivery/",
+      "dotnet/src/App/DemoLibrary/",
+      "dotnet/src/App/DemoPlayer/",
+      "dotnet/src/App/IntegratedDemo/",
+      "dotnet/src/App/Runtime/Presentation/"
+    ],
+    "enabled": true
+  },
+  "integration-game": {
+    "role": "subcontroller",
+    "ranges": [
+      [
+        600,
+        699
+      ]
+    ],
+    "paths": [
+      "dotnet/src/Akagi/",
+      "dotnet/tests/Akagi.Tests/",
+      "dotnet/src/Codex/",
+      "dotnet/tests/Codex.Tests/",
+      "dotnet/src/Vision/",
+      "dotnet/tests/Vision.Tests/",
+      "dotnet/src/WebFlow/",
+      "dotnet/tests/WebFlow.Tests/",
+      "dotnet/src/WebMatch/",
+      "dotnet/tests/WebMatch.Tests/",
+      "dotnet/src/WebStream/",
+      "dotnet/tests/WebStream.Tests/",
+      "dotnet/src/App/Runtime/Discovery/",
+      "dotnet/src/App/Runtime/Sessions/",
+      "dotnet/src/App/Runtime/Modes/"
+    ],
+    "enabled": true
+  },
+  "qa": {
+    "role": "subcontroller",
+    "ranges": [
+      [
+        700,
+        799
+      ]
+    ],
+    "paths": [
+      "qa/",
+      "migration/package/"
+    ],
+    "enabled": true
+  }
 }

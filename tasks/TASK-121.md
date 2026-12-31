@@ -1,6 +1,6 @@
 # TASK-121 展示牌谱整体验收与 C# 回放对照
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-044 TASK-080 TASK-105 TASK-106 TASK-114
@@ -17,3 +17,6 @@
 
 ## 验收
 python -B -m unittest discover -s tests/TASK-121 -v 全部通过且无跳过。记录正反例、复现命令、来源、限制和接入方法。报告及交接不得包含私人数据。
+
+## 进度
+ACTIVE c074fe9。工具与桥已交付，本卡 7 项通过。20 场自造夹具通过固定 090 回放，双负例拒绝。当前正式库缺件，门禁退出 1。待总控在 115–120 DONE 后逐场集成复验，详见 reports/TASK-121/README.md。

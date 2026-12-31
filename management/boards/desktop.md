@@ -4,4 +4,4 @@
 
 | 任务 | 优先级 | 状态 | 分工 | 依赖 |
 |---|---|---|---|---|
-| [TASK-500 离线整场播放与复盘](../../tasks/TASK-500.md) | P0 | REVIEW | desktop500 | TASK-228 |
+| [TASK-500 离线整场播放与复盘](../../tasks/TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |

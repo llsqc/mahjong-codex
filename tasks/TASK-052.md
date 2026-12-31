@@ -1,6 +1,6 @@
 # TASK-052 本地配置管理
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-007 TASK-021 TASK-023
@@ -17,3 +17,5 @@ src/settings/ 及 tests/TASK-052/、reports/TASK-052/、本卡和 progress/hando
 
 ## 进度
 第九批独立工作树 .worktrees/settings，不依赖同批未合入的代码。
+
+已完成版本化配置、预留选项隔离和原子保存。临时目录离线测试 10 项通过，见[报告](../reports/TASK-052/README.md)及[交接](../progress/handoffs/TASK-052.md)。

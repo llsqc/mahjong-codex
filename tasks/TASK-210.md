@@ -1,6 +1,6 @@
 # TASK-210 牌面矢量与主题
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-209
@@ -18,3 +18,6 @@ dotnet/src/Desktop/ 下 Theme/，dotnet/tests/Desktop.Tests/Restore/Task210/、�
 
 ## 验收
 dotnet 下还原锁定本项目，dotnet test tests/Desktop.Tests --no-restore -c Release --filter FullyQualifiedName~Task210，测试类名含卡号。仅合成、无窗口逻辑和构建，未实测不得声称通过。仅迁移子总控在 217 负责启动本程序离线演示、仅截目标窗口与对照，禁止全屏、其他应用、游戏、真实日志、联网、账号、推理、全局测试、发布和推送。报告接口、截图对照要点及实际未验。
+
+## 进度
+已完成矢量牌面、主题和无窗口测试，离线锁定还原及 Release 本卡 4/4 通过。详见 reports/TASK-210/README.md 和 progress/handoffs/TASK-210.md。仅供候选集成，视觉待验，交 217 实窗对照。

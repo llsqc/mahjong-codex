@@ -103,8 +103,8 @@
 | [TASK-097 性能与回归验收](TASK-097.md) | P0 | WAIT | - | TASK-096 |
 | [TASK-098 打包与回退演练](TASK-098.md) | P0 | WAIT | - | TASK-097 |
 | [TASK-099 实机与切换评审](TASK-099.md) | P0 | WAIT | - | TASK-098 |
-| [TASK-100 网页特殊动作与复杂牌局回归](TASK-100.md) | P0 | READY | - | TASK-018 TASK-046 TASK-056 TASK-074 TASK-075 |
-| [TASK-101 网页决策与悬浮窗展示适配](TASK-101.md) | P0 | READY | - | TASK-025 TASK-047 TASK-062 TASK-072 TASK-077 |
-| [TASK-102 Akagi 会话发现与只读连接](TASK-102.md) | P0 | READY | - | TASK-052 TASK-073 TASK-076 |
-| [TASK-103 网页长时回放与异常恢复压测](TASK-103.md) | P0 | READY | - | TASK-048 TASK-049 TASK-054 TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
-| [TASK-104 Codex 会话预热与截止模拟](TASK-104.md) | P1 | READY | - | TASK-022 TASK-023 TASK-060 TASK-068 |
+| [TASK-100 网页特殊动作与复杂牌局回归](TASK-100.md) | P0 | ASSIGNED | webcases | TASK-018 TASK-046 TASK-056 TASK-074 TASK-075 |
+| [TASK-101 网页决策与悬浮窗展示适配](TASK-101.md) | P0 | ASSIGNED | webpanel | TASK-025 TASK-047 TASK-062 TASK-072 TASK-077 |
+| [TASK-102 Akagi 会话发现与只读连接](TASK-102.md) | P0 | ASSIGNED | webselect | TASK-052 TASK-073 TASK-076 |
+| [TASK-103 网页长时回放与异常恢复压测](TASK-103.md) | P0 | ASSIGNED | websoak | TASK-048 TASK-049 TASK-054 TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
+| [TASK-104 Codex 会话预热与截止模拟](TASK-104.md) | P1 | ASSIGNED | mockwarm | TASK-022 TASK-023 TASK-060 TASK-068 |

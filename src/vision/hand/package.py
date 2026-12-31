@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile
 import cv2
 import numpy as np
 
-ROOT = Path(r"D:\tools\MahjongCopilot\MahjongCodex\scratch\calibration\steam-v1")
+from src.vision.steam_root import ROOT
 REGION = re.compile(r"hand|draw|(?:river|meld|score)_[0-3]|dora|center|buttons|timer")
 
 

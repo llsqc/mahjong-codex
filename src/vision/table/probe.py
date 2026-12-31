@@ -13,10 +13,7 @@ from src.capture import Frame
 from src.vision.regions import Anchor, SteamRegions
 from . import REGIONS, TableReader, mask_quality, require
 
-PROJECT = Path(__file__).resolve().parents[3]
-if PROJECT.parent.name == ".worktrees":
-    PROJECT = PROJECT.parent.parent
-ROOT = PROJECT / "scratch/calibration/steam-v1"
+from src.vision.steam_root import ROOT
 ALLOWED = set(REGIONS) | {"hand", "draw", "center", "buttons", "timer",
                           *(f"score_{i}" for i in range(4))}
 

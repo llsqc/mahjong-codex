@@ -14,7 +14,7 @@ from . import Hud, MIN_CONFIDENCE, REGIONS, SCORES, Templates
 
 STATIC_FIELDS = ("match_format", "round_wind", "round_number", *SCORES)
 
-ROOT = Path("../../scratch/calibration/steam-v1")
+from src.vision.steam_root import ROOT
 
 
 def _file(root, name):

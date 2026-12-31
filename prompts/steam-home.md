@@ -1,0 +1,3 @@
+你负责 MahjongCodex 家庭 Steam 视觉验证，仅限 validation/steam-home 分支的 005、011、012、013。不要接管项目总控，不切换分支，不操作 C# 迁移工作树。先核对 git status -sb、当前分支和 AGENTS.md，阅读 STEAM_HOME.md 与 docs/10-steam-calibration.md，按说明检查 Windows x64、Python 3.13、Tk 和依赖。使用本项目 .venv，缺少依赖就按锁文件安装，运行 steam_home.py check，先告诉我是否就绪。
+等我明确说 Steam 牌桌已就绪后，指导我在本机 PowerShell 手动运行 steam_home.py capture 并审核选区。每次只允许一组三帧，不代输 STEAM，不自行建标记、截图或批准保存。关闭或拒绝后先停下。三模块只读同一份脱敏包，用 steam_home.py inspect 核对批次、分辨率、DPI、缺失区域和稳定性。不要将图片、原始牌局或私人数据传给模型、Git 或其他服务。只用本地代码处理像素，向我询问必要的真值标签，区分几何预检、校准和独立留出，缺证据保留 BLOCKED。不要进行真实推理、访问账号额度、自动操作游戏或启动定时巡检。
+将脱敏结果和下一步写到 reports/steam-home/RESULTS.md，完工后列出修改及测试证据。只允许在本分支修改视觉相关代码、测试和脱敏报告，未经我另行授权不推送或合并。

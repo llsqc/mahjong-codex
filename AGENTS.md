@@ -2,6 +2,10 @@
 
 先运行 git status -sb、git branch --show-current、git worktree list 和 python scripts/manage.py check。只在本项目或指定工作树中工作。父级 MahjongCopilot 和外部 Akagi 安装均为只读参考。不要在主目录递归扫描 .worktrees。
 
+## validation/steam-home 专项入口
+
+仅在该分支使用 [STEAM_HOME.md](STEAM_HOME.md) 和 prompts/steam-home.md，优先于公司工作树地址、原会话角色与历史就绪标记。单一家庭验证会话只协调 005、011–013，用户本人通过 steam_home.py capture 确认并审核一次性三帧。旧批次授权不得复用。禁止模型查看截图、自动抓取、真实推理、额度查询和操作游戏。只在本分支交接脱敏结果，不写共享任务状态、公司控制树或迁移工程。
+
 ## 判断角色
 - main 只接收已验收里程碑。项目总控使用 .worktrees/control 的 integration/control，独占全局规则、共享契约、总表与主线合并。先读 progress/STATUS.md、docs/05-workflow.md、docs/14-governance.md、docs/15-integration.md，运行 python scripts/manage.py board --all。
 - integration/<路线> 由已登记子总控管理。按 management/scopes.json 和 permissions.json 自主拆卡、派单、创建开发树、组织会话、复验、退回、合并、写路线 DONE 和推进依赖。C# 迁移由 .worktrees/csharp 独立负责。下文总控按职责归属解释，旧提示中的 main 开发指令以新流程为准。实机与真实 Codex 联测继续暂停，不查额度，不推送或发布。

@@ -69,7 +69,7 @@
 
 ## 第七批离线并行开发
 
-- TASK-024 · verifier · 理由核验
+- TASK-024 · verifier · 理由核验。已验收，工作树停用。11 项通过，理由限于同动作的本地精确事实。
 - TASK-042 · offline · 离线决策整合
 - TASK-043 · latency · 本地性能压测
 - TASK-044 · simulation · 双赛制模拟整局回放

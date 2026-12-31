@@ -1,6 +1,6 @@
 # TASK-024 理由核验
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 decision
 依赖 TASK-023
@@ -17,3 +17,7 @@ src/decision/verify/ 及 tests/TASK-024/、reports/TASK-024/、本卡和 progres
 
 ## 进度
 第七批离线开发。实现可注入 Scheduler 的 verify(Request, Answer) 回调，保留轮次和合法动作，阻止错误引用和未经证实的数字，无法安全修复时拒绝。
+
+已完成回调和真实调度离线验证，11 项通过。见[报告](../reports/TASK-024/README.md)和[交接](../progress/handoffs/TASK-024.md)。
+
+总控离线验收通过。11 项通过，理由限于同动作的本地精确事实。

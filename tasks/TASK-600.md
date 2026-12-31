@@ -1,10 +1,10 @@
 # TASK-600 冻结合成对局事件源
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 -
-工作树 -
+工作树 frozen600
 
 ## 归属与委托
 

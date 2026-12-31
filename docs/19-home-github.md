@@ -18,7 +18,7 @@ python -B scripts/restore_home_rc3.py
 
 - 项目总控在 .worktrees/control 的 integration/control。先读 AGENTS.md、progress/STATUS.md、docs/05-workflow.md、docs/15-integration.md。主表来自本树，跨线进度执行 python -B scripts/manage.py board --all。行政上的分支记录与实树状态分别核对。
 - 迁移子总控在 .worktrees/csharp 的 integration/csharp，217 已验收，基线 625fb10。读取该树 reports/TASK-217/README.md、tasks/TASK-097.md 和管理脚本。沿用总控的视觉验收规则。若以后获准恢复开发，再按项目总控、迁移子总控、独立任务会话三级派工。首次只恢复环境与权限分工，不启动开发会话、定时器或自动合并。
-- .worktrees/cs-perf 的 dev/task-097 保留 fca97b8 旧基准。用 git show fca97b8:reports/TASK-097/results.json 查看原始数据。097 的验收状态以 integration/csharp 的任务卡为准，DONE 时核对该树 reports/TASK-097/README.md 与 results.json。若与主线状态不同，分别报告两个分支及提交。恢复时不重跑、不合并、不推进 098。
+- .worktrees/cs-perf 的 dev/task-097 保留 fca97b8 旧基准。用 git show fca97b8:reports/TASK-097/results.json 查看原始数据。097 的验收状态以 integration/csharp 的任务卡为准，DONE 时核对该树 reports/TASK-097/after-217.md 与 verify-217.json，results.json 仅为旧版记录。若与主线状态不同，分别报告两个分支及提交。恢复时不重跑、不合并、不推进 098。
 - 011/012/013/070/078 的源码树保留 BLOCKED。070 原测试仅限原机，禁止运行、重新占位、重建账本或查询账号额度。不得打开游戏、读取真实日志、捕获游戏画面、执行真实推理或启用实时链路。家庭视觉专项保留 origin/validation/steam-home，不切换、不合并。完成任务的历史树不必重建。
 - 保留 V3.1 RC3、暂停新桌面功能。仅离线合成演示。脚本还原 9 棵树（含主仓库），复验 main 和两条集成线。在 main 生成 20 场合成数据，并向 control、csharp、cs-perf 提供哈希一致的本地副本。历史分支未带开发机绝对路径的本地依赖，不应自动执行旧脚本。
 

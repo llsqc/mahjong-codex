@@ -5,7 +5,7 @@ using MahjongCodex.App.Demo;
 using MahjongCodex.App.IntegratedDemo;
 using MahjongCodex.Domain;
 
-internal static class Program
+internal static partial class Program
 {
     private static string? recent;
 
@@ -24,6 +24,10 @@ internal static class Program
         if (args is not ["--check", var path]) return 2;
         var matches = DemoLibrary.LoadAsync(path, default).GetAwaiter().GetResult();
         var clock = new MonotonicClock(TimeProvider.System);
+        try { CheckLayout(matches, clock); }
+        catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
+        MatchBridge.Start = m => new Fake(m);
+        recent = null;
         using var ui = new DemoController(matches, clock);
         void Send(string action) => ui.Commands.DemoCommand!.Execute(action);
         void Check(bool ok, string why)

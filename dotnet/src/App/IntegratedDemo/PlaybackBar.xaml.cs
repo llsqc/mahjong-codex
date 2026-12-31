@@ -13,11 +13,6 @@ public partial class PlaybackBar : UserControl
     {
         this.controller = controller;
         InitializeComponent();
-        SizeChanged += (_, _) =>
-        {
-            DockPanel.SetDock(Actions, ActualWidth < 900 ? Dock.Top : Dock.Right);
-            Actions.Margin = ActualWidth < 900 ? new Thickness(0, 0, 0, 5) : default;
-        };
         Matches.ItemsSource = controller.Player.MatchLabels;
         Matches.SelectionChanged += (_, _) => { if (!syncing) controller.SelectMatch(Matches.SelectedIndex); };
         Hands.SelectionChanged += (_, _) => { if (!syncing) controller.SelectHand(Hands.SelectedIndex); };
@@ -38,6 +33,21 @@ public partial class PlaybackBar : UserControl
             controller.Changed -= Sync;
             controller.ReviewRequested -= ShowReview;
         };
+    }
+
+    protected override Size MeasureOverride(Size constraint)
+    {
+        // Measure unconstrained first. A ScrollViewer measured in the remaining space
+        // would report only its viewport and hide a clipped turn counter.
+        var natural = new Size(double.PositiveInfinity, double.PositiveInfinity);
+        Actions.Measure(natural);
+        FrameworkElement timeline = controller.InMatch ? Running : Standard;
+        timeline.Measure(natural);
+        var pixel = 1 / System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleX;
+        var stack = constraint.Width < Actions.DesiredSize.Width + timeline.DesiredSize.Width + 2 * pixel;
+        DockPanel.SetDock(Actions, stack ? Dock.Top : Dock.Right);
+        Actions.Margin = stack ? new Thickness(0, 0, 0, 5) : default;
+        return base.MeasureOverride(constraint);
     }
 
     private void ShowReview(object? sender, EventArgs e)
@@ -80,6 +90,10 @@ public partial class PlaybackBar : UserControl
             Progress.IsEnabled = Play.IsEnabled = player.CanPlay;
             Play.Content = player.PlayLabel;
         }
-        finally { syncing = false; }
+        finally
+        {
+            syncing = false;
+            InvalidateMeasure();
+        }
     }
 }

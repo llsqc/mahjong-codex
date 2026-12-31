@@ -7,7 +7,7 @@ using Microsoft.Win32.SafeHandles;
 namespace MahjongCodex.Replay;
 
 /// <summary>Append-only references to completed matches in the immutable demo-v1 library.</summary>
-public static class MatchJournal
+public static partial class MatchJournal
 {
     private const string Folder = "match-journal-v1";
     private sealed record Entry(string MatchId, string Format, int EventCount, long[] Sequences, int[] Scores);
@@ -90,27 +90,48 @@ public static class MatchJournal
             if (directory is null) return null;
             long latest = Latest(directory);
             if (latest == 0) return null;
-            string path = Path.Combine(directory.FullName, Name(latest));
-            using var file = OperatingSystem.IsWindows() ? OpenLocal(path, directory: false)
-                : File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-            long size = RandomAccess.GetLength(file);
-            Require(size is > 0 and <= 65536);
-            using var input = new FileStream(file, FileAccess.Read);
-            var bytes = new byte[size];
-            input.ReadExactly(bytes);
-            try
-            {
-                entry = JsonSerializer.Deserialize<Entry>(bytes, Options)
-                    ?? throw new InvalidDataException("empty_match_journal");
-            }
-            catch (JsonException ex) { throw new InvalidDataException("invalid_match_journal", ex); }
-            Check(entry);
+            entry = Read(directory, latest);
         }
-        return validate(entry.MatchId, entry.Format, entry.EventCount, entry.Sequences, entry.Scores)
-            ? entry.MatchId : null;
+        return Accepted(entry, validate) ? entry.MatchId : null;
+    }
+
+    private const int MaxBytes = 65536;
+
+    private static Entry Read(DirectoryInfo directory, long slot)
+    {
+        string path = Path.Combine(directory.FullName, Name(slot));
+        if (!OperatingSystem.IsWindows())
+            Require(!File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint));
+        using var file = OperatingSystem.IsWindows() ? OpenLocal(path, directory: false)
+            : File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        long size = RandomAccess.GetLength(file);
+        Require(size is > 0 and <= MaxBytes);
+        using var input = new FileStream(file, FileAccess.Read);
+        var bytes = new byte[size];
+        input.ReadExactly(bytes);
+        return Decode(bytes);
+    }
+
+    private static Entry Decode(ReadOnlySpan<byte> bytes)
+    {
+        try
+        {
+            var entry = JsonSerializer.Deserialize<Entry>(bytes, Options)
+                ?? throw new InvalidDataException("empty_match_journal");
+            Check(entry);
+            return entry;
+        }
+        catch (JsonException ex) { throw new InvalidDataException("invalid_match_journal", ex); }
     }
 
     private static string Name(long n) => n.ToString("D16", CultureInfo.InvariantCulture) + ".json";
+
+    private static bool TrySlot(string name, out long number)
+    {
+        number = 0;
+        return name.Length == 21 && long.TryParse(name.AsSpan(0, 16), NumberStyles.None,
+            CultureInfo.InvariantCulture, out number) && number > 0 && name == Name(number);
+    }
 
     private static long Latest(DirectoryInfo directory)
     {
@@ -120,9 +141,7 @@ public static class MatchJournal
             Require((item.Attributes & (FileAttributes.Directory | FileAttributes.ReparsePoint | FileAttributes.Device)) == 0);
             if (item.Name.EndsWith(".tmp", StringComparison.Ordinal) &&
                 Guid.TryParseExact(item.Name.AsSpan(0, item.Name.Length - 4), "N", out _)) continue;
-            long number = 0;
-            Require(item.Name.Length == 21 && long.TryParse(item.Name.AsSpan(0, 16), NumberStyles.None,
-                CultureInfo.InvariantCulture, out number) && number > 0 && item.Name == Name(number));
+            Require(TrySlot(item.Name, out long number));
             latest = Math.Max(latest, number);
         }
         return latest;

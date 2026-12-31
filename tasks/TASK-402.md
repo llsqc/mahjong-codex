@@ -1,6 +1,6 @@
 # TASK-402 离线对局历史、指定重开与单条交换
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-400
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+四接口完成，锁定还原和定向合成 15/15 通过，待 features 独立复验。见 reports/TASK-402/verification.md 及 progress/handoffs/TASK-402.md。

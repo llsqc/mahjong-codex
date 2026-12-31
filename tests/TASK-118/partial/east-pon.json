@@ -1,0 +1,127 @@
+{
+  "partial": true,
+  "clip_id": "east-pon",
+  "format": "east_only",
+  "title": "役牌碰后选打",
+  "events": [
+    {
+      "type": "start_game",
+      "id": 0
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "E",
+      "kyoku": 2,
+      "oya": 1,
+      "honba": 0,
+      "kyotaku": 0,
+      "scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "dora_marker": "9p",
+      "tehais": [
+        [
+          "P",
+          "P",
+          "8m",
+          "1p",
+          "4p",
+          "8p",
+          "2s",
+          "6s",
+          "9s",
+          "E",
+          "S",
+          "W",
+          "N"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "pon",
+      "actor": 0,
+      "target": 1,
+      "pai": "P",
+      "consumed": [
+        "P",
+        "P"
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "seq": 4,
+      "expected": [
+        "pon",
+        "pass"
+      ],
+      "text": "下家打出P，对子可碰，少一张不能大明杠。"
+    },
+    {
+      "seq": 5,
+      "expected": [
+        "discard"
+      ],
+      "text": "碰后直接手切，中间没有摸牌。"
+    }
+  ]
+}

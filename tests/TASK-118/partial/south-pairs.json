@@ -1,0 +1,126 @@
+{
+  "partial": true,
+  "clip_id": "south-pairs",
+  "format": "hanchan",
+  "title": "七对单骑与赤五",
+  "events": [
+    {
+      "type": "start_game",
+      "id": 0
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "S",
+      "kyoku": 2,
+      "oya": 1,
+      "honba": 0,
+      "kyotaku": 0,
+      "scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "dora_marker": "9p",
+      "tehais": [
+        [
+          "2m",
+          "2m",
+          "8m",
+          "8m",
+          "3p",
+          "3p",
+          "7s",
+          "7s",
+          "N",
+          "N",
+          "C",
+          "C",
+          "5s"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "6s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "5sr",
+      "tsumogiri": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "seq": 4,
+      "expected": [],
+      "text": "六不能补成第七对。"
+    },
+    {
+      "seq": 6,
+      "expected": [
+        "ron",
+        "pass"
+      ],
+      "text": "赤五与普通五成对，七对可荣和。"
+    }
+  ]
+}

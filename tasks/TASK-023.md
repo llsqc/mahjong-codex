@@ -1,6 +1,6 @@
 # TASK-023 深度模式调度
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 decision
 依赖 TASK-017 TASK-019 TASK-020 TASK-021 TASK-022
@@ -17,3 +17,7 @@ src/decision/ 及 tests/TASK-023/、reports/TASK-023/、本卡和 progress/hando
 
 ## 进度
 第六批，独立工作树 .worktrees/scheduler。接入 021、022 真实接口，模拟推理服务。用单调时钟控制 4.5 秒兜底和 5 秒总预算，服从更短期限。覆盖缺失参考、取消、迟到及唯一终态，为 024 留出核验接口。
+
+已实现并行采集、单次请求、短时及截止兜底、原子终态和核验回调。TASK-023 离线测试 23 项通过。真实服务和视觉链路未测。见[报告](../reports/TASK-023/README.md)与[交接](../progress/handoffs/TASK-023.md)。
+
+总控离线验收通过。24 项通过，含推理期间收紧截止时间的新增回归。实机五秒达标率待测。

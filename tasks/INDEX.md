@@ -26,8 +26,8 @@
 | [TASK-020 基础防守事实](TASK-020.md) | P0 | DONE | defense | TASK-007 |
 | [TASK-021 Akagi 适配器](TASK-021.md) | P0 | DONE | adapter | TASK-004 TASK-007 TASK-008 TASK-018 |
 | [TASK-022 Codex 决策客户端](TASK-022.md) | P0 | DONE | client | TASK-003 TASK-007 TASK-018 |
-| [TASK-023 深度模式调度](TASK-023.md) | P0 | ASSIGNED | scheduler | TASK-017 TASK-019 TASK-020 TASK-021 TASK-022 |
-| [TASK-024 理由核验](TASK-024.md) | P0 | WAIT | - | TASK-023 |
+| [TASK-023 深度模式调度](TASK-023.md) | P0 | DONE | scheduler | TASK-017 TASK-019 TASK-020 TASK-021 TASK-022 |
+| [TASK-024 理由核验](TASK-024.md) | P0 | READY | - | TASK-023 |
 | [TASK-025 置顶悬浮窗](TASK-025.md) | P0 | DONE | overlay | TASK-006 TASK-007 |
 | [TASK-026 识别调试视图](TASK-026.md) | P0 | WAIT | - | TASK-014 TASK-025 |
 | [TASK-027 诊断与质量指标](TASK-027.md) | P0 | DONE | metrics | TASK-007 |

@@ -20,3 +20,7 @@
 
 ## 验收
 从 dotnet 目录离线锁定还原，dotnet test tests/Desktop.Tests --no-restore -c Release --filter FullyQualifiedName~Task205，测试类名含 Task205。仅合成数据，视图编译与无窗口逻辑测试，禁止启窗、截图、全局热键实测、真实牌局、网络、账号、推理、发布或全局测试。覆盖正常、异常、撤销及缺数据，逐项列未验、接线边界和命令。按 AGENTS.md 提交 REVIEW。
+
+## 20 场合成牌谱的离线边界
+固定依据 git show c164f2c1eeb41d75f614031858df0dfd7e80e899:docs/18-demo-records.md。090 使用 8c8abb0 已有 Replay.Simulation，完整裸 MJAI events 按序从 1 编号，(match_id, seq) 唯一关联触发事件，禁止按牌名绑定。annotations 只作复盘旁路，严禁传入 WebRow、实时建议、推理、悬浮窗、训练或真实结果。空证据不补造。118 partial 不当完整局。115–121 数据及验收归项目总控，禁止引用开发树、修改生产签名或新增依赖。
+接受 206 映射完成的只读历史条目，稳定键隔离不同场、不同世代、不同巡，注释若显示须单独标注为合成演示。禁止从 UI 解析日志或发送决策。

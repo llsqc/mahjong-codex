@@ -1,6 +1,6 @@
 # TASK-501 独立中文验证中心与合成宿主
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 -
@@ -25,4 +25,4 @@ desktop 子总控 integration/desktop 负责验收。委托 management/orders/TA
 
 ## 进度
 
-待指派。
+已交付验证中心和独立假源宿主，64 项定向检查通过。命令和哈希见 reports/TASK-501/README.md。待 desktop、visual 复验，跨线装配由一级负责。

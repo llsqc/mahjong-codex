@@ -1,10 +1,10 @@
 # TASK-230 验证中心指定窗口帧源
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 capture
 依赖 TASK-005
-工作树 -
+工作树 cs-feed
 
 ## 归属与委托
 csharp 子总控在 integration/csharp 复验。依据 management/orders/TASK-230.json 及 docs/batch23b.md，单模块无可见改动。一级负责就绪与装配。身份依据不足须拒绝并报告，禁止放宽范围。

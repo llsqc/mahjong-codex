@@ -1,0 +1,7 @@
+{
+  "route": "desktop",
+  "goal": "按第23批只读 MatchBridge 契约实现合成整场播放与赛后复盘，保留 V3.1 和原演示，不接真实源或修改装配。",
+  "paths": ["dotnet/src/App/IntegratedDemo/"],
+  "ui": true,
+  "reviews": ["visual"]
+}

@@ -1,0 +1,28 @@
+# TASK-500 离线整场播放与复盘
+
+状态 TODO
+优先级 P0
+模块 ui
+依赖 TASK-228
+工作树 -
+
+## 归属与委托
+
+第23批 desktop 子总控在 integration/desktop 复验，按 management/orders/TASK-500.json 委托。可见变更必须由 visual 独立复核开发 SHA，未通过停 REVIEW。遵循 docs/batch23.md。禁止再派单、实机、真实日志、真实推理、账户额度、070 账本、联网下载、全局测试、推送发布。
+
+## 技术选型
+
+C# WPF net10.0-windows x64 桌面界面与定向 C# 测试。复用 dotnet/src/App 下 217、228 的演示和独立悬浮窗，沿用冻结库。无选型例外。
+
+## 目标与范围
+
+只写 dotnet/src/App/IntegratedDemo/、tests/TASK-500/、reports/TASK-500/、本卡及 progress/handoffs/TASK-500.md。临时产物仅本树 scratch。只读 Batch23/MatchBridge.cs，装配归一级。保留 V3.1 入口、导航和原演示。
+从首巡开始整场，Tick 逐次 Next 跨局。支持暂停、继续、停止、清理和异常恢复。结束按 Saved 提示，支持进入本场复盘和按 LastCompleted 重开最近一场。运行中各入口及悬浮窗不泄露实际选择、未来记录、局末信息和结算。取消或故障撤销旧建议。
+
+## 验收
+
+点加载 D:/MahjongCodex/scratch/activate.ps1，使用本地 feed、--locked-mode 和 -p:NuGetAudit=false。构建 App，定向模拟接口覆盖上述正常与失败路径、缺装配和原演示。提供可运行的合成 UI 候选或独立模拟启动方式供视觉核验，明确模拟边界。记录复现命令、结果、未验项，执行 python -B scripts/manage.py check 和 git diff --check，提交完整交接。禁止改共享工程或其他任务，需跨界时报告上级。
+
+## 进度
+
+待指派。

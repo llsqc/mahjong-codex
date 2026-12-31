@@ -36,7 +36,7 @@
 | [TASK-208 桌面 V3.1 播放器](../../tasks/TASK-208.md) | P0 | DONE | cs-player | TASK-206 |
 | [TASK-209 桌面演示接线与本机交付](../../tasks/TASK-209.md) | P0 | DONE | cs-delivery | TASK-207 TASK-208 |
 | [TASK-210 牌面矢量与主题](../../tasks/TASK-210.md) | P0 | DONE | cs-art | TASK-209 |
-| [TASK-211 正式对局助手主页](../../tasks/TASK-211.md) | P0 | REVIEW | cs-home | TASK-209 |
+| [TASK-211 正式对局助手主页](../../tasks/TASK-211.md) | P0 | DONE | cs-home | TASK-209 |
 | [TASK-212 独立悬浮窗还原](../../tasks/TASK-212.md) | P0 | REVIEW | cs-float | TASK-209 |
 | [TASK-213 偏好页还原](../../tasks/TASK-213.md) | P0 | REVIEW | cs-options | TASK-209 |
 | [TASK-214 复盘页还原](../../tasks/TASK-214.md) | P0 | REVIEW | cs-review | TASK-209 |

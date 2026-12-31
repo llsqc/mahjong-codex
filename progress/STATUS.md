@@ -193,3 +193,5 @@
 - .NET 10.0.405 本地缓存锁定还原，Release 构建零警告零错误。Domain、Parity、Tiles、WebStream、Akagi、Codex、Scoring、Strategy、Desktop、Vision 共 331 项离线测试通过。
 - Python 079、080、100–109 共 110 项，管理测试 18 项通过。migration.export --check 核对 13 文件 53 例一致。
 - 未合并 validation/steam-home。未验证实机、真实推理、整机时延或正式安装包。历史暂停项继续保留。
+
+第十八批 110–114 并行派单，优先 110 桌面交互，111 悬浮窗，112 兼容性，113 便携发布准备，114 质量标准。只读已验收基线，无迁移在途依赖，成果供后续评审。

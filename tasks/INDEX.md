@@ -165,6 +165,7 @@
 | [TASK-400 完整离线对局存档与复盘重开](TASK-400.md) | P0 | DONE | feat-journal | TASK-228 |
 | [TASK-401 验证中心合成会话记录与重放](TASK-401.md) | P0 | DONE | feat-validation | TASK-400 |
 | [TASK-500 离线整场播放与复盘](TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
+| [TASK-501 独立中文验证中心与合成宿主](TASK-501.md) | P0 | DONE | desktop501 | - |
 | [TASK-600 冻结合成对局事件源](TASK-600.md) | P0 | DONE | frozen600 | - |
 | [TASK-601 合成牌桌像素分析与拒识](TASK-601.md) | P0 | DONE | vision601 | - |
 | [TASK-700 离线整场验收工具与故障回归](TASK-700.md) | P0 | DONE | qa-700 | - |

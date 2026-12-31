@@ -21,3 +21,6 @@
 - [TASK-047 可核验的战略理由](../tasks/TASK-047.md)
 - [TASK-049 异常恢复与故障注入](../tasks/TASK-049.md)
 - [TASK-050 手动输入离线体验版](../tasks/TASK-050.md)
+- [TASK-055 终局攻守与顺位决策增强](../tasks/TASK-055.md)
+- [TASK-056 过牌与特殊动作理由核验](../tasks/TASK-056.md)
+- [TASK-057 离线手动体验版升级](../tasks/TASK-057.md)

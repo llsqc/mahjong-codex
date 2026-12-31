@@ -3,11 +3,11 @@
 状态 TODO
 优先级 P2
 模块 math
-依赖 TASK-030 TASK-031
+依赖 TASK-030 TASK-031 TASK-058
 工作树 -
 
 ## 目标
-后台计算好形与打点变化。先读 [模块设计](../modules/math.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
+后台计算好形与打点变化。复用 058 的两巡牌效核心，重点完成后台调度、失效与打点接入。先读 [模块设计](../modules/math.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
 
 ## 写入范围
 src/mahjong/search/ 及 tests/TASK-037/、reports/TASK-037/、本卡和 progress/handoffs/TASK-037.md。需要更改共享接口时在交接中提出，交由总控整合。

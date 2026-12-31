@@ -3,11 +3,11 @@
 状态 TODO
 优先级 P2
 模块 replay
-依赖 TASK-039
+依赖 TASK-039 TASK-059
 工作树 -
 
 ## 目标
-对比历史操作、模型与提示词版本。先读 [模块设计](../modules/replay.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
+对比历史操作、模型与提示词版本。复用 059 的脱敏记录与统计，重点完成交互对照与版本比较。先读 [模块设计](../modules/replay.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
 
 ## 写入范围
 src/replay/compare/ 及 tests/TASK-040/、reports/TASK-040/、本卡和 progress/handoffs/TASK-040.md。需要更改共享接口时在交接中提出，交由总控整合。

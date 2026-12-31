@@ -25,3 +25,4 @@
 - [TASK-048 长时间运行稳定性](../tasks/TASK-048.md)
 - [TASK-053 离线决策质量评估](../tasks/TASK-053.md)
 - [TASK-054 长周期稳定性验证](../tasks/TASK-054.md)
+- [TASK-059 决策复盘与错误分析](../tasks/TASK-059.md)

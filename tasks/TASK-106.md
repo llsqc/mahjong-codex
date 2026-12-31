@@ -1,6 +1,6 @@
 # TASK-106 网页组合故障事件库
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-075 TASK-076 TASK-100 TASK-103
@@ -28,4 +28,4 @@ python -B -m unittest discover -s tests/TASK-106 -v。至少包含正反例、�
 
 ## 进度
 
-待开发。
+已完成 13 种组合序列，双赛制共 26 组。逐行验证拒绝、匹配、恢复及最短失败前缀，3 项测试通过，无跳过。仅合成行与模拟响应，详见 reports/TASK-106/README.md 和 progress/handoffs/TASK-106.md，待总控复验。

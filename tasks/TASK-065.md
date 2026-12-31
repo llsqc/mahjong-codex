@@ -1,6 +1,6 @@
 # TASK-065 真实 Akagi 离线质量评估
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-018 TASK-021 TASK-053 TASK-055 TASK-063 TASK-064
@@ -17,3 +17,5 @@ benchmarks/akagi_quality/ 及 tests/TASK-065/、reports/TASK-065/、本卡和 pr
 
 ## 进度
 第十二批独立工作树 .worktrees/akagieval，基于第十一批已验收接口，不依赖同批分支。
+
+已核对 053 全部 22 条缺前缀。真实 CPU 合法映射 56/56，独立偏好命中 8/12，8 项测试通过。见[报告](../reports/TASK-065/README.md)与[交接](../progress/handoffs/TASK-065.md)。

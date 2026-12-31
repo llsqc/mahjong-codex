@@ -1,6 +1,6 @@
 # TASK-500 离线整场播放与复盘
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-228
@@ -25,4 +25,4 @@ C# WPF net10.0-windows x64 桌面界面与定向 C# 测试。复用 dotnet/src/A
 
 ## 进度
 
-待指派。
+已交付整场控制、复盘操作、定向测试及模拟启动器。20 场 1498 巡通过。报告见 reports/TASK-500/README.md。待 desktop 复验、visual 独立复核及一级装配。

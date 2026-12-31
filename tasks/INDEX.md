@@ -119,7 +119,7 @@
 | [TASK-113 Windows 便携发布准备](TASK-113.md) | P1 | DONE | portableplan | TASK-051 TASK-069 TASK-079 TASK-085 |
 | [TASK-114 决策质量验收标准](TASK-114.md) | P1 | DONE | qualitygate | TASK-064 TASK-107 TASK-108 |
 | [TASK-115 展示牌谱契约校验与索引](TASK-115.md) | P0 | DONE | recordschema | TASK-044 TASK-080 TASK-106 |
-| [TASK-116 确定性牌山及合成比赛生成](TASK-116.md) | P0 | REVIEW | matchgen | TASK-044 TASK-046 TASK-105 |
+| [TASK-116 确定性牌山及合成比赛生成](TASK-116.md) | P0 | DONE | matchgen | TASK-044 TASK-046 TASK-105 |
 | [TASK-117 20 场精选完整展示牌局](TASK-117.md) | P0 | DONE | showcase | TASK-044 TASK-046 TASK-105 TASK-106 TASK-107 |
 | [TASK-118 特殊牌型与攻守主题补充库](TASK-118.md) | P1 | REVIEW | situations | TASK-046 TASK-100 TASK-105 |
 | [TASK-119 合成牌谱导入导出与去重](TASK-119.md) | P1 | REVIEW | recordio | TASK-080 TASK-102 TASK-106 |

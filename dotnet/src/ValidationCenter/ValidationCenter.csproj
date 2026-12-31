@@ -16,4 +16,9 @@
     <ProjectReference Include="../Replay/Replay.csproj"/>
     <ProjectReference Include="../Vision/Vision.csproj"/>
   </ItemGroup>
+  <Target Name="CreateValidationHost" AfterTargets="Build" Condition="'$(ValidationPortable)'=='true'">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)" AppHostDestinationPath="$(TargetDir)$(AssemblyName).exe"
+      AppBinaryName="$(AssemblyName)$(TargetExt)" IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+      WindowsGraphicalUserInterface="true" DotNetSearchLocations="$(AppHostDotNetSearch)" AppRelativeDotNet="$(AppHostRelativeDotNet)" />
+  </Target>
 </Project>

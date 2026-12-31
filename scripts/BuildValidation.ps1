@@ -23,7 +23,7 @@ if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
 $project = "$root/dotnet/src/ValidationCenter"
 & $dotnet restore $project --artifacts-path $artifacts --source $Feed --locked-mode -p:NuGetAudit=false -v:q
 if ($LASTEXITCODE) { throw 'Locked restore failed' }
-& $dotnet build $project --artifacts-path $artifacts -c Release --no-restore -p:DebugType=None -p:DebugSymbols=false -v:q
+& $dotnet build $project --artifacts-path $artifacts -c Release --no-restore -p:ValidationPortable=true -p:DebugType=None -p:DebugSymbols=false -v:q
 if ($LASTEXITCODE) { throw 'Release build failed' }
 Copy-Item -LiteralPath "$artifacts/bin/ValidationCenter/release" -Destination $out -Recurse
 $modules = 'Desktop Domain GameState Replay Scoring Tiles Vision ValidationCenter'.Split(' ')

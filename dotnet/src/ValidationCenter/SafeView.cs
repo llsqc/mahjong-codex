@@ -58,21 +58,47 @@ internal static class SafeView
                 dc.DrawRoundedRectangle(fill, border, area, 4, 4);
                 dc.PushClip(new RectangleGeometry(area));
                 var label = Label(r.Region);
-                var size = Math.Clamp(area.Height * .32, 10, 16);
-                void Text(string s, double x, double y, double px, Brush brush) =>
-                    dc.DrawText(new FormattedText(s, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                        Face, px, brush, 1), new Point(x, y));
-                double x = area.X + 3, y = area.Y + 1;
-                Text(label, x, y, 11, Brushes.PaleTurquoise);
-                if (area.Height >= 32) y += 15; else x += 39;
-                foreach (var val in r.Values)
+                // Fit each numeric value into its actual small region. Scale the text ourselves
+                // so a downscaled 5-digit score never wraps below its clipping rectangle.
+                void Fit(string text, Rect cell, double size, Brush brush)
                 {
-                    string symbol = Symbol(val);
-                    double span = size * Math.Max(1.7, symbol.Length * .85) + 6;
-                    if (x + span > area.Right && x > area.X + 4) { x = area.X + 3; y += size * 1.6; }
-                    dc.DrawRoundedRectangle(Brushes.Ivory, null, new Rect(x, y, span - 2, size * 1.45), 2, 2);
-                    Text(symbol, x + 2, y, size, val.EndsWith('0') ? Brushes.Firebrick : Brushes.DarkSlateGray);
-                    x += span;
+                    var glyphs = new FormattedText(text, CultureInfo.InvariantCulture,
+                        FlowDirection.LeftToRight, Face, size, brush, 1);
+                    var factor = Math.Min(1, Math.Min(cell.Width / glyphs.Width, cell.Height / glyphs.Height));
+                    double x = cell.X + (cell.Width - glyphs.Width * factor) / 2;
+                    double y = cell.Y + (cell.Height - glyphs.Height * factor) / 2;
+                    dc.PushTransform(new TranslateTransform(x, y));
+                    dc.PushTransform(new ScaleTransform(factor, factor));
+                    dc.DrawText(glyphs, new Point());
+                    dc.Pop();
+                    dc.Pop();
+                }
+                if (r.Region == "center" || r.Region.StartsWith("score_", StringComparison.Ordinal)
+                    || r.Region is "buttons" or "timer")
+                {
+                    var prefix = r.Region == "center" ? "余" : r.Region.StartsWith("score_", StringComparison.Ordinal)
+                        ? "自下对上"[r.Region[^1] - '0'].ToString() : label;
+                    Fit(prefix + " " + (r.Values.Length == 0 ? "?" : string.Join(" ", r.Values.Select(Symbol))),
+                        area, 14, Brushes.Ivory);
+                }
+                else
+                {
+                    var headerHeight = Math.Min(18, area.Height * .4);
+                    Fit(label, new Rect(area.X, area.Y, area.Width, headerHeight), 12, Brushes.PaleTurquoise);
+                    int columns = r.Region.StartsWith("river_", StringComparison.Ordinal) ? 6 :
+                        Math.Max(1, r.Values.Length);
+                    double pitch = Math.Min(42, area.Width / columns);
+                    double line = Math.Min(32, (area.Height - headerHeight) /
+                        Math.Max(1, (r.Values.Length + columns - 1) / columns));
+                    for (int i = 0; i < r.Values.Length; i++)
+                    {
+                        string value = r.Values[i];
+                        var cell = new Rect(area.X + i % columns * pitch + 1,
+                            area.Y + headerHeight + i / columns * line,
+                            Math.Max(.1, pitch - 2), Math.Max(.1, line - 2));
+                        dc.DrawRoundedRectangle(Brushes.Ivory, null, cell, 2, 2);
+                        Fit(Symbol(value), cell, 17, value.EndsWith('0') ? Brushes.Firebrick : Brushes.DarkSlateGray);
+                    }
                 }
                 dc.Pop();
             }

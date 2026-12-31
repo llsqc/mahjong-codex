@@ -228,7 +228,8 @@ internal sealed class Coordinator : IControl
                                 o.Issues.Length == 0 ? "牌桌识别中" : "存在待核验区域",
                                 Frames = seq, Keys = journal.Keys, Faults = journal.Faults, Fps = fps,
                                 LatencyMs = sample.LatencyMs, PreviewPng = png, Readings = o.Readings,
-                                Events = state.Events.Concat(events).Concat(o.Issues.Except(state.Events)).TakeLast(48).ToArray() });
+                                Events = events.Concat(o.Issues).Select(e => $"第 {seq} 帧　{e}")
+                                    .Concat(state.Events).Take(48).ToArray() });
                         }
                     }
                     if (o.End) { completed = true; break; }

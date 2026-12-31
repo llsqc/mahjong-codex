@@ -1,6 +1,6 @@
 # TASK-069 自动化综合验收与发布检查
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 release
 依赖 TASK-051 TASK-057 TASK-063 TASK-064
@@ -17,3 +17,4 @@ scripts/releasecheck/ 及 tests/TASK-069/、reports/TASK-069/、本卡和 progre
 
 ## 进度
 第十二批独立工作树 .worktrees/releasecheck，基于第十一批已验收接口，不依赖同批分支。
+本树独立构建和模拟回归通过，真实 EXE 中文路径、自检及示例通过。见[报告](../reports/TASK-069/README.md)及[交接](../progress/handoffs/TASK-069.md)。仅本机预检，净机与正式发布待后续验收。

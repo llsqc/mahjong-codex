@@ -1,6 +1,6 @@
 # TASK-210 牌面矢量与主题
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-209

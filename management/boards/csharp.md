@@ -35,11 +35,11 @@
 | [TASK-207 桌面演示牌谱加载](../../tasks/TASK-207.md) | P0 | DONE | cs-library | TASK-206 |
 | [TASK-208 桌面 V3.1 播放器](../../tasks/TASK-208.md) | P0 | DONE | cs-player | TASK-206 |
 | [TASK-209 桌面演示接线与本机交付](../../tasks/TASK-209.md) | P0 | DONE | cs-delivery | TASK-207 TASK-208 |
-| [TASK-210 牌面矢量与主题](../../tasks/TASK-210.md) | P0 | ASSIGNED | cs-art | TASK-209 |
-| [TASK-211 正式对局助手主页](../../tasks/TASK-211.md) | P0 | ASSIGNED | cs-home | TASK-209 |
-| [TASK-212 独立悬浮窗还原](../../tasks/TASK-212.md) | P0 | ASSIGNED | cs-float | TASK-209 |
-| [TASK-213 偏好页还原](../../tasks/TASK-213.md) | P0 | ASSIGNED | cs-options | TASK-209 |
-| [TASK-214 复盘页还原](../../tasks/TASK-214.md) | P0 | ASSIGNED | cs-review | TASK-209 |
-| [TASK-215 建议与三家风险双卡](../../tasks/TASK-215.md) | P0 | ASSIGNED | cs-cards | TASK-209 |
-| [TASK-216 正式主页演示控制器](../../tasks/TASK-216.md) | P0 | ASSIGNED | cs-sim | TASK-209 |
+| [TASK-210 牌面矢量与主题](../../tasks/TASK-210.md) | P0 | REVIEW | cs-art | TASK-209 |
+| [TASK-211 正式对局助手主页](../../tasks/TASK-211.md) | P0 | REVIEW | cs-home | TASK-209 |
+| [TASK-212 独立悬浮窗还原](../../tasks/TASK-212.md) | P0 | REVIEW | cs-float | TASK-209 |
+| [TASK-213 偏好页还原](../../tasks/TASK-213.md) | P0 | REVIEW | cs-options | TASK-209 |
+| [TASK-214 复盘页还原](../../tasks/TASK-214.md) | P0 | REVIEW | cs-review | TASK-209 |
+| [TASK-215 建议与三家风险双卡](../../tasks/TASK-215.md) | P0 | REVIEW | cs-cards | TASK-209 |
+| [TASK-216 正式主页演示控制器](../../tasks/TASK-216.md) | P0 | REVIEW | cs-sim | TASK-209 |
 | [TASK-217 正式主页入口与实窗验收](../../tasks/TASK-217.md) | P0 | WAIT | - | TASK-210 TASK-211 TASK-212 TASK-213 TASK-214 TASK-215 TASK-216 |

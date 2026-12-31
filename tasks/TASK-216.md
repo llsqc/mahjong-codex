@@ -1,6 +1,6 @@
 # TASK-216 正式主页演示控制器
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-209

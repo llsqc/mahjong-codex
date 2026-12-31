@@ -1,6 +1,6 @@
 # TASK-211 正式对局助手主页
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-209

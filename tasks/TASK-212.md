@@ -1,6 +1,6 @@
 # TASK-212 独立悬浮窗还原
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-209

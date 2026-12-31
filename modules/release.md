@@ -14,3 +14,5 @@
 - [TASK-030 Steam 双赛制验收与净机测试](../tasks/TASK-030.md)
 
 共享输入见 [契约](../docs/04-contracts.md)。遇到接口差异时提交兼容性说明，保留原始失败证据并脱敏。
+- [TASK-051 Windows x64 EXE 预打包](../tasks/TASK-051.md)
+- [TASK-069 自动化综合验收与发布检查](../tasks/TASK-069.md)

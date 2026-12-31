@@ -1,0 +1,234 @@
+{
+  "mode": "021-cpu",
+  "timeout_ms": 5000,
+  "overall": {
+    "total": 78,
+    "missing": 22,
+    "unmatched": 0,
+    "incomplete": 0,
+    "evaluated": 56,
+    "mapped": 56,
+    "unsupported": 0,
+    "timeout": 0,
+    "statuses": {
+      "missing_prefix": 22,
+      "mapped": 56
+    },
+    "labeled": 12,
+    "labeled_mapped": 12,
+    "hits": 8,
+    "cold_ms": {
+      "p50": 56.53,
+      "p95": 59.835,
+      "p100": 65.987
+    }
+  },
+  "formats": {
+    "east_only": {
+      "total": 33,
+      "missing": 11,
+      "unmatched": 0,
+      "incomplete": 0,
+      "evaluated": 22,
+      "mapped": 22,
+      "unsupported": 0,
+      "timeout": 0,
+      "statuses": {
+        "missing_prefix": 11,
+        "mapped": 22
+      },
+      "labeled": 6,
+      "labeled_mapped": 6,
+      "hits": 4,
+      "cold_ms": {
+        "p50": 56.539,
+        "p95": 59.835,
+        "p100": 65.987
+      }
+    },
+    "hanchan": {
+      "total": 45,
+      "missing": 11,
+      "unmatched": 0,
+      "incomplete": 0,
+      "evaluated": 34,
+      "mapped": 34,
+      "unsupported": 0,
+      "timeout": 0,
+      "statuses": {
+        "missing_prefix": 11,
+        "mapped": 34
+      },
+      "labeled": 6,
+      "labeled_mapped": 6,
+      "hits": 4,
+      "cold_ms": {
+        "p50": 56.4,
+        "p95": 58.852,
+        "p100": 65.693
+      }
+    }
+  },
+  "sources": {
+    "053": {
+      "total": 22,
+      "missing": 22,
+      "unmatched": 0,
+      "incomplete": 0,
+      "evaluated": 0,
+      "mapped": 0,
+      "unsupported": 0,
+      "timeout": 0,
+      "statuses": {
+        "missing_prefix": 22
+      },
+      "labeled": 0,
+      "labeled_mapped": 0,
+      "hits": 0,
+      "cold_ms": null
+    },
+    "044": {
+      "total": 42,
+      "missing": 0,
+      "unmatched": 0,
+      "incomplete": 0,
+      "evaluated": 42,
+      "mapped": 42,
+      "unsupported": 0,
+      "timeout": 0,
+      "statuses": {
+        "mapped": 42
+      },
+      "labeled": 0,
+      "labeled_mapped": 0,
+      "hits": 0,
+      "cold_ms": {
+        "p50": 56.426,
+        "p95": 58.323,
+        "p100": 59.835
+      }
+    },
+    "063": {
+      "total": 2,
+      "missing": 0,
+      "unmatched": 0,
+      "incomplete": 0,
+      "evaluated": 2,
+      "mapped": 2,
+      "unsupported": 0,
+      "timeout": 0,
+      "statuses": {
+        "mapped": 2
+      },
+      "labeled": 0,
+      "labeled_mapped": 0,
+      "hits": 0,
+      "cold_ms": {
+        "p50": 55.806,
+        "p95": 57.762,
+        "p100": 57.762
+      }
+    },
+    "065": {
+      "total": 12,
+      "missing": 0,
+      "unmatched": 0,
+      "incomplete": 0,
+      "evaluated": 12,
+      "mapped": 12,
+      "unsupported": 0,
+      "timeout": 0,
+      "statuses": {
+        "mapped": 12
+      },
+      "labeled": 12,
+      "labeled_mapped": 12,
+      "hits": 8,
+      "cold_ms": {
+        "p50": 57.345,
+        "p95": 65.987,
+        "p100": 65.987
+      }
+    }
+  },
+  "rows": [
+    {"source": "053", "format": "east_only", "id": "east_only-open/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-press/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-fold/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-red/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-narrow/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-missing/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-direct/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-indirect/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-bank/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-extra/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "east_only", "id": "east_only-east4/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-open/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-press/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-fold/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-red/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-narrow/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-missing/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-direct/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-indirect/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-bank/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-extra/1/1", "status": "missing_prefix"},
+    {"source": "053", "format": "hanchan", "id": "hanchan-east4/1/1", "status": "missing_prefix"},
+    {"source": "044", "format": "east_only", "id": "044-east_only/1/2", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.856},
+    {"source": "044", "format": "east_only", "id": "044-east_only/1/10", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.884},
+    {"source": "044", "format": "east_only", "id": "044-east_only/1/18", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 55.16},
+    {"source": "044", "format": "east_only", "id": "044-east_only/2/30", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 55.376},
+    {"source": "044", "format": "east_only", "id": "044-east_only/2/38", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 54.827},
+    {"source": "044", "format": "east_only", "id": "044-east_only/2/46", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 58.542},
+    {"source": "044", "format": "east_only", "id": "044-east_only/3/58", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.53},
+    {"source": "044", "format": "east_only", "id": "044-east_only/3/66", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 59.835},
+    {"source": "044", "format": "east_only", "id": "044-east_only/3/74", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 58.323},
+    {"source": "044", "format": "east_only", "id": "044-east_only/4/82", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.539},
+    {"source": "044", "format": "east_only", "id": "044-east_only/4/90", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.783},
+    {"source": "044", "format": "east_only", "id": "044-east_only/4/98", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 56.765},
+    {"source": "044", "format": "east_only", "id": "044-east_only/5/110", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.426},
+    {"source": "044", "format": "east_only", "id": "044-east_only/5/118", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.838},
+    {"source": "044", "format": "east_only", "id": "044-east_only/5/126", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 54.157},
+    {"source": "063", "format": "east_only", "id": "063-east_only/1/9", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a12", "ms": 55.806},
+    {"source": "065", "format": "east_only", "id": "065-east_only-win/1/3", "preferred": ["tsumo"], "status": "mapped", "choice": "tsumo", "action_id": "a22", "hit": true, "ms": 58.058},
+    {"source": "065", "format": "east_only", "id": "065-east_only-push/1/3", "preferred": ["riichi:9m"], "status": "mapped", "choice": "discard:9m", "action_id": "a10", "hit": false, "ms": 54.975},
+    {"source": "065", "format": "east_only", "id": "065-east_only-keep-red/1/3", "preferred": ["riichi:7z", "discard:7z"], "status": "mapped", "choice": "riichi:7z", "action_id": "a13", "hit": true, "ms": 65.987},
+    {"source": "065", "format": "east_only", "id": "065-east_only-direct/1/6", "preferred": ["ron"], "status": "mapped", "choice": "ron", "action_id": "a0", "hit": true, "ms": 56.914},
+    {"source": "065", "format": "east_only", "id": "065-east_only-indirect/1/8", "preferred": ["pass"], "status": "mapped", "choice": "ron", "action_id": "a0", "hit": false, "ms": 56.341},
+    {"source": "065", "format": "east_only", "id": "065-east_only-protect/1/6", "preferred": ["ron"], "status": "mapped", "choice": "ron", "action_id": "a0", "hit": true, "ms": 56.379},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/1/2", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.217},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/1/10", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.39},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/1/18", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 57.76},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/2/30", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 55.168},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/2/38", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 55.62},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/2/46", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 56.924},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/3/58", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 57.536},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/3/66", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 57.48},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/3/74", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 56.816},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/4/82", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.155},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/4/90", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.066},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/4/98", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 56.127},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/5/104", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 55.719},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/5/112", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.335},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/5/120", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 56.496},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/6/132", "preferred": [], "status": "mapped", "choice": "discard:1z", "action_id": "a2", "ms": 56.256},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/6/140", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 57.133},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/6/148", "preferred": [], "status": "mapped", "choice": "discard:5s", "action_id": "a7", "ms": 55.527},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/7/160", "preferred": [], "status": "mapped", "choice": "discard:1z", "action_id": "a2", "ms": 55.356},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/7/168", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 56.4},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/7/176", "preferred": [], "status": "mapped", "choice": "discard:8s", "action_id": "a12", "ms": 56.627},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/8/184", "preferred": [], "status": "mapped", "choice": "discard:1z", "action_id": "a2", "ms": 54.974},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/8/192", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 55.569},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/8/200", "preferred": [], "status": "mapped", "choice": "discard:4p", "action_id": "a6", "ms": 57.36},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/9/212", "preferred": [], "status": "mapped", "choice": "discard:1z", "action_id": "a2", "ms": 57.179},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/9/220", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a13", "ms": 55.107},
+    {"source": "044", "format": "hanchan", "id": "044-hanchan/9/228", "preferred": [], "status": "mapped", "choice": "discard:4p", "action_id": "a6", "ms": 57.823},
+    {"source": "063", "format": "hanchan", "id": "063-hanchan/1/9", "preferred": [], "status": "mapped", "choice": "discard:9m", "action_id": "a12", "ms": 57.762},
+    {"source": "065", "format": "hanchan", "id": "065-hanchan-win/1/3", "preferred": ["tsumo"], "status": "mapped", "choice": "tsumo", "action_id": "a22", "hit": true, "ms": 57.345},
+    {"source": "065", "format": "hanchan", "id": "065-hanchan-push/1/3", "preferred": ["riichi:9m"], "status": "mapped", "choice": "discard:9m", "action_id": "a10", "hit": false, "ms": 56.362},
+    {"source": "065", "format": "hanchan", "id": "065-hanchan-keep-red/1/3", "preferred": ["riichi:7z", "discard:7z"], "status": "mapped", "choice": "discard:7z", "action_id": "a12", "hit": true, "ms": 65.693},
+    {"source": "065", "format": "hanchan", "id": "065-hanchan-direct/1/6", "preferred": ["ron"], "status": "mapped", "choice": "ron", "action_id": "a0", "hit": true, "ms": 58.852},
+    {"source": "065", "format": "hanchan", "id": "065-hanchan-indirect/1/8", "preferred": ["pass"], "status": "mapped", "choice": "ron", "action_id": "a0", "hit": false, "ms": 57.903},
+    {"source": "065", "format": "hanchan", "id": "065-hanchan-protect/1/6", "preferred": ["ron"], "status": "mapped", "choice": "ron", "action_id": "a0", "hit": true, "ms": 58.187}
+  ]
+}

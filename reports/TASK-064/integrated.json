@@ -1,0 +1,330 @@
+{
+  "ok": true,
+  "quality": {
+    "groups": {
+      "all": {
+        "accurate": {
+          "count": 20,
+          "rate": 0.909091
+        },
+        "complete": {
+          "count": 22,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 16,
+          "rate": 0.727273
+        },
+        "legal": {
+          "count": 20,
+          "rate": 0.909091
+        },
+        "missing": {
+          "count": 2,
+          "rate": 0.090909
+        },
+        "total": 22
+      },
+      "attack": {
+        "accurate": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "complete": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "legal": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "missing": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 4
+      },
+      "comeback": {
+        "accurate": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "complete": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 2,
+          "rate": 0.5
+        },
+        "legal": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "missing": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 4
+      },
+      "control": {
+        "accurate": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "complete": {
+          "count": 2,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "legal": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "missing": {
+          "count": 2,
+          "rate": 1.0
+        },
+        "total": 2
+      },
+      "defense": {
+        "accurate": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "complete": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "legal": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "missing": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 4
+      },
+      "east_only": {
+        "accurate": {
+          "count": 10,
+          "rate": 0.909091
+        },
+        "complete": {
+          "count": 11,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 8,
+          "rate": 0.727273
+        },
+        "legal": {
+          "count": 10,
+          "rate": 0.909091
+        },
+        "missing": {
+          "count": 1,
+          "rate": 0.090909
+        },
+        "total": 11
+      },
+      "ending": {
+        "accurate": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "complete": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "legal": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "missing": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 4
+      },
+      "hanchan": {
+        "accurate": {
+          "count": 10,
+          "rate": 0.909091
+        },
+        "complete": {
+          "count": 11,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 8,
+          "rate": 0.727273
+        },
+        "legal": {
+          "count": 10,
+          "rate": 0.909091
+        },
+        "missing": {
+          "count": 1,
+          "rate": 0.090909
+        },
+        "total": 11
+      },
+      "hold": {
+        "accurate": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "complete": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "errors": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "goal": {
+          "count": 2,
+          "rate": 0.5
+        },
+        "legal": {
+          "count": 4,
+          "rate": 1.0
+        },
+        "missing": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "total": 4
+      }
+    },
+    "ok": true
+  },
+  "review": {
+    "late_count": 4,
+    "missing_codex": 42,
+    "ok": true,
+    "rates": {
+      "cancelled": [
+        2,
+        42
+      ],
+      "disagree": [
+        0,
+        0
+      ],
+      "fallback": [
+        2,
+        42
+      ],
+      "player_changed": [
+        14,
+        40
+      ],
+      "timeout": [
+        2,
+        42
+      ]
+    },
+    "total": 42
+  },
+  "scope": "synthetic_mock_only",
+  "suites": {
+    "042": {
+      "ok": true,
+      "ran": 17
+    },
+    "046": {
+      "ok": true,
+      "ran": 9
+    },
+    "049": {
+      "ok": true,
+      "ran": 13
+    },
+    "053": {
+      "ok": true,
+      "ran": 9
+    },
+    "055": {
+      "ok": true,
+      "ran": 8
+    },
+    "056": {
+      "ok": true,
+      "ran": 8
+    },
+    "058": {
+      "ok": true,
+      "ran": 7
+    },
+    "059": {
+      "ok": true,
+      "ran": 14
+    },
+    "060.1": {
+      "ok": true,
+      "ran": 6
+    },
+    "061.2": {
+      "ok": true,
+      "ran": 7
+    },
+    "062.3": {
+      "ok": true,
+      "ran": 10
+    },
+    "063.4": {
+      "ok": true,
+      "ran": 8
+    }
+  }
+}

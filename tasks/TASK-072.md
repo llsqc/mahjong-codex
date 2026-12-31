@@ -1,6 +1,6 @@
 # TASK-072 统一体验版与桌面决策入口
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-023 TASK-042 TASK-056 TASK-060 TASK-061 TASK-062 TASK-066 TASK-067 TASK-068
@@ -17,3 +17,4 @@ src/decision/unified/、src/decision/pipeline/ 及 tests/TASK-072/、reports/TAS
 
 ## 进度
 第十三批独立工作树 .worktrees/unified，基于第十二批已验收接口，不依赖同批分支。
+已完成共用会话、双适配和 067 迁移。33 项编号测试通过，本机 CPU 合成双赛制两路结果一致，Codex 全模拟。见 [报告与示例](../reports/TASK-072/README.md) 和 [交接](../progress/handoffs/TASK-072.md)。

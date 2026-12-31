@@ -1,18 +1,11 @@
 """Synthetic last-hand decisions. No live Codex client or implicit worker."""
-from concurrent.futures import ThreadPoolExecutor
-from contextlib import ExitStack
 from time import monotonic, sleep
 
 from src import akagi
-from src.decision.observer import ObservedOffline
-from src.decision.verify import verify
-from src.mahjong.actions import PassedWin, Window
-from src.mahjong.actions.eligibility import scoring_eligibility
-from src.mahjong.scoring import Events
-from src.manual import _RULES
+from src.decision.unified import Session
+from src.decision.unified.adapters import manual_turn
 from src.manual.snapshot import _local
-from src.manual.turns import example, prepare
-from src.replay import Replay
+from src.manual.turns import example
 from src.replay.simulation.offline import FakeClient, QueueExecutor
 from src.rules.match import Rules
 
@@ -68,7 +61,6 @@ def run_case(fmt, case, reference, *, pool=None, version=1):
         raise ValueError("scenario")
     doc = example(fmt)
     doc["rows"][0].update(kyoku=4, scores=[29200, 31200, 21000, 18600])
-    _, state, legal = prepare(doc)
     match = f"{fmt}-{case}"
     client = MockCodex(case)
     virtual = case in ("timeout", "cancel")
@@ -93,21 +85,15 @@ def run_case(fmt, case, reference, *, pool=None, version=1):
         finally:
             reference_ms = round((monotonic() - before) * 1000, 2)
 
-    with ExitStack() as stack:
-        executor = QueueExecutor() if virtual else stack.enter_context(ThreadPoolExecutor(2))
-        app = ObservedOffline(match, provide, client, executor, clock=clock, verify=verify)
-        stack.callback(app.close)
+    executor = QueueExecutor() if virtual else None
+    with Session(match, provide, client, executor=executor, clock=clock) as app:
         if case == "cancel":
             client.interrupt = app.cancel
-        for prefix in Replay(match, doc["seat"], fmt).play(doc["rows"]):
-            app.update(prefix)
-        scoring = Events()
+        snapshot, legal = manual_turn(app, doc, match_rules=ROOM, goal="争一")
+        prefix, state = snapshot.prefix, snapshot.state
         wall_start = monotonic()
         started = clock()
-        run = app.start(state, Window("draw", frozenset(doc["buttons"])), _RULES,
-                        started=started, deadline=started + 6, passed=PassedWin.CLEAR,
-                        eligible=scoring_eligibility(scoring), scoring_events=scoring,
-                        match_rules=ROOM, goal="争一")
+        run = app.submit(snapshot, started=started, deadline=started + 6)
         t = run.ticket
         actions = legal.require_complete()
         if actions != t.legal.require_complete() or run.local.decision_id != prefix.decision_id:

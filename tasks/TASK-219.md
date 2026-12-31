@@ -1,6 +1,6 @@
 # TASK-219 Akagi 日志发现与会话绑定
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-218 TASK-084 TASK-102

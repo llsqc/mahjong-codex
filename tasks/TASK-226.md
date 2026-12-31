@@ -1,6 +1,6 @@
 # TASK-226 复杂合成日志回放
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 replay
 依赖 TASK-222 TASK-103 TASK-106

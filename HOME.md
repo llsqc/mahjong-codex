@@ -1,49 +1,30 @@
-# MahjongCodex 家庭电脑接棒提示词
+# MahjongCodex 家庭电脑接棒
 
-你是家庭电脑项目总控。公司与家里一次只用一台电脑。请直接恢复开发环境、必要工作树、三级管理体系和 V3.1 RC3 离线演示。以下是本次恢复的完整任务。逐步执行并检查结果，能自行处理的继续处理。需要本人登录、系统授权或遇到可能覆盖已有工作的冲突时才请用户介入。不要索取凭据。
+你是本项目总控。一次只在一台电脑开发。请直接在 Windows x64 恢复当前仓库、必要工作树、三级管理和 228 离线双模式版本。只在需要本人登录、安装授权或存在本地冲突时请用户介入。不要索取凭据或复制旧电脑的私有配置。
 
-## 1. 确认仓库与安全边界
+## 1. 核验工作区
 
-- 仓库为 https://github.com/llsqc/mahjong-codex.git 或同仓库 SSH 地址 git@github.com:llsqc/mahjong-codex.git。使用 Windows x64 短路径。先找当前工作区或其 MahjongCodex 子目录中的已有仓库。确认 origin 指向上述仓库，保留 .gitignore。已有仓库不重复克隆。
-- 全程暂停新增桌面功能、雀魂和 Akagi 实机、游戏捕获、真实日志、真实模型调用与 Codex 联合推理、账号及额度查询。禁止执行 070 联测或重建其账本。只运行指定的离线合成测试。联网仅用于仓库和开发依赖。不得启动定时巡检、自动发消息、派发开发任务、自动合并、推送或发布。
-- 不搬运旧电脑的凭据、聊天、缓存或整个 .git、.worktrees 目录。禁止清空、强推、重置、覆盖本地改动或改变系统安全策略。
+- 在当前目录和 MahjongCodex 子目录寻找已有仓库。若没有，完整克隆一次 `git clone --branch main https://github.com/llsqc/mahjong-codex.git MahjongCodex`。不要浅克隆或只抓 main。路径宜短。
+- 核对 origin 为 llsqc/mahjong-codex 的 GitHub HTTPS 或 SSH 地址。若 SSH 未配置，可对单次 fetch 使用同仓 HTTPS 与显式远端跟踪引用，不改全局配置。保留 .gitignore。
+- 检查 `git worktree list --porcelain`，对每棵树检查分支、提交、未提交改动和冲突。先 `git fetch origin` 并阅读 `git show origin/main:HOME.md`。主仓须为 main，干净且无本地独有提交时才执行 `git merge --ff-only origin/main`。分叉、未提交工作、错树或同名目录冲突时保留现场并报告。禁止强推、重置、清理和覆盖配置。
+- 读取 AGENTS.md、progress/STATUS.md、tasks/INDEX.md、docs/05-workflow.md、docs/14-governance.md、docs/15-integration.md、docs/16-acceptance.md、docs/19-home-github.md、docs/migration/gaps-218.md、reports/TASK-228/README.md 和 management 下的权限与路线文件。优先遵守当前用户指令。
 
-## 2. 建立工作区
+## 2. 执行恢复
 
-先检查 Git for Windows、Python 3.13 x64、.NET SDK 10.0.405 x64 和 Windows Desktop Runtime 10 x64。缺少时从官方渠道安装并验证。保留其他版本，按 dotnet/global.json 使用精确 SDK，不改项目锁文件。Python 可用 py -3.13 代替 python。
+按 [换机手册](docs/19-home-github.md) 核对 Git、Python 3.13 x64、PowerShell 7.2+、SDK 10.0.405 x64 与 .NET 10.0.16 Windows 桌面运行时。缺项从官方渠道补齐，不卸载已有版本。联网仅限 GitHub 和必要开发依赖。已有可信本地包源时优先离线。
 
-如未克隆，先在工作区父目录完整克隆一次。以下命令分别在父目录和仓库根执行。若已通过 git show 读到本文件，通常已完成克隆，直接从核对仓库开始。
+在主仓根目录逐步执行，逐步检查退出码。Python 可替换为 py -3.13。
 
-```powershell
-git clone --branch main https://github.com/llsqc/mahjong-codex.git MahjongCodex
-Set-Location MahjongCodex
-git remote -v
-git status -sb
-git worktree list
-git fetch origin
-git show origin/main:docs/19-home-github.md
-```
+~~~powershell
+python -B scripts/restore_home.py --check-only
+python -B scripts/restore_home.py
+pwsh -NoProfile -File scripts/build_home.ps1
+~~~
 
-主仓保留 main。首次恢复从 main 根目录运行脚本，它自动创建总控和其他必要树，不要提前重复建树。已有仓库先检查工作树、上游和未提交改动。确认当前 main 包含 bea1dd9 和 625fb10，分支与远端一致再继续。有变更、分叉或不明目录时保留现场，报告差异。
+默认共 8 棵树。脚本恢复主线、两条管理线及五条暂停分支。已有 cs-perf、steam-home 保留并核对，无需为历史任务批量建树。构建失败时区分环境、测试、包源及私有运行时问题，勿放宽校验。已有原版 228 ZIP 可单独验哈希用于演示，不代表本机重建成功。
 
-## 3. 恢复管理体系
+## 3. 接管但不派单
 
-先从 main 阅读 AGENTS.md、progress/STATUS.md、tasks/INDEX.md、docs/05-workflow.md、docs/15-integration.md、docs/16-acceptance.md、docs/17-desktop-ui.md、docs/18-demo-records.md、docs/19-home-github.md，以及 management/scopes.json、management/permissions.json 和 scripts/restore_home_rc3.py。恢复后在 .worktrees/control 继续总控工作，对照该树的最新管理规则。
+在 .worktrees/control 担任总控，.worktrees/csharp 保留迁移子总控权限。独立开发树只按后续明确授权创建。依靠看板、交接和 Git 恢复上下文，不复制历史会话。核对 218–228 均 DONE，011–013、070、078 为 BLOCKED，099 即使 READY 仍冻结。不要改动家庭视觉专项。不得创建定时器或新开发会话、启动下一批、上传或发布。
 
-在主仓根目录运行：
-
-```powershell
-python -B scripts/restore_home_rc3.py
-```
-
-核查主仓及 control、csharp、cs-perf、hand、table、hud、joint、webcheck 共九棵树。对照远端完整 SHA，确认 main 与两条管理线的 verify 与总控 board --all 均正常。以项目总控、C# 迁移子总控、独立任务会话三级权限接棒。恢复分工和交接状态即可，不自动创建会话。
-
-读 .worktrees/csharp 下的 AGENTS.md、reports/TASK-217/README.md 和 tasks/TASK-097.md 至 TASK-099.md。217 已验收，基线 625fb10，用户认可现有 UI。以 C# 集成树任务卡和交接为准核对 097，保留 fca97b8 的旧证据。若仅恢复到旧版，不得据此认定新版通过。恢复时不重跑基准、不合并、不启动 098 或 099。011、012、013、070、078 保持 BLOCKED。origin/validation/steam-home 保持独立。
-
-若 C# 路线 098 为 DONE，另读 reports/TASK-098/README.md。当前便携交付为 R2，首次构建包已撤回。dist 不随 Git 克隆恢复，单独复制用户持有的 R2 ZIP 时核对报告中的 SHA256。旧版 RC3 仅在需要回退时另备。未经授权不运行 099。
-
-## 4. 验证并交接
-
-按 docs/19-home-github.md 的“重建本地演示”逐条执行锁定还原、定向测试和打包。确认 20 场演示数据与哈希一致，另 16 场复杂比赛不混入。基准为 140 局、1498 个决策窗口，桌面 42 项、应用 4 项、打包 1 项，交付目录 39 个文件。不要用预期数字代替实测。若 HomeRC3 已存在，请核验或换用新名称。允许对本项目离线程序做目标窗口核对，默认不启窗。
-
-向用户简要汇报实际环境版本、分支与工作树、管理权限、097 证据、演示数据、通过与未通过项目、与公司电脑的差异、可直接运行的 EXE 绝对路径和三天工作建议。说明尚未验证的项目。恢复完成后等待用户安排，继续担任家庭总控。
+仅运行上述离线定向验证。禁止游戏或 Akagi 实机、捕获、真实日志、真实 Codex 通信及联合推理、账号额度检查、运行或重建 070 账本。默认不启窗。最后告知用户实际恢复版本、各分支和工作树状态、验证结果、未验项及 EXE 绝对路径，等待安排。

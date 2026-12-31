@@ -1,6 +1,6 @@
 # TASK-105 复杂局面合成测试库
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 math
 依赖 TASK-046 TASK-055 TASK-100

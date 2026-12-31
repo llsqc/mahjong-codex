@@ -5,7 +5,7 @@ using GameAction = MahjongCodex.Domain.Action;
 
 namespace MahjongCodex.Desktop.Overlay;
 
-public sealed record OverlayPanel(string Header, string? Primary = null, Tile? Tile = null,
+public sealed partial record OverlayPanel(string Header, string? Primary = null, Tile? Tile = null,
     string? Summary = null, string? Risks = null, string? Options = null,
     string? Comparison = null, string[]? Candidates = null)
 {
@@ -42,11 +42,12 @@ public sealed record OverlayPanel(string Header, string? Primary = null, Tile? T
 
     internal static OverlayPanel Create(DisplaySnapshot snapshot, DisplayMode mode, TimeSpan now)
     {
-        var source = snapshot.Session!.Source == TableSourceKind.AkagiLog ? "Akagi 日志" : "Steam 视觉";
+        var source = snapshot.Demo != null ? "模拟" : snapshot.Session!.Source == TableSourceKind.AkagiLog ? "Akagi 日志" : "Steam 视觉";
         var state = snapshot.Position;
         var alerts = string.Join(" ", Seats.Where((_, i) => Riichi(state, i) == true).Select(x => x + "立直"));
         if (snapshot.Turn is not { } turn || state == null)
-            return new(Join(source, "已同步", "等待决策", alerts));
+            return new(snapshot.Demo == null ? Join(source, "已同步", "等待决策", alerts)
+                : Join(snapshot.Demo.Mode == "other" ? "对手回合" : "等待决策", alerts) + "　/ 模拟");
 
         var detail = mode == DisplayMode.Detailed;
         var header = Join(detail ? AdvicePanel.ContextFor(state) : null, source, "已同步", turn.IsResponse ? "应答" : "自己回合", alerts,
@@ -73,12 +74,13 @@ public sealed record OverlayPanel(string Header, string? Primary = null, Tile? T
                 (row == evidence || row.Risks == null ? "" : "\n" + Risk(state, row, true));
         }
 
-        return new(header, primary == null ? "等待建议" : Join("首选", ActionText(primary.Action), origin),
+        return new OverlayPanel(header, primary == null ? "等待建议" : Join("首选", ActionText(primary.Action), origin),
             primary?.Action.Move.Tile, Join(Stats(evidence), primary?.Reason),
             primary == null ? null : Risk(state, evidence, detail),
             turn.IsResponse ? "合法应答　" + string.Join(" / ", turn.Legal.Actions.Select(ActionText)) : null,
             detail ? Join(Side("Codex", turn.Codex), Side("Akagi", turn.Akagi),
                 turn.ChoiceReason is { } reason ? "选择理由 " + reason : null) : null,
-            detail ? rows.Select(Candidate).ToArray() : null);
+            detail ? rows.Select(Candidate).ToArray() : null)
+            .Format(snapshot, turn, state, evidence, origin, alerts, detail, now);
     }
 }

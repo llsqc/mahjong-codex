@@ -17,6 +17,8 @@ public sealed class OverlayPresenter : IDisplaySink
     private bool closed;
     public DisplayCommands Commands { get; }
     public object? ComparisonContent { get; set; }
+    public bool IsDemo => snapshot.Demo != null;
+    public bool Expired { get; private set; }
     public bool Hidden { get; private set; }
     public DisplayMode Mode { get; private set; } = DisplayMode.Hidden;
     public OverlayPanel? Panel { get; private set; }
@@ -34,7 +36,7 @@ public sealed class OverlayPresenter : IDisplaySink
     // Attach before the first publication so deadlines use the original host clock.
     public void Attach(OverlayWindow target)
     {
-        if (window != null || closed || generations.Count != 0) throw new InvalidOperationException();
+        if (window != null || closed || generations.Count != 0 || IsDemo) throw new InvalidOperationException();
         target.Connect(this);
         window = target;
         clock = target.Model.Clock;
@@ -44,9 +46,27 @@ public sealed class OverlayPresenter : IDisplaySink
     {
         if (closed) return;
         Tick();
+        // Demo navigation is reversible. Never reset the live generation guard for a seek.
+        var demo = input.Demo;
+        var old = snapshot.Demo;
+        if (demo != null && (demo.Mode == "other" ||
+            demo.Mode == "call" && input.Turn is not { IsResponse: true }))
+            input = input with { Turn = null };
+        if (old?.MatchTitle != demo?.MatchTitle || old?.HandLabel != demo?.HandLabel ||
+            old?.TurnNumber != demo?.TurnNumber || old?.Mode != demo?.Mode ||
+            demo != null && input.Session != snapshot.Session)
+        {
+            snapshot = new();
+            sequence = null;
+            retired.Clear();
+            ResetLayout();
+            Expired = false;
+            // Revoke the demo before a stale live generation can be rejected below.
+            if (demo == null) Update(clock.Now);
+        }
         if (input.Session != snapshot.Session)
         {
-            if (input.Session is { } session)
+            if (input.Demo == null && input.Session is { } session)
             {
                 if (session.Generation <= generations.GetValueOrDefault(session.Source)) return;
                 generations[session.Source] = session.Generation;
@@ -79,9 +99,11 @@ public sealed class OverlayPresenter : IDisplaySink
         if (previous != null && previous.Key != current.Turn?.Key && previous.Key.Session == input.Session)
             retired.Add(previous.Key);
         if (input.Turn is { } rejected && current.Turn == null && rejected.Key.Session == input.Session &&
-            (Hidden || !input.Ready || now >= rejected.Deadline))
+            ((Hidden && input.Demo == null) || !input.Ready || now >= rejected.Deadline))
             retired.Add(rejected.Key);
         if (previous?.Key != current.Turn?.Key || current.Turn == null) ResetLayout();
+        Expired = input.Turn is { } offered && (now >= offered.Deadline ||
+            (Expired && current.Turn == null && retired.Contains(offered.Key)));
         snapshot = current;
         Update(now);
     }
@@ -119,7 +141,7 @@ public sealed class OverlayPresenter : IDisplaySink
 
     private void Revoke()
     {
-        if (snapshot.Turn is { } turn) retired.Add(turn.Key);
+        if ((!IsDemo || Expired) && snapshot.Turn is { } turn) retired.Add(turn.Key);
         snapshot = snapshot.Revoke();
         ResetLayout();
         Update(clock.Now);
@@ -135,7 +157,7 @@ public sealed class OverlayPresenter : IDisplaySink
     {
         if (snapshot.Turn is not { } turn) return;
         var now = clock.Now;
-        if (now >= turn.Deadline) { Revoke(); return; }
+        if (now >= turn.Deadline) { Expired = true; Revoke(); return; }
         Remaining = turn.Deadline - now;
         window?.Countdown(Remaining);
     }
@@ -144,7 +166,7 @@ public sealed class OverlayPresenter : IDisplaySink
     {
         var previous = Mode;
         var turn = snapshot.Turn;
-        if (turn != null && now >= turn.Deadline) { Revoke(); return; }
+        if (turn != null && now >= turn.Deadline) { Expired = true; Revoke(); return; }
         Mode = Hidden ? DisplayMode.Hidden : snapshot.AutomaticMode(now);
         if (turn != null)
         {
@@ -159,10 +181,9 @@ public sealed class OverlayPresenter : IDisplaySink
         Remaining = turn == null ? TimeSpan.Zero : turn.Deadline - now;
         Panel = Mode == DisplayMode.Hidden ? null : OverlayPanel.Create(snapshot, Mode, now);
         // Clear the window before notifying optional content on invalidation.
-        if (Mode != DisplayMode.Detailed) window?.Render(this);
+        window?.Render(this);
         if (ComparisonContent is IDisplaySink sink)
-            sink.Present(Mode == DisplayMode.Detailed ? snapshot : snapshot.Revoke());
-        if (Mode == DisplayMode.Detailed) window?.Render(this);
+            sink.Present(!IsDemo && Mode == DisplayMode.Detailed ? snapshot : snapshot.Revoke());
         if (previous != Mode) ModeChanged?.Invoke(this, EventArgs.Empty);
     }
 }

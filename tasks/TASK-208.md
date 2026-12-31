@@ -1,10 +1,10 @@
 # TASK-208 桌面 V3.1 播放器
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 ui
 依赖 TASK-206
-工作树 -
+工作树 cs-player
 
 ## 技术选型与归属
 第二十批，C# 迁移子总控 integration/csharp。Windows x64、.NET 10 WPF/MVVM，C#、XAML、xUnit，209 用 PowerShell 本地打包。复用 200–206，不涉及 122–125 或发布。不可新增外部依赖。

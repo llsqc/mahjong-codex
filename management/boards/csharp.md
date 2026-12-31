@@ -32,6 +32,6 @@
 | [TASK-204 V3.1 设置、透明度与快捷键](../../tasks/TASK-204.md) | P0 | DONE | cs-preferences | TASK-200 |
 | [TASK-205 V3.1 逐巡复盘](../../tasks/TASK-205.md) | P0 | DONE | cs-history | TASK-200 |
 | [TASK-206 V3.1 数据接线与整体离线验收](../../tasks/TASK-206.md) | P0 | DONE | cs-ui | TASK-201 TASK-202 TASK-203 TASK-204 TASK-205 |
-| [TASK-207 桌面演示牌谱加载](../../tasks/TASK-207.md) | P0 | READY | - | TASK-206 |
-| [TASK-208 桌面 V3.1 播放器](../../tasks/TASK-208.md) | P0 | READY | - | TASK-206 |
+| [TASK-207 桌面演示牌谱加载](../../tasks/TASK-207.md) | P0 | ASSIGNED | cs-library | TASK-206 |
+| [TASK-208 桌面 V3.1 播放器](../../tasks/TASK-208.md) | P0 | ASSIGNED | cs-player | TASK-206 |
 | [TASK-209 桌面演示接线与本机交付](../../tasks/TASK-209.md) | P0 | WAIT | - | TASK-207 TASK-208 |

@@ -24,7 +24,7 @@ public partial class App : Application
                 code = 1;
                 return;
             }
-            var directory = Demo.DemoStartup.DirectoryFor(AppContext.BaseDirectory);
+            var directory = StartupPolicy.DemoDirectory(AppContext.BaseDirectory);
             if (directory is null)
             {
                 await ShowAssistantAsync(null);
@@ -32,6 +32,11 @@ public partial class App : Application
             }
             var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, CancellationToken.None));
             ShowPlayback(matches);
+        }
+        catch (SettingsException)
+        {
+            code = 1;
+            MessageBox.Show("请解压到可写目录并检查 config/demo.json。可先备份该文件并将其改名，再重新启动。", "便携设置");
         }
         catch (Exception)
         {
@@ -45,6 +50,7 @@ public partial class App : Application
     {
         var clock = new MonotonicClock(TimeProvider.System);
         using var demo = new IntegratedDemo.DemoController(matches, clock);
+        StartupPolicy.ConfigureDemo(demo, AppContext.BaseDirectory);
         var comparison = new ComparisonView(demo.Commands);
         var preferences = new PreferencesView(demo.Commands);
         var history = new HistoryView(demo.Commands);
@@ -165,6 +171,22 @@ public partial class App : Application
 
 public static class StartupPolicy
 {
+    public static string? DemoDirectory(string root)
+    {
+        var directory = Demo.DemoStartup.DirectoryFor(root);
+        if (directory == null && IntegratedDemo.PortablePreferences.Enabled(root))
+            throw new System.IO.DirectoryNotFoundException("demo-v1");
+        return directory;
+    }
+
+    public static void ConfigureDemo(IntegratedDemo.DemoController demo, string root)
+    {
+        if (!IntegratedDemo.PortablePreferences.Enabled(root)) return;
+        var store = new IntegratedDemo.PortablePreferences(root);
+        demo.SetPreferences(store.LoadOrCreate());
+        demo.PersistPreferences = store.Save;
+    }
+
     public static string? Check(Architecture architecture) =>
         architecture == Architecture.X64 ? null : "仅支持 Windows x64。";
 

@@ -1,0 +1,65 @@
+#requires -Version 7.2
+[CmdletBinding()]
+param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Name,
+      [Parameter(Mandatory)][string]$Feed,
+      [string]$DotNetHome = "$env:ProgramFiles\dotnet")
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path "$PSScriptRoot/../..").Path
+$scratch = Join-Path $root 'scratch'
+$out = Join-Path $scratch $Name
+$zip = "$out.zip"
+if ((Test-Path -LiteralPath $out) -or (Test-Path -LiteralPath $zip) -or (Test-Path -LiteralPath "$zip.sha256")) { throw 'Choose a fresh output name' }
+if ($Feed -notmatch '^[a-zA-Z]:[\\/]' -or !(Test-Path -LiteralPath $Feed -PathType Container)) { throw 'Local package folder required' }
+$env:DOTNET_CLI_HOME = "$scratch/sdk"
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = '1'
+$env:NUGET_PACKAGES = "$scratch/packages"
+$env:DOTNET_NOLOGO = '1'
+$source = (Resolve-Path -LiteralPath $DotNetHome).Path
+$dotnet = Join-Path $source 'dotnet.exe'
+Push-Location "$root/dotnet"
+try {
+    & $dotnet restore src/App --source $Feed --locked-mode -p:NuGetAudit=false -v:q
+    if ($LASTEXITCODE) { throw 'Locked restore failed' }
+    & $dotnet publish src/App -c Release --no-restore --no-self-contained -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Portable.targets" -o $out -v:q
+    if ($LASTEXITCODE) { throw 'Release build failed' }
+} finally { Pop-Location }
+$modules = 'Akagi App Codex Decision Desktop Domain GameState Replay Scoring Strategy Tiles Vision WebFlow WebMatch WebStream'.Split(' ')
+$allowed = @($modules | ForEach-Object { "MahjongCodex.$_.dll" }) + @('MahjongCodex.App.exe','MahjongCodex.App.deps.json','MahjongCodex.App.runtimeconfig.json')
+if (Compare-Object $allowed @(Get-ChildItem -LiteralPath $out -Force -Name)) { throw 'Unexpected app output' }
+$deps = Get-Content -LiteralPath "$out/MahjongCodex.App.deps.json" -Raw | ConvertFrom-Json -AsHashtable
+foreach ($item in $deps.libraries.GetEnumerator()) {
+    if ($item.Value.type -notin 'project','reference' -or $item.Key -notmatch '^MahjongCodex\.([A-Za-z]+)(\.Reference)?/[0-9.]+$' -or $Matches[1] -notin $modules) { throw "Unexpected dependency $($item.Key)" }
+}
+$pe = [IO.File]::ReadAllBytes("$out/MahjongCodex.App.exe")
+if ([BitConverter]::ToUInt16($pe,[BitConverter]::ToInt32($pe,60)+4) -ne 0x8664) { throw 'Expected AMD64 apphost' }
+function Copy-VerifiedFile([string]$From,[string]$To,[string]$Digest) {
+    $file = Get-Item -LiteralPath $From -Force
+    if ($file.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw "Unexpected link $From" }
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($To))
+    [IO.File]::Copy($file.FullName,$To,$false)
+    if ((Get-FileHash -LiteralPath $To).Hash -ne $Digest) { throw "Unexpected hash $From" }
+}
+$runtime = Get-Content -LiteralPath "$PSScriptRoot/runtime-10.0.16.sha256"
+if ($runtime.Count -ne 479) { throw 'Runtime inventory incomplete' }
+foreach ($line in $runtime) {
+    $digest,$rel = $line -split '  ',2
+    if ($rel -notmatch '^(LICENSE\.txt|ThirdPartyNotices\.txt|host/fxr/10\.0\.16/hostfxr\.dll|shared/Microsoft\.(NETCore|WindowsDesktop)\.App/10\.0\.16/([a-zA-Z-]+/)?[A-Za-z0-9_.-]+)$' -or $rel.Contains('..')) { throw "Unexpected runtime item $rel" }
+    Copy-VerifiedFile "$source/$rel" "$out/runtime/$rel" $digest
+}
+$manifest = Get-Content -LiteralPath "$root/dotnet/src/App/DemoLibrary/Manifest.cs" -Raw
+$hashes = [regex]::Matches($manifest,'"[0-9A-F]{64}"')
+if ($hashes.Count -ne 20) { throw 'Unexpected demo manifest' }
+foreach ($i in 1..20) {
+    $file = 'demo-{0:D2}.json' -f $i
+    Copy-VerifiedFile "$scratch/demo-v1/$file" "$out/demo-v1/$file" $hashes[$i-1].Value.Trim('"')
+}
+foreach ($doc in 'README.txt','NOTICE.txt','Rollback.ps1','RC3.sha256','runtime-10.0.16.sha256') { Copy-Item -LiteralPath "$PSScriptRoot/$doc" -Destination $out }
+[IO.File]::WriteAllText("$out/portable.flag","offline-demo-v1")
+$files = Get-ChildItem -LiteralPath $out -Force -File -Recurse | Sort-Object FullName
+$files | ForEach-Object {
+    '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName).Hash,[IO.Path]::GetRelativePath($out,$_.FullName).Replace('\','/')
+} | Set-Content -LiteralPath "$out/SHA256SUMS.txt" -Encoding ascii
+[IO.Compression.ZipFile]::CreateFromDirectory($out,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
+'{0}  {1}' -f (Get-FileHash -LiteralPath $zip).Hash,"$Name.zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+Get-Content -LiteralPath "$zip.sha256"

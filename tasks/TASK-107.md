@@ -1,6 +1,6 @@
 # TASK-107 离线决策质量对比
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P1
 模块 decision
 依赖 TASK-055 TASK-064 TASK-100
@@ -28,4 +28,4 @@ python -B -m unittest discover -s tests/TASK-107 -v。至少包含正反例、�
 
 ## 进度
 
-待开发。
+已完成 24 个合成局面的双赛制四顺位配对对照，10 项测试通过，无跳过。见[报告](../reports/TASK-107/README.md)和[交接](../progress/handoffs/TASK-107.md)。仅模拟，待总控复验。

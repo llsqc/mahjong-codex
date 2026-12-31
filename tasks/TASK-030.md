@@ -3,11 +3,11 @@
 状态 TODO
 优先级 P0
 模块 release
-依赖 TASK-029 TASK-053 TASK-054
+依赖 TASK-029 TASK-053 TASK-054 TASK-064
 工作树 -
 
 ## 目标
-执行 Steam 两组各至少50个决策及第二台电脑验收。先读 [模块设计](../modules/release.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
+执行 Steam 两组各至少50个决策及第二台电脑验收。复核 064 离线质量报告。先读 [模块设计](../modules/release.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
 
 ## 写入范围
 scripts/acceptance/ 及 tests/TASK-030/、reports/TASK-030/、本卡和 progress/handoffs/TASK-030.md。需要更改共享接口时在交接中提出，交由总控整合。

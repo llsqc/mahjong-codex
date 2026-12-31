@@ -26,3 +26,5 @@
 - [TASK-053 离线决策质量评估](../tasks/TASK-053.md)
 - [TASK-054 长周期稳定性验证](../tasks/TASK-054.md)
 - [TASK-059 决策复盘与错误分析](../tasks/TASK-059.md)
+- [TASK-062 决策生命周期复盘接入](../tasks/TASK-062.md)
+- [TASK-064 统一决策质量评估与跨模块回归](../tasks/TASK-064.md)

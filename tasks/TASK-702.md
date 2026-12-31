@@ -1,6 +1,6 @@
 # TASK-702 跨进程复盘与存档可靠性自动化
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-700

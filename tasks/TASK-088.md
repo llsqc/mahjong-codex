@@ -1,6 +1,6 @@
 # TASK-088 搜索与风险
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 math
 依赖 TASK-083
@@ -17,3 +17,6 @@ dotnet/src/Strategy/、dotnet/tests/Strategy.Tests/、tests/TASK-088/、reports/
 
 ## 验收
 同分顺序稳定，缓存冷热一致，固定节点预算下逐项比对风险和排序。按迁移方案执行本卡限定验证，记录命令、基线、通过数、差异与未验项。仅正式分配后执行，未经单独放行不得实测、调用外部服务或发布。
+
+## 交付进度
+已实现 ISearch、风险与防守、顺位、两巡搜索、后台预计算和预算中止。本卡离线 Release 两轮各 16/16，合成对照差异 0。详见[报告](../reports/TASK-088/README.md)与[交接](../progress/handoffs/TASK-088.md)。待迁移子总控复验。

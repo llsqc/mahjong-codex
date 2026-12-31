@@ -71,5 +71,5 @@
 | [TASK-065 真实 Akagi 离线质量评估](TASK-065.md) | P0 | DONE | akagieval | TASK-018 TASK-021 TASK-053 TASK-055 TASK-063 TASK-064 |
 | [TASK-066 Akagi 常驻进程优化](TASK-066.md) | P1 | DONE | resident | TASK-004 TASK-021 TASK-049 TASK-063 |
 | [TASK-067 完整离线决策链路整合](TASK-067.md) | P0 | DONE | pipeline | TASK-021 TASK-042 TASK-056 TASK-060 TASK-061 TASK-062 TASK-063 |
-| [TASK-068 Codex 决策输入压缩](TASK-068.md) | P1 | ASSIGNED | compact | TASK-007 TASK-022 TASK-032 TASK-056 TASK-060 |
+| [TASK-068 Codex 决策输入压缩](TASK-068.md) | P1 | DONE | compact | TASK-007 TASK-022 TASK-032 TASK-056 TASK-060 |
 | [TASK-069 自动化综合验收与发布检查](TASK-069.md) | P0 | ASSIGNED | releasecheck | TASK-051 TASK-057 TASK-063 TASK-064 |

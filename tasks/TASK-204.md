@@ -1,6 +1,6 @@
 # TASK-204 V3.1 设置、透明度与快捷键
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-200
@@ -20,3 +20,6 @@
 
 ## 验收
 从 dotnet 目录离线锁定还原，dotnet test tests/Desktop.Tests --no-restore -c Release --filter FullyQualifiedName~Task204，测试类名含 Task204。仅合成数据，视图编译与无窗口逻辑测试，禁止启窗、截图、全局热键实测、真实牌局、网络、账号、推理、发布或全局测试。覆盖正常、异常、撤销及缺数据，逐项列未验、接线边界和命令。按 AGENTS.md 提交 REVIEW。
+
+## 进度
+已完成嵌入设置、兼容配置和快捷键作用域。Release 仅 Task204 合成测试 20/20。接线边界及未验项见 [报告](../reports/TASK-204/README.md) 和 [交接](../progress/handoffs/TASK-204.md)。

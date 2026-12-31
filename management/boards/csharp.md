@@ -29,6 +29,6 @@
 | [TASK-201 V3.1 主面板与对局助手](../../tasks/TASK-201.md) | P0 | DONE | cs-panel | TASK-200 |
 | [TASK-202 V3.1 悬浮窗与自动切换](../../tasks/TASK-202.md) | P0 | DONE | cs-overlay | TASK-200 |
 | [TASK-203 V3.1 三家危险度、候选与 AI 分歧](../../tasks/TASK-203.md) | P0 | DONE | cs-evidence | TASK-200 |
-| [TASK-204 V3.1 设置、透明度与快捷键](../../tasks/TASK-204.md) | P0 | REVIEW | cs-preferences | TASK-200 |
+| [TASK-204 V3.1 设置、透明度与快捷键](../../tasks/TASK-204.md) | P0 | DONE | cs-preferences | TASK-200 |
 | [TASK-205 V3.1 逐巡复盘](../../tasks/TASK-205.md) | P0 | REVIEW | cs-history | TASK-200 |
 | [TASK-206 V3.1 数据接线与整体离线验收](../../tasks/TASK-206.md) | P0 | WAIT | - | TASK-201 TASK-202 TASK-203 TASK-204 TASK-205 |

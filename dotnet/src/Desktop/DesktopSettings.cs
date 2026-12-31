@@ -1,3 +1,6 @@
+using MahjongCodex.Desktop.Preferences;
+using MahjongCodex.Desktop.Presentation;
+using MahjongCodex.Domain;
 using System.IO;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
@@ -9,7 +12,19 @@ public sealed class SettingsException(string code) : Exception(code);
 
 public sealed class DesktopSettings
 {
-    public int SchemaVersion => 1;
+    private DisplayPreferences? extended;
+    public int SchemaVersion => extended == null ? 1 : 2;
+
+    public DisplayPreferences ToPreferences() => extended ?? PreferenceRules.Defaults with
+    {
+        DecisionMode = DecisionMode, PlayStyle = PlayStyle, TimeoutMs = TimeoutMs
+    };
+
+    public DesktopSettings WithPreferences(DisplayPreferences preferences)
+    {
+        var p = PreferenceRules.Validate(preferences);
+        return new DesktopSettings(AkagiPath, p.DecisionMode!, p.TimeoutMs!.Value, p.PlayStyle!) { extended = p };
+    }
     public string? AkagiPath { get; }
     public string DecisionMode { get; }
     public int TimeoutMs { get; }
@@ -37,7 +52,10 @@ public sealed class DesktopSettings
         PlayStyle = playStyle is "safe" or "high_value" ? playStyle : "balanced";
     }
 
-    public DesktopSettings Effective() => new(AkagiPath, timeoutMs: TimeoutMs);
+    public DesktopSettings Effective() => new(AkagiPath, timeoutMs: TimeoutMs)
+    {
+        extended = extended == null ? null : extended with { DecisionMode = "deep", PlayStyle = "balanced" }
+    };
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -60,15 +78,18 @@ public sealed class DesktopSettings
             var root = JsonElement.Parse(buffer.AsSpan(0, count));
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("schema_version", out var v))
                 throw new SettingsException("invalid_document");
+            if (v.ValueKind != JsonValueKind.Number || !v.TryGetInt32(out int version) ||
+                version is not (1 or 2) || (version == 2 && !root.TryGetProperty("layout", out _)))
+                throw new SettingsException("unsupported_version");
             var names = new HashSet<string>();
             foreach (var p in root.EnumerateObject())
             {
                 if (!names.Add(p.Name)) throw new SettingsException("duplicate_key");
+                if (version == 2 && p.Name is ("source" or "match_format" or "layout" or "opacity" or
+                    "toggle_layout_key" or "toggle_visibility_key" or "hide_key")) continue;
                 if (p.Name is not ("schema_version" or "akagi_path" or "decision_mode" or "play_style" or "timeout_ms"))
                     throw new SettingsException("unknown_key");
             }
-            if (v.ValueKind != JsonValueKind.Number || !v.TryGetInt32(out int version) || version != 1)
-                throw new SettingsException("unsupported_version");
             int timeout = 5000;
             if (root.TryGetProperty("timeout_ms", out var t) &&
                 (t.ValueKind != JsonValueKind.Number || !t.TryGetInt32(out timeout)))
@@ -80,12 +101,40 @@ public sealed class DesktopSettings
                 if (item.ValueKind != JsonValueKind.String) throw new SettingsException(code);
                 return item.GetString();
             }
-            return new(Read("akagi_path", null, "invalid_path"), Read("decision_mode", "deep", "invalid_mode")!,
+            var settings = new DesktopSettings(Read("akagi_path", null, "invalid_path"), Read("decision_mode", "deep", "invalid_mode")!,
                 timeout, Read("play_style", "balanced", "invalid_style")!);
+            if (version == 1) return settings;
+            string Required(string key) => Read(key, null, "invalid_preferences")
+                ?? throw new SettingsException("invalid_preferences");
+            if (names.Count != 12 || !root.TryGetProperty("opacity", out var opacity) ||
+                opacity.ValueKind != JsonValueKind.Number || !opacity.TryGetDouble(out var alpha))
+                throw new SettingsException("invalid_preferences");
+            return settings.WithPreferences(new(
+                Required("source") switch
+                {
+                    "SteamVision" => TableSourceKind.SteamVision,
+                    "AkagiLog" => TableSourceKind.AkagiLog,
+                    _ => throw new SettingsException("invalid_source")
+                },
+                Required("match_format"), settings.DecisionMode, Required("play_style"), timeout,
+                Required("layout") switch
+                {
+                    "Compact" => BaseLayout.Compact,
+                    "Detailed" => BaseLayout.Detailed,
+                    _ => throw new SettingsException("invalid_layout")
+                }, alpha, Required("toggle_layout_key"), Required("toggle_visibility_key"), Required("hide_key")));
         }
         catch (Exception e) when (e is FileNotFoundException or DirectoryNotFoundException) { return new(); }
         catch (Exception e) when (e is JsonException or InvalidOperationException) { throw new SettingsException("invalid_json"); }
         catch (Exception e) when (FileError(e)) { throw new SettingsException("read_failed"); }
+    }
+
+    // Host save path. Recheck the file so a damaged or newer document is never silently replaced.
+    public static DesktopSettings SavePreferences(string file, DisplayPreferences preferences)
+    {
+        var next = Load(file).WithPreferences(preferences);
+        next.Save(file);
+        return next;
     }
 
     public void Save(string file)
@@ -98,7 +147,13 @@ public sealed class DesktopSettings
             using (var stream = new FileStream(sibling, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             {
                 temporary = sibling;
-                JsonSerializer.Serialize(stream, this, Options);
+                if (extended is not { } p) JsonSerializer.Serialize(stream, this, Options);
+                else JsonSerializer.Serialize(stream, new
+                {
+                    SchemaVersion, AkagiPath, DecisionMode, TimeoutMs, PlayStyle,
+                    Source = p.Source.ToString(), p.MatchFormat, Layout = p.Layout.ToString(),
+                    p.Opacity, p.ToggleLayoutKey, p.ToggleVisibilityKey, p.HideKey
+                }, Options);
                 stream.Flush(true);
             }
             File.Move(sibling, file, true);

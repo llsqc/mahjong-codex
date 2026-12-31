@@ -1,0 +1,111 @@
+<UserControl x:Class="MahjongCodex.Desktop.Preferences.PreferencesView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:p="clr-namespace:MahjongCodex.Domain;assembly=MahjongCodex.Domain"
+
+ KeyDown="OnKeyDownInPage">
+ <UserControl.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+   <BooleanToVisibilityConverter x:Key="VisibleIf"/>
+   <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+   <Style TargetType="ComboBox"><Setter Property="Padding" Value="8"/></Style>
+   <Style TargetType="TextBox"><Setter Property="Padding" Value="8"/></Style>
+  </ResourceDictionary>
+ </UserControl.Resources>
+ <ScrollViewer Background="{StaticResource V31.Canvas}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel MaxWidth="800" Margin="16" TextElement.FontFamily="{StaticResource V31.Font}" TextElement.Foreground="{StaticResource V31.Ink}" TextElement.FontSize="15">
+   <TextBlock Style="{StaticResource V31.Title}" Text="偏好设置"/>
+   <TextBlock Margin="0,6,0,16" Text="保存后仍需确认窗口或会话。当前运行策略固定为深度、均衡。"/>
+   <Border Style="{StaticResource V31.Panel}">
+    <StackPanel>
+     <TextBlock Style="{StaticResource V31.Heading}" Margin="0,0,0,12" Text="对局与显示"/>
+     <WrapPanel x:Name="Fields">
+      <WrapPanel.Resources>
+       <Style TargetType="StackPanel">
+        <Setter Property="Margin" Value="0,0,10,12"/>
+        <Setter Property="Width" Value="268"/>
+        <Setter Property="MaxWidth" Value="{Binding ActualWidth, ElementName=Fields}"/>
+       </Style>
+      </WrapPanel.Resources>
+      <StackPanel>
+        <TextBlock Text="牌局来源"/>
+        <ComboBox x:Name="InputSource" AutomationProperties.Name="牌局来源" SelectedValuePath="Tag" SelectedValue="{Binding Source}">
+          <ComboBoxItem Tag="{x:Static p:TableSourceKind.SteamVision}" Content="Steam 视觉"/>
+          <ComboBoxItem Tag="{x:Static p:TableSourceKind.AkagiLog}" Content="Akagi 日志"/>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="赛制"/>
+        <ComboBox x:Name="InputFormat" AutomationProperties.Name="赛制" SelectedValuePath="Tag" SelectedValue="{Binding Format}">
+          <ComboBoxItem Tag="east_only" Content="东风战"/>
+          <ComboBoxItem Tag="hanchan" Content="半庄战"/>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="决策模式"/>
+        <ComboBox x:Name="InputMode" AutomationProperties.Name="决策模式" SelectedValuePath="Tag" SelectedValue="{Binding Mode}">
+          <ComboBoxItem Tag="deep" Content="深度"/>
+          <ComboBoxItem Tag="smart" Content="智能"/>
+          <ComboBoxItem Tag="fast" Content="快速"/>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="策略风格"/>
+        <ComboBox x:Name="InputStyle" AutomationProperties.Name="策略风格" SelectedValuePath="Tag" SelectedValue="{Binding Style}">
+          <ComboBoxItem Tag="balanced" Content="均衡"/>
+          <ComboBoxItem Tag="safe" Content="安全"/>
+          <ComboBoxItem Tag="high_value" Content="高打点"/>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="响应预算（1–5000 毫秒）"/>
+        <TextBox x:Name="InputBudget" AutomationProperties.Name="响应预算（1–5000 毫秒）" Text="{Binding Budget, UpdateSourceTrigger=PropertyChanged}"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="普通巡基础布局"/>
+        <ComboBox x:Name="InputLayout" AutomationProperties.Name="普通巡基础布局" SelectedIndex="{Binding LayoutIndex}">
+          <ComboBoxItem Content="紧凑"/>
+          <ComboBoxItem Content="详细"/>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="悬浮窗不透明度"/>
+        <TextBlock Text="{Binding Alpha, StringFormat={}{0:P0}}"/>
+        <Slider x:Name="InputAlpha" AutomationProperties.Name="悬浮窗不透明度" Minimum="0.5" Maximum="1" Value="{Binding Alpha}" TickFrequency="0.01" IsSnapToTickEnabled="True"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="切换布局"/>
+        <TextBox x:Name="InputLayoutKey" AutomationProperties.Name="切换布局" Text="{Binding LayoutKey, UpdateSourceTrigger=PropertyChanged}"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="显隐"/>
+        <TextBox x:Name="InputVisibilityKey" AutomationProperties.Name="显隐" Text="{Binding VisibilityKey, UpdateSourceTrigger=PropertyChanged}"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="隐藏"/>
+        <TextBox x:Name="InputHideKey" AutomationProperties.Name="隐藏" Text="{Binding HideKey, UpdateSourceTrigger=PropertyChanged}"/>
+      </StackPanel>
+     </WrapPanel>
+     <TextBlock Style="{StaticResource V31.Caption}" Text="快捷键可用 A–Z 或 Esc，三项不能重复。仅在宿主明确启用后生效。"/>
+    </StackPanel>
+   </Border>
+   <TextBlock Style="{StaticResource V31.Heading}" Margin="0,16,0,8" Text="布局预览 · 仅本页"/>
+   <Border Background="{StaticResource V31.Felt}" CornerRadius="10" Padding="16" Opacity="{Binding Alpha}">
+    <StackPanel>
+     <TextBlock Foreground="White"><Run Foreground="{StaticResource V31.Gold}" FontWeight="Bold">首选</Run>　待核验　 ·　进张与风险未知</TextBlock>
+     <TextBlock Foreground="White" Margin="0,8,0,0" Visibility="{Binding Detailed, Converter={StaticResource VisibleIf}}"><Run Background="{StaticResource V31.Blue}">候选对比</Run>　 ·　危险依据　 ·　选择理由待核验</TextBlock>
+    </StackPanel>
+   </Border>
+   <TextBlock Margin="0,8" Text="立直、同巡合法分歧或有效鸣牌应答会自动展开。"/>
+   <TextBlock Foreground="{StaticResource V31.Red}" AutomationProperties.LiveSetting="Polite" Text="{Binding Message}"/>
+   <WrapPanel Margin="0,12,0,0">
+    <Button Padding="16,8" Margin="0,0,12,8" Click="Reset" Content="恢复默认"/>
+    <Button Padding="16,8" Margin="0,0,12,8" Click="Cancel" Content="取消"/>
+    <Button Style="{StaticResource V31.Button}" Margin="0,0,0,8" IsEnabled="{Binding HasSave}" Click="Save" Content="保存偏好"/>
+   </WrapPanel>
+  </StackPanel>
+ </ScrollViewer>
+</UserControl>

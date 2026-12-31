@@ -8,8 +8,14 @@ public sealed record StartSelection(TableSourceKind Source, string Format, Deskt
 public sealed class SettingsViewModel(DesktopSettings settings) : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
-    public int SourceIndex { get; set; } = -1;
-    public int FormatIndex { get; set; } = -1;
+    public int SourceIndex { get; set; } = settings.ToPreferences().Source switch
+    {
+        TableSourceKind.SteamVision => 0, TableSourceKind.AkagiLog => 1, _ => -1
+    };
+    public int FormatIndex { get; set; } = settings.ToPreferences().MatchFormat switch
+    {
+        "east_only" => 0, "hanchan" => 1, _ => -1
+    };
     public string Mode { get; set; } = settings.DecisionMode;
     public string Style { get; set; } = settings.PlayStyle;
     public string Timeout { get; set; } = settings.TimeoutMs.ToString();
@@ -35,7 +41,15 @@ public sealed class SettingsViewModel(DesktopSettings settings) : INotifyPropert
         if (SourceIndex is not (0 or 1)) throw new SettingsException("select_source");
         if (FormatIndex is not (0 or 1)) throw new SettingsException("select_format");
         if (!int.TryParse(Timeout, out int ms)) throw new SettingsException("invalid_timeout");
-        return new(SourceIndex == 0 ? TableSourceKind.SteamVision : TableSourceKind.AkagiLog,
-            FormatIndex == 0 ? "east_only" : "hanchan", new(PathText == "" ? null : PathText, Mode, ms, Style));
+        var source = SourceIndex == 0 ? TableSourceKind.SteamVision : TableSourceKind.AkagiLog;
+        var format = FormatIndex == 0 ? "east_only" : "hanchan";
+        var next = new DesktopSettings(PathText == "" ? null : PathText, Mode, ms, Style);
+        if (settings.SchemaVersion == 2)
+            next = next.WithPreferences(settings.ToPreferences() with
+            {
+                Source = source, MatchFormat = format, DecisionMode = Mode,
+                TimeoutMs = ms, PlayStyle = next.PlayStyle
+            });
+        return new(source, format, next);
     }
 }

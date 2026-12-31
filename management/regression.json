@@ -74,6 +74,34 @@
       "TASK-105",
       "TASK-106",
       "TASK-114"
+    ],
+    "TASK-122": [
+      "TASK-046",
+      "TASK-105",
+      "TASK-106",
+      "TASK-115",
+      "TASK-119"
+    ],
+    "TASK-123": [
+      "TASK-046",
+      "TASK-105",
+      "TASK-106",
+      "TASK-115",
+      "TASK-119"
+    ],
+    "TASK-124": [
+      "TASK-046",
+      "TASK-105",
+      "TASK-106",
+      "TASK-115",
+      "TASK-119"
+    ],
+    "TASK-125": [
+      "TASK-046",
+      "TASK-105",
+      "TASK-106",
+      "TASK-115",
+      "TASK-119"
     ]
   },
   "offline": [
@@ -94,7 +122,9 @@
     "TASK-105",
     "TASK-106",
     "TASK-107",
-    "TASK-114"
+    "TASK-114",
+    "TASK-115",
+    "TASK-119"
   ],
   "paths": {
     "src/web/": [

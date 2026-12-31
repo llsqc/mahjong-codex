@@ -1,0 +1,435 @@
+<Window x:Class="MahjongCodex.Desktop.MainPanel.MainPanelWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:domain="clr-namespace:MahjongCodex.Domain;assembly=MahjongCodex.Domain"
+    Title="Mahjong Codex" Width="1440" Height="900" MinWidth="320" MinHeight="320"
+    Background="#F4F5F0" FontFamily="{DynamicResource V31.Font}"
+    Foreground="#20372F" FontSize="14" UseLayoutRounding="True">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="Visible"/>
+            <Style x:Key="ControlButton" TargetType="Button">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="#20372F"/>
+                <Setter Property="BorderBrush" Value="#DFE4DC"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="Padding" Value="12,0"/>
+                <Setter Property="Margin" Value="8,0,0,0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border CornerRadius="9" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".8"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Narrow}" Value="True">
+                        <Setter Property="Padding" Value="8,0"/>
+                        <Setter Property="FontSize" Value="13"/>
+                        <Setter Property="Margin" Value="5,0,0,0"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="PrimaryButton" BasedOn="{StaticResource ControlButton}" TargetType="Button">
+                <Setter Property="Background" Value="#116347"/>
+                <Setter Property="BorderBrush" Value="#116347"/>
+                <Setter Property="Foreground" Value="White"/>
+            </Style>
+            <Style x:Key="Segment" BasedOn="{StaticResource ControlButton}" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Height" Value="38"/>
+                <Setter Property="Foreground" Value="#55675F"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                        <Setter Property="Background" Value="White"/>
+                        <Setter Property="Foreground" Value="#116347"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style TargetType="TabItem" x:Key="Page">
+                <Setter Property="Width" Value="96"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="Margin" Value="14,0"/>
+                <Setter Property="Foreground" Value="#69766F"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TabItem">
+                            <Border Background="Transparent" BorderThickness="0,0,0,3" BorderBrush="{TemplateBinding BorderBrush}">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Stroke="{TemplateBinding Foreground}" StrokeThickness="1.4" Margin="0,2,8,0"/>
+                                    <ContentPresenter ContentSource="Header"/>
+                                </StackPanel>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#116347"/></Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="BorderBrush" Value="#116347"/>
+                        <Setter Property="Foreground" Value="#116347"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="CornerRadius" Value="15"/>
+                <Setter Property="Padding" Value="21,19"/>
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="BorderBrush" Value="#DFE4DC"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <TabControl x:Name="Surface" SelectedIndex="0" Foreground="#20372F" FontSize="14">
+        <TabControl.Template>
+            <ControlTemplate TargetType="TabControl">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DFE4DC" BorderThickness="0,0,0,1">
+                        <Grid Width="{Binding PageWidth}">
+                            <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <DockPanel x:Name="Header">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Grid Width="36" Height="38" Margin="0,0,12,0">
+                                        <Border Width="26" Height="32" Background="#E4B55D" CornerRadius="6"
+                                                RenderTransformOrigin=".5,.5" Margin="0,4,8,0">
+                                            <Border.RenderTransform><RotateTransform Angle="-8"/></Border.RenderTransform>
+                                        </Border>
+                                        <Border Background="#116347" BorderBrush="White" BorderThickness="2" CornerRadius="8" Margin="6,0,0,1">
+                                            <Path Stroke="White" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  Data="M0,8 L9,3 18,8 M0,14 L9,9 18,14 M3,2 V16 M9,0 V19 M15,2 V16"/>
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock VerticalAlignment="Center" FontWeight="Bold" FontSize="{Binding BrandSize}">Mahjong <Run Foreground="#116347">Codex</Run></TextBlock>
+                                </StackPanel>
+                                <Border DockPanel.Dock="Right" Background="#E8F2EB" Padding="11,5" CornerRadius="16" VerticalAlignment="Center">
+                                    <TextBlock FontWeight="SemiBold" Foreground="#116347" FontSize="13" Text="{Binding Badge, StringFormat=●  {0}}"/>
+                                </Border>
+                                <Grid/>
+                            </DockPanel>
+                            <Viewbox x:Name="Nav" StretchDirection="DownOnly" HorizontalAlignment="Center" Margin="108,0,0,0">
+                                <StackPanel Orientation="Horizontal" x:Name="Tabs" IsItemsHost="True" Height="64" KeyboardNavigation.TabIndex="1"/>
+                            </Viewbox>
+                        </Grid>
+                    </Border>
+                    <ContentControl x:Name="Playback" Width="{Binding PageWidth}" DockPanel.Dock="Top"
+                                    HorizontalContentAlignment="Stretch" Focusable="False">
+                        <ContentControl.Content><Binding Path="Slots.Playback"/></ContentControl.Content>
+                    </ContentControl>
+                    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"
+                                          Width="{Binding DataContext.PageWidth, RelativeSource={RelativeSource TemplatedParent}}" HorizontalAlignment="Center" Margin="0,0,0,28"/>
+                    </ScrollViewer>
+                </DockPanel>
+                <ControlTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Narrow}" Value="True">
+                        <Setter TargetName="Nav" Property="Grid.Row" Value="1"/>
+                        <Setter TargetName="Nav" Property="Margin" Value="0"/>
+                        <Setter TargetName="Tabs" Property="Height" Value="46"/>
+                    </DataTrigger>
+                    <Trigger SourceName="Scroll" Property="ComputedVerticalScrollBarVisibility" Value="Visible">
+                        <Setter TargetName="Scroll" Property="Padding" Value="17,0,0,0"/>
+                    </Trigger>
+                    <Trigger Property="SelectedIndex" Value="2">
+                        <Setter TargetName="Playback" Property="Visibility" Value="Collapsed"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </TabControl.Template>
+        <TabItem Header="对局助手" Style="{StaticResource Page}" Tag="M1,1 H6 V6 H1 Z M9,1 H14 V6 H9 Z M1,9 H6 V14 H1 Z M9,9 H14 V14 H9 Z">
+            <StackPanel>
+                <DockPanel Margin="0,18,0,14" MinHeight="44">
+                    <TextBlock FontSize="{Binding HeadSize}" FontWeight="Bold" VerticalAlignment="Center" Text="对局助手"/>
+                    <Viewbox HorizontalAlignment="Right" StretchDirection="DownOnly" Visibility="{Binding IsDemo, Converter={StaticResource Visible}}">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#E6EBE5" CornerRadius="11" Padding="3">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource Segment}" Margin="0" Content="自己回合" Tag="{Binding Self}" Command="{Binding Commands.DemoCommand}" CommandParameter="self"/>
+                                    <Button Style="{StaticResource Segment}" Margin="0" Content="对手回合" Tag="{Binding Other}" Command="{Binding Commands.DemoCommand}" CommandParameter="other"/>
+                                    <Button Style="{StaticResource Segment}" Margin="0" Content="鸣牌" Tag="{Binding Call}" Command="{Binding Commands.DemoCommand}" CommandParameter="call"/>
+                                </StackPanel>
+                            </Border>
+                            <Button Style="{StaticResource ControlButton}" Content="{Binding PlayLabel}" Command="{Binding Commands.DemoCommand}" CommandParameter="play"/>
+                            <Button Style="{StaticResource ControlButton}" Content="{Binding OverlayLabel}" Command="{Binding Commands.DemoCommand}" CommandParameter="overlay"/>
+                            <Button Style="{StaticResource PrimaryButton}" Content="下一局面  →" Command="{Binding Commands.DemoCommand}" CommandParameter="next"/>
+                        </StackPanel>
+                    </Viewbox>
+
+                </DockPanel>
+                <StackPanel Visibility="{Binding ShowBoard, Converter={StaticResource Visible}}">
+                    <Grid Height="{Binding TableHeight}">
+                        <Border CornerRadius="19">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.3">
+                                    <GradientStop Offset="0" Color="#133B35"/>
+                                    <GradientStop Offset="1" Color="#0C5748"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="5" Opacity=".09"/></Border.Effect>
+                        </Border>
+                        <Border CornerRadius="19" Opacity=".09">
+                            <Border.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Offset=".38" Color="Transparent"/>
+                                    <GradientStop Offset="1" Color="White"/>
+                                </LinearGradientBrush>
+                            </Border.OpacityMask>
+                            <Border.Background>
+                                <DrawingBrush TileMode="Tile" Viewport="0,0,80,40" ViewportUnits="Absolute"
+                                              Viewbox="0,0,80,40" ViewboxUnits="Absolute">
+                                    <DrawingBrush.Drawing>
+                                        <GeometryDrawing Geometry="M-8,40 a8,8 0 0 1 16,0 M-14,40 a14,14 0 0 1 28,0 M-20,40 a20,20 0 0 1 40,0 M-26,40 a26,26 0 0 1 52,0 M-32,40 a32,32 0 0 1 64,0 M-38,40 a38,38 0 0 1 76,0 M32,60 a8,8 0 0 1 16,0 M26,60 a14,14 0 0 1 28,0 M20,60 a20,20 0 0 1 40,0 M14,60 a26,26 0 0 1 52,0 M8,60 a32,32 0 0 1 64,0 M2,60 a38,38 0 0 1 76,0 M72,40 a8,8 0 0 1 16,0 M66,40 a14,14 0 0 1 28,0 M60,40 a20,20 0 0 1 40,0 M54,40 a26,26 0 0 1 52,0 M48,40 a32,32 0 0 1 64,0 M42,40 a38,38 0 0 1 76,0">
+                                            <GeometryDrawing.Pen><Pen Brush="#D3F2CE" Thickness="1"/></GeometryDrawing.Pen>
+                                        </GeometryDrawing>
+                                    </DrawingBrush.Drawing>
+                                </DrawingBrush>
+                            </Border.Background>
+                        </Border>
+                        <Grid TextElement.Foreground="White">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="3.4*"/><ColumnDefinition Width="93.2*"/><ColumnDefinition Width="3.4*"/></Grid.ColumnDefinitions>
+                            <DockPanel Grid.Column="1" Margin="0,19,0,15">
+                                <DockPanel DockPanel.Dock="Top" Height="43">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock VerticalAlignment="Center" Text="持点" Margin="0,0,10,0"/>
+                                        <TextBlock FontWeight="SemiBold" FontSize="25" Text="{Binding Score}"/>
+                                    </StackPanel>
+                                    <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Horizontal" Height="43">
+                                            <Border Width="40" CornerRadius="9" BorderBrush="#F0C765" BorderThickness="1">
+                                                <TextBlock Text="{Binding Wind}" FontFamily="KaiTi" FontSize="24" Foreground="#FFDA8C" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Round}" VerticalAlignment="Center" FontWeight="Bold" FontSize="{Binding RoundSize}" Margin="12,0"/>
+                                            <TextBlock Text="{Binding Honba}" VerticalAlignment="Center"/>
+                                            <Border Width="1" Height="20" Background="#55FFFFFF" Margin="18,0"/>
+                                            <TextBlock Text="{Binding TurnLabel}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Viewbox>
+                                </DockPanel>
+                                <DockPanel DockPanel.Dock="Bottom" Height="22" TextElement.FontSize="13">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Legend}" Foreground="#FFDA79" VerticalAlignment="Center"/>
+                                    <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><TextBlock Text="{Binding TableInfo}"/></Viewbox>
+                                </DockPanel>
+                                <Viewbox StretchDirection="DownOnly" Width="{Binding TileRowWidth}" VerticalAlignment="Bottom" Margin="0,0,0,11">
+                                    <ItemsControl ItemsSource="{Binding DisplayTiles}" AutomationProperties.Name="手牌与摸牌">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Height="121" Width="69.5">
+                                                    <Grid.Style>
+                                                        <Style TargetType="Grid">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Draw}" Value="True"><Setter Property="Margin" Value="17,0,0,0"/></DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Grid.Style>
+                                                    <Button Click="TryTile" ToolTip="{Binding Tile.Code}" VerticalAlignment="Bottom" Cursor="Hand">
+                                                        <Button.Template>
+                                                            <ControlTemplate TargetType="Button"><ContentPresenter/></ControlTemplate>
+                                                        </Button.Template>
+                                                        <Button.Style>
+                                                            <Style TargetType="Button">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Mark}" Value="Primary">
+
+                                                                        <Setter Property="Effect"><Setter.Value><DropShadowEffect Color="#FFD369" BlurRadius="17" ShadowDepth="0" Opacity=".5"/></Setter.Value></Setter>
+                                                                    </DataTrigger>
+
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Button.Style>
+                                                        <StackPanel>
+                                                            <Viewbox Width="64" Height="93"><ContentControl Loaded="LoadTile" Focusable="False"/></Viewbox>
+                                                        </StackPanel>
+                                                    </Button>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Viewbox>
+                            </DockPanel>
+                        </Grid>
+                    </Grid>
+                    <DockPanel Margin="0,14,0,16" MinHeight="31" TextElement.Foreground="#63736B">
+                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Text="{Binding LayoutHint}" TextWrapping="Wrap" MaxWidth="202"/>
+                        <WrapPanel VerticalAlignment="Center">
+                            <Border Padding="11,5" CornerRadius="15" Margin="0,0,14,0">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#E8F2EB"/>
+                                        <Setter Property="TextElement.Foreground" Value="#116347"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Alert}" Value="True">
+                                                <Setter Property="Background" Value="#FFE5DA"/>
+                                                <Setter Property="TextElement.Foreground" Value="#AB371C"/>
+                                                <Setter Property="CornerRadius" Value="6"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock Text="{Binding Summary}" FontSize="13" FontWeight="SemiBold"/>
+                            </Border>
+                            <TextBlock VerticalAlignment="Center" Text="{Binding Placement}" Foreground="#17483D" FontWeight="SemiBold"/>
+                            <Border Height="20" Width="1" Background="#C9D3CA" Margin="19,0"/>
+                            <TextBlock VerticalAlignment="Center" Text="{Binding Points}"/>
+                        </WrapPanel>
+                    </DockPanel>
+                </StackPanel>
+                <ContentControl Content="{Binding Slots.Comparison}" HorizontalContentAlignment="Stretch"
+                                Visibility="{Binding ShowMatrix, Converter={StaticResource Visible}}"/>
+                <Border Style="{StaticResource Card}" Visibility="{Binding Other, Converter={StaticResource Visible}}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="对手回合" HorizontalAlignment="Center" FontSize="19" FontWeight="Bold"/>
+                        <TextBlock Margin="0,12,0,20" TextWrapping="Wrap" Text="已清空本巡建议。返回自己回合或切到鸣牌机会，可恢复面板。"/>
+                        <Button HorizontalAlignment="Center" Style="{StaticResource PrimaryButton}" Content="返回自己回合" Command="{Binding Commands.DemoCommand}" CommandParameter="self"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Visibility="{Binding Call, Converter={StaticResource Visible}}">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Foreground="#116347" Text="独立牌例 · 离线模拟"/>
+                            <TextBlock Text="鸣牌练习" FontSize="19" FontWeight="Bold"/>
+                        </DockPanel>
+                        <WrapPanel Margin="-8,14,0,0" Visibility="{Binding Exercise, Converter={StaticResource Visible}}">
+                            <Button Style="{StaticResource ControlButton}" Content="吃牌机会" Command="{Binding Commands.DemoCommand}" CommandParameter="chi"/>
+                            <Button Style="{StaticResource ControlButton}" Content="碰牌机会" Command="{Binding Commands.DemoCommand}" CommandParameter="pon"/>
+                            <Button Style="{StaticResource ControlButton}" Content="杠牌机会" Command="{Binding Commands.DemoCommand}" CommandParameter="daiminkan"/>
+                        </WrapPanel>
+                        <DockPanel Margin="0,16,0,12">
+                            <Viewbox Width="50" Height="70" Margin="0,0,16,0" Visibility="{Binding HasOffer, Converter={StaticResource Visible}}">
+                                <ContentControl DataContext="{Binding OfferedTile}" Loaded="LoadTile" Focusable="False"/>
+                            </Viewbox>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="上家打出五万" Foreground="#687770" Visibility="{Binding Exercise, Converter={StaticResource Visible}}"/>
+                                <TextBlock TextWrapping="Wrap" Text="{Binding CallAdvice}" FontSize="22" FontWeight="Bold"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,12" Visibility="{Binding Exercise, Converter={StaticResource Visible}}">
+                            <TextBlock Text="{Binding ExerciseTitle}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <ItemsControl ItemsSource="{Binding ExerciseTiles}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate><DataTemplate>
+                                    <Viewbox Width="28" Height="40" Margin="0,0,3,0"><ContentControl Loaded="LoadTile"/></Viewbox>
+                                </DataTemplate></ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DockPanel>
+                        <Border CornerRadius="10" Background="#F3F7F2" Padding="12" Visibility="{Binding ShowCallOptions, Converter={StaticResource Visible}}">
+                            <TextBlock Text="{Binding Reason}" TextWrapping="Wrap"/>
+                        </Border>
+                        <WrapPanel Margin="-8,14,0,0" Visibility="{Binding Exercise, Converter={StaticResource Visible}}">
+                            <ItemsControl ItemsSource="{Binding ExerciseOptions}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate><DataTemplate>
+                                    <Button Style="{StaticResource ControlButton}" Content="{Binding Label}" CommandParameter="{Binding Selection}"
+                                        Command="{Binding DataContext.Commands.SelectTrial, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                </DataTemplate></ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" Text="{Binding ExerciseResult}" Foreground="#116347"/>
+                        </WrapPanel>
+                        <ItemsControl ItemsSource="{Binding Options}" DisplayMemberPath="Label" Margin="0,10,0,0"
+                                      Visibility="{Binding ReadOnlyCall, Converter={StaticResource Visible}}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Visibility="{Binding ShowFallback, Converter={StaticResource Visible}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Recommendation}" FontSize="22" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Reason}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Origin}"/>
+                        <TextBlock Text="{Binding Metrics}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="20,0" CornerRadius="13"
+                        Visibility="{Binding ShowDecision, Converter={StaticResource Visible}}">
+                    <StackPanel>
+                        <ToggleButton x:Name="Details" Height="47">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <DockPanel Background="Transparent">
+                                        <TextBlock DockPanel.Dock="Right" x:Name="Sign" Text="＋" VerticalAlignment="Center"/>
+                                        <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="决策过程"/>
+                                        <TextBlock VerticalAlignment="Center" Margin="14,0" FontSize="13" Foreground="#687770" Text="{Binding Timing}"/>
+                                    </DockPanel>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Sign" Property="Text" Value="−"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <TextBlock Text="{Binding Process}" TextWrapping="Wrap" Margin="0,0,0,16"
+                                   Visibility="{Binding IsChecked, ElementName=Details, Converter={StaticResource Visible}}"/>
+                    </StackPanel>
+                </Border>
+                <Expander Header="{Binding Heading}" Margin="0,12,0,0" IsExpanded="{Binding Expanded, Mode=TwoWay}"
+                          Visibility="{Binding CanTry, Converter={StaticResource Visible}}">
+                    <StackPanel>
+                        <ItemsControl ItemsSource="{Binding Options}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.Commands.SelectTrial, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        IsEnabled="{Binding DataContext.CanSelect, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding Selection}" Background="{StaticResource V31.Blue}"
+                                        Style="{StaticResource V31.Button}" Margin="0,0,8,8" Padding="8,4">
+                                        <TextBlock Text="{Binding Label}" MaxWidth="168" TextWrapping="Wrap"/>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <StackPanel Visibility="{Binding HasTrial, Converter={StaticResource Visible}}">
+                            <TextBlock Text="{Binding Trial}" Style="{StaticResource V31.Body}" Foreground="{StaticResource V31.Blue}"/>
+                            <Button Content="恢复首选" Command="{Binding Commands.ResetTrial}" IsEnabled="{Binding CanReset}"
+                                    Style="{StaticResource V31.Button}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Expander>
+                <DockPanel Margin="0,20,0,0">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding PlaybackState}" VerticalAlignment="Center" Foreground="#116347"/>
+                    <TextBlock Text="{Binding Footer, StringFormat=ⓘ   {0}}" Foreground="#69776F" VerticalAlignment="Center" FontSize="13" TextWrapping="Wrap"/>
+                </DockPanel>
+                <StackPanel Visibility="{Binding ShowConnection, Converter={StaticResource Visible}}">
+                    <TextBlock Text="牌桌连接" Style="{StaticResource V31.Heading}"/>
+                    <TextBlock Text="{Binding Source}" Style="{StaticResource V31.Body}" Margin="0,8,0,0"/>
+                    <TextBlock Text="{Binding Target}" Style="{StaticResource V31.Body}"/>
+                    <TextBlock Text="{Binding Sync}" Style="{StaticResource V31.Body}"/>
+                    <TextBlock Text="{Binding HostStatus}" Style="{StaticResource V31.Caption}"/>
+                    <WrapPanel>
+                        <Button Content="确认 Akagi 日志" Command="{Binding Commands.ConfirmTarget}"
+                            CommandParameter="{x:Static domain:TableSourceKind.AkagiLog}" IsEnabled="{Binding CanConfirm}"
+                            Style="{StaticResource V31.Button}" Margin="0,12,12,0"/>
+                        <Button Content="确认 Steam 视觉" Command="{Binding Commands.ConfirmTarget}"
+                            CommandParameter="{x:Static domain:TableSourceKind.SteamVision}" IsEnabled="{Binding CanConfirm}"
+                            Style="{StaticResource V31.Button}" Margin="0,12,12,0"/>
+                        <Button Content="停止" Command="{Binding Commands.Stop}" IsEnabled="{Binding CanStop}"
+                            Style="{StaticResource V31.Button}" Margin="0,12,0,0"/>
+                    </WrapPanel>
+                </StackPanel>
+            </StackPanel>
+        </TabItem>
+        <TabItem Header="逐巡复盘" Style="{StaticResource Page}" Tag="M1,1 V7 H7 M1,7 A6,6 0 1 1 3,12 M8,4 V8 L11,10">
+            <ContentControl Content="{Binding Slots.History}" HorizontalContentAlignment="Stretch" Margin="0,18,0,0"/>
+        </TabItem>
+        <TabItem Header="偏好设置" Style="{StaticResource Page}" Tag="M1,3 H5 M9,3 H15 M5,1 H9 V5 H5 Z M1,8 H3 M7,8 H15 M3,6 H7 V10 H3 Z M1,13 H9 M13,13 H15 M9,11 H13 V15 H9 Z">
+            <ContentControl Content="{Binding Slots.Preferences}" HorizontalContentAlignment="Stretch" Margin="0,18,0,0"/>
+        </TabItem>
+    </TabControl>
+</Window>

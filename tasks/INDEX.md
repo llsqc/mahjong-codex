@@ -92,15 +92,15 @@
 | [TASK-086 云端客户端](TASK-086.md) | P0 | DONE | cs-client | TASK-081 TASK-082 |
 | [TASK-087 规则和计分](TASK-087.md) | P0 | DONE | cs-score | TASK-083 |
 | [TASK-088 搜索与风险](TASK-088.md) | P0 | DONE | cs-search | TASK-083 |
-| [TASK-089 事件和牌局状态](TASK-089.md) | P0 | READY | - | TASK-087 |
-| [TASK-090 回放与诊断](TASK-090.md) | P0 | WAIT | - | TASK-089 |
-| [TASK-091 决策与校验](TASK-091.md) | P0 | WAIT | - | TASK-088 TASK-089 |
-| [TASK-092 网页建议匹配](TASK-092.md) | P0 | WAIT | - | TASK-084 TASK-089 |
-| [TASK-093 网页离线闭环](TASK-093.md) | P0 | WAIT | - | TASK-086 TASK-091 TASK-092 |
+| [TASK-089 事件和牌局状态](TASK-089.md) | P0 | DONE | cs-state | TASK-087 |
+| [TASK-090 回放与诊断](TASK-090.md) | P0 | DONE | cs-replay | TASK-089 |
+| [TASK-091 决策与校验](TASK-091.md) | P0 | DONE | cs-decision | TASK-088 TASK-089 |
+| [TASK-092 网页建议匹配](TASK-092.md) | P0 | DONE | cs-match | TASK-084 TASK-089 |
+| [TASK-093 网页离线闭环](TASK-093.md) | P0 | DONE | cs-web | TASK-086 TASK-091 TASK-092 |
 | [TASK-094 设置与桌面外壳](TASK-094.md) | P0 | DONE | cs-shell | TASK-081 TASK-082 |
 | [TASK-095 捕获和视觉边界](TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |
-| [TASK-096 Windows 应用组装](TASK-096.md) | P0 | WAIT | - | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
-| [TASK-097 性能与回归验收](TASK-097.md) | P0 | WAIT | - | TASK-096 |
+| [TASK-096 Windows 应用组装](TASK-096.md) | P0 | DONE | cs-host | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
+| [TASK-097 性能与回归验收](TASK-097.md) | P0 | READY | - | TASK-096 TASK-206 TASK-209 TASK-217 |
 | [TASK-098 打包与回退演练](TASK-098.md) | P0 | WAIT | - | TASK-097 |
 | [TASK-099 实机与切换评审](TASK-099.md) | P0 | WAIT | - | TASK-098 |
 | [TASK-100 网页特殊动作与复杂牌局回归](TASK-100.md) | P0 | DONE | webcases | TASK-018 TASK-046 TASK-056 TASK-074 TASK-075 |
@@ -113,3 +113,37 @@
 | [TASK-107 离线决策质量对比](TASK-107.md) | P1 | DONE | qualitydelta | TASK-055 TASK-064 TASK-100 |
 | [TASK-108 五秒响应预算分析](TASK-108.md) | P0 | DONE | latencybudget | TASK-068 TASK-103 TASK-104 |
 | [TASK-109 配置异常与降级验收矩阵](TASK-109.md) | P1 | DONE | configmatrix | TASK-052 TASK-101 TASK-102 TASK-104 |
+| [TASK-110 桌面 UI 与交互设计](TASK-110.md) | P0 | DONE | deskux | TASK-094 TASK-101 TASK-109 |
+| [TASK-111 悬浮窗展示与撤销规范](TASK-111.md) | P0 | DONE | overlayux | TASK-094 TASK-101 TASK-108 |
+| [TASK-112 Akagi 安装兼容性检查规范](TASK-112.md) | P0 | DONE | akagispec | TASK-085 TASK-102 TASK-109 |
+| [TASK-113 Windows 便携发布准备](TASK-113.md) | P1 | DONE | portableplan | TASK-051 TASK-069 TASK-079 TASK-085 |
+| [TASK-114 决策质量验收标准](TASK-114.md) | P1 | DONE | qualitygate | TASK-064 TASK-107 TASK-108 |
+| [TASK-115 展示牌谱契约校验与索引](TASK-115.md) | P0 | DONE | recordschema | TASK-044 TASK-080 TASK-106 |
+| [TASK-116 确定性牌山及合成比赛生成](TASK-116.md) | P0 | DONE | matchgen | TASK-044 TASK-046 TASK-105 |
+| [TASK-117 20 场精选完整展示牌局](TASK-117.md) | P0 | DONE | showcase | TASK-044 TASK-046 TASK-105 TASK-106 TASK-107 |
+| [TASK-118 特殊牌型与攻守主题补充库](TASK-118.md) | P1 | DONE | situations | TASK-046 TASK-100 TASK-105 |
+| [TASK-119 合成牌谱导入导出与去重](TASK-119.md) | P1 | DONE | recordio | TASK-080 TASK-102 TASK-106 |
+| [TASK-120 决策对比与复盘注释生成](TASK-120.md) | P0 | DONE | reviewnotes | TASK-064 TASK-107 TASK-110 TASK-111 TASK-114 |
+| [TASK-121 展示牌谱整体验收与 C# 回放对照](TASK-121.md) | P0 | DONE | recordgate | TASK-044 TASK-080 TASK-105 TASK-106 TASK-114 |
+| [TASK-122 荣和与放铳](TASK-122.md) | P1 | DONE | roncases | TASK-115 TASK-116 TASK-117 TASK-119 TASK-121 |
+| [TASK-123 杠牌与岭上](TASK-123.md) | P1 | DONE | kancases | TASK-115 TASK-116 TASK-117 TASK-119 TASK-121 |
+| [TASK-124 流局与连庄](TASK-124.md) | P1 | DONE | drawcases | TASK-115 TASK-116 TASK-117 TASK-119 TASK-121 |
+| [TASK-125 延长赛与终局顺位](TASK-125.md) | P1 | DONE | extracases | TASK-115 TASK-116 TASK-117 TASK-119 TASK-121 |
+| [TASK-200 V3.1 主题、麻将牌组件与展示数据契约](TASK-200.md) | P0 | DONE | cs-theme | TASK-096 |
+| [TASK-201 V3.1 主面板与对局助手](TASK-201.md) | P0 | DONE | cs-panel | TASK-200 |
+| [TASK-202 V3.1 悬浮窗与自动切换](TASK-202.md) | P0 | DONE | cs-overlay | TASK-200 |
+| [TASK-203 V3.1 三家危险度、候选与 AI 分歧](TASK-203.md) | P0 | DONE | cs-evidence | TASK-200 |
+| [TASK-204 V3.1 设置、透明度与快捷键](TASK-204.md) | P0 | DONE | cs-preferences | TASK-200 |
+| [TASK-205 V3.1 逐巡复盘](TASK-205.md) | P0 | DONE | cs-history | TASK-200 |
+| [TASK-206 V3.1 数据接线与整体离线验收](TASK-206.md) | P0 | DONE | cs-ui | TASK-201 TASK-202 TASK-203 TASK-204 TASK-205 |
+| [TASK-207 桌面演示牌谱加载](TASK-207.md) | P0 | DONE | cs-library | TASK-206 |
+| [TASK-208 桌面 V3.1 播放器](TASK-208.md) | P0 | DONE | cs-player | TASK-206 |
+| [TASK-209 桌面演示接线与本机交付](TASK-209.md) | P0 | DONE | cs-delivery | TASK-207 TASK-208 |
+| [TASK-210 牌面矢量与主题](TASK-210.md) | P0 | DONE | cs-art | TASK-209 |
+| [TASK-211 正式对局助手主页](TASK-211.md) | P0 | DONE | cs-home | TASK-209 |
+| [TASK-212 独立悬浮窗还原](TASK-212.md) | P0 | DONE | cs-float | TASK-209 |
+| [TASK-213 偏好页还原](TASK-213.md) | P0 | DONE | cs-options | TASK-209 |
+| [TASK-214 复盘页还原](TASK-214.md) | P0 | DONE | cs-review | TASK-209 |
+| [TASK-215 建议与三家风险双卡](TASK-215.md) | P0 | DONE | cs-cards | TASK-209 |
+| [TASK-216 正式主页演示控制器](TASK-216.md) | P0 | DONE | cs-sim | TASK-209 |
+| [TASK-217 正式主页入口与实窗验收](TASK-217.md) | P0 | DONE | cs-render | TASK-210 TASK-211 TASK-212 TASK-213 TASK-214 TASK-215 TASK-216 |

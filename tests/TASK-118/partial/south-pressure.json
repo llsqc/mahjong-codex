@@ -1,0 +1,152 @@
+{
+  "partial": true,
+  "clip_id": "south-pressure",
+  "format": "hanchan",
+  "title": "两家立直后的共同现物",
+  "events": [
+    {
+      "type": "start_game",
+      "id": 0
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "S",
+      "kyoku": 2,
+      "oya": 1,
+      "honba": 0,
+      "kyotaku": 0,
+      "scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "dora_marker": "9p",
+      "tehais": [
+        [
+          "2m",
+          "4m",
+          "8m",
+          "1p",
+          "4p",
+          "8p",
+          "2s",
+          "6s",
+          "9s",
+          "E",
+          "S",
+          "W",
+          "N"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "reach",
+      "actor": 1
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "reach_accepted",
+      "actor": 1
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "reach",
+      "actor": 2
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "reach_accepted",
+      "actor": 2
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3s"
+    }
+  ],
+  "checkpoints": [
+    {
+      "seq": 13,
+      "expected": [
+        "discard"
+      ],
+      "text": "两家都打过S，可手切该风牌。仍须考虑第三家。"
+    }
+  ]
+}

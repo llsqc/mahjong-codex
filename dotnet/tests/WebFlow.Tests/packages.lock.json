@@ -93,6 +93,12 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
+      "MahjongCodex.Codex": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )"
+        }
+      },
       "MahjongCodex.Decision": {
         "type": "Project",
         "dependencies": {

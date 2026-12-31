@@ -1,6 +1,6 @@
 # TASK-218 正式运行模式与共享接口
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 control
 依赖 TASK-096 TASK-217 TASK-098
@@ -20,3 +20,10 @@
 
 仅分配后改 ACTIVE。用本地 ../csharp/scratch/packages 锁定还原，禁联网。定向 dotnet test dotnet/tests/App.Tests -c Release --no-restore --filter FullyQualifiedName~Task218，新增测试命名含 Task218。记录实际命令、差异和未验项，交接 REVIEW 前 python scripts/manage.py check 和 git diff --check，限本卡提交。
 仅合成与模拟子进程。禁止真实日志、自动扫描、账号额度、真实 Codex 或 Akagi、真实推理、游戏、抓窗、外部服务、计划任务、全局测试、发布推送和 099。视觉仅 225、227、228 按 AGENTS.md 对本应用与离线原型目标窗口，禁截桌面。禁止提交产物。
+
+## 开发交接
+
+已接启动路由并冻结 App 注入边界。显式 --synthetic-log 未装配拒绝，无参数沿用 R2。离线定向 10/10，未启窗或实测。见[报告与装配示例](../reports/TASK-218/README.md)和[交接](../progress/handoffs/TASK-218.md)。
+
+## 迁移线验收
+已审 1e42516a9b410b82e1e06ac204d4b8844139b091。开发树与集成树离线 Release 复验。Task218 10/10，集成含 209、217 共 12/12。真实禁用，合成入口待装配，界面待验。

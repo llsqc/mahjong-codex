@@ -1,3 +1,4 @@
+using MahjongCodex.App.Runtime.Modes;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
@@ -24,14 +25,19 @@ public partial class App : Application
                 code = 1;
                 return;
             }
-            var directory = StartupPolicy.DemoDirectory(AppContext.BaseDirectory);
-            if (directory is null)
+            var mode = await StartupRouter.RunAsync(AppContext.BaseDirectory, e.Args,
+                async (directory, token) =>
+                {
+                    var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, token), token);
+                    ShowPlayback(matches);
+                }, () => ShowAssistantAsync(null), synthetic: null, token: CancellationToken.None);
+            if (mode is StartupMode.Unavailable or StartupMode.InvalidArguments)
             {
-                await ShowAssistantAsync(null);
-                return;
+                code = 1;
+                MessageBox.Show(mode == StartupMode.Unavailable
+                    ? "合成日志联调尚未装配。请不带参数启动。"
+                    : "不支持此启动参数。请不带参数启动。", "启动自检");
             }
-            var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, CancellationToken.None));
-            ShowPlayback(matches);
         }
         catch (SettingsException)
         {

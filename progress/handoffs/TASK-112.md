@@ -6,3 +6,7 @@
 - Windows x64，Python 3.13.3 标准库。python -B tests/TASK-112/check_matrix.py 得 32 例。python -B -m unittest discover -s tests/TASK-112 -v 得 7 通过、零跳过，含 2520 组合。
 - 无阻塞。仅合成分类验证。真实安装、权限、日志、协议、权重和运行时均未验证，实机须另行授权。096 后续用假外设验证撤销和退出。
 - 下次在 akagispec 根目录先运行 git status -sb。总控按报告复验并核对提交范围，不带入生产代码或配置。开发会话停写待审。
+
+## 离线验收
+
+31cc8ed4c3327d5c3fd103f212cabc6ec95182c0 通过 TASK-112、TASK-046、TASK-052、TASK-055、TASK-068、TASK-076、TASK-079、TASK-101、TASK-102、TASK-104、management。未执行实机或真实推理。

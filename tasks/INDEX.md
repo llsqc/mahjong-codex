@@ -115,6 +115,6 @@
 | [TASK-109 配置异常与降级验收矩阵](TASK-109.md) | P1 | DONE | configmatrix | TASK-052 TASK-101 TASK-102 TASK-104 |
 | [TASK-110 桌面 UI 与交互设计](TASK-110.md) | P0 | DONE | deskux | TASK-094 TASK-101 TASK-109 |
 | [TASK-111 悬浮窗展示与撤销规范](TASK-111.md) | P0 | DONE | overlayux | TASK-094 TASK-101 TASK-108 |
-| [TASK-112 Akagi 安装兼容性检查规范](TASK-112.md) | P0 | REVIEW | akagispec | TASK-085 TASK-102 TASK-109 |
+| [TASK-112 Akagi 安装兼容性检查规范](TASK-112.md) | P0 | DONE | akagispec | TASK-085 TASK-102 TASK-109 |
 | [TASK-113 Windows 便携发布准备](TASK-113.md) | P1 | REVIEW | portableplan | TASK-051 TASK-069 TASK-079 TASK-085 |
 | [TASK-114 决策质量验收标准](TASK-114.md) | P1 | REVIEW | qualitygate | TASK-064 TASK-107 TASK-108 |

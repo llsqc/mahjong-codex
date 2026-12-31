@@ -75,7 +75,8 @@ def generate(seed, fmt):
     name = "demo-01.json" if fmt == "east_only" else "demo-06.json"
     file = Path(__file__).parents[1]/"TASK-117"/"matches"/name
     return dict(json.loads(file.read_text()), theme="random")""")
-    (tests/"TASK-119/record_io.py").write_text("def fingerprint(r): return str(r['events'])")
+    (tests/"TASK-119/record_io.py").write_text(
+        "from json import dumps, loads\ndef fingerprint(r): return str(r['events'])")
     (tests/"TASK-120/notes.py").write_text("""
 def annotate(r):
     return [dict(seq=3, kind=k, text='演示', akagi='切东', codex='切白')
@@ -122,6 +123,7 @@ class Gate121(unittest.TestCase):
         self.assertEqual(result["partial"], dict(east_only=8, hanchan=8))
         for row in result["matches"].values():
             self.assertEqual(row["events"], row["snapshots"])
+            self.assertTrue(row["annotated_roundtrip"])
             self.assertGreaterEqual(row["decisions"], row["hands"])
 
     def test_missing(self):

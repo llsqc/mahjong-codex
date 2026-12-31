@@ -1,0 +1,241 @@
+{
+  "pin": "8c8abb0b5f6a7478911ecddc3d8e94384db5e1ed",
+  "errors": [],
+  "matches": {
+    "demo-01": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "ordinary",
+      "events": 480,
+      "hands": 5,
+      "notes": 63,
+      "annotated_roundtrip": true,
+      "snapshots": 480,
+      "decisions": 51
+    },
+    "demo-02": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "ordinary",
+      "events": 484,
+      "hands": 5,
+      "notes": 63,
+      "annotated_roundtrip": true,
+      "snapshots": 484,
+      "decisions": 55
+    },
+    "demo-03": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "ordinary",
+      "events": 486,
+      "hands": 5,
+      "notes": 64,
+      "annotated_roundtrip": true,
+      "snapshots": 486,
+      "decisions": 57
+    },
+    "demo-04": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "ordinary",
+      "events": 508,
+      "hands": 5,
+      "notes": 67,
+      "annotated_roundtrip": true,
+      "snapshots": 508,
+      "decisions": 59
+    },
+    "demo-05": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "ordinary",
+      "events": 504,
+      "hands": 5,
+      "notes": 66,
+      "annotated_roundtrip": true,
+      "snapshots": 504,
+      "decisions": 53
+    },
+    "demo-06": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "ordinary",
+      "events": 934,
+      "hands": 9,
+      "notes": 123,
+      "annotated_roundtrip": true,
+      "snapshots": 934,
+      "decisions": 101
+    },
+    "demo-07": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "ordinary",
+      "events": 892,
+      "hands": 9,
+      "notes": 119,
+      "annotated_roundtrip": true,
+      "snapshots": 892,
+      "decisions": 92
+    },
+    "demo-08": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "ordinary",
+      "events": 914,
+      "hands": 9,
+      "notes": 120,
+      "annotated_roundtrip": true,
+      "snapshots": 914,
+      "decisions": 108
+    },
+    "demo-09": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "ordinary",
+      "events": 932,
+      "hands": 9,
+      "notes": 124,
+      "annotated_roundtrip": true,
+      "snapshots": 932,
+      "decisions": 97
+    },
+    "demo-10": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "ordinary",
+      "events": 884,
+      "hands": 9,
+      "notes": 117,
+      "annotated_roundtrip": true,
+      "snapshots": 884,
+      "decisions": 90
+    },
+    "demo-11": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "defense",
+      "events": 524,
+      "hands": 5,
+      "notes": 69,
+      "annotated_roundtrip": true,
+      "snapshots": 524,
+      "decisions": 59
+    },
+    "demo-12": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "defense",
+      "events": 852,
+      "hands": 9,
+      "notes": 111,
+      "annotated_roundtrip": true,
+      "snapshots": 852,
+      "decisions": 96
+    },
+    "demo-13": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "meld",
+      "events": 540,
+      "hands": 5,
+      "notes": 72,
+      "annotated_roundtrip": true,
+      "snapshots": 540,
+      "decisions": 53
+    },
+    "demo-14": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "meld",
+      "events": 890,
+      "hands": 9,
+      "notes": 118,
+      "annotated_roundtrip": true,
+      "snapshots": 890,
+      "decisions": 98
+    },
+    "demo-15": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "placement",
+      "events": 540,
+      "hands": 5,
+      "notes": 71,
+      "annotated_roundtrip": true,
+      "snapshots": 540,
+      "decisions": 57
+    },
+    "demo-16": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "placement",
+      "events": 846,
+      "hands": 9,
+      "notes": 111,
+      "annotated_roundtrip": true,
+      "snapshots": 846,
+      "decisions": 91
+    },
+    "demo-17": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "disagreement",
+      "events": 416,
+      "hands": 5,
+      "notes": 55,
+      "annotated_roundtrip": true,
+      "snapshots": 416,
+      "decisions": 44
+    },
+    "demo-18": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "disagreement",
+      "events": 912,
+      "hands": 9,
+      "notes": 120,
+      "annotated_roundtrip": true,
+      "snapshots": 912,
+      "decisions": 100
+    },
+    "demo-19": {
+      "errors": [],
+      "format": "east_only",
+      "theme": "special",
+      "events": 458,
+      "hands": 5,
+      "notes": 62,
+      "annotated_roundtrip": true,
+      "snapshots": 458,
+      "decisions": 50
+    },
+    "demo-20": {
+      "errors": [],
+      "format": "hanchan",
+      "theme": "special",
+      "events": 830,
+      "hands": 9,
+      "notes": 111,
+      "annotated_roundtrip": true,
+      "snapshots": 830,
+      "decisions": 87
+    }
+  },
+  "full": 20,
+  "replayed": 20,
+  "partial": {
+    "east_only": 9,
+    "hanchan": 9
+  },
+  "random": [
+    "east_only",
+    "hanchan"
+  ],
+  "negative": [
+    "ContractException",
+    "ContractException"
+  ],
+  "passed": true
+}

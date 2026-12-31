@@ -109,7 +109,7 @@ def annotate(record):
             wind = {"E": "东", "S": "南", "W": "西", "N": "北"}[opening.round_wind]
             notes.append(dict(seq=seq, kind="highlight", text=(
                 f"模拟复盘 · {wind}{opening.round_number}局{opening.honba}本场，"
-                f"本人开局{opening.scores[0]}点")))
+                f"本人开局{opening.scores[0]:,}点")))
         if pending is not None and kind not in ("reach", "dora"):
             if own and kind in ("dahai", "ankan", "kakan", "hora"):
                 pending["actual"] = _played(turn["prefix"].events[-1])

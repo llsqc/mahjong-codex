@@ -145,10 +145,19 @@ def gate(root):
         try:
             generated = modules[120].annotate(copy.deepcopy(r))
             notes(r, generated)
-            modules[115].validate(dict(r, annotations=generated))
+            annotated = dict(r, annotations=generated)
+            modules[115].validate(annotated)
             summary["notes"] = len(generated)
         except Exception as exc:
             problems.append("120:" + failure(exc))
+        else:
+            try:
+                transport = modules[119]
+                require(transport.loads(transport.dumps(copy.deepcopy(annotated))) == annotated,
+                        "annotated_roundtrip")
+                summary["annotated_roundtrip"] = True
+            except Exception as exc:
+                problems.append("119:" + failure(exc))
 
     if batch:
         try:

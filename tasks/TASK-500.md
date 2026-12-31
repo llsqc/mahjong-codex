@@ -1,10 +1,10 @@
 # TASK-500 离线整场播放与复盘
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 ui
 依赖 TASK-228
-工作树 -
+工作树 desktop500
 
 ## 归属与委托
 

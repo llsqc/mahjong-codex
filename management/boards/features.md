@@ -6,3 +6,4 @@
 |---|---|---|---|---|
 | [TASK-400 完整离线对局存档与复盘重开](../../tasks/TASK-400.md) | P0 | DONE | feat-journal | TASK-228 |
 | [TASK-401 验证中心合成会话记录与重放](../../tasks/TASK-401.md) | P0 | DONE | feat-validation | TASK-400 |
+| [TASK-402 离线对局历史、指定重开与单条交换](../../tasks/TASK-402.md) | P0 | DONE | feat-history | TASK-400 |

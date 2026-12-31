@@ -1,6 +1,6 @@
 # TASK-111 悬浮窗展示与撤销规范
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-094 TASK-101 TASK-108
@@ -17,3 +17,6 @@
 
 ## 验收
 报告入口 reports/TASK-111/README.md。给出边界、复现、限制与后续交接。至少一组可重复正反例校验，python -B -m unittest discover -s tests/TASK-111 -v 无失败无跳过。仅提交普通文本、小型合成数据和设计稿。
+
+## 进度
+已完成[展示与撤销规范](../reports/TASK-111/README.md)及[交接](../progress/handoffs/TASK-111.md)。本卡离线合成测试 10 项通过，无失败或跳过。未执行真实窗口或推理验证，待总控复验。

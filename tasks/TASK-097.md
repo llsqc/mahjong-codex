@@ -1,6 +1,6 @@
 # TASK-097 性能与回归验收
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-096 TASK-206 TASK-209 TASK-217

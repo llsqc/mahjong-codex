@@ -48,7 +48,7 @@
 | [TASK-220 Codex 标准流进程通信适配](../../tasks/TASK-220.md) | P0 | DONE | cs-pipe | TASK-086 |
 | [TASK-221 预热复用与故障恢复](../../tasks/TASK-221.md) | P0 | DONE | cs-warm | TASK-220 TASK-104 |
 | [TASK-222 特殊动作及双赛制对照](../../tasks/TASK-222.md) | P0 | DONE | cs-special | TASK-087 TASK-089 TASK-092 TASK-100 TASK-105 |
-| [TASK-223 实时牌局生命周期](../../tasks/TASK-223.md) | P0 | READY | - | TASK-219 TASK-093 |
+| [TASK-223 实时牌局生命周期](../../tasks/TASK-223.md) | P0 | ASSIGNED | cs-lifecycle | TASK-219 TASK-093 |
 | [TASK-224 五秒响应预算与降级](../../tasks/TASK-224.md) | P0 | DONE | cs-budget | TASK-218 TASK-091 TASK-108 |
 | [TASK-225 正式主面板与悬浮窗接线](../../tasks/TASK-225.md) | P0 | WAIT | - | TASK-223 TASK-101 TASK-217 |
 | [TASK-226 复杂合成日志回放](../../tasks/TASK-226.md) | P0 | ACTIVE | cs-longlog | TASK-222 TASK-103 TASK-106 |

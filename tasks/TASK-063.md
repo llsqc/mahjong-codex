@@ -1,6 +1,6 @@
 # TASK-063 离线体验版接入本机 Akagi
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-008 TASK-018 TASK-021 TASK-050 TASK-052 TASK-057
@@ -17,3 +17,5 @@ src/manual/ 及 tests/TASK-063/、reports/TASK-063/、本卡和 progress/handoff
 
 ## 进度
 第十一批独立工作树 .worktrees/localai，基于第十批主线，不依赖同批分支。
+
+已完成逐巡模板、导入与显式本机参考。真实 CPU 双赛制、导入与超时回退通过，063/050/057 共 25 项通过。见[脱敏报告](../reports/TASK-063/README.md)和[交接](../progress/handoffs/TASK-063.md)。

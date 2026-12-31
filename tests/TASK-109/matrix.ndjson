@@ -1,0 +1,22 @@
+{"event":"first_launch","result":"defaults","notice":"首次启动，使用默认设置。","recover":["configure","continue"],"forbid":["auto_save"],"unverified":["desktop"]}
+{"event":"v1_minimal","result":"defaults","notice":"已补齐默认设置。","recover":["continue"],"forbid":["auto_save"],"unverified":["desktop"]}
+{"event":"reserved_preferences","result":"effective","notice":"预留选项尚未开放，本次使用深度模式和均衡风格。","recover":["review_settings"],"forbid":["auto_save","run_reserved"],"unverified":["desktop"]}
+{"event":"legacy_unversioned","result":"invalid_document","notice":"缺少配置版本，请保留原件并手动迁移。","recover":["manual_migration","restore_backup"],"forbid":["overwrite","guess_version"],"unverified":["migration_ui"]}
+{"event":"future_version","result":"unsupported_version","notice":"配置版本过新，请使用兼容版本。","recover":["compatible_version"],"forbid":["overwrite","downgrade"],"unverified":["migration_ui"]}
+{"event":"truncated","result":"invalid_json","notice":"配置内容损坏，请从备份恢复。","recover":["restore_backup"],"forbid":["overwrite"],"unverified":["disk_recovery"]}
+{"event":"duplicate","result":"duplicate_key","notice":"配置字段重复，请检查原件。","recover":["repair_copy"],"forbid":["overwrite","last_wins"],"unverified":["disk_recovery"]}
+{"event":"timeout_over","result":"invalid_timeout","notice":"超时预算超出范围，请设置为 1 至 5000 毫秒。","recover":["edit_timeout"],"forbid":["overwrite","extend_deadline"],"unverified":["desktop"]}
+{"event":"logs_in_v1","result":"unknown_key","notice":"网页目录须单独指定，当前配置不支持此字段。","recover":["separate_logs"],"forbid":["overwrite","reuse_worker"],"unverified":["path_ui"]}
+{"event":"worker_moved","result":"local_off","notice":"本地引擎路径已失效，请重新选择程序。","recover":["select_worker"],"forbid":["change_logs","scan_disk"],"unverified":["worker"]}
+{"event":"logs_moved","result":"reset","notice":"网页目录已变更，请重新选择会话并等待可信开局。","recover":["select_logs"],"forbid":["change_worker","keep_action","auto_select"],"unverified":["live_logs"]}
+{"event":"worker_as_logs","result":"reject_root","notice":"引擎文件不能作为网页目录，请单独选择 logs。","recover":["select_logs"],"forbid":["change_worker","infer_parent"],"unverified":["path_ui"]}
+{"event":"one_candidate","result":"select","notice":"找到一个会话，请确认选择。","recover":["select_session"],"forbid":["auto_select"],"unverified":["live_logs"]}
+{"event":"stale_candidate","result":"rescan","notice":"所选会话已变更，请重新扫描。","recover":["rescan"],"forbid":["auto_select","reuse_candidate"],"unverified":["live_logs"]}
+{"event":"disconnected","result":"reset","notice":"网页会话已断连，已清空建议，请重选并等待可信开局。","recover":["select_session"],"forbid":["keep_action","auto_select","reuse_flow"],"unverified":["live_logs"]}
+{"event":"idle_before_deadline","result":"retain","notice":"等待新事件，当前建议仅在有效期内可见。","recover":["wait"],"forbid":["false_disconnect","extend_deadline"],"unverified":["live_logs"]}
+{"event":"quota_empty","result":"reference_only","notice":"额度已耗尽，仅显示本轮有效的 Akagi 参考。","recover":["manual_play"],"forbid":["send","paid_api","retry"],"unverified":["real_service"]}
+{"event":"quota_unknown","result":"reference_only","notice":"额度未知，仅显示本轮有效的 Akagi 参考。","recover":["manual_play"],"forbid":["send","paid_api","retry"],"unverified":["real_service"]}
+{"event":"cloud_model_missing","result":"reference_only","notice":"云端模型不可用，仅显示本轮有效的 Akagi 参考。","recover":["manual_play"],"forbid":["send","paid_api","switch_model"],"unverified":["real_service"]}
+{"event":"local_model_missing_no_ref","result":"no_action","notice":"本地模型缺失且无本轮参考，请自行操作。","recover":["check_model","manual_play"],"forbid":["send","cached_ref","keep_action"],"unverified":["worker"]}
+{"event":"quota_empty_stale_ref","result":"no_action","notice":"额度已耗尽且参考编号不符，请自行操作。","recover":["manual_play"],"forbid":["send","paid_api","cached_ref","keep_action"],"unverified":["real_service"]}
+{"event":"idle_at_deadline","result":"clear","notice":"建议已到期，请自行操作。","recover":["manual_play"],"forbid":["keep_action","false_disconnect","extend_deadline"],"unverified":["live_logs"]}

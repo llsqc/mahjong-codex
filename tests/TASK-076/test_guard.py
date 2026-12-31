@@ -47,6 +47,23 @@ class GuardTests(unittest.TestCase):
         self.seq = 0
         self.assertEqual(self.send(dict(reason=reason)), ("reset", False))
 
+    def test_desync_keeps_cursor_and_replay_evidence(self):
+        self.start()
+        self.assertEqual(self.send(DRAW), ("apply", True))
+        self.guard.desync()
+        self.assertEqual(self.send(ANSWER), ("drop", False))
+        self.start()
+        self.assertEqual(self.send(DRAW), ("apply", False))
+        self.assertEqual(self.send(dict(DRAW, ts_ms=10)), ("apply", True))
+        self.assertEqual(self.client.call_count, 2)
+
+    def test_desync_accepts_immediate_new_game_but_not_clock_rollback(self):
+        self.start()
+        self.guard.desync()
+        self.assertEqual(self.send(dict(GAME, ts_ms=21)), ("apply", False))
+        self.now -= 1
+        self.assertEqual(self.send(dict(HAND, ts_ms=22)), ("reset", False))
+
     def test_mid_hand_needs_full_game(self):
         for data in (HAND, DRAW, ANSWER, event("end_kyoku", 5), event("start_kyoku", 6)):
             self.assertEqual(self.send(data), ("drop", False))

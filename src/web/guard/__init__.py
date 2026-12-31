@@ -66,9 +66,13 @@ class Guard:
         self._generation = 1
         self._records = {}
 
-    def _invalidate(self, reason):
+    def desync(self):
+        """Retire the game, retaining stream position, time and replay evidence."""
         self._generation += 1
         self._phase = "waiting"
+
+    def _invalidate(self, reason):
+        self.desync()
         return _result("reset", reason)
 
     def feed(self, row, *, now):

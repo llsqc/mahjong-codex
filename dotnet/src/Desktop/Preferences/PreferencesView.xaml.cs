@@ -21,14 +21,27 @@ public partial class PreferencesView : UserControl, IDisplaySink
         editor.Present(snapshot);
     }
 
+    private void Home(object sender, RoutedEventArgs e)
+    {
+        editor.Cancel();
+        editor.Home();
+    }
+
     private void Reset(object sender, RoutedEventArgs e) => editor.Reset();
     private void Cancel(object sender, RoutedEventArgs e) => editor.Cancel();
 
     private void Save(object sender, RoutedEventArgs e)
     {
-        if (!editor.Save() && editor.FirstError is { } field &&
+        if (!editor.CanApply) return;
+        if (editor.Save())
+        {
+            editor.Home();
+            return;
+        }
+        if (editor.FirstError is { } field &&
             FindName("Input" + field) is FrameworkElement input)
         {
+            Advanced.IsChecked = true;
             input.Focus();
             input.BringIntoView();
         }

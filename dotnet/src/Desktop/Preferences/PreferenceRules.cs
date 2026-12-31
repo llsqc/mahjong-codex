@@ -26,11 +26,14 @@ public static class PreferenceRules
         return p with { ToggleLayoutKey = layout, ToggleVisibilityKey = visibility, HideKey = hide };
     }
 
-    internal static IEnumerable<(string Field, string Message)> Errors(DisplayPreferences p)
+    internal static IEnumerable<(string Field, string Message)> Errors(DisplayPreferences p) =>
+        Errors(p, demo: false);
+
+    internal static IEnumerable<(string Field, string Message)> Errors(DisplayPreferences p, bool demo)
     {
-        if (p.Source is not (TableSourceKind.SteamVision or TableSourceKind.AkagiLog))
+        if ((!demo || p.Source != null) && p.Source is not (TableSourceKind.SteamVision or TableSourceKind.AkagiLog))
             yield return ("Source", "请选择牌局来源");
-        if (p.MatchFormat is not ("east_only" or "hanchan")) yield return ("Format", "请选择赛制");
+        if ((!demo || p.MatchFormat != null) && p.MatchFormat is not ("east_only" or "hanchan")) yield return ("Format", "请选择赛制");
         if (p.DecisionMode is not ("deep" or "smart" or "fast")) yield return ("Mode", "请选择决策模式");
         if (p.PlayStyle is not ("balanced" or "safe" or "high_value")) yield return ("Style", "请选择策略风格");
         if (p.TimeoutMs is not (>= 1 and <= 5000)) yield return ("Budget", "响应预算须为 1–5000 的整数");

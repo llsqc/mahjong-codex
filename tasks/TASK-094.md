@@ -1,6 +1,6 @@
 # TASK-094 设置与桌面外壳
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-081 TASK-082

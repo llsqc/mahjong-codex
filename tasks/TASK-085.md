@@ -1,6 +1,6 @@
 # TASK-085 本地引擎适配
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 akagi
 依赖 TASK-081 TASK-082

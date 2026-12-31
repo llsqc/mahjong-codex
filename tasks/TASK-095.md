@@ -1,6 +1,6 @@
 # TASK-095 捕获和视觉边界
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 vision
 依赖 TASK-081 TASK-082

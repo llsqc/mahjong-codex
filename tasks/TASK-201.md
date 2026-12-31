@@ -1,6 +1,6 @@
 # TASK-201 V3.1 主面板与对局助手
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-200
@@ -20,3 +20,6 @@
 
 ## 验收
 从 dotnet 目录离线锁定还原，dotnet test tests/Desktop.Tests --no-restore -c Release --filter FullyQualifiedName~Task201，测试类名含 Task201。仅合成数据，视图编译与无窗口逻辑测试，禁止启窗、截图、全局热键实测、真实牌局、网络、账号、推理、发布或全局测试。覆盖正常、异常、撤销及缺数据，逐项列未验、接线边界和命令。按 AGENTS.md 提交 REVIEW。
+
+## 进度
+已交付 MainPanelWindow、PanelModel 和本卡测试。离线锁定还原与 WPF Release 编译通过，合成测试 12/12。未启窗或联调宿主。见[报告](../reports/TASK-201/README.md)与[交接](../progress/handoffs/TASK-201.md)。

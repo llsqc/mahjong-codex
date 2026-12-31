@@ -21,7 +21,7 @@
 | [TASK-093 网页离线闭环](../../tasks/TASK-093.md) | P0 | DONE | cs-web | TASK-086 TASK-091 TASK-092 |
 | [TASK-094 设置与桌面外壳](../../tasks/TASK-094.md) | P0 | DONE | cs-shell | TASK-081 TASK-082 |
 | [TASK-095 捕获和视觉边界](../../tasks/TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |
-| [TASK-096 Windows 应用组装](../../tasks/TASK-096.md) | P0 | ASSIGNED | cs-host | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
+| [TASK-096 Windows 应用组装](../../tasks/TASK-096.md) | P0 | REVIEW | cs-host | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
 | [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | WAIT | - | TASK-096 |
 | [TASK-098 打包与回退演练](../../tasks/TASK-098.md) | P0 | WAIT | - | TASK-097 |
 | [TASK-099 实机与切换评审](../../tasks/TASK-099.md) | P0 | WAIT | - | TASK-098 |

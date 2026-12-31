@@ -1,6 +1,6 @@
 # TASK-096 Windows 应用组装
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-085 TASK-090 TASK-093 TASK-094 TASK-095

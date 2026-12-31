@@ -26,8 +26,13 @@ internal static class TurnEvidence
                 string? Read(string name, string precision = "exact") =>
                     facts.TryGetValue($"{name}.{actor}.{action.Id}", out var f) &&
                     f.Actor == actor && f.ActionId == action.Id && f.Precision == precision ? f.Text : null;
-                return new(seat, Read("risk.exact"), state.Riichi?[actor], Read("defense"),
-                    Read("risk.estimate", "estimate"));
+                var estimate = Read("risk.estimate", "estimate");
+                var level = estimate?.Split('（')[0] switch
+                {
+                    "放铳危险度现物" => "现物", "放铳危险度高" => "高危",
+                    "放铳危险度中" => "中危", "放铳危险度低" => "低危", _ => "未知"
+                };
+                return new(seat, level, state.Riichi?[actor], Read("defense"), estimate);
             }
 
             shapes.TryGetValue(action.Id, out var shape);

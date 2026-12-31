@@ -1,6 +1,6 @@
 # TASK-220 Codex 标准流进程通信适配
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 codex
 依赖 TASK-086
@@ -20,3 +20,9 @@
 
 仅分配后改 ACTIVE。用本地 ../csharp/scratch/packages 锁定还原，禁联网。定向 dotnet test dotnet/tests/Codex.Tests -c Release --no-restore --filter FullyQualifiedName~Task220，新增测试命名含 Task220。记录实际命令、差异和未验项，交接 REVIEW 前 python scripts/manage.py check 和 git diff --check，限本卡提交。
 仅合成与模拟子进程。禁止真实日志、自动扫描、账号额度、真实 Codex 或 Akagi、真实推理、游戏、抓窗、外部服务、计划任务、全局测试、发布推送和 099。视觉仅 225、227、228 按 AGENTS.md 对本应用与离线原型目标窗口，禁截桌面。禁止提交产物。
+
+## 进度
+已完成正式标准流适配、默认拒绝的启动描述和受控 C# 测试替身。定向 Release 两轮各 23/23，仅静态检查正式启动描述，未启真实服务。见[报告](../reports/TASK-220/README.md)和[交接](../progress/handoffs/TASK-220.md)。
+
+## 迁移线验收
+已审 16f099f3b17355b2b4875a510efe93beda9873a3。开发树与集成树离线 Release 复验。模拟子进程 23/23，含 086 ClientTests 74/74。正式启动描述仅静态校验，未启真实进程，未测多级进程。

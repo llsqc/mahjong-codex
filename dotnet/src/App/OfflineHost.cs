@@ -1,3 +1,5 @@
+using MahjongCodex.App.Runtime.Contracts;
+using MahjongCodex.WebStream;
 using MahjongCodex.Akagi;
 using MahjongCodex.Codex;
 using MahjongCodex.Decision;
@@ -30,10 +32,12 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
     private UI.DesktopSession? display;
 
     public UI.DesktopSession AttachDisplay(string settingsFile)
+        => AttachDisplay(settingsFile, () => Session is { } session ? StopAsync(session) : Task.CompletedTask);
+
+    internal UI.DesktopSession AttachDisplay(string settingsFile, Func<Task> stop)
     {
         if (closed || current != null || display != null) throw new InvalidOperationException();
-        return display = new(model, clock, settingsFile,
-            () => Session is { } session ? StopAsync(session) : Task.CompletedTask);
+        return display = new(model, clock, settingsFile, stop);
     }
 
     private IAdviceView? Begin(TableSnapshot view, TimeSpan seen, CancellationToken token) =>
@@ -49,6 +53,16 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
     public Task BindLogAsync(string syntheticPath, string format) =>
         SwitchAsync(TableSourceKind.AkagiLog, format, b =>
             b.Web = new Flow(syntheticPath, b.Session, format, clock, timers, b.Client, Classify));
+
+    internal Task BindSelectedAsync(Tail reader, string format, bool warmup, CancellationToken token) =>
+        SwitchAsync(TableSourceKind.AkagiLog, format, b =>
+        {
+            token.ThrowIfCancellationRequested();
+            b.Web = new Flow(reader, b.Session, format, clock, timers, b.Client, Classify);
+            if (warmup) b.Client.Warm(clock.Now + TimeSpan.FromSeconds(1), token);
+        });
+
+    internal bool Unconfirmed => current?.Unconfirmed == true;
 
     public Task BindVisionAsync(WindowId target, string format,
         Func<LatestFrameSource, IDisposable> subscribe,
@@ -105,17 +119,32 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
         return Task.CompletedTask;
     }
 
-    public async Task PollAsync(TableSession session)
+    public Task PollAsync(TableSession session) => PollSelectedAsync(session, null, null, default);
+
+    internal async Task PollSelectedAsync(TableSession session, ILogBinding? selected, ISessionDisplay? sink,
+        CancellationToken token)
     {
         if (current is not { Web: { } flow } b || b.Session != session || !model.Focused) return;
         await b.Busy.WaitAsync();
         try
         {
             if (current != b) return;
-            var result = await flow.PollAsync(b.Stop.Token);
+            var result = selected == null ? await flow.PollAsync(b.Stop.Token) : await Task.Run(async () =>
+            {
+                await selected.VerifyPathAsync(token);
+                var advice = await flow.PollAsync(token);
+                await selected.VerifyPathAsync(token);
+                return advice;
+            }, token);
+            token.ThrowIfCancellationRequested();
             if (current != b) return;
             var snapshot = flow.Snapshot;
             var key = flow.ActiveKey;
+            var budget = flow.Budget;
+            b.Unconfirmed = flow.Unconfirmed;
+            if (b.LastKey is { } previous && previous != key)
+                sink?.Revoke(session, previous, flow.Sync == SyncStatus.Desynchronized ? RevocationReason.Reset :
+                    snapshot == b.Last ? RevocationReason.Expired : RevocationReason.Superseded);
             // Tail sequence can restart after rotation. Use a separate UI revision.
             if (snapshot != b.Last || key != b.LastKey || flow.Sync != model.Sync)
             {
@@ -127,14 +156,22 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
                     : new TableSnapshot(session, revision, flow.Sync, snapshot.Live, snapshot.State,
                         snapshot.Prefix, snapshot.PrefixComplete, key?.DecisionId, snapshot.Legal, snapshot.Deadline);
                 // 089 fixes the MJAI deadline at row.Seen + 5 seconds.
-                b.Port = Begin(view, view.Deadline - TimeSpan.FromSeconds(5), b.Stop.Token);
+                var seen = budget?.Seen ?? view.Deadline - TimeSpan.FromSeconds(5);
+                // The selected reader runs off-dispatcher. Display callbacks only inspect committed state.
+                b.Port = selected == null ? Begin(view, seen, b.Stop.Token) :
+                    display!.Begin(view, seen, b.Stop.Token, () =>
+                        current == b && b.LastKey == view.Key &&
+                        budget?.CanPresent(view.Key, clock, token) == true);
             }
             Error = flow.Sync == SyncStatus.Desynchronized ? "日志失同步，等待可信开局。" : null;
             model.Expire();
-            if (result != null && result.Key == flow.ActiveKey && result.Key.Session == session)
+            if (selected != null) display!.Tick();
+            if (result != null && result.Key.Session == session && result.Key == flow.ActiveKey &&
+                (selected == null || budget?.CanPresent(result.Key, clock, token) == true))
                 Deliver(b.Port, result);
             return;
         }
+        catch (Exception) when (selected != null) { throw; }
         catch (Exception) when (current != b) { return; }
         catch (Exception) { model.Clear(); }
         finally { b.Busy.Release(); }
@@ -273,8 +310,20 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
         private readonly HashSet<Task<Answer>> pending = [];
         private bool closing;
 
+        private Task warm = Task.CompletedTask;
+
+        public void Warm(TimeSpan deadline, CancellationToken token)
+        {
+            warm = Task.Run(async () =>
+            {
+                try { await client.WarmupAsync(deadline, token); }
+                catch (Exception) { /* The first decision may still cold-connect within its own budget. */ }
+            });
+        }
+
         public async ValueTask<Answer> AskAsync(Request request, CancellationToken token)
         {
+            await warm.WaitAsync(token).ConfigureAwait(false);
             Task<Answer> task;
             lock (gate)
             {
@@ -292,7 +341,7 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
             lock (gate)
             {
                 closing = true;
-                drain = [.. pending];
+                drain = [warm, .. pending];
             }
             client.Dispose();
             // Scheduler classifies request failures. Here only completion matters.
@@ -307,6 +356,7 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
         public readonly SessionClient Client = client;
         public readonly CancellationTokenSource Stop = new();
         public readonly SemaphoreSlim Busy = new(1);
+        public bool Unconfirmed;
         public Flow? Web;
         public TableSnapshot? Last, Observation;
         public DecisionKey? LastKey;

@@ -60,7 +60,7 @@ public sealed partial record OverlayPanel
     {
         var demo = snapshot.Demo;
         var response = turn.IsResponse;
-        var caption = demo == null ? Join(snapshot.Session!.Source == TableSourceKind.AkagiLog
+        var caption = snapshot.Status == "合成联调" ? Join("合成模拟", response ? "应答" : "已同步") : demo == null ? Join(snapshot.Session!.Source == TableSourceKind.AkagiLog
             ? "Akagi 日志" : "Steam 视觉", response ? "应答" : "已同步")
             : (response ? "鸣牌示例" : $"{demo.HandLabel} · 第 {demo.TurnNumber} 巡") + "　/ 模拟";
         if (snapshot.IsPlayback && !response)

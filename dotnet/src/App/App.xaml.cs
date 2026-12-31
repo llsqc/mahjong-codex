@@ -1,3 +1,4 @@
+using MahjongCodex.App.Runtime.Modes;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
@@ -24,27 +25,41 @@ public partial class App : Application
                 code = 1;
                 return;
             }
-            var directory = StartupPolicy.DemoDirectory(AppContext.BaseDirectory);
-            if (directory is null)
+            Func<CancellationToken, Task>? synthetic = null;
+            if (e.Args is ["--synthetic-log"]) ConfigureSynthetic(ref synthetic);
+            var mode = await StartupRouter.RunAsync(AppContext.BaseDirectory, e.Args,
+                async (directory, token) =>
+                {
+                    var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, token), token);
+                    ShowPlayback(matches);
+                }, () => ShowAssistantAsync(null), synthetic, token: CancellationToken.None);
+            if (mode is StartupMode.Unavailable or StartupMode.InvalidArguments)
             {
-                await ShowAssistantAsync(null);
-                return;
+                code = 1;
+                MessageBox.Show(mode == StartupMode.Unavailable
+                    ? "合成日志联调尚未装配。请不带参数启动。"
+                    : "不支持此启动参数。请不带参数启动。", "启动自检");
             }
-            var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, CancellationToken.None));
-            ShowPlayback(matches);
         }
         catch (SettingsException)
         {
             code = 1;
-            MessageBox.Show("请解压到可写目录并检查 config/demo.json。可先备份该文件并将其改名，再重新启动。", "便携设置");
+            MessageBox.Show(e.Args is ["--synthetic-log"]
+                ? "联调配置无法读取，请检查 config/synthetic.json。"
+                : "请解压到可写目录并检查 config/demo.json。可先备份该文件并将其改名，再重新启动。", "便携设置");
         }
         catch (Exception)
         {
             code = 1;
-            MessageBox.Show("启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
+            MessageBox.Show(e.Args is ["--synthetic-log"]
+                ? "合成联调启动失败，请检查独立配置和合成库。"
+                : "启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
         }
         finally { Shutdown(code); }
     }
+
+    // TASK-227 supplies the built-in producer and simulated client here.
+    static partial void ConfigureSynthetic(ref Func<CancellationToken, Task>? entry);
 
     private void ShowPlayback(System.Collections.Immutable.ImmutableArray<Demo.DemoMatch> matches)
     {

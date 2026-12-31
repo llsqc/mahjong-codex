@@ -1,6 +1,6 @@
 # TASK-222 特殊动作及双赛制对照
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 math
 依赖 TASK-087 TASK-089 TASK-092 TASK-100 TASK-105
@@ -20,3 +20,9 @@
 
 仅分配后改 ACTIVE。用本地 ../csharp/scratch/packages 锁定还原，禁联网。定向 dotnet test dotnet/tests/WebFlow.Tests -c Release --no-restore --filter FullyQualifiedName~Task222，新增测试命名含 Task222。记录实际命令、差异和未验项，交接 REVIEW 前 python scripts/manage.py check 和 git diff --check，限本卡提交。
 仅合成与模拟子进程。禁止真实日志、自动扫描、账号额度、真实 Codex 或 Akagi、真实推理、游戏、抓窗、外部服务、计划任务、全局测试、发布推送和 099。视觉仅 225、227、228 按 AGENTS.md 对本应用与离线原型目标窗口，禁截桌面。禁止提交产物。
+
+## 开发记录
+双赛制定向复验 87/87，含 22 个动作窗、23 组复杂快照、18 个片段、16 场整局及响应和局界补例。无生产差异修正。226 复用说明见[报告](../reports/TASK-222/README.md)和[交接](../progress/handoffs/TASK-222.md)。仅合成，待子总控验收。
+
+## 迁移线验收
+已审 a2f6bfb1a9d4a1e8588504465dba6a21c803ddd8。开发树与集成树离线 Release 复验。87/87，含 FlowTests 107/107。使用合成支付向量，不推断对手暗手，不代替全番符验证。

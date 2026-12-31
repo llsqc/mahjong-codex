@@ -7,24 +7,46 @@ namespace MahjongCodex.ValidationCenter;
 internal sealed record HandRow(Box Bounds, Box[] Tiles, byte[][] Marks);
 internal sealed class HandLocator : IAnalyser
 {
-    private Box? last;
+    private HandRow? previous;
+    private Box? anchor;
+    private int frameWidth, frameHeight;
+    internal int Candidates { get; private set; }
     internal HandRow? Row { get; private set; }
-    internal void Reset() { Row = null; last = null; }
+    internal string Reason { get; private set; } = "missing";
+    internal void Reset() { Row = previous = null; anchor = null; }
+
+    // Hover animation affects the top much more than the baseline of the row.
+    internal static bool Aligned(Box a, Box b)
+    {
+        int dy = Math.Max(3, Math.Min(a.Height, b.Height) / 11);
+        return Math.Abs(a.X - b.X) <= dy && Math.Abs(a.Width - b.Width) <= dy &&
+            Math.Abs(a.Y + a.Height - b.Y - b.Height) <= dy &&
+            Math.Abs(a.Height - b.Height) <= dy * 2;
+    }
 
     public Observation Inspect(Pixels pixels, CancellationToken token)
     {
+        if (frameWidth != pixels.Width || frameHeight != pixels.Height) Reset();
+        frameWidth = pixels.Width;
+        frameHeight = pixels.Height;
         Row = null;
-        var row = Locate(pixels, token);
-        var stable = row != null && last is { } prior &&
-            Math.Abs(prior.X - row.Bounds.X) <= 3 && Math.Abs(prior.Y - row.Bounds.Y) <= 3 &&
-            Math.Abs(prior.Width - row.Bounds.Width) <= 3 && Math.Abs(prior.Height - row.Bounds.Height) <= 3;
-        last = row?.Bounds;
-        if (row == null || !stable) return new(false, false, [], ["uncalibrated"]);
+        var row = Locate(pixels, token, anchor, n => Candidates = n);
+        bool stable = row != null && previous != null && row.Tiles.Length == previous.Tiles.Length &&
+            Aligned(row.Bounds, previous.Bounds);
+        previous = row;
+        Reason = row == null ? "missing" : !stable ? "unstable" : "uncalibrated";
+        if (row == null || !stable) return new(false, false, [], [Reason]);
         Row = row;
-        return new(true, false, [new("hand", row.Bounds, [], 0)], ["uncalibrated"]);
+        if (row.Tiles.Length >= 10) anchor = row.Tiles[0];
+        bool draw = row.Tiles.Length % 3 == 2;
+        var end = row.Tiles[^(draw ? 2 : 1)];
+        var hand = row.Bounds with { Width = end.X + end.Width - row.Bounds.X };
+        List<Reading> readings = [new("hand", hand, [], 0)];
+        if (draw) readings.Add(new("draw", row.Tiles[^1], [], 0));
+        return new(true, false, readings.ToArray(), ["uncalibrated"]);
     }
 
-    internal static HandRow? Locate(Pixels frame, CancellationToken token)
+    internal static HandRow? Locate(Pixels frame, CancellationToken token, Box? anchor = null, Action<int>? report = null)
     {
         int w = frame.Width, h = frame.Height;
         byte[] data = frame.Bgr;
@@ -38,11 +60,12 @@ internal sealed class HandLocator : IAnalyser
 
         // Horizontal runs close to either rim of the upright hand, never the lobby/header.
         int minWidth = Math.Max(12, w / 42), maxWidth = w / 14;
-        List<(int X, int Size)> line = new(32);
+        // Collect complete faces across different scanlines before grouping them. A lifted
+        // tile does not necessarily share a white rim with either neighbour.
+        List<Box> faces = [];
         for (int y = h - 1; y >= h * 71 / 100; y -= Math.Max(1, h / 360))
         {
             token.ThrowIfCancellationRequested();
-            line.Clear();
             for (int x = w / 30; x < w - w / 30; x++)
             {
                 if (!Light(x, y)) continue;
@@ -50,39 +73,57 @@ internal sealed class HandLocator : IAnalyser
                 while (x < w && Light(x, y)) x++;
                 int width = x - start;
                 if (width < minWidth || width > maxWidth) continue;
-                if (line.Count > 0 && (x - width - line[^1].X > width * 1.35 ||
-                    Math.Abs(line[^1].Size - width) > width * .17)) line.Clear();
-                line.Add((start, width));
-                if (line.Count < 10) continue;
-                if (line.Count > 14) break;
-                // Require a repeated row, a bounded vertical extent and coherent face heights.
-                if (line.Count is not (10 or 13 or 14)) continue;
-                if (line.Count < 14 && x + width < w && Light(x + width / 2, y)) continue;
-                var tiles = new List<Box>();
-                foreach (var slot in line)
-                {
-                    int inset = Math.Max(1, slot.Size / 12);
-                    bool Edge(int row) => Light(slot.X + inset, row) || Light(slot.X + slot.Size - inset - 1, row);
-                    int top = y, bottom = y;
-                    while (top > 0 && y - top < slot.Size * 2 && Edge(top - 1)) top--;
-                    while (bottom + 1 < h && bottom - y < slot.Size * 2 && Edge(bottom + 1)) bottom++;
-                    int height = bottom - top + 1;
-                    if (height < slot.Size * 1.05 || height > slot.Size * 1.85 ||
-                        top < h * .68 || bottom < h * .84 ||
-                        tiles.Count > 0 && (Math.Abs(tiles[0].Y - top) > height * .08 ||
-                            Math.Abs(tiles[0].Height - height) > height * .10)) break;
-                    tiles.Add(new(slot.X, top, slot.Size, height));
-                }
-                if (tiles.Count != line.Count) continue;
-                int left = tiles[0].X, upper = tiles.Min(t => t.Y);
-                int right = tiles[^1].X + tiles[^1].Width, lower = tiles.Max(t => t.Y + t.Height);
-                if (left > w * .35 || right - left < w * .35 || right < w * .55) continue;
-                byte[][] marks = tiles.Select(Signature).ToArray();
-                if (marks.Count(a => a.Count(k => k != 0) is >= 1 and <= 18) < tiles.Count - 2) continue;
-                return new(new(left, upper, right - left, lower - upper), [.. tiles], marks);
+                int inset = Math.Max(1, width / 12);
+                bool Edge(int r) => Light(start + inset, r) || Light(start + width - inset - 1, r);
+                int top = y, bottom = y;
+                while (top > 0 && y - top < width * 2 && Edge(top - 1)) top--;
+                while (bottom + 1 < h && bottom - y < width * 2 && Edge(bottom + 1)) bottom++;
+                int height = bottom - top + 1;
+                if (height < width * 1.05 || height > width * 1.85 ||
+                    top < h * .68 || bottom < h * .84) continue;
+                int index = faces.FindIndex(b => Math.Abs(b.X - start) < width / 2);
+                var box = new Box(start, top, width, height);
+                if (index < 0) faces.Add(box);
+                else if (width > faces[index].Width) faces[index] = box;
             }
         }
-        return null;
+        report?.Invoke(faces.Count);
+        faces.Sort((a, b) => a.X.CompareTo(b.X));
+        HandRow? best = null;
+        for (int first = 0; first < faces.Count;)
+        {
+            int stop = first + 1;
+            var left = faces[first];
+            while (stop < faces.Count)
+            {
+                var prior = faces[stop - 1];
+                var next = faces[stop];
+                int gap = next.X - prior.X - prior.Width;
+                if (gap < -2 || gap > left.Width * .8 || Math.Abs(next.Width - left.Width) > left.Width * .17 ||
+                    Math.Abs(next.Height - left.Height) > left.Height * .16) break;
+                stop++;
+            }
+            var tiles = faces.GetRange(first, stop - first).ToArray();
+            first = stop;
+            int count = tiles.Length;
+            if (count is < 1 or > 14 || count % 3 == 0 || left.X > w * .35) continue;
+            // Short hands only follow a verified long row at the same position and scale.
+            if (count < 10 && (anchor == null || !Aligned(left, anchor))) continue;
+            int baseline = tiles.Select(t => t.Y + t.Height).Order().ElementAt(count / 2);
+            if (tiles.Count(t => Math.Abs(t.Y + t.Height - baseline) > left.Height * .08) > 1 ||
+                tiles.Any(t => Math.Abs(t.Y + t.Height - baseline) > left.Height * .30)) continue;
+            int handCount = count % 3 == 2 ? count - 1 : count;
+            if (Enumerable.Range(1, handCount - 1).Any(i =>
+                tiles[i].X - tiles[i - 1].X > left.Width * 1.35)) continue;
+            int upper = tiles.Min(t => t.Y), lower = tiles.Max(t => t.Y + t.Height);
+            int right = tiles[^1].X + tiles[^1].Width;
+            if (count >= 10 && (right - left.X < w * .35 || right < w * .55)) continue;
+            byte[][] marks = tiles.Select(Signature).ToArray();
+            if (marks.Count(a => a.Count(k => k != 0) is >= 1 and <= 18) < Math.Max(1, count - 2)) continue;
+            if (best != null) return null;
+            best = new(new(left.X, upper, right - left.X, lower - upper), tiles, marks);
+        }
+        return best;
 
         // 4 × 5 dominant ink classes per tile, no source pixels retained.
         byte[] Signature(Box box)

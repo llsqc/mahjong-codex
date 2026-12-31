@@ -4,7 +4,7 @@ using MahjongCodex.Replay;
 using MahjongCodex.ValidationCenter;
 using MahjongCodex.Vision;
 
-internal static class Checks
+internal static partial class Checks
 {
     private static int count;
     private static void Need(bool pass, string name)
@@ -42,8 +42,9 @@ internal static class Checks
     }
 
     [STAThread]
-    public static void Main()
+    public static void Main(string[] args)
     {
+        if (args is ["--offline-replay", var directory]) { Regression(directory); return; }
         var root = Path.GetFullPath(Path.Combine("scratch", "validation-" + Guid.NewGuid().ToString("N")));
         Console.WriteLine(root);
         Need(Program.CanLaunch([], null, 1000), "default offline");
@@ -95,6 +96,7 @@ internal static class Checks
             once.Execute(ActionId.Detect);
             Need(injected.Calls == 0 && once.Current.Choices.Length == 0, "authorization consumed");
         }
+        CalibrationChecks(root + "-v2");
         CheckColdStart(root);
         Stress(root);
         string? dir = null;

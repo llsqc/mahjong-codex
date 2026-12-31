@@ -121,8 +121,13 @@ internal static class SafeView
         }
         var bmp = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
         bmp.Render(canvas);
+        return Encode(new FormatConvertedBitmap(bmp, PixelFormats.Rgb24, null, 0));
+    }
+
+    internal static byte[] Encode(BitmapSource source)
+    {
         var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(new FormatConvertedBitmap(bmp, PixelFormats.Rgb24, null, 0)));
+        encoder.Frames.Add(BitmapFrame.Create(source));
         using var raw = new MemoryStream();
         encoder.Save(raw);
         // Allow only the image's structural chunks, never ancillary metadata.

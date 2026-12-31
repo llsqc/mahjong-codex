@@ -14,6 +14,31 @@ public sealed partial class ValidationJournal : IJournal
     private readonly Queue<(long Seq, long Millis, byte[] Png)> before = new();
     private int bufferedBytes;
     private long clipUntil = -1;
+    private CalibrationTrace? trace;
+    public CalibrationTrace BeginCalibration()
+    {
+        lock (gate)
+        {
+            if (closed || frames != 0 || trace != null) throw new InvalidOperationException();
+            return trace = new CalibrationTrace(New("attempts.jsonl"));
+        }
+    }
+    private int tileMasks;
+    public void AddTileMask(byte[] mask)
+    {
+        lock (gate)
+        {
+            Require(!closed && trace != null && tileMasks < 128 && mask.Length is > 24 and < 8192);
+            CheckPng(mask);
+            Require(System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(mask.AsSpan(16)) == 24 &&
+                System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(mask.AsSpan(20)) == 32);
+            if (tileMasks == 0) pins.Add(Path.Combine(SessionDirectory, "tiles"), create: true);
+            using var stream = New(Path.Combine("tiles", $"tile-{tileMasks + 1:D3}.png"));
+            stream.Write(mask);
+            tileMasks++;
+        }
+    }
+
     private long firstMillis, totalLatency;
     private int frames, maxLatency;
     private Sample? previous;
@@ -77,9 +102,15 @@ public sealed partial class ValidationJournal : IJournal
             }
             var changes = Changes(previous?.Observation, current.Observation);
             bool fault = current.Observation.Issues.Length != 0;
+            bool key = changes.Length != 0 || Keys == 0;
+            if (trace != null)
+            {
+                (changes, key) = trace.Transition(current, png);
+                fault = !current.Observation.Table;
+            }
             try
             {
-                SaveFrames(current, png, changes.Length != 0 || Keys == 0, fault);
+                SaveFrames(current, png, key, fault);
                 Line(events, new { current.Seq, current.Millis, Events = changes });
                 Line(performance, new { current.Seq, current.Millis, current.LatencyMs });
                 // Recognition is the replay source. Only append after the other outputs succeeded.
@@ -141,6 +172,16 @@ public sealed partial class ValidationJournal : IJournal
             try
             {
                 using var summary = New("summary.json");
+                if (trace != null)
+                {
+                    JsonSerializer.Serialize(summary, new
+                    {
+                        Version = 2, TileMasks = tileMasks, Frames = frames, Keys, Faults, DurationMs = (previous?.Millis ?? 0) - firstMillis,
+                        AverageLatencyMs = frames == 0 ? 0 : (double)totalLatency / frames,
+                        MaxLatencyMs = maxLatency, Calibration = trace.Summary()
+                    });
+                    return;
+                }
                 JsonSerializer.Serialize(summary, new
                 {
                     Frames = frames, Keys, Faults, DurationMs = (previous?.Millis ?? 0) - firstMillis,
@@ -158,6 +199,7 @@ public sealed partial class ValidationJournal : IJournal
         before.Clear();
         previous = null;
         using var directories = pins;
+        using var attempts = trace?.Stream;
         using var log = recognition;
         using var transitions = events;
         using var timings = performance;

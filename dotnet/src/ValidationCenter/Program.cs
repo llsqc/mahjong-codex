@@ -24,10 +24,13 @@ internal static class Program
             "确认本次练习桌已就绪", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
             return 4;
 
+        bool retain = live && MessageBox.Show(
+            "本次是否额外保存手牌内部的 24×32 五色牌面样本？只保存在本机会话目录，最多 128 张，用于离线标注。选“否”仍可按原方式校准。",
+            "本次可选采样", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
         var app = new Application();
         string root = Path.Combine(AppContext.BaseDirectory, "sessions", live ? "steam" : "synthetic");
         using var control = new Coordinator(!live, live ? new WindowFeed() : new DemoFeed(),
-            live ? new HandLocator() : new TableAnalyser(), () => new ValidationJournal(root));
+            live ? new HandLocator() : new TableAnalyser(), () => new ValidationJournal(root), retain);
         var window = new ValidationWindow(control);
         // Discover before showing our own window, which may cover the game on a single monitor.
         control.Execute(ActionId.Detect);

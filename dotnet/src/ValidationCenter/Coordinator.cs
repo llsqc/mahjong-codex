@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using MahjongCodex.Replay;
 using MahjongCodex.Domain.Validation;
 
 namespace MahjongCodex.ValidationCenter;
@@ -7,6 +8,7 @@ internal sealed class Coordinator : IControl
 {
     private readonly object sync = new();
     private readonly IFeed feed;
+    private readonly bool retain;
     private readonly IAnalyser analyser;
     private readonly Func<IJournal> open;
     private readonly ManualResetEventSlim awake = new(true);
@@ -15,12 +17,15 @@ internal sealed class Coordinator : IControl
     private bool closed, stopping, consumed;
     private readonly long expires = Environment.TickCount64 + 300000;
     private long notBefore;
+    private volatile CaptureStop reason;
+    private int resumeGeneration;
     private Status state;
     public event Action<Status>? Changed;
     public Status Current { get { lock (sync) return state; } }
 
-    public Coordinator(bool offline, IFeed feed, IAnalyser analyser, Func<IJournal> open)
+    public Coordinator(bool offline, IFeed feed, IAnalyser analyser, Func<IJournal> open, bool retain = false)
     {
+        this.retain = retain;
         this.feed = feed;
         this.analyser = analyser;
         this.open = open;
@@ -49,6 +54,7 @@ internal sealed class Coordinator : IControl
                     consumed = true;
                     state = state with { Choices = [], Selected = -1 };
                 }
+                reason = action == ActionId.Emergency ? CaptureStop.Emergency : CaptureStop.Manual;
                 stopping = lifetime != null;
                 lifetime?.Cancel();
                 awake.Set();
@@ -65,6 +71,7 @@ internal sealed class Coordinator : IControl
                 }
                 else if (action == ActionId.Resume && state.Phase == Phase.Paused)
                 {
+                    resumeGeneration++;
                     Arm();
                     awake.Set();
                 }
@@ -90,6 +97,7 @@ internal sealed class Coordinator : IControl
             else if (action == ActionId.Start && (uint)selected < state.Choices.Length)
             {
                 Target target = state.Choices[selected];
+                reason = CaptureStop.TimeLimit;
                 consumed = !state.Offline;
                 if (feed is DemoFeed demo) demo.Reset();
                 if (analyser is HandLocator cold) cold.Reset();
@@ -118,16 +126,25 @@ internal sealed class Coordinator : IControl
         return same.Length == 1 ? same[0] : null;
     }
 
+    internal static bool PauseRequired(long missingMs) => missingMs >= 120000;
+
     private void Loop(Target target, CancellationToken token)
     {
         var timer = Stopwatch.StartNew();
         bool failed = false, completed = false, gap = false;
+        var locator = analyser as HandLocator;
+        var tiles = retain && locator != null ? new TileSamples() : null;
+        CalibrationTrace? trace = null;
+        IJournal? journal = null;
+        long boostUntil = 0;
+        int generation = resumeGeneration;
         long seq = 0, previous = -1, lastDisplay = 0;
         int misses = 0;
         long lostAt = -1;
         try
         {
-            using var journal = open();
+            journal = open();
+            if (locator != null && journal is ValidationJournal log) trace = log.BeginCalibration();
             while (!token.IsCancellationRequested && (analyser is not HandLocator || timer.Elapsed < TimeSpan.FromMinutes(30)))
             {
                 if (!awake.Wait(200)) continue;
@@ -140,10 +157,34 @@ internal sealed class Coordinator : IControl
                 lock (sync)
                 {
                     if (!awake.IsSet || stopping || token.IsCancellationRequested || Environment.TickCount64 < notBefore) continue;
+                    if (generation != resumeGeneration)
+                    {
+                        generation = resumeGeneration;
+                        misses = 0;
+                        lostAt = -1;
+                        lastDisplay = 0;
+                        locator?.Reset();
+                        tiles?.ClearPending();
+                    }
                     frame = operation;
                 }
                 int interval = 200;
                 long started = timer.ElapsedMilliseconds;
+                var outcome = CaptureOutcome.Cancelled;
+                long? recorded = null;
+                int candidates = 0;
+                void RecordGap(string code)
+                {
+                    if (seq == 0 || gap) return;
+                    previous = Math.Max(previous + 1, started);
+                    var changes = journal.Append(new Sample(++seq, previous, target.Width, target.Height, target.Dpi,
+                        (int)(timer.ElapsedMilliseconds - started), new(false, false, [], [code])), null);
+                    recorded = seq;
+                    gap = true;
+                    lock (sync)
+                        state = state with { Frames = seq, Faults = journal.Faults,
+                            Events = changes.Concat(state.Events).Take(48).ToArray() };
+                }
                 try
                 {
                     var ct = operation.Token;
@@ -155,7 +196,10 @@ internal sealed class Coordinator : IControl
                         lock (sync)
                         {
                             ct.ThrowIfCancellationRequested();
-                            if (analyser is HandLocator locator) locator.Reset();
+                            locator?.Reset();
+                            tiles?.ClearPending();
+                            outcome = updated == null ? CaptureOutcome.WindowUnavailable : CaptureOutcome.FrameRejected;
+                            if (trace != null) RecordGap("signal_lost");
                             if (++misses >= 10 || state.Offline && updated == null)
                             {
                                 awake.Reset();
@@ -175,6 +219,7 @@ internal sealed class Coordinator : IControl
                     }
                     misses = 0;
                     Observation o;
+                    byte[][] masks = [];
                     try
                     {
                         ct.ThrowIfCancellationRequested();
@@ -182,31 +227,32 @@ internal sealed class Coordinator : IControl
                             pixels.Bgr.LongLength != (long)target.Width * target.Height * 3)
                             throw new InvalidOperationException();
                         o = analyser.Inspect(pixels, ct);
+                        candidates = locator?.Candidates ?? 0;
+                        if (tiles != null) masks = tiles.Collect(pixels, locator!.Row);
                     }
                     finally { Array.Clear(pixels.Bgr); }
                     ct.ThrowIfCancellationRequested();
                     if (!o.Table && !o.End)
                     {
-                        if (seq > 0 && !gap)
-                        {
-                            // One explicit gap, never carry earlier values forward into unknown frames.
-                            previous = Math.Max(previous + 1, started);
-                            journal.Append(new Sample(++seq, previous, target.Width, target.Height, target.Dpi,
-                                (int)(timer.ElapsedMilliseconds - started), new(false, false, [], ["signal_lost"])), null);
-                            gap = true;
-                            lostAt = started;
-                        }
+                        outcome = o.Issues.Contains("unstable") ? CaptureOutcome.Unstable : CaptureOutcome.Missing;
+                        if (lostAt < 0) lostAt = started;
+                        RecordGap("signal_lost");
+                        long elapsed = started - lostAt;
                         lock (sync)
                         {
                             ct.ThrowIfCancellationRequested();
-                            state = state with { Frames = seq, Faults = journal.Faults };
-                            if (analyser is HandLocator && (lostAt < 0 ? started > 120000 : started - lostAt > 30000))
-                                break;
-                            Clear(Phase.Waiting, seq == 0 ? "等待可定位的牌桌" : "牌桌信号中断，等待重同步");
+                            if (locator != null && PauseRequired(elapsed))
+                            {
+                                awake.Reset();
+                                Clear(Phase.Paused, "两分钟未定位，已暂停，可恢复");
+                            }
+                            else Clear(Phase.Waiting, seq == 0 ? "等待可定位的牌桌" :
+                                elapsed >= 30000 ? "暂未定位，低频等待恢复" : "暂未定位，等待重同步");
                         }
-                        token.WaitHandle.WaitOne(500);
+                        token.WaitHandle.WaitOne(elapsed >= 30000 ? 1000 : 250);
                         continue;
                     }
+                    lostAt = -1;
                     gap = false;
                     var stamp = Math.Max(previous + 1, started);
                     var png = SafeView.Render(o, target.Width, target.Height, (analyser as HandLocator)?.Row);
@@ -214,9 +260,18 @@ internal sealed class Coordinator : IControl
                     var sample = new Sample(seq + 1, stamp, target.Width, target.Height, target.Dpi,
                         (int)(timer.ElapsedMilliseconds - started), o);
                     var events = journal.Append(sample, png);
-                    seq++;
+                    outcome = CaptureOutcome.Located;
+                    recorded = ++seq;
                     previous = stamp;
-                    interval = analyser is HandLocator ? 500 : events.Length != 0 || o.Issues.Length > 0 ? 100 : 200;
+                    if (journal is ValidationJournal archive && masks.Length > 0)
+                        foreach (var mask in masks)
+                        {
+                            ct.ThrowIfCancellationRequested();
+                            archive.AddTileMask(mask);
+                        }
+                    if (events.Length > 0) boostUntil = started + 750;
+                    interval = locator != null ? (started < boostUntil ? 100 : 200) :
+                        events.Length != 0 || o.Issues.Length > 0 ? 100 : 200;
                     lock (sync)
                     {
                         if (!ct.IsCancellationRequested)
@@ -224,26 +279,34 @@ internal sealed class Coordinator : IControl
                             double fps = lastDisplay == 0 ? 0 : 1000d / Math.Max(1, started - lastDisplay);
                             lastDisplay = started;
                             Publish(state with { Phase = Phase.Running, Message = o.End ? "对局结束" :
-                                analyser is HandLocator ? "校准中 · 仅手牌轮廓，未识别牌值" :
+                                locator != null ? $"未校准 {1 + (trace?.Located ?? 0)} · 中断 {trace?.Gaps ?? 0}" :
                                 o.Issues.Length == 0 ? "牌桌识别中" : "存在待核验区域",
                                 Frames = seq, Keys = journal.Keys, Faults = journal.Faults, Fps = fps,
                                 LatencyMs = sample.LatencyMs, PreviewPng = png, Readings = o.Readings,
-                                Events = events.Concat(o.Issues).Select(e => $"第 {seq} 帧　{e}")
+                                Events = events.Concat(o.Issues.Where(x => x != "uncalibrated")).Select(e => $"第 {seq} 帧　{e}")
                                     .Concat(state.Events).Take(48).ToArray() });
                         }
                     }
                     if (o.End) { completed = true; break; }
                 }
                 catch (OperationCanceledException) when (operation.IsCancellationRequested) { }
-                finally { lock (sync) frame = null; }
+                catch { outcome = CaptureOutcome.Error; throw; }
+                finally
+                {
+                    lock (sync) frame = null;
+                    trace?.Record(started, outcome, candidates, recorded);
+                }
                 token.WaitHandle.WaitOne(Math.Max(0, interval - (int)(timer.ElapsedMilliseconds - started)));
             }
-            journal.Finish();
+
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception) { failed = true; }
         finally
         {
+            if (trace != null) trace.Stop = failed ? CaptureStop.Fault : completed ? CaptureStop.Completed : reason;
+            try { journal?.Dispose(); }
+            catch { failed = true; }
             lock (sync)
             {
                 stopping = false;
@@ -251,7 +314,8 @@ internal sealed class Coordinator : IControl
                 lifetime = null;
                 state = state with { Choices = [], Selected = -1 };
                 Clear(failed ? Phase.Fault : Phase.Stopped, failed ? "验证中断，请检查环境和记录目录" :
-                    completed ? "对局结束，报告已生成" : "采集已停止");
+                    completed ? "对局结束，报告已生成" : reason == CaptureStop.TimeLimit ? "已达本次授权时限" :
+                    reason == CaptureStop.Emergency ? "已紧急停止" : "采集已停止");
             }
         }
     }
@@ -262,6 +326,7 @@ internal sealed class Coordinator : IControl
         lock (sync)
         {
             if (closed) return;
+            if (lifetime != null && !stopping) reason = CaptureStop.Closed;
             closed = true;
             lifetime?.Cancel();
             awake.Set();

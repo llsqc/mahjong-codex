@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第 23 批第三阶段 · Steam 采集离线校准
+
+一级总控直接完成采集暂停策略、重定位去重、V2 日志和可选本地标注，见[离线验收报告](../reports/batch23c/README.md)。未新增派单，任务计数不变。仅本地 integration/control，未推送。实窗复测待确认，真实 Codex 联合推理继续暂停。
+
 ## 第 23 批第二阶段 · Steam 验证中心的离线开发
 
 230、301、401、501、601、701 已由六个二级各自组织验收，合计 166 项，148 DONE、5 BLOCKED、1 READY、12 WAIT。见[阶段报告](../reports/batch23b/README.md)、[使用说明](../docs/validation-center.md)。仅本地 integration/control。已结束本轮派单，管理岗位和开发树保留。未推送，其他机器不能从 main 恢复本阶段。

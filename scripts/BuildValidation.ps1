@@ -47,6 +47,7 @@ foreach ($line in $runtime) {
     Copy-VerifiedFile "$source/$rel" "$out/runtime/$rel" $digest
 }
 Copy-Item -LiteralPath "$root/docs/validation-center.md" -Destination "$out/README.md"
+Copy-Item -LiteralPath "$root/docs/tile-labels.html" -Destination "$out/tile-labels.html"
 $files = Get-ChildItem -LiteralPath $out -Force -File -Recurse | Sort-Object FullName
 $files | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName).Hash,[IO.Path]::GetRelativePath($out,$_.FullName).Replace('\','/')

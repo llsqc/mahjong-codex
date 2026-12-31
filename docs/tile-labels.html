@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahjong Codex · 本地牌面标注</title>
+<style>
+body{font:16px/1.6 "Microsoft YaHei",sans-serif;color:#173c33;background:#f3f6ef;margin:0}
+main{max-width:960px;margin:auto;padding:4vw}header,section{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+header{justify-content:space-between;border-bottom:1px solid #cbd8cd}h1{font-size:25px}p,small{color:#49685f}
+section{padding:16px 0}button,select,input{font:inherit}button,select{border:1px solid #cbd8cd;border-radius:8px;background:white;padding:8px}
+button{background:#006349;color:white;padding-inline:18px}button:disabled{background:#657a72}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px}
+article{background:white;border-radius:12px;padding:12px;display:grid;justify-items:center;gap:8px;border:1px solid #d8e0d2}
+article.done{border-color:#007756;background:#ecf8ec}canvas{width:84px;height:112px;image-rendering:pixelated}
+</style>
+<main><header><h1>本地牌面标注</h1><small>Mahjong Codex　/　离线工具</small></header>
+<p>从一次会话的 tiles 文件夹选择五色样本。仅处理本机文件，无法辨认的牌请留空。导出只包含已标注的牌值和五色矩阵。</p>
+<section><input id="files" type="file" accept="image/png" multiple aria-label="选择本次样本"><button id="save" disabled>导出模板库</button><span id="status" role="status">等待选择样本</span></section>
+<div id="grid"></div></main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id), save=by("save"), grid=by("grid"), statusText=by("status");
+const palette=["faf8eb","b41e24","147841","1e4192","191e23"];
+const labels=[["","待确认"]];
+for(const [suit,name] of [["m","万"],["p","筒"],["s","索"]]){
+  for(let n=1;n<10;n++)labels.push([suit+n,n+name]);
+  labels.push([suit+"0","赤五"+name]);
+}
+Array.from("东南西北白发中").forEach((v,i)=>labels.push(["z"+(i+1),v]));
+let samples=[], skipped=0;
+function update(){
+  const n=samples.filter(s=>s.tile).length;
+  save.disabled=!n;
+  statusText.textContent="已标注 "+n+" / "+samples.length+"　跳过 "+skipped;
+}
+function matrix(data){
+  if(data.length!==3072)throw Error();
+  let code="";
+  for(let i=0;i<data.length;i+=4){
+    const color=((data[i]<<16)|(data[i+1]<<8)|data[i+2]).toString(16).padStart(6,"0");
+    const k=palette.indexOf(color);
+    if(k<0 || data[i+3]!==255)throw Error();
+    code+=k;
+  }
+  return code;
+}
+async function load(file){
+  if(!/^tile-[0-9]{3}[.]png$/.test(file.name)||file.size>8192)throw Error();
+  const data=new DataView(await file.arrayBuffer());
+  if(data.getUint32(0)!==0x89504e47||data.getUint32(16)!==24||data.getUint32(20)!==32)throw Error();
+  const bmp=await createImageBitmap(file,{colorSpaceConversion:"none"});
+  const canvas=document.createElement("canvas");canvas.width=24;canvas.height=32;
+  const ctx=canvas.getContext("2d");ctx.drawImage(bmp,0,0);bmp.close();
+  const masks=matrix(ctx.getImageData(0,0,24,32).data);
+  const entry={tile:"",masks}, card=document.createElement("article"), select=document.createElement("select");
+  for(const [value,name] of labels)select.add(new Option(name,value));
+  select.setAttribute("aria-label",file.name);
+  select.onchange=()=>{entry.tile=select.value;card.classList.toggle("done",!!entry.tile);update()};
+  card.append(file.name,canvas,select);grid.append(card);samples.push(entry);
+}
+by("files").onchange=async function(){
+  const list=Array.from(this.files);this.value="";
+  if(!list.length)return;
+  if(list.length>128){statusText.textContent="每次最多 128 张";return}
+  if(samples.some(s=>s.tile)&&!confirm("切换前请先导出。确定放弃当前标注吗？"))return;
+  this.disabled=true;save.disabled=true;samples=[];skipped=0;grid.replaceChildren();
+  for(const f of list){try{await load(f)}catch{skipped++}}
+  this.disabled=false;update();
+};
+save.onclick=()=>{
+  const body={version:1,width:24,height:32,palette,samples:samples.filter(s=>s.tile)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(body)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="tile-templates.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+</script></html>

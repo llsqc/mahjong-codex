@@ -12,6 +12,11 @@ static class Session
     public static void Inspect(string directory, bool output = true)
     {
         var root = DirectoryPath(directory);
+        if (File.Exists(Path.Combine(root, "attempts.jsonl")))
+        {
+            CalibrationAudit.Inspect(root);
+            return;
+        }
         Inventory(root, ["recognition.jsonl", "events.jsonl", "performance.jsonl", "summary.json", "keyframes", "clips"]);
         var frames = Rows<Sample>(Path.Combine(root, "recognition.jsonl"));
         var events = Rows<EventRow>(Path.Combine(root, "events.jsonl"));
@@ -61,7 +66,7 @@ static class Session
 
     // This profile requires a safe image on every confirmed table frame.
     // A size-limited producer can trim older history; an unverifiable gap fails closed.
-    static HashSet<long> ClipFrames(Sample[] frames)
+    internal static HashSet<long> ClipFrames(Sample[] frames, bool calibration = false)
     {
         var clips = new HashSet<long>();
         var before = new Queue<Sample>();
@@ -69,7 +74,7 @@ static class Session
         foreach (var f in frames)
         {
             while (before.TryPeek(out var head) && f.Millis - head.Millis > 2000) before.Dequeue();
-            if (f.Observation.Issues.Length > 0)
+            if (calibration ? !f.Observation.Table : f.Observation.Issues.Length > 0)
             {
                 fault = f.Millis;
                 foreach (var b in before) clips.Add(b.Seq);

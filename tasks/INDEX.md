@@ -110,6 +110,6 @@
 | [TASK-104 Codex 会话预热与截止模拟](TASK-104.md) | P1 | DONE | mockwarm | TASK-022 TASK-023 TASK-060 TASK-068 |
 | [TASK-105 复杂局面合成测试库](TASK-105.md) | P0 | DONE | casebook | TASK-046 TASK-055 TASK-100 |
 | [TASK-106 网页组合故障事件库](TASK-106.md) | P0 | DONE | faultcases | TASK-075 TASK-076 TASK-100 TASK-103 |
-| [TASK-107 离线决策质量对比](TASK-107.md) | P1 | REVIEW | qualitydelta | TASK-055 TASK-064 TASK-100 |
+| [TASK-107 离线决策质量对比](TASK-107.md) | P1 | DONE | qualitydelta | TASK-055 TASK-064 TASK-100 |
 | [TASK-108 五秒响应预算分析](TASK-108.md) | P0 | REVIEW | latencybudget | TASK-068 TASK-103 TASK-104 |
 | [TASK-109 配置异常与降级验收矩阵](TASK-109.md) | P1 | REVIEW | configmatrix | TASK-052 TASK-101 TASK-102 TASK-104 |

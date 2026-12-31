@@ -1,0 +1,25 @@
+# TASK-229 合成对局逐巡游标
+
+状态 TODO
+优先级 P0
+模块 state
+依赖 TASK-228
+工作树 -
+
+## 归属与委托
+csharp 子总控在 integration/csharp 独立复验。按 management/orders/TASK-229.json、docs/batch23.md 执行。无 UI 和跨线审核，一级负责装配。共享接口冲突时停止并报告。
+
+## 技术选型
+第 23 批，C# 生产功能，Windows x64 .NET 10，dotnet/src/App，沿用 228 的 Tracker、Simulation 状态语义和 ReplayIndex 判断，不加依赖。
+
+## 目标
+实现批次契约 MatchCursor，逐次按需拉取至有效决策并返回序号，统计事件，仅完整结束返回 false。禁止预读未来决策、文件访问、UI、真实链路、账号推理、联网、发布与再派单。
+
+## 写入范围
+仅 dotnet/src/App/Runtime/Composition/MatchCursor.cs、tests/TASK-229/、reports/TASK-229/、本卡和 progress/handoffs/TASK-229.md。scratch 仅临时用。其他生产文件与合成库只读。
+
+## 验收
+仅本卡离线测试，记录可复跑命令。逐场对照 DemoLibrary 全部 20 场的全序列与事件数，验证按需读取、释放、重复、跳号、截断、错误终局和尾随事件。使用批次指定 activate 与本地 feed，锁定还原。check 与 git diff --check 通过。
+
+## 进度
+待派单。

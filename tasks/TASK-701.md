@@ -1,10 +1,10 @@
 # TASK-701 验证中心合成会话独立验收工具
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 -
-工作树 -
+工作树 qa-701
 
 ## 归属
 qa，integration/qa，QA 子总控独立复验。合成夹具先行，一级后续发起跨模块复核。

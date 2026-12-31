@@ -1,6 +1,6 @@
 # TASK-105 复杂局面合成测试库
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 math
 依赖 TASK-046 TASK-055 TASK-100
@@ -28,4 +28,4 @@ python -B -m unittest discover -s tests/TASK-105 -v。至少包含正反例、�
 
 ## 进度
 
-待开发。
+已完成 23 组合成样本和 10 次负例变异，9 项本卡离线测试通过，无跳过。详见[报告](../reports/TASK-105/README.md)和[交接](../progress/handoffs/TASK-105.md)。仅验证合成快照与模拟事件，待总控复验。

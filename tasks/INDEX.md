@@ -108,7 +108,7 @@
 | [TASK-102 Akagi 会话发现与只读连接](TASK-102.md) | P0 | DONE | webselect | TASK-052 TASK-073 TASK-076 |
 | [TASK-103 网页长时回放与异常恢复压测](TASK-103.md) | P0 | DONE | websoak | TASK-048 TASK-049 TASK-054 TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
 | [TASK-104 Codex 会话预热与截止模拟](TASK-104.md) | P1 | DONE | mockwarm | TASK-022 TASK-023 TASK-060 TASK-068 |
-| [TASK-105 复杂局面合成测试库](TASK-105.md) | P0 | REVIEW | casebook | TASK-046 TASK-055 TASK-100 |
+| [TASK-105 复杂局面合成测试库](TASK-105.md) | P0 | DONE | casebook | TASK-046 TASK-055 TASK-100 |
 | [TASK-106 网页组合故障事件库](TASK-106.md) | P0 | REVIEW | faultcases | TASK-075 TASK-076 TASK-100 TASK-103 |
 | [TASK-107 离线决策质量对比](TASK-107.md) | P1 | REVIEW | qualitydelta | TASK-055 TASK-064 TASK-100 |
 | [TASK-108 五秒响应预算分析](TASK-108.md) | P0 | REVIEW | latencybudget | TASK-068 TASK-103 TASK-104 |

@@ -1,6 +1,6 @@
 # TASK-059 决策复盘与错误分析
 
-状态 ASSIGNED
+状态 DONE
 优先级 P1
 模块 replay
 依赖 TASK-007 TASK-008 TASK-023 TASK-027 TASK-042 TASK-044 TASK-049
@@ -17,3 +17,6 @@ src/replay/reviewlog/ 及 tests/TASK-059/、reports/TASK-059/、本卡和 progre
 
 ## 进度
 第十批独立工作树 .worktrees/reviewlog，基于第九批已验收接口，不依赖同批分支。
+完成逐巡记录、统计与显式脱敏导出，14 项合成测试通过。双赛制共 42 次机会，原答复缺失保持未知。见 [离线报告](../reports/TASK-059/README.md) 和 [交接](../progress/handoffs/TASK-059.md)。
+
+总控离线验收通过。14 项通过，复盘仅记录可观察信息，按可比较样本统计。

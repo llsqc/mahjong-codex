@@ -1,6 +1,6 @@
 # TASK-601 合成牌桌像素分析与拒识
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 vision
 依赖 -

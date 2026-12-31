@@ -5,4 +5,4 @@
 | 任务 | 优先级 | 状态 | 分工 | 依赖 |
 |---|---|---|---|---|
 | [TASK-600 冻结合成对局事件源](../../tasks/TASK-600.md) | P0 | DONE | frozen600 | - |
-| [TASK-601 合成牌桌像素分析与拒识](../../tasks/TASK-601.md) | P0 | ASSIGNED | vision601 | - |
+| [TASK-601 合成牌桌像素分析与拒识](../../tasks/TASK-601.md) | P0 | REVIEW | vision601 | - |

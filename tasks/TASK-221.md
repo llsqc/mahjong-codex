@@ -1,6 +1,6 @@
 # TASK-221 预热复用与故障恢复
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 codex
 依赖 TASK-220 TASK-104

@@ -1,6 +1,6 @@
 # TASK-501 独立中文验证中心与合成宿主
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 -
@@ -26,3 +26,8 @@ desktop 子总控 integration/desktop 负责验收。委托 management/orders/TA
 ## 进度
 
 已交付验证中心和独立假源宿主，64 项定向检查通过。命令和哈希见 reports/TASK-501/README.md。待 desktop、visual 复验，跨线装配由一级负责。
+
+## 路线验收
+
+desktop 9948163 和 visual be729c2 已对 8d9e6305cb0ab5f8cba665d5f77d283f4eabae0e 独立 PASS，accept 通过。生产与定向测试相对开发提交无差异。按 reports/TASK-501/README.md 在合并候选本地锁定还原和 Release 构建，零警告零错误，--check 64 项通过。独立测试装入合并构建的 Desktop 和 Domain DLL，校验 Desktop 哈希一致后 25 项通过，见本树 scratch/a501/merge-results.txt。visual 168 DPI 实窗四种尺寸、七状态、六操作及五种预览通过。
+仅合成开发候选 DONE。当前窗口按控制器消息显示，一级装配需先更新 Current 再发送 Changed，目标失效时同步撤销成功提示。未验系统 100% 和 125%、真实授权、采集与性能、跨线装配及交付包。本阶段本线停派。

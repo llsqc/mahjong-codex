@@ -1,5 +1,38 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Domain/Domain.csproj" />
+    <Project Path="src/Parity/Parity.csproj" />
+    <Project Path="src/Tiles/Tiles.csproj" />
+    <Project Path="src/Scoring/Scoring.csproj" />
+    <Project Path="src/Strategy/Strategy.csproj" />
+    <Project Path="src/GameState/GameState.csproj" />
+    <Project Path="src/Decision/Decision.csproj" />
+    <Project Path="src/Replay/Replay.csproj" />
+    <Project Path="src/WebStream/WebStream.csproj" />
+    <Project Path="src/WebMatch/WebMatch.csproj" />
+    <Project Path="src/WebFlow/WebFlow.csproj" />
+    <Project Path="src/Akagi/Akagi.csproj" />
+    <Project Path="src/Codex/Codex.csproj" />
+    <Project Path="src/Vision/Vision.csproj" />
+    <Project Path="src/Desktop/Desktop.csproj" />
+    <Project Path="src/App/App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Domain.Tests/Domain.Tests.csproj" />
+    <Project Path="tests/Parity.Tests/Parity.Tests.csproj" />
+    <Project Path="tests/Tiles.Tests/Tiles.Tests.csproj" />
+    <Project Path="tests/Scoring.Tests/Scoring.Tests.csproj" />
+    <Project Path="tests/Strategy.Tests/Strategy.Tests.csproj" />
+    <Project Path="tests/GameState.Tests/GameState.Tests.csproj" />
+    <Project Path="tests/Decision.Tests/Decision.Tests.csproj" />
+    <Project Path="tests/Replay.Tests/Replay.Tests.csproj" />
+    <Project Path="tests/WebStream.Tests/WebStream.Tests.csproj" />
+    <Project Path="tests/WebMatch.Tests/WebMatch.Tests.csproj" />
+    <Project Path="tests/WebFlow.Tests/WebFlow.Tests.csproj" />
+    <Project Path="tests/Akagi.Tests/Akagi.Tests.csproj" />
+    <Project Path="tests/Codex.Tests/Codex.Tests.csproj" />
+    <Project Path="tests/Vision.Tests/Vision.Tests.csproj" />
+    <Project Path="tests/Desktop.Tests/Desktop.Tests.csproj" />
+    <Project Path="tests/App.Tests/App.Tests.csproj" />
   </Folder>
 </Solution>

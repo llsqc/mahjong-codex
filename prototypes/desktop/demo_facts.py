@@ -21,20 +21,13 @@ def facts(hand,river):
         if known['1z']<4 and calculate(left+['1z'],()).minimum<distance:
             effective['E']=4-known['1z']
         key='E' if cut=='1z' else cut
-        if cut in river:
-            rank=0
-        elif cut=='1z' or int(cut[0]) in (1,2,3,7,8,9) and str(int(cut[0])+(3 if int(cut[0])<=3 else -3))+cut[1] in river:
-            rank=1
-        elif int(cut[0]) in (4,5,6):
-            rank=3
-        else:
-            rank=2
-        result[key]=[distance,effective,rank]
+        result[key]=[distance,effective]
     return result
 
 def datasets(text):
     rows=re.findall(r"局','.',\d+,\d+,'([^']+)'",text)
-    rivers=['2m 7p 1z 4s 6m 1p 8s','3p 4m 7m 1z 6p 1s 8s 9p 1p 5s','6m 4p 1m 7p 6s 2s 5p 8p 1z 2m 3s 7s']
+    tables=json.loads(re.search(r'^const tables=(.*)$', text, flags=re.M)[1])
+    rivers=[' '.join(t).replace('E','1z') for t in tables]
     assert len(rows)==len(rivers)==3
     for row,river in zip(rows,rivers):
         hand=row.replace('E','1z').split()

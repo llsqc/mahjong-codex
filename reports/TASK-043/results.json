@@ -1,0 +1,246 @@
+{
+  "samples": 20,
+  "equivalent": 20,
+  "local_budget_ms": 1000,
+  "measured": {
+    "full": {
+      "n": 20,
+      "p50_ms": 18.6378,
+      "p95_ms": 53.5428,
+      "timeout": 0,
+      "failed": 0
+    },
+    "cold": {
+      "n": 20,
+      "p50_ms": 687.9691,
+      "p95_ms": 844.9652,
+      "timeout": 0,
+      "failed": 0
+    },
+    "hit": {
+      "n": 20,
+      "p50_ms": 0.91535,
+      "p95_ms": 1.2117,
+      "timeout": 0,
+      "failed": 0
+    }
+  },
+  "simulated": {
+    "cutoff_ms": 4500,
+    "end_ms": 5000,
+    "n": 20,
+    "inference": {
+      "n": 20,
+      "median_ms": 4250.0,
+      "p95_ms": 5000
+    },
+    "inference_timeout": 8,
+    "cloud_timeout": 4,
+    "fallback": 4,
+    "timeout": 4,
+    "failed": 4,
+    "missed": 0
+  },
+  "rows": [
+    {
+      "id": "offline0/1/1",
+      "ns": {
+        "full": 62078100,
+        "cold": 847156600,
+        "hit": 878800
+      },
+      "errors": {},
+      "simulated_ms": 125
+    },
+    {
+      "id": "offline1/1/1",
+      "ns": {
+        "full": 53542800,
+        "cold": 844965200,
+        "hit": 940700
+      },
+      "errors": {},
+      "simulated_ms": 1000
+    },
+    {
+      "id": "offline2/1/1",
+      "ns": {
+        "full": 18492500,
+        "cold": 689225800,
+        "hit": 877500
+      },
+      "errors": {},
+      "simulated_ms": 4250
+    },
+    {
+      "id": "offline3/1/1",
+      "ns": {
+        "full": 17309500,
+        "cold": 688087500,
+        "hit": 939100
+      },
+      "errors": {},
+      "simulated_ms": 4500
+    },
+    {
+      "id": "offline4/1/1",
+      "ns": {
+        "full": 18620900,
+        "cold": 677904200,
+        "hit": 956400
+      },
+      "errors": {},
+      "simulated_ms": 5000
+    },
+    {
+      "id": "offline5/1/1",
+      "ns": {
+        "full": 18373500,
+        "cold": 687850700,
+        "hit": 880200
+      },
+      "errors": {},
+      "simulated_ms": 125
+    },
+    {
+      "id": "offline6/1/1",
+      "ns": {
+        "full": 18637300,
+        "cold": 682721000,
+        "hit": 1243000
+      },
+      "errors": {},
+      "simulated_ms": 1000
+    },
+    {
+      "id": "offline7/1/1",
+      "ns": {
+        "full": 18670900,
+        "cold": 692195100,
+        "hit": 926400
+      },
+      "errors": {},
+      "simulated_ms": 4250
+    },
+    {
+      "id": "offline8/1/1",
+      "ns": {
+        "full": 18638300,
+        "cold": 699203300,
+        "hit": 913700
+      },
+      "errors": {},
+      "simulated_ms": 4500
+    },
+    {
+      "id": "offline9/1/1",
+      "ns": {
+        "full": 17200000,
+        "cold": 688180600,
+        "hit": 877700
+      },
+      "errors": {},
+      "simulated_ms": 5000
+    },
+    {
+      "id": "offline10/1/1",
+      "ns": {
+        "full": 18501000,
+        "cold": 687144000,
+        "hit": 890700
+      },
+      "errors": {},
+      "simulated_ms": 125
+    },
+    {
+      "id": "offline11/1/1",
+      "ns": {
+        "full": 19083300,
+        "cold": 688217400,
+        "hit": 1067100
+      },
+      "errors": {},
+      "simulated_ms": 1000
+    },
+    {
+      "id": "offline12/1/1",
+      "ns": {
+        "full": 18642200,
+        "cold": 682037900,
+        "hit": 879900
+      },
+      "errors": {},
+      "simulated_ms": 4250
+    },
+    {
+      "id": "offline13/1/1",
+      "ns": {
+        "full": 17515800,
+        "cold": 685234900,
+        "hit": 1001600
+      },
+      "errors": {},
+      "simulated_ms": 4500
+    },
+    {
+      "id": "offline14/1/1",
+      "ns": {
+        "full": 18837600,
+        "cold": 683694200,
+        "hit": 977100
+      },
+      "errors": {},
+      "simulated_ms": 5000
+    },
+    {
+      "id": "offline15/1/1",
+      "ns": {
+        "full": 19139300,
+        "cold": 683737300,
+        "hit": 885700
+      },
+      "errors": {},
+      "simulated_ms": 125
+    },
+    {
+      "id": "offline16/1/1",
+      "ns": {
+        "full": 18887700,
+        "cold": 679240400,
+        "hit": 911200
+      },
+      "errors": {},
+      "simulated_ms": 1000
+    },
+    {
+      "id": "offline17/1/1",
+      "ns": {
+        "full": 18607100,
+        "cold": 689379500,
+        "hit": 1211700
+      },
+      "errors": {},
+      "simulated_ms": 4250
+    },
+    {
+      "id": "offline18/1/1",
+      "ns": {
+        "full": 18807800,
+        "cold": 685999700,
+        "hit": 917000
+      },
+      "errors": {},
+      "simulated_ms": 4500
+    },
+    {
+      "id": "offline19/1/1",
+      "ns": {
+        "full": 17237700,
+        "cold": 694107800,
+        "hit": 880400
+      },
+      "errors": {},
+      "simulated_ms": 5000
+    }
+  ]
+}

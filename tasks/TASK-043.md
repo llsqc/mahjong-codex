@@ -1,6 +1,6 @@
 # TASK-043 本地性能压测
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-023 TASK-027 TASK-031
@@ -17,3 +17,4 @@ benchmarks/offline/ 及 tests/TASK-043/、reports/TASK-043/、本卡和 progress
 
 ## 进度
 第七批离线开发，独立工作树 .worktrees/latency。
+已完成离线入口、三路径等价检查及模拟时限验证。20/20 等价，47 项编号测试通过，待总控审核。[报告](../reports/TASK-043/README.md) · [交接](../progress/handoffs/TASK-043.md)。

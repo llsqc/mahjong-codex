@@ -40,12 +40,12 @@ const samples=[
 ['南四局','北',31900,12,'2m 3m 4m 6m 7m 8m 2p 3p 4p 4s 5s E E 9m','6m','守住首位，优先规避立直家的风险。','打出六万后七八九万成顺。打九万也能听牌，但九万只是筋，仍有单骑等风险。',1.52]]
 const data=[{"1m":[1,{"1m":3,"4m":2,"7m":3,"4s":3,"7s":3}],"2m":[1,{"2m":2,"4s":3,"7s":3}],"3m":[1,{"3m":3,"4s":3,"7s":3}],"4m":[1,{"4m":2,"7m":3,"4s":3,"7s":3}],"5m":[1,{"5m":2,"4s":3,"7s":3}],"6m":[1,{"3m":3,"6m":2,"4s":3,"7s":3}],"9m":[0,{"4s":3,"7s":3}],"2p":[1,{"2p":2,"5p":3,"4s":3,"7s":3}],"3p":[1,{"3p":3,"4s":3,"7s":3}],"4p":[1,{"1p":2,"4p":3,"4s":3,"7s":3}],"5s":[1,{"7m":3,"8m":3,"9m":2,"4s":3,"5s":3,"6s":2,"7s":3,"8s":3,"E":1}],"E":[1,{"9m":2,"4s":3,"7s":3,"E":1}],"6s":[1,{"7m":3,"8m":3,"9m":2,"3s":3,"4s":3,"5s":3,"6s":2,"7s":3,"E":1}]},{"1m":[0,{"5s":2,"8s":3}],"2m":[1,{"1m":1,"2m":3,"5s":2,"8s":3,"E":1}],"3m":[1,{"1m":1,"3m":2,"5s":2,"8s":3,"E":1}],"4m":[1,{"4m":2,"7m":3,"5s":2,"8s":3}],"5m":[1,{"1m":1,"5m":2,"5s":2,"8s":3,"E":1}],"6m":[1,{"1m":1,"3m":2,"6m":2,"5s":2,"8s":3,"E":1}],"2p":[1,{"2p":2,"5p":3,"5s":2,"8s":3}],"3p":[1,{"3p":2,"5s":2,"8s":3}],"4p":[1,{"1p":2,"4p":1,"5s":2,"8s":3}],"6s":[1,{"1m":1,"2m":3,"3m":2,"4m":2,"7m":3,"5s":2,"6s":2,"7s":2,"8s":3,"9s":4,"E":1}],"7s":[1,{"1m":1,"2m":3,"3m":2,"4m":2,"7m":3,"4s":4,"5s":2,"6s":2,"7s":2,"8s":3,"E":1}],"E":[1,{"1m":1,"4m":2,"7m":3,"5s":2,"8s":3,"E":1}]},{"2m":[1,{"2m":1,"5m":3,"3s":3,"6s":3}],"3m":[1,{"3m":2,"5m":3,"3s":3,"6s":3}],"4m":[1,{"1m":2,"4m":3,"3s":3,"6s":3}],"6m":[0,{"3s":3,"6s":3}],"7m":[1,{"7m":2,"3s":3,"6s":3}],"8m":[1,{"5m":3,"8m":2,"3s":3,"6s":3}],"2p":[1,{"2p":2,"5p":1,"3s":3,"6s":3}],"3p":[1,{"3p":2,"3s":3,"6s":3}],"4p":[1,{"1p":3,"4p":2,"3s":3,"6s":3}],"4s":[1,{"1m":2,"4m":3,"5m":3,"6m":2,"7m":2,"8m":2,"9m":2,"3s":3,"4s":2,"5s":2,"6s":3,"7s":2,"E":1}],"5s":[1,{"1m":2,"4m":3,"5m":3,"6m":2,"7m":2,"8m":2,"9m":2,"2s":1,"3s":3,"4s":2,"5s":2,"6s":3,"E":1}],"E":[1,{"6m":2,"9m":2,"3s":3,"6s":3,"E":1}],"9m":[0,{"3s":3,"6s":3}]}]
 const tables=[["1p 4m 6s 8p 5m 3s 7m","2m 7p E 4s 6m 1p 8s","2s 9m 7s 8m 5p 2p"],["5m 3m 7s 2p 2s 9p 1m 4p 6m 8p","3p 4m 7m E 6p 1s 8s 9p 1p 5s","2s 7p 5s 9m 4p 6s 8m 1p 5p"],["9p 2p 5s 3m 4s 1m 7m 2s 7p 5p 8m 5m","6m 4p 1m 7p 6s 2s 5p 8p E 2m 3s 7s","9m 7s 2m 1s 3p 1p 5p 8p 2s 6p 8s"]]
-const seats=['上家','对家','下家'],riichi=[1,0,1],ref=['9m','1m','9m']
+const seats=['上家','对家','下家'],riichi=[-1,0,1],ref=['9m','1m','9m']
 const goals=['暂列第 2 · 落后 1,800 点','暂列第 2 · 落后 900 点','守住第 1 · 领先 2,800 点']
 const values=['1,300–2,600','1,300–3,900','1,300–2,600']
 const picks=[['9m','E','6s'],['1m','E','7s'],['6m','9m','4s']]
 let selected=null,all=false,explain=false,process=false,seat=1,turnMode='self',eventNo=0,deadline=0,cycle=false,compareOpen=true
-let page=0,idx=2,status='normal',open=false,expanded=false,config={style:'均衡',limit:5,size:'详细',opacity:97,auto:true,key:'V',hide:'H'},timer
+let page=0,idx=0,status='normal',open=false,expanded=false,config={style:'均衡',limit:5,size:'紧凑',opacity:97,auto:true,key:'V',hide:'H'},timer
 const $box=$('#float'),btn=(text,action,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+text+'</button>'
 function fact(t){let [s,out]=data[idx][t],v=Object.values(out);return {s,out,n:v.reduce((a,b)=>a+b,0),k:v.length}}
 const dist=s=>s?s+' 向听':'听牌'
@@ -67,9 +67,24 @@ function three(t){return '<div class="three">'+seats.map((a,i)=>'<span>'+(riichi
 function showToast(t){$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,2200)}
 function compare(t){selected=t;expanded=false;render()}
 function toggle(){open=!open;render()}
-function compactSwitch(){config.size=config.size==='详细'?'紧凑':'详细';render()}
+let manualLayout=null,lastSignals=0
+function layout(blocked,other,call,alert,split){
+ const signals=(alert?1:0)|(split?2:0)|(call?4:0)
+ if(signals & ~lastSignals)manualLayout=null
+ lastSignals=signals
+ if(blocked)return 'clear'
+ if(call)return 'detail'
+ if(other)return config.auto?'mini':'clear'
+ if(manualLayout)return manualLayout
+ return alert||split||config.size==='详细'?'detail':'compact'
+}
+function compactSwitch(){
+ if(turnMode!=='self'||['pause','lost'].includes(status))return
+ manualLayout=$box.dataset.layout==='detail'?'compact':'detail'
+ render()
+}
 function keepInside(){let b=$box;if(b.hidden)return;let r=b.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0||r.right>innerWidth||r.left<0){b.style.right=b.style.bottom='auto';b.style.left=Math.max(0,Math.min(r.x,innerWidth-r.width-6))+'px';b.style.top=Math.max(0,Math.min(r.y,innerHeight-r.height-6))+'px'}}
-function setMode(mode,seconds=0){turnMode=mode;deadline=seconds?performance.now()+seconds*1000:0;selected=null;all=expanded=explain=false;seat=riichi[idx];render()}
+function setMode(mode,seconds=0){manualLayout=null;lastSignals=0;turnMode=mode;deadline=seconds?performance.now()+seconds*1000:0;selected=null;all=expanded=explain=false;seat=riichi[idx]<0?1:riichi[idx];render()}
 function choose(i){idx=i;page=0;status='normal';cycle=false;setMode('self')}
 function setStatus(v){status=v;cycle=false;setMode('self')}
 function act(mode){status='normal';cycle=false;open=true;setMode(mode)}
@@ -101,19 +116,21 @@ function render(){
  if(focus===cut)selected=null
  let split=ref[idx]!==primary&&!fallback,source=fallback?'Akagi 兜底 · 模拟超时':'Codex 判断 · 模拟',state=blocked?(status==='lost'?'连接中断':'已暂停'):other?'对手回合':'鸣牌机会'
  if(fallback&&idx===2){brief='按参考摸切九万，仍听三索、六索。';detail='Codex 超时，显示 Akagi 的模拟参考。九万对已立直的对家并非现物。'}
- let gap='六万和九万都听三、六索。Akagi 选择摸切九万，Codex 优先防已立直的对家，改打其现物六万。六万对另两家仍偏危险。'
+ const alertSeat=riichi[idx],watch=alertSeat<0?seat:alertSeat
+let alertName=alertSeat<0?'':seats[alertSeat]+'立直'
+let gap='六万和九万都听三、六索。Akagi 选择摸切九万，Codex 优先防已立直的对家，改打其现物六万。六万对另两家仍偏危险。'
  const advice='<div class="advice">'+tile(cut)+'<div><div class="action">打出 '+nameOf(cut)+'</div><small>'+source+'</small></div></div>'
  $('#tabs').innerHTML=['对局助手','逐巡复盘','偏好设置'].map((t,i)=>btn(icon(['home','history','settings'][i])+t,"page="+i+";cycle=false;deadline=0;render()",page===i?'active':'')).join('')
  let controls='<div class="controls"><div class="seg">'+['自己回合','对手回合','鸣牌'].map((t,i)=>btn(t,"act('"+['self','other','call'][i]+"')",!blocked&&turnMode===['self','other','call'][i]?'on':'')).join('')+'</div>'+btn(cycle?'停止轮转':'▶ 自动轮转','autoplay()')+btn(icon('overlay')+(open?'隐藏悬浮窗':'悬浮窗 · '+config.key),'toggle()')+btn('下一局面 '+icon('next'),'choose((idx+1)%3)','primary')+'</div>'
  let head='<div class="between toolbar"><h1>'+['对局助手','逐巡复盘','偏好设置'][page]+'</h1>'+(page===0?controls:btn('返回对局','page=0;render()'))+'</div>'
 if(other)tiles.splice(tiles.lastIndexOf(cut),1)
 let board='<section class="felt"><svg class="waves" aria-hidden="true"><defs><pattern id="wave" width="80" height="40" patternUnits="userSpaceOnUse"><g stroke="#d3f2ce" fill="none">'+[0,40,80].map((x,i)=>[8,14,20,26,32,38].map(r=>'<path d="M'+(x-r)+' '+(i==1?60:40)+' a'+r+' '+r+' 0 0 1 '+(2*r)+' 0"/>').join('')).join('')+'</g></pattern></defs><rect width="100%" height="100%" fill="url(#wave)"/></svg><div class="between"><div class="row"><span class="wind">'+wind+'</span><b class="round">'+round+'</b><small>0 本场</small><i class="sep"></i><small>第 '+turn+' 巡</small></div><div class="row headscore"><small>持点</small><b class="pts">'+points.toLocaleString('en-US')+'</b></div></div><div class="tiles">'+tiles.map((t,i)=>!active?tile(t):tile(t,i===tiles.lastIndexOf(cut)).replace('role="img"','role="button" tabindex="0" onclick="compare(&quot;'+t+'&quot;)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();this.click()}"').replace('class="tile ','class="tile '+(selected===t&&i===tiles.lastIndexOf(t)?'peek ':''))).join('')+'</div><div class="between feltfoot"><span>'+format+'　·　自风'+wind+ (other?'':'　·　摸入'+nameOf(tiles[13]))+'</span><span class="gold">'+(!active?state:selected?'◆ 首选　◇ 对比':'◆　建议舍牌')+'</span></div></section>'
-let summary='<div class="summary">'+(blocked?'':('<span class="riichi">'+seats[riichi[idx]]+'立直</span><strong>'+goals[idx]+'</strong><span class="sep"></span>'))+(active?'立直和牌示例 '+values[idx]+' 点':state)+'<span class="count">'+(clock()||'手动演示 · 自动轮转可体验倒计时')+'</span></div>'
+let summary='<div class="summary">'+(blocked?'':((alertName?'<span class="riichi">'+alertName+'</span>':'<span class="tag">普通巡</span>')+'<strong>'+goals[idx]+'</strong><span class="sep"></span>'))+(active?'预估打点示例 '+values[idx]+' 点':state)+'<span class="count">'+(clock()||'普通巡紧凑 · 关键事件自动展开')+'</span></div>'
 let alts=picks[idx].slice()
 if(fallback&&idx===2)alts=[cut,primary,'4s']
 if(selected&&!alts.includes(selected))alts[2]=selected
 if(all)alts=[...alts,...Object.keys(data[idx]).filter(t=>!alts.includes(t))]
-let metrics='<div class="stats"><div><small>打出后</small><strong>'+(f.s?dist(f.s):'听牌 · 0 向听')+'</strong></div><div><small>有效进张</small><strong>'+f.k+' 种 · '+f.n+' 张</strong></div><div><small>立直家 · '+seats[riichi[idx]]+'</small><strong>'+risk(focus,riichi[idx])+'</strong></div></div>'
+let metrics='<div class="stats"><div><small>打出后</small><strong>'+(f.s?dist(f.s):'听牌 · 0 向听')+'</strong></div><div><small>有效进张</small><strong>'+f.k+' 种 · '+f.n+' 张</strong></div><div><small>'+(alertName||seats[watch]+'风险')+'</small><strong>'+risk(focus,watch)+'</strong></div></div>'
 let diff=split?'<div class="split"><button onclick="compareOpen=!compareOpen;render()"><span class="versus"><b>Codex</b>'+tile(primary)+'<strong>六万</strong><span class="vs">vs</span><b>Akagi</b>'+tile(ref[idx])+'<strong>九万</strong></span><span>'+(compareOpen?'−':'＋')+'</span></button>'+(compareOpen?'<p>'+gap+'</p>':'')+'</div>':''
 let note=selected?(f.s>base.s?'试打后退回 '+dist(f.s)+'，有效进张不能直接与听牌后的待牌比较。':'两种打法均可听牌，请比较三家危险度。'):brief
 let highlight=selected?'<div class="advice">'+tile(focus)+'<div><div class="action">试打 '+nameOf(focus)+'</div><small>仅对比 · 首选仍为'+nameOf(cut)+'</small></div></div>':advice
@@ -124,7 +141,7 @@ let steps=[['局面同步','14 张手牌 · '+format,'0.08 s'],['Akagi 参考','
 if(active)panel+='<details class="detailbar" '+(process?'open':'')+' ontoggle="if(this.isConnected)process=this.open"><summary><span>决策过程　<small>模拟耗时 '+elapsed.toFixed(2)+' s / '+config.limit+' s</small></span></summary>'+(blocked?'<div class="empty">已停止分析，等待恢复。</div>':'<div class="steps">'+steps.map(([a,b,c],i)=>'<div class="step"><span>'+(fallback&&i==2?'!':icon('ok'))+'</span><div><b>'+a+'</b><br><small>'+b+'</small></div><span>'+c+'</span></div>').join('')+'</div><div class="between"><small>响应预算</small><b>'+elapsed.toFixed(2)+' / '+config.limit+'.00 s</b></div><div class="meter">'+[.08,.12,elapsed-.2].map(n=>'<i style="width:'+n/config.limit*99+'%"></i>').join('')+'</div>')+'</details>'
 let foot='<footer class="between"><span>'+icon('info')+'　合成牌例 · 仅供界面预览，未连接游戏或模型</span><div class="row"><select aria-label="模拟状态" onchange="setStatus(this.value)">'+[['normal','正常响应'],['late','模拟超时'],['lost','模拟断连'],['pause','暂停分析']].map(([v,t])=>'<option value="'+v+'" '+(status===v?'selected':'')+'>'+t+'</option>').join('')+'</select>'+btn(icon(status==='pause'?'play':'pause')+(status==='pause'?'恢复':'暂停'),"setStatus(status==='pause'?'normal':'pause')")+'</div></footer>'
 let history='<section class="card"><h2>示例局面</h2><p class="muted">选择一巡，回到牌桌查看当时的手牌和理由。</p>'+samples.map((s,i)=>btn('<span>'+(i===2?'半庄战':'东风战')+'　'+s[0]+' · 第 '+s[3]+' 巡<br><small>'+s[6]+'</small></span>打出 '+nameOf(s[5])+icon('next'),'choose('+i+')','turn')).join('')+'</section>'
-let fields='<form class="card fields" id="prefs"><h2>演示偏好</h2>'+[['style','策略风格',['均衡','安全','高打点']],['limit','响应预算（秒）',[1,2,3,4,5]],['size','悬浮窗布局',['紧凑','详细']]].map(([k,l,opts])=>'<label>'+l+'<select name="'+k+'">'+opts.map(o=>'<option '+(o===config[k]?'selected':'')+'>'+o+'</option>').join('')+'</select></label>').join('')+'<small>仅本次页面生效。风格只改变标注，固定牌例不重新推理。缩短预算可以体验超时兜底。</small><div class="row"><button class="primary">应用并返回</button><button type="button" onclick="render()">取消修改</button></div></form>'
+let fields='<form class="card fields" id="prefs"><h2>演示偏好</h2>'+[['style','策略风格',['均衡','安全','高打点']],['limit','响应预算（秒）',[1,2,3,4,5]],['size','普通巡布局',['紧凑','详细']]].map(([k,l,opts])=>'<label>'+l+'<select name="'+k+'">'+opts.map(o=>'<option '+(o===config[k]?'selected':'')+'>'+o+'</option>').join('')+'</select></label>').join('')+'<small>普通巡默认紧凑。立直、建议分歧、鸣牌机会自动展开。手动切换仅限本次决策。仅本次页面生效。风格只改变标注，固定牌例不重新推理。缩短预算可以体验超时兜底。</small><div class="row"><button class="primary">应用并返回</button><button type="button" onclick="render()">取消修改</button></div></form>'
 let settings='<label>悬浮窗不透明度 <span><input type="range" name="opacity" min="50" max="100" value="'+config.opacity+'" oninput="this.nextElementSibling.textContent=this.value+\'%\'"><output>'+config.opacity+'%</output></span></label><label>对手回合自动收缩<input name="auto" type="checkbox" '+(config.auto?'checked':'')+'></label>'+[['key','展开 / 切换布局'],['hide','显示 / 隐藏']].map(([k,l])=>'<label>'+l+'<input name="'+k+'" type="text" maxlength="1" required pattern="[A-Za-z]" value="'+config[k]+'"></label>').join('')+'<small>快捷键使用不同英文字母，仅预览页有焦点时有效。Esc 关闭悬浮窗。</small>'
 fields=fields.replace('<small>仅本次',settings+'<small>仅本次')
 $('#main').innerHTML=head+[(call?'':board+summary)+panel+foot,history,fields][page]
@@ -134,16 +151,17 @@ if(page===2)$('#prefs').onsubmit=e=>{
  for(let k of ['key','hide'])obj[k]=obj[k].toUpperCase()
  if(obj.key===obj.hide||![obj.key,obj.hide].every(x=>/^[A-Z]$/.test(x)))return showToast('请设置两个不同的英文字母')
  config={...obj,auto:!!obj.auto,limit:Number(obj.limit),opacity:Number(obj.opacity)}
- page=0;open=true;selected=null;render();showToast('演示设置已应用')
+ page=0;open=true;manualLayout=null;selected=null;render();showToast('演示设置已应用')
 }
-let box=$box,compact=config.size==='紧凑',mini=other&&config.auto&&!blocked
+let box=$box,mode=layout(blocked,other,call,!!alertName,split),compact=mode==='compact',mini=mode==='mini'
+box.dataset.layout=mode
 box.hidden=!open||page!==0
 box.style.opacity=config.opacity/100
 box.classList.toggle('compact',compact)
 box.classList.toggle('shrunk',mini)
-let grip='<div class="between grip"><span>⠿　'+(call?'鸣牌示例':mini?'对手回合 · '+seats[riichi[idx]]+'立直':round+' · 第 '+turn+' 巡')+'　/ 模拟</span><div class="row">'+(mini?clock():active?btn(compact?'详细 ↗':'紧凑 ↙','compactSwitch()','mode'):'')+'<button aria-label="关闭悬浮窗" onclick="toggle()">'+icon('close')+'</button></div></div>'
-let extra=picks[idx].filter(t=>t!==cut).map(t=>{let a=fact(t);return '<div class="line alt"><span>'+tile(t)+nameOf(t)+'</span><span>'+dist(a.s)+' · '+a.n+' 张</span>'+risk(t,riichi[idx])+'</div>'}).join('')
-let floatContent=advice+'<div class="line"><b>'+dist(base.s)+' · '+base.k+' 种 '+base.n+' 张</b><span class="flag">'+seats[riichi[idx]]+'立直</span>'+clock()+'</div>'+three(cut)+(split?'<div class="warnline">分歧 · Akagi 九万 → Codex 六万</div>':'')+(compact?'':'<div class="readout">待牌　'+outs(cut)+'</div><p class="why2">'+(split?gap:brief)+'</p><div class="fine">'+goals[idx]+' · 示例 '+values[idx]+' 点</div><div class="line minirow"><small>其他候选</small><small>'+seats[riichi[idx]]+'风险</small></div>'+extra)
+let grip='<div class="between grip"><span>⠿　'+(call?'鸣牌示例':mini?'对手回合'+(alertName?' · '+alertName:''):round+' · 第 '+turn+' 巡')+'　/ 模拟</span><div class="row">'+(mini?clock():active?btn(compact?'详细 ↗':'紧凑 ↙','compactSwitch()','mode'):'')+'<button aria-label="关闭悬浮窗" onclick="toggle()">'+icon('close')+'</button></div></div>'
+let extra=picks[idx].filter(t=>t!==cut).map(t=>{let a=fact(t);return '<div class="line alt"><span>'+tile(t)+nameOf(t)+'</span><span>'+dist(a.s)+' · '+a.n+' 张</span>'+risk(t,watch)+'</div>'}).join('')
+let floatContent=advice+'<div class="line"><b>'+dist(base.s)+' · '+base.k+' 种 '+base.n+' 张</b>'+(alertName?'<span class="flag">'+alertName+'</span>':'')+clock()+'</div>'+three(cut)+(split?'<div class="warnline">分歧 · Akagi 九万 → Codex 六万</div>':'')+(compact?'':'<div class="readout">待牌　'+outs(cut)+'</div><p class="why2">'+(split?gap:brief)+'</p><div class="fine">'+goals[idx]+' · 示例 '+values[idx]+' 点</div><div class="line minirow"><small>其他候选</small><small>'+seats[watch]+'风险</small></div>'+extra)
 let [who,discard,kind,,why]=calls[eventNo]
 box.innerHTML=grip+(mini?'':active?floatContent:call&&!blocked?'<div class="advice">'+tile(discard)+'<div><b>'+who+'打出'+nameOf(discard)+' · 建议'+(kind==='碰'?'碰':'过')+'</b><p>'+why+'</p></div></div>':'<p class="why2">'+state+' · 已撤销建议</p>'+clock())
 keepInside()

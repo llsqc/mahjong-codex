@@ -1,6 +1,6 @@
 # TASK-067 完整离线决策链路整合
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 decision
 依赖 TASK-021 TASK-042 TASK-056 TASK-060 TASK-061 TASK-062 TASK-063
@@ -17,3 +17,6 @@ src/decision/pipeline/ 及 tests/TASK-067/、reports/TASK-067/、本卡和 progr
 
 ## 进度
 第十二批独立工作树 .worktrees/pipeline，基于第十一批已验收接口，不依赖同批分支。
+双赛制离线入口及注入测试完成，真实单次 CPU 配合模拟 Codex，搜索关闭与开启各通过 8 个场景。详见 [报告](../reports/TASK-067/README.md) 与 [交接](../progress/handoffs/TASK-067.md)。
+
+总控离线验收通过。4 项通过，双赛制离线整合，真实本机参考配合模拟 Codex。

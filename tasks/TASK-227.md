@@ -1,6 +1,6 @@
 # TASK-227 离线整体装配与验收
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-221 TASK-224 TASK-225 TASK-226 TASK-121

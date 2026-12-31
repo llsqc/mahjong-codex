@@ -1,6 +1,6 @@
 # TASK-219 Akagi 日志发现与会话绑定
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-218 TASK-084 TASK-102
@@ -23,3 +23,6 @@
 
 ## 补充授权
 根据 218 风险，允许在 dotnet/src/WebStream/SessionFile.cs、Tail.cs 增加可选身份保护，保留旧构造。对每次重开后的实际句柄、读内容前验证预期身份，或持有防替换租约。写出 223 如何接入，测试选择后、复核后替换均无错误读取。
+
+## 开发交接
+完成合成根发现、明选绑定、实际句柄复核及断线处理。限定测试 18/18。223 需接收受保护 Tail，详见[报告](../reports/TASK-219/README.md)和[交接](../progress/handoffs/TASK-219.md)。未验实机或界面。

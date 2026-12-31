@@ -1,6 +1,6 @@
 # TASK-107 离线决策质量对比
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P1
 模块 decision
 依赖 TASK-055 TASK-064 TASK-100

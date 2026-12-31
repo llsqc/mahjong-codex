@@ -1,6 +1,6 @@
 # TASK-108 五秒响应预算分析
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-068 TASK-103 TASK-104

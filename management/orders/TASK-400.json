@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "为第23批冻结合成库保存完整场次决策引用和积分，校验后重开最近对局，不涉及界面或装配",
+  "paths": ["dotnet/src/Replay/MatchJournal.cs", "dotnet/tests/Replay.Tests/MatchJournalTests.cs"],
+  "ui": false,
+  "reviews": []
+}

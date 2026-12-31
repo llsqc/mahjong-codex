@@ -1,10 +1,10 @@
 # TASK-216 正式主页演示控制器
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 ui
 依赖 TASK-209
-工作树 -
+工作树 cs-sim
 
 ## 归属与选型
 第二十一批，integration/csharp，迁移子总控验收。C# WPF MVVM .NET 10 Windows x64，接续 200–209，仅做 UI 还原与合成演示融合，暂停新增功能、发布和 097。固定 git show 3980c50:prototypes/desktop/index.html 和 docs/17-desktop-ui.md。必须通过 view_image 读取 D:/tools/MahjongCopilot/MahjongCodex/.worktrees/control/scratch/visual-v31/html-home.png 和对应 html-history/settings/compact/detail/call/other/small/narrow/scaled.png 实际参考图。1440×900 时白色顶栏64、版心1140、牌桌234、双卡492/632。不可复制示例牌例填补未知值。

@@ -34,3 +34,30 @@ river_i.value 为 discards 和从零起的 riichi_index，后者为空只表示�
 只读探针返回 BLOCKED（no published Steam pack）。无 calibration_id、分辨率、DPI、帧数或有效区域可报告。真实校准、独立对局留出、准确率、拒识率、赤牌混淆和真实延迟均未测。
 
 待 011 发布同一版本后重跑探针。入口只读取 current.json 指向的批次并核对 manifest、PNG、尺寸、区域与稳定帧数。命令行未传模板时 recognized 为 null。由 011 提供经确认的对应区域模板与背景后可调用 inspect_pack(ROOT, models) 检查非空数，版本切换须重建模型。按独立对局人工标注核对牌序、来源、横置、加杠及遮挡，非空数不能等同正确数。
+
+## 第十四批恢复验证
+
+本轮从 4aa4e96 继续，环境同上。仅运行 TASK-012 编号测试和只读探针。上方 TASK-010 和管理检查为第五批记录。
+
+### 离线合成
+
+```powershell
+& ..\env\.venv\Scripts\python.exe -B -m unittest discover -s tests/TASK-012 -v
+```
+
+22/22 通过，含原 11 项和新增 11 项。合成整帧同时提供九个公共区域，两帧相同，九区各有一帧通过 010 稳定判断且识别非空。仅手牌包的九区均列缺失。额外验证指针中途切换、预期版本不符、重复字段和文件、非法区域、尺寸不符、区域外未置黑、清单不符、全黑或局部遮罩、纯色、变化及恢复。合成数据只在测试临时目录生成。
+
+### 只读复现
+
+```powershell
+& ..\env\.venv\Scripts\python.exe -B -m src.vision.table.probe
+& ..\env\.venv\Scripts\python.exe -B -m src.vision.table.probe --calibration-id <三路确认的批次编号>
+```
+
+命令第二行须先替换占位符。启动时读取一次 current.json，核对批次 manifest 及锁定版本。每次重新构造跟踪器、识别器，Observation 使用批次编号。仅公共区域参与帧差，缺失项不补合成坐标。
+
+stable 为 010 精确稳定帧数。masked 为全黑帧数，uniform 包含全黑和其他纯色。partial 按至少 8×8 连续纯黑块筛查局部遮罩，小区域按最短边缩小。max_black_fraction 为最大纯黑面积比例。usable 仅统计稳定且非纯色、无上述遮罩的帧。该筛查可能误拒真实暗色图形或遗漏细窄遮挡。unmodeled 指缺少模型的已发布区域。命令行只做诊断，无模板时 recognized 为空值。
+
+### 真实校准与独立留出
+
+多次只读复查至 011 提交 f9575d7 后，探针仍返回 BLOCKED（no published Steam pack）。据 011 交接，本轮采集客户区 1864×1048，144 DPI，3 帧，审核输入 EOF，未发布。这些仅为上游采集信息。012 无 calibration_id，读取真实帧 0 张，river_0..3、meld_0..3 和 dora 九区均不可核验。没有独立留出对局，未统计真实识别、拒识、延迟或准确率。恢复依赖 011 经总控安排重新审核并发布同版共享包。

@@ -53,13 +53,11 @@ class Flow:
             self._session.cancel()
             self._slot.ready.set()
             self._slot = self._run = None
-            self._matcher.reset()
+            self._matcher.cancel()
 
     def _retire(self):
-        if self._slot is None:
-            self._matcher.reset()
-        else:
-            self._cancel()
+        self._cancel()
+        self._matcher.reset()
         if self._session is not None:
             self._session.close()
         self._session = self._tracker = self._epoch = self._played = None
@@ -138,7 +136,7 @@ class Flow:
         ref = self._matcher.feed(row, turn=turn, now=now)
         if row["kind"] == "bot_reaction" and (not allow or (slot and turn is None)):
             # Historical and expired reactions cannot seed a future trigger.
-            self._matcher.reset()
+            self._matcher.cancel()
         elif (turn and not slot.ready.is_set() and isinstance(ref, Reference)
               and ref.decision_id == turn["prefix"].decision_id
               and self._now() < turn["deadline"]):
@@ -186,7 +184,7 @@ class Flow:
         result = self._session.poll(self._run)
         if self._run.ticket.result is not None:
             if self._run.ticket.reference is None:
-                self._matcher.reset()
+                self._matcher.cancel()
             self._slot.ready.set()
             self._slot = self._run = None
         return [result] if result and result.action is not None else []

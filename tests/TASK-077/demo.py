@@ -89,6 +89,8 @@ class Matcher:
     def reset(self):
         self.pending = False
 
+    cancel = reset
+
     def feed(self, row, *, turn, now):
         if row["kind"] == "bot_reaction":
             self.pending = True

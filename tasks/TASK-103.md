@@ -1,6 +1,6 @@
 # TASK-103 网页长时回放与异常恢复压测
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-048 TASK-049 TASK-054 TASK-073 TASK-074 TASK-075 TASK-076 TASK-077

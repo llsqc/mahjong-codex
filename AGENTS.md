@@ -3,7 +3,8 @@
 先运行 git status -sb、git branch --show-current、git worktree list 和 python scripts/manage.py check。只在本项目或指定工作树中工作。父级 MahjongCopilot 和外部 Akagi 安装均为只读参考。不要在主目录递归扫描 .worktrees。
 
 ## 判断角色
-- main 是总控。先读 progress/STATUS.md、tasks/INDEX.md 和 docs/05-workflow.md，运行 python scripts/manage.py board。核实各分支真实状态后安排任务。总控独占全局配置、任务分配、索引和合并。尚未验收的内容不能写 DONE。
+- main 只接收已验收里程碑。项目总控使用 .worktrees/control 的 integration/control，独占全局规则、共享契约、总表与主线合并。先读 progress/STATUS.md、docs/05-workflow.md、docs/14-governance.md、docs/15-integration.md，运行 python scripts/manage.py board --all。
+- integration/<路线> 由已登记子总控管理。按 management/scopes.json 和 permissions.json 自主拆卡、派单、创建开发树、组织会话、复验、退回、合并、写路线 DONE 和推进依赖。C# 迁移由 .worktrees/csharp 独立负责。下文总控按职责归属解释，旧提示中的 main 开发指令以新流程为准。实机与真实 Codex 联测继续暂停，不查额度，不推送或发布。
 - dev/task-NNN 是开发会话。分支对应唯一任务卡，优先读取该卡、对应 modules 文件、docs/04-contracts.md、docs/06-tests.md 和本任务已有交接。总表是建树时快照。卡上工作树与实际目录不符或发现别的会话正在执行同卡时停止并报告。
 - “继续开发”按当前分支恢复，不要自行切换分支。指定任务与分支不符时先报告。未分配的 READY 任务由总控认领。遇到未知修改先识别来源，不覆盖他人工作。
 
@@ -67,4 +68,4 @@
 第十六批 100–104 仅离线。该批会话只能在卡片限定的新子目录新增模块，已有 Python 源文件只读。该批不得写入 dotnet/、migration/、docs/migration/、迁移任务卡、共享配置或项目依赖。总控用 board 核对工作树，审核交接后 sync，再 verify。开发者不要自行改主表。
 
 ## C# 迁移 079–099
-先读 docs/migration/README.md 与 sources.md。仅按正式分配卡执行，旧 src 只读，限制为合成数据和模拟服务，遵守实机暂停。079 由总控在 cs-build 负责 SDK、依赖还原、骨架构建和本卡验证；080 在 cs-fixtures 用 Python 导出对照，不依赖 079。两树独立提交，不交叉写入。081 等待两卡验收。禁止全局测试、推送或发布。
+先读 docs/migration/README.md 与 sources.md。仅按正式分配卡执行，旧 src 只读，限制为合成数据和模拟服务，遵守实机暂停。079 由迁移子总控在 cs-build 负责 SDK、依赖还原、骨架构建和本卡验证；080 在 cs-fixtures 用 Python 导出对照，不依赖 079。两树独立提交，不交叉写入。081 等待两卡验收。禁止全局测试、推送或发布。

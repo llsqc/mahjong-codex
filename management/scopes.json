@@ -1,0 +1,4 @@
+{
+  "control": {"role":"controller","ranges":[[1,78],[100,199]],"paths":[]},
+  "csharp": {"role":"subcontroller","ranges":[[79,99],[200,299]],"paths":["dotnet/","migration/"],"exceptions":{"TASK-079":[".gitignore"]}}
+}

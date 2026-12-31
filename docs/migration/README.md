@@ -1,6 +1,6 @@
 # MahjongCodex · Windows 迁移方案
 
-首批对照基线为 main 的 a505fbf。总控为当前会话。范围限 MahjongCodex，父目录软件和外部 Akagi 仅作只读参考。079–099 已登记。以[任务总表](../../tasks/INDEX.md)和各开发树正式卡为准。
+首批对照基线为 main 的 a505fbf。本文总控为 integration/csharp 的迁移子总控。路线状态以 python scripts/manage.py board --scope csharp 为准。范围限 MahjongCodex，父目录软件和外部 Akagi 仅作只读参考。079–099 已登记。全局快照以[任务总表](../../tasks/INDEX.md)和各开发树正式卡为准。
 
 ## 交付范围
 

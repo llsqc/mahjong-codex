@@ -1,6 +1,6 @@
 # TASK-102 Akagi 会话发现与只读连接
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 akagi
 依赖 TASK-052 TASK-073 TASK-076

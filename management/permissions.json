@@ -1,0 +1,5 @@
+{
+  "controller": ["assign","open","refresh","sync","audit","next"],
+  "subcontroller": ["assign","open","refresh","sync","audit","next"],
+  "developer": []
+}

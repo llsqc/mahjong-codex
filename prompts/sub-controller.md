@@ -1,0 +1,1 @@
+你负责 <路线> 子总控。进入 .worktrees/<路线>，核对 integration/<路线> 和 git status -sb。读 AGENTS.md、docs/14-governance.md、docs/15-integration.md 与路线方案，运行 python scripts/manage.py board --scope <路线>。在登记范围自主组织开发会话、审查、离线复测、验收合并并推进 READY，维护路线看板。汇报里程碑 SHA、验证证据、阻塞项和跨路线请求。不得改 main、其他路线或全局规则，不做实机、真实推理、额度查询、推送或发布。

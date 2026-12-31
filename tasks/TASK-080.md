@@ -1,6 +1,6 @@
 # TASK-080 行为基线与样本
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 -
@@ -20,3 +20,6 @@ migration/fixtures/、migration/export/、tests/TASK-080/、reports/TASK-080/、
 
 ## 第一批交付
 Python 对照基线 a505fbfccfe48917462103a1d20c98828f910412。只读本树 src，先核对基线差异；不引用 078 私有分支。仅合成输入、固定时间与模拟传输，导出 UTF-8 JSON 和清单，不提交被忽略的 JSONL。每例含稳定 ID、模块、输入、期望、来源及规范化规则。预期由原 Python 代码生成，已知缺口单列。覆盖基础牌效、计分、动作、状态、网页事件与参考匹配（含同牌跨巡）、决策拒绝及双源同巡对照。视觉只用结构化模拟值。报告给出两次导出比对结果、样本数及 081/082 消费说明。仅运行 python -m unittest discover -s tests/TASK-080 -v 与本卡导出命令。
+
+## 进度
+已完成 12 模块 53 条合成样本，双赛制同牌跨巡及双来源同巡均已核对。两次独立导出 13 个 JSON 文件差异 0，单卡测试 13/13 通过。仅离线模拟，待总控验收。见 [报告](../reports/TASK-080/README.md) 与 [交接](../progress/handoffs/TASK-080.md)。

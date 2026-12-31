@@ -1,6 +1,6 @@
 # 任务总表
 
-主线用 python scripts/manage.py sync 同步已提交状态，手动调整主线卡后用 refresh。工作树中的总表是快照，实时状态用 board 查看。
+集成分支用 sync 同步已提交状态，手动改卡后用 refresh。实时跨路线状态用 python scripts/manage.py board --all 查看。
 
 | 任务 | 优先级 | 状态 | 分工 | 依赖 |
 |---|---|---|---|---|
@@ -82,8 +82,8 @@
 | [TASK-076 网页日志断线恢复与时效控制](TASK-076.md) | P0 | DONE | webguard | TASK-008 TASK-023 TASK-060 |
 | [TASK-077 网页协同与统一决策入口集成](TASK-077.md) | P0 | DONE | webflow | TASK-023 TASK-056 TASK-060 TASK-062 TASK-067 TASK-072 |
 | [TASK-078 网页协同五模块整链路验收](TASK-078.md) | P0 | BLOCKED | webcheck | TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
-| [TASK-079 工程与依赖基线](TASK-079.md) | P0 | ACTIVE | cs-build | - |
-| [TASK-080 行为基线与样本](TASK-080.md) | P0 | ASSIGNED | cs-fixtures | - |
+| [TASK-079 工程与依赖基线](TASK-079.md) | P0 | REVIEW | cs-build | - |
+| [TASK-080 行为基线与样本](TASK-080.md) | P0 | REVIEW | cs-fixtures | - |
 | [TASK-081 领域模型和接口](TASK-081.md) | P0 | WAIT | - | TASK-079 TASK-080 |
 | [TASK-082 跨语言对照工具](TASK-082.md) | P0 | WAIT | - | TASK-081 |
 | [TASK-083 基础牌效](TASK-083.md) | P0 | WAIT | - | TASK-081 TASK-082 |
@@ -103,8 +103,8 @@
 | [TASK-097 性能与回归验收](TASK-097.md) | P0 | WAIT | - | TASK-096 |
 | [TASK-098 打包与回退演练](TASK-098.md) | P0 | WAIT | - | TASK-097 |
 | [TASK-099 实机与切换评审](TASK-099.md) | P0 | WAIT | - | TASK-098 |
-| [TASK-100 网页特殊动作与复杂牌局回归](TASK-100.md) | P0 | ACTIVE | webcases | TASK-018 TASK-046 TASK-056 TASK-074 TASK-075 |
-| [TASK-101 网页决策与悬浮窗展示适配](TASK-101.md) | P0 | ACTIVE | webpanel | TASK-025 TASK-047 TASK-062 TASK-072 TASK-077 |
-| [TASK-102 Akagi 会话发现与只读连接](TASK-102.md) | P0 | ACTIVE | webselect | TASK-052 TASK-073 TASK-076 |
-| [TASK-103 网页长时回放与异常恢复压测](TASK-103.md) | P0 | ACTIVE | websoak | TASK-048 TASK-049 TASK-054 TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
-| [TASK-104 Codex 会话预热与截止模拟](TASK-104.md) | P1 | ACTIVE | mockwarm | TASK-022 TASK-023 TASK-060 TASK-068 |
+| [TASK-100 网页特殊动作与复杂牌局回归](TASK-100.md) | P0 | REVIEW | webcases | TASK-018 TASK-046 TASK-056 TASK-074 TASK-075 |
+| [TASK-101 网页决策与悬浮窗展示适配](TASK-101.md) | P0 | REVIEW | webpanel | TASK-025 TASK-047 TASK-062 TASK-072 TASK-077 |
+| [TASK-102 Akagi 会话发现与只读连接](TASK-102.md) | P0 | REVIEW | webselect | TASK-052 TASK-073 TASK-076 |
+| [TASK-103 网页长时回放与异常恢复压测](TASK-103.md) | P0 | REVIEW | websoak | TASK-048 TASK-049 TASK-054 TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
+| [TASK-104 Codex 会话预热与截止模拟](TASK-104.md) | P1 | REVIEW | mockwarm | TASK-022 TASK-023 TASK-060 TASK-068 |

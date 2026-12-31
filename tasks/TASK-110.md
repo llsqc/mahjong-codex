@@ -1,6 +1,6 @@
 # TASK-110 桌面 UI 与交互设计
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-094 TASK-101 TASK-109
@@ -17,3 +17,6 @@
 
 ## 验收
 报告入口 reports/TASK-110/README.md。给出边界、复现、限制与后续交接。至少一组可重复正反例校验，python -B -m unittest discover -s tests/TASK-110 -v 无失败无跳过。仅提交普通文本、小型合成数据和设计稿。
+
+## 开发进度
+已交付[设计报告](../reports/TASK-110/README.md)与单文件设置样机。Python 3 项通过，无跳过。附加原生 JS 模拟控件检查通过，仅离线。详见[交接](../progress/handoffs/TASK-110.md)。

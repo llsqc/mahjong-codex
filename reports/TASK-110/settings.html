@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>偏好设置 · MahjongCodex</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f0e7;color:#193d34;font:15px/1.55 "Microsoft YaHei UI",sans-serif}
+main{max-width:800px;margin:4vh auto;padding:0 20px}
+header,footer,.actions,.brand{display:flex;align-items:center;gap:12px}
+header{background:#123e34;color:#fffdf3;justify-content:space-between;border-radius:20px 20px 0 0;padding:24px 32px}
+.brand{font:600 13px 'Segoe UI',sans-serif;letter-spacing:1px;color:#e7d6ac}
+h1{font-size:28px;margin:6px 0 0}
+svg{width:116px;flex:none}
+form{background:#fffdf8;border-radius:0 0 20px 20px;box-shadow:0 14px 40px #473b2112;padding:0 32px}
+section{padding:22px 0;border-bottom:1px solid #deded3}
+h2{font-size:18px;margin:0 0 16px}
+h2 span{font:600 13px Georgia;color:#88602a;margin-right:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.wide{grid-column:1/-1}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,button{font:inherit;color:inherit;border:1px solid #87988e;border-radius:9px;background:#fffefa;min-height:44px;padding:9px 12px}
+input,select{width:100%}
+button,select{cursor:pointer}
+button:hover{background:#e8efe8}
+button[type=submit]{background:#155441;color:white;border-color:#155441;font-weight:600}
+button[type=submit]:hover{background:#10392e}
+:focus-visible{outline:3px solid #996119;outline-offset:3px}
+p{margin:0}
+.help,.error,#notice{font-size:14px}
+.help{margin-top:6px;color:#52655f}
+.error,[aria-invalid=true]{color:#972e20;border-color:#972e20}
+.error:not(:empty){margin-top:6px}
+.note{background:#e8f1e8;padding:12px 16px;border-radius:10px;font-size:14px}
+footer{padding:18px 0 22px;justify-content:space-between;flex-wrap:wrap}
+#reset{border:none;text-decoration:underline;text-underline-offset:4px}
+#notice{padding:12px 0 0;font-weight:600}
+@media(max-width:620px){
+ main{margin:12px auto;padding:0 8px}
+ header{padding:20px 16px}
+ svg{width:68px}
+ form{padding:0 16px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ footer,.actions{display:grid;grid-template-columns:1fr;width:100%}
+ .actions{grid-template-columns:1fr 1.5fr}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="brand">MahjongCodex · 离线样机</div><h1>偏好设置</h1></div>
+<svg viewBox="0 0 120 86" aria-hidden="true">
+ <g transform="rotate(-12 46 46)">
+  <rect x="17" y="14" width="48" height="64" rx="8" fill="#699988"/>
+  <rect x="17" y="9" width="48" height="64" rx="8" fill="#fff9e8"/>
+  <g fill="none" stroke="#21684d" stroke-width="4"><circle cx="32" cy="28" r="6"/><circle cx="50" cy="54" r="6"/></g>
+  <circle cx="41" cy="41" r="5" fill="#bc4935"/>
+ </g>
+ <g transform="rotate(9 80 45)">
+  <rect x="56" y="13" width="48" height="64" rx="8" fill="#bc995a"/>
+  <rect x="56" y="8" width="48" height="64" rx="8" fill="#fff9e8"/>
+  <path stroke="#b44130" stroke-width="5" fill="none" d="M65 28h30v19H65zM80 18v44"/>
+ </g>
+</svg>
+</header>
+<form novalidate autocomplete="off">
+<section aria-labelledby="table">
+<h2 id="table"><span aria-hidden="true">01</span>牌局选择</h2>
+<div class="grid">
+<div><label for="source">牌局来源</label>
+<select id="source" required aria-describedby="sourceError">
+<option value="">请选择来源</option><option value="SteamVision">Steam 视觉 · 未就绪</option><option value="AkagiLog">Akagi 日志 · 未就绪</option>
+</select><p class="error" id="sourceError"></p></div>
+<div><label for="format">赛制</label>
+<select id="format" required aria-describedby="formatError">
+<option value="">请选择赛制</option><option value="east_only">东风战</option><option value="hanchan">半庄战</option>
+</select><p class="error" id="formatError"></p></div>
+<div class="wide"><label for="path">Akagi 本地路径（可选）</label>
+<input id="path" placeholder="示例 D:\Demo\Akagi.exe" spellcheck="false" aria-describedby="pathHelp pathError">
+<p class="help" id="pathHelp">请用虚构路径。只校验文本，不访问文件或连接牌桌。</p>
+<p class="error" id="pathError"></p></div>
+</div>
+</section>
+<section aria-labelledby="strategy">
+<h2 id="strategy"><span aria-hidden="true">02</span>决策偏好</h2>
+<div class="grid">
+<div><label for="mode">模式</label>
+<select id="mode" aria-describedby="effective"><option value="deep">深度</option><option value="smart">智能</option><option value="fast">快速</option></select></div>
+<div><label for="style">风格</label>
+<select id="style" aria-describedby="effective"><option value="balanced">均衡</option><option value="safe">安全</option><option value="high_value">高打点</option></select></div>
+<div class="wide"><label for="timeout">决策时限（毫秒）</label>
+<input id="timeout" required inputmode="numeric" aria-describedby="timeHelp timeoutError">
+<p class="help" id="timeHelp">输入 1 至 5000 的整数。</p><p class="error" id="timeoutError"></p></div>
+<p class="wide note" id="effective"><strong>当前仅启用深度 · 均衡</strong>　其他选项仅记录偏好。建议由玩家自行判断和操作。</p>
+</div>
+</section>
+<p id="notice" role="status" aria-live="polite"></p>
+<footer>
+<button type="button" id="reset">恢复默认</button>
+<div class="actions"><button type="button" id="cancel">取消</button><button type="submit">保存模拟设置</button></div>
+</footer>
+</form>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const form = document.querySelector('form');
+const defaults = {source:'', format:'', path:'', mode:'deep', style:'balanced', timeout:'5000'};
+let saved = {...defaults, source:'AkagiLog', format:'hanchan', timeout:'3500'};
+const fields = Object.keys(defaults);
+const checks = {
+  source: value => value ? '' : '请选择牌局来源。',
+  format: value => value ? '' : '请选择赛制。',
+  path(value) {
+    if (!value) return '';
+    const path = value.replaceAll('/', '\\');
+    const drive = /^[A-Za-z]:/.test(path);
+    const tail = drive ? path.slice(2) : path;
+    const file = tail.split('\\').pop();
+    if (!path.trim() || path.length > 32767 || path.startsWith('\\\\') ||
+        (drive && !tail.startsWith('\\')) || ['', '.', '..'].includes(file) ||
+        /[\x00-\x1f<>:"|?*]/.test(tail))
+      return '请输入本地文件路径或留空，不支持网络路径。';
+    return '';
+  },
+  timeout(value) {
+    return /^[0-9]+$/.test(value) && Number(value) >= 1 && Number(value) <= 5000
+      ? '' : '请输入 1 至 5000 之间的整数毫秒数。';
+  }
+};
+function error(id, text) {
+  byId(id+'Error').textContent = text;
+  byId(id).setAttribute('aria-invalid', String(Boolean(text)));
+}
+function show(values, message) {
+  for (const id of fields) byId(id).value = values[id];
+  for (const id of Object.keys(checks)) error(id, '');
+  byId('notice').textContent = message;
+}
+form.addEventListener('input', ({target}) => {
+  if (Object.hasOwn(checks,target.id)) error(target.id, '');
+  const dirty = fields.some(id => byId(id).value !== saved[id]);
+  byId('notice').textContent = dirty ? '有未保存的修改。' : '没有未保存的修改。';
+});
+byId('reset').onclick = () => show(defaults, '默认值已填入，尚未保存。请重新选择来源和赛制。');
+function cancelEdit() { show(saved, '已取消编辑，恢复上次模拟设置。'); }
+byId('cancel').onclick = cancelEdit;
+form.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.isComposing && !event.defaultPrevented) cancelEdit();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const draft = Object.fromEntries(fields.map(id => [id, byId(id).value]));
+  const invalid = [];
+  for (const [id, check] of Object.entries(checks)) {
+    const message = check(draft[id]);
+    error(id, message);
+    if (message) invalid.push(id);
+  }
+  if (invalid.length) {
+    byId('notice').textContent = '未保存，请修正 '+invalid.length+' 处输入。';
+    byId(invalid[0]).focus();
+    return;
+  }
+  saved = {...draft, timeout:String(Number(draft.timeout))};
+  show(saved, '已模拟保存，仅本页有效。刷新后还原，未启动对局。');
+});
+show(saved, '示例设置仅在本页保留，刷新后还原。');
+</script>
+</body>
+</html>

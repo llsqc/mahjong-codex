@@ -1,6 +1,6 @@
 # TASK-116 确定性牌山及合成比赛生成
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-044 TASK-046 TASK-105
@@ -17,3 +17,6 @@
 
 ## 验收
 python -B -m unittest discover -s tests/TASK-116 -v 全部通过且无跳过。记录正反例、复现命令、来源、限制和接入方法。报告及交接不得包含私人数据。
+
+## 进度
+已完成双赛制生成、千场统计及 4 项离线测试。冻结 C# 090 实测 20 场共 128 局，每局有本人决策。详见 [报告](../reports/TASK-116/README.md) 和 [交接](../progress/handoffs/TASK-116.md)。待总控复验。

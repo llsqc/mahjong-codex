@@ -101,8 +101,8 @@
 | [TASK-095 捕获和视觉边界](TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |
 | [TASK-096 Windows 应用组装](TASK-096.md) | P0 | DONE | cs-host | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
 | [TASK-097 性能与回归验收](TASK-097.md) | P0 | DONE | cs-perf | TASK-096 TASK-206 TASK-209 TASK-217 |
-| [TASK-098 打包与回退演练](TASK-098.md) | P0 | READY | - | TASK-097 |
-| [TASK-099 实机与切换评审](TASK-099.md) | P0 | WAIT | - | TASK-098 |
+| [TASK-098 打包与回退演练](TASK-098.md) | P0 | DONE | cs-bundle | TASK-097 |
+| [TASK-099 实机与切换评审](TASK-099.md) | P0 | READY | - | TASK-098 |
 | [TASK-100 网页特殊动作与复杂牌局回归](TASK-100.md) | P0 | DONE | webcases | TASK-018 TASK-046 TASK-056 TASK-074 TASK-075 |
 | [TASK-101 网页决策与悬浮窗展示适配](TASK-101.md) | P0 | DONE | webpanel | TASK-025 TASK-047 TASK-062 TASK-072 TASK-077 |
 | [TASK-102 Akagi 会话发现与只读连接](TASK-102.md) | P0 | DONE | webselect | TASK-052 TASK-073 TASK-076 |

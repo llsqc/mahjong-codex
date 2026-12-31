@@ -40,6 +40,8 @@ python -B scripts/restore_home_rc3.py
 
 读 .worktrees/csharp 下的 AGENTS.md、reports/TASK-217/README.md 和 tasks/TASK-097.md 至 TASK-099.md。217 已验收，基线 625fb10，用户认可现有 UI。以 C# 集成树任务卡和交接为准核对 097，保留 fca97b8 的旧证据。若仅恢复到旧版，不得据此认定新版通过。恢复时不重跑基准、不合并、不启动 098 或 099。011、012、013、070、078 保持 BLOCKED。origin/validation/steam-home 保持独立。
 
+若 C# 路线 098 为 DONE，另读 reports/TASK-098/README.md。当前便携交付为 R2，首次构建包已撤回。dist 不随 Git 克隆恢复，单独复制用户持有的 R2 ZIP 时核对报告中的 SHA256。旧版 RC3 仅在需要回退时另备。未经授权不运行 099。
+
 ## 4. 验证并交接
 
 按 docs/19-home-github.md 的“重建本地演示”逐条执行锁定还原、定向测试和打包。确认 20 场演示数据与哈希一致，另 16 场复杂比赛不混入。基准为 140 局、1498 个决策窗口，桌面 42 项、应用 4 项、打包 1 项，交付目录 39 个文件。不要用预期数字代替实测。若 HomeRC3 已存在，请核验或换用新名称。允许对本项目离线程序做目标窗口核对，默认不启窗。

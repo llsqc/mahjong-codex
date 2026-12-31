@@ -23,8 +23,8 @@
 | [TASK-095 捕获和视觉边界](../../tasks/TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |
 | [TASK-096 Windows 应用组装](../../tasks/TASK-096.md) | P0 | DONE | cs-host | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
 | [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | DONE | cs-perf | TASK-096 TASK-206 TASK-209 TASK-217 |
-| [TASK-098 打包与回退演练](../../tasks/TASK-098.md) | P0 | READY | - | TASK-097 |
-| [TASK-099 实机与切换评审](../../tasks/TASK-099.md) | P0 | WAIT | - | TASK-098 |
+| [TASK-098 打包与回退演练](../../tasks/TASK-098.md) | P0 | DONE | cs-bundle | TASK-097 |
+| [TASK-099 实机与切换评审](../../tasks/TASK-099.md) | P0 | READY | - | TASK-098 |
 | [TASK-200 V3.1 主题、麻将牌组件与展示数据契约](../../tasks/TASK-200.md) | P0 | DONE | cs-theme | TASK-096 |
 | [TASK-201 V3.1 主面板与对局助手](../../tasks/TASK-201.md) | P0 | DONE | cs-panel | TASK-200 |
 | [TASK-202 V3.1 悬浮窗与自动切换](../../tasks/TASK-202.md) | P0 | DONE | cs-overlay | TASK-200 |

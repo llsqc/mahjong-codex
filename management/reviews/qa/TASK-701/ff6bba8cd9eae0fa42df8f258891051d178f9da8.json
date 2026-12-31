@@ -1,0 +1,9 @@
+{
+  "task": "TASK-701",
+  "sha": "ff6bba8cd9eae0fa42df8f258891051d178f9da8",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "11 路径审计，离线构建，23 自测反例，44 独立反例，3 路径反例，2 组独立正例，一级指定 5 个合成会话均符合预期，86 份文件哈希不变。",
+  "untested": "未验证真实窗口、图像来源或牌值准确率、生产 Replay、32 MiB 提前淘汰、空图模式及最终包。",
+  "report": "management/reviews/qa/TASK-701/ff6bba8cd9eae0fa42df8f258891051d178f9da8.md"
+}

@@ -3,7 +3,7 @@
 状态 TODO
 优先级 P2
 模块 decision
-依赖 TASK-032 TASK-033 TASK-034
+依赖 TASK-030 TASK-032 TASK-033 TASK-034
 工作树 -
 
 ## 目标

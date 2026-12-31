@@ -17,3 +17,15 @@
 - [TASK-041 离线训练与错题集](../tasks/TASK-041.md)
 
 共享输入见 [契约](../docs/04-contracts.md)。遇到接口差异时提交兼容性说明，保留原始失败证据并脱敏。
+
+- [TASK-043 本地性能压测](../tasks/TASK-043.md)
+
+- [TASK-044 双赛制模拟整局回放](../tasks/TASK-044.md)
+- [TASK-046 复杂副露与振听回放](../tasks/TASK-046.md)
+- [TASK-048 长时间运行稳定性](../tasks/TASK-048.md)
+- [TASK-053 离线决策质量评估](../tasks/TASK-053.md)
+- [TASK-054 长周期稳定性验证](../tasks/TASK-054.md)
+- [TASK-059 决策复盘与错误分析](../tasks/TASK-059.md)
+- [TASK-062 决策生命周期复盘接入](../tasks/TASK-062.md)
+- [TASK-064 统一决策质量评估与跨模块回归](../tasks/TASK-064.md)
+- [TASK-065 真实 Akagi 离线质量评估](../tasks/TASK-065.md)

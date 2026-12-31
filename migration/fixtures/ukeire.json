@@ -1,0 +1,373 @@
+[
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "draws": [
+        "1m",
+        "2m",
+        "3m",
+        "4m",
+        "5m",
+        "6m",
+        "7m",
+        "8m",
+        "9m",
+        "1p",
+        "2p",
+        "3p",
+        "4p",
+        "5p",
+        "0p",
+        "6p",
+        "7p",
+        "8p",
+        "9p",
+        "1s",
+        "2s",
+        "3s",
+        "4s",
+        "5s",
+        "0s",
+        "6s",
+        "7s",
+        "8s",
+        "9s",
+        "1z",
+        "2z",
+        "3z",
+        "4z",
+        "5z",
+        "6z",
+        "7z"
+      ],
+      "ukeire": {
+        "improvements": [
+          [
+            "5s",
+            4
+          ],
+          [
+            "8s",
+            4
+          ]
+        ],
+        "shanten": {
+          "chiitoitsu": 5,
+          "kokushi": 10,
+          "minimum": 0,
+          "regular": 0
+        },
+        "total_unseen": 8
+      },
+      "visible": {
+        "1m": 1,
+        "1p": 0,
+        "1s": 0,
+        "1z": 0,
+        "2m": 1,
+        "2p": 1,
+        "2s": 0,
+        "2z": 0,
+        "3m": 1,
+        "3p": 1,
+        "3s": 0,
+        "3z": 0,
+        "4m": 1,
+        "4p": 1,
+        "4s": 0,
+        "4z": 0,
+        "5m": 2,
+        "5p": 1,
+        "5s": 0,
+        "5z": 2,
+        "6m": 1,
+        "6p": 0,
+        "6s": 1,
+        "6z": 0,
+        "7m": 0,
+        "7p": 0,
+        "7s": 1,
+        "7z": 0,
+        "8m": 0,
+        "8p": 0,
+        "8s": 0,
+        "9m": 0,
+        "9p": 0,
+        "9s": 0
+      }
+    },
+    "id": "ukeire.red_quota",
+    "input": {
+      "reds": [
+        1,
+        1,
+        1
+      ],
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [
+            "0m"
+          ],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": null,
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "4m",
+          "5m",
+          "6m",
+          "3p",
+          "4p",
+          "5p",
+          "6s",
+          "7s",
+          "5z",
+          "5z"
+        ],
+        "history_complete": true,
+        "honba": 0,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 0,
+        "sticks": 0
+      }
+    },
+    "module": "ukeire",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.ukeire.visible_counts + from_state + src.mahjong.cache.draws",
+    "tags": [
+      "ukeire",
+      "red_quota"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "draws": [
+        "2m",
+        "3m",
+        "4m",
+        "5m",
+        "0m",
+        "6m",
+        "7m",
+        "8m",
+        "9m",
+        "1p",
+        "2p",
+        "3p",
+        "4p",
+        "5p",
+        "0p",
+        "6p",
+        "7p",
+        "8p",
+        "9p",
+        "1s",
+        "2s",
+        "3s",
+        "4s",
+        "5s",
+        "0s",
+        "6s",
+        "7s",
+        "8s",
+        "9s",
+        "1z",
+        "2z",
+        "3z",
+        "4z",
+        "5z",
+        "6z",
+        "7z"
+      ],
+      "ukeire": {
+        "improvements": [
+          [
+            "5s",
+            4
+          ],
+          [
+            "8s",
+            4
+          ]
+        ],
+        "shanten": {
+          "chiitoitsu": null,
+          "kokushi": null,
+          "minimum": 0,
+          "regular": 0
+        },
+        "total_unseen": 8
+      },
+      "visible": {
+        "1m": 4,
+        "1p": 0,
+        "1s": 0,
+        "1z": 0,
+        "2m": 0,
+        "2p": 1,
+        "2s": 0,
+        "2z": 0,
+        "3m": 0,
+        "3p": 1,
+        "3s": 0,
+        "3z": 0,
+        "4m": 1,
+        "4p": 1,
+        "4s": 0,
+        "4z": 0,
+        "5m": 1,
+        "5p": 1,
+        "5s": 0,
+        "5z": 2,
+        "6m": 1,
+        "6p": 0,
+        "6s": 1,
+        "6z": 0,
+        "7m": 0,
+        "7p": 0,
+        "7s": 1,
+        "7z": 0,
+        "8m": 0,
+        "8p": 0,
+        "8s": 0,
+        "9m": 0,
+        "9p": 0,
+        "9s": 0
+      }
+    },
+    "id": "ukeire.called_once",
+    "input": {
+      "reds": [
+        1,
+        1,
+        1
+      ],
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [
+            {
+              "called_by": 0,
+              "tile": "1m",
+              "tsumogiri": true
+            }
+          ],
+          [
+            "1m"
+          ],
+          []
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": null,
+        "hand": [
+          "4m",
+          "5m",
+          "6m",
+          "3p",
+          "4p",
+          "5p",
+          "6s",
+          "7s",
+          "5z",
+          "5z"
+        ],
+        "history_complete": true,
+        "honba": 0,
+        "match_format": "east_only",
+        "melds": [
+          [
+            {
+              "consumed": [
+                "1m",
+                "1m"
+              ],
+              "kind": "pon",
+              "target": 1,
+              "tile": "1m"
+            }
+          ],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 0,
+        "sticks": 0
+      }
+    },
+    "module": "ukeire",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.ukeire.visible_counts + from_state + src.mahjong.cache.draws",
+    "tags": [
+      "ukeire",
+      "called_once"
+    ]
+  }
+]

@@ -1,0 +1,793 @@
+[
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "actions": [
+        {
+          "consumed": [
+            "0m",
+            "5m"
+          ],
+          "id": "a0",
+          "kind": "pon",
+          "target": 3,
+          "tile": "5m"
+        },
+        {
+          "consumed": [
+            "3m",
+            "4m"
+          ],
+          "id": "a1",
+          "kind": "chi",
+          "target": 3,
+          "tile": "5m"
+        },
+        {
+          "consumed": [
+            "4m",
+            "6m"
+          ],
+          "id": "a2",
+          "kind": "chi",
+          "target": 3,
+          "tile": "5m"
+        },
+        {
+          "consumed": [
+            "5m",
+            "5m"
+          ],
+          "id": "a3",
+          "kind": "pon",
+          "target": 3,
+          "tile": "5m"
+        },
+        {
+          "consumed": [
+            "6m",
+            "7m"
+          ],
+          "id": "a4",
+          "kind": "chi",
+          "target": 3,
+          "tile": "5m"
+        },
+        {
+          "consumed": [
+            "0m",
+            "5m",
+            "5m"
+          ],
+          "id": "a5",
+          "kind": "daiminkan",
+          "target": 3,
+          "tile": "5m"
+        },
+        {
+          "id": "a6",
+          "kind": "pass"
+        }
+      ],
+      "complete": true,
+      "passed": "clear",
+      "reasons": [],
+      "river_furiten": false,
+      "waits": []
+    },
+    "id": "actions.calls_red",
+    "input": {
+      "passed": "clear",
+      "rules": {
+        "kuikae": "strict",
+        "profile": "web",
+        "riichi_kan": "waits",
+        "riichi_min_remaining": 4,
+        "riichi_min_score": 1000
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          [
+            "5m"
+          ]
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": null,
+        "hand": [
+          "3m",
+          "4m",
+          "5m",
+          "0m",
+          "5m",
+          "6m",
+          "7m",
+          "1s",
+          "1s",
+          "2s",
+          "2s",
+          "4z",
+          "5z"
+        ],
+        "history_complete": true,
+        "honba": 0,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 0,
+        "sticks": 0
+      },
+      "window": {
+        "buttons": [
+          "chi",
+          "pon",
+          "daiminkan",
+          "pass"
+        ],
+        "phase": "discard",
+        "target": 3,
+        "tile": "5m"
+      }
+    },
+    "module": "actions",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.actions.enumerate_actions + scoring_eligibility(Events())",
+    "tags": [
+      "actions",
+      "calls_red"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "actions": [
+        {
+          "consumed": [
+            "0m",
+            "5m"
+          ],
+          "id": "a0",
+          "kind": "pon",
+          "target": 3,
+          "tile": "5m"
+        },
+        {
+          "consumed": [
+            "5m",
+            "5m"
+          ],
+          "id": "a1",
+          "kind": "pon",
+          "target": 3,
+          "tile": "5m"
+        },
+        {
+          "id": "a2",
+          "kind": "pass"
+        }
+      ],
+      "complete": false,
+      "passed": "clear",
+      "reasons": [
+        "buttons"
+      ],
+      "river_furiten": false,
+      "waits": []
+    },
+    "id": "actions.missing_buttons",
+    "input": {
+      "passed": "clear",
+      "rules": {
+        "kuikae": "strict",
+        "profile": "web",
+        "riichi_kan": "waits",
+        "riichi_min_remaining": 4,
+        "riichi_min_score": 1000
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          [
+            "5m"
+          ]
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": null,
+        "hand": [
+          "3m",
+          "4m",
+          "5m",
+          "0m",
+          "5m",
+          "6m",
+          "7m",
+          "1s",
+          "1s",
+          "2s",
+          "2s",
+          "4z",
+          "5z"
+        ],
+        "history_complete": true,
+        "honba": 0,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 0,
+        "sticks": 0
+      },
+      "window": {
+        "buttons": [
+          "pon",
+          "pass"
+        ],
+        "phase": "discard",
+        "target": 3,
+        "tile": "5m"
+      }
+    },
+    "module": "actions",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.actions.enumerate_actions + scoring_eligibility(Events())",
+    "tags": [
+      "actions",
+      "missing_buttons"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "actions": [
+        {
+          "id": "a0",
+          "kind": "discard",
+          "tile": "1m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a1",
+          "kind": "riichi",
+          "tile": "1m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a2",
+          "kind": "discard",
+          "tile": "1p",
+          "tsumogiri": false
+        },
+        {
+          "id": "a3",
+          "kind": "riichi",
+          "tile": "1p",
+          "tsumogiri": false
+        },
+        {
+          "id": "a4",
+          "kind": "discard",
+          "tile": "1s",
+          "tsumogiri": false
+        },
+        {
+          "id": "a5",
+          "kind": "riichi",
+          "tile": "1s",
+          "tsumogiri": false
+        },
+        {
+          "id": "a6",
+          "kind": "discard",
+          "tile": "2m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a7",
+          "kind": "riichi",
+          "tile": "2m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a8",
+          "kind": "discard",
+          "tile": "2p",
+          "tsumogiri": false
+        },
+        {
+          "id": "a9",
+          "kind": "riichi",
+          "tile": "2p",
+          "tsumogiri": false
+        },
+        {
+          "id": "a10",
+          "kind": "discard",
+          "tile": "2s",
+          "tsumogiri": false
+        },
+        {
+          "id": "a11",
+          "kind": "riichi",
+          "tile": "2s",
+          "tsumogiri": false
+        },
+        {
+          "id": "a12",
+          "kind": "discard",
+          "tile": "3m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a13",
+          "kind": "riichi",
+          "tile": "3m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a14",
+          "kind": "discard",
+          "tile": "3p",
+          "tsumogiri": false
+        },
+        {
+          "id": "a15",
+          "kind": "riichi",
+          "tile": "3p",
+          "tsumogiri": false
+        },
+        {
+          "id": "a16",
+          "kind": "discard",
+          "tile": "3s",
+          "tsumogiri": false
+        },
+        {
+          "id": "a17",
+          "kind": "riichi",
+          "tile": "3s",
+          "tsumogiri": false
+        },
+        {
+          "id": "a18",
+          "kind": "discard",
+          "tile": "4m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a19",
+          "kind": "riichi",
+          "tile": "4m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a20",
+          "kind": "discard",
+          "tile": "5m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a21",
+          "kind": "riichi",
+          "tile": "5m",
+          "tsumogiri": false
+        },
+        {
+          "id": "a22",
+          "kind": "discard",
+          "tile": "6m",
+          "tsumogiri": true
+        },
+        {
+          "id": "a23",
+          "kind": "riichi",
+          "tile": "6m",
+          "tsumogiri": true
+        },
+        {
+          "id": "a24",
+          "kind": "discard",
+          "tile": "7z",
+          "tsumogiri": false
+        },
+        {
+          "id": "a25",
+          "kind": "riichi",
+          "tile": "7z",
+          "tsumogiri": false
+        },
+        {
+          "id": "a26",
+          "kind": "tsumo",
+          "target": 0,
+          "tile": "6m"
+        }
+      ],
+      "complete": true,
+      "passed": "clear",
+      "reasons": [],
+      "river_furiten": null,
+      "waits": null
+    },
+    "id": "actions.win",
+    "input": {
+      "passed": "clear",
+      "rules": {
+        "kuikae": "strict",
+        "profile": "web",
+        "riichi_kan": "waits",
+        "riichi_min_remaining": 4,
+        "riichi_min_score": 1000
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": "6m",
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "1p",
+          "2p",
+          "3p",
+          "1s",
+          "2s",
+          "3s",
+          "7z",
+          "7z",
+          "4m",
+          "5m",
+          "6m"
+        ],
+        "history_complete": true,
+        "honba": 0,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 0,
+        "sticks": 0
+      },
+      "window": {
+        "buttons": [
+          "tsumo",
+          "riichi"
+        ],
+        "phase": "draw"
+      }
+    },
+    "module": "actions",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.actions.enumerate_actions + scoring_eligibility(Events())",
+    "tags": [
+      "actions",
+      "win"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "actions": [
+        {
+          "id": "a0",
+          "kind": "ron",
+          "target": 1,
+          "tile": "6m"
+        },
+        {
+          "id": "a1",
+          "kind": "pass"
+        }
+      ],
+      "complete": true,
+      "passed": "clear",
+      "reasons": [],
+      "river_furiten": false,
+      "waits": [
+        "3m",
+        "6m"
+      ]
+    },
+    "id": "actions.clear",
+    "input": {
+      "passed": "clear",
+      "rules": {
+        "kuikae": "strict",
+        "profile": "web",
+        "riichi_kan": "waits",
+        "riichi_min_remaining": 4,
+        "riichi_min_score": 1000
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [
+            "6m"
+          ],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": null,
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "1p",
+          "2p",
+          "3p",
+          "1s",
+          "2s",
+          "3s",
+          "7z",
+          "7z",
+          "4m",
+          "5m"
+        ],
+        "history_complete": true,
+        "honba": 0,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 0,
+        "sticks": 0
+      },
+      "window": {
+        "buttons": [
+          "ron",
+          "pass"
+        ],
+        "phase": "discard",
+        "target": 1,
+        "tile": "6m"
+      }
+    },
+    "module": "actions",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.actions.enumerate_actions + scoring_eligibility(Events())",
+    "tags": [
+      "actions",
+      "clear"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "actions": [],
+      "complete": false,
+      "passed": "temporary",
+      "reasons": [
+        "no_decision"
+      ],
+      "river_furiten": false,
+      "waits": [
+        "3m",
+        "6m"
+      ]
+    },
+    "id": "actions.temporary",
+    "input": {
+      "passed": "temporary",
+      "rules": {
+        "kuikae": "strict",
+        "profile": "web",
+        "riichi_kan": "waits",
+        "riichi_min_remaining": 4,
+        "riichi_min_score": 1000
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [
+            "6m"
+          ],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": null,
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "1p",
+          "2p",
+          "3p",
+          "1s",
+          "2s",
+          "3s",
+          "7z",
+          "7z",
+          "4m",
+          "5m"
+        ],
+        "history_complete": true,
+        "honba": 0,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 0,
+        "sticks": 0
+      },
+      "window": {
+        "buttons": [],
+        "phase": "discard",
+        "target": 1,
+        "tile": "6m"
+      }
+    },
+    "module": "actions",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.actions.enumerate_actions + scoring_eligibility(Events())",
+    "tags": [
+      "actions",
+      "temporary"
+    ]
+  }
+]

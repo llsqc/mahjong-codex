@@ -1,6 +1,6 @@
 # TASK-051 Windows x64 EXE 预打包
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 release
 依赖 TASK-006 TASK-042 TASK-047
@@ -17,3 +17,4 @@ packaging/preview/ 及 tests/TASK-051/、reports/TASK-051/、本卡和 progress/
 
 ## 进度
 第九批独立工作树 .worktrees/portable，不依赖同批未合入的代码。
+已完成两次构建与 8 项离线测试，真实 EXE 异目录、中文空格路径、退出码及包检查通过。[报告](../reports/TASK-051/README.md) · [交接](../progress/handoffs/TASK-051.md)。050/052 合入后待总控重建联验，净机另验。

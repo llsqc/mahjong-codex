@@ -1,0 +1,27 @@
+# csharp 路线看板
+
+集成分支用 sync 同步已提交状态，手动改卡后用 refresh。实时跨路线状态用 python scripts/manage.py board --all 查看。
+
+| 任务 | 优先级 | 状态 | 分工 | 依赖 |
+|---|---|---|---|---|
+| [TASK-079 工程与依赖基线](../../tasks/TASK-079.md) | P0 | DONE | cs-build | - |
+| [TASK-080 行为基线与样本](../../tasks/TASK-080.md) | P0 | DONE | cs-fixtures | - |
+| [TASK-081 领域模型和接口](../../tasks/TASK-081.md) | P0 | DONE | cs-domain | TASK-079 TASK-080 |
+| [TASK-082 跨语言对照工具](../../tasks/TASK-082.md) | P0 | DONE | cs-parity | TASK-081 |
+| [TASK-083 基础牌效](../../tasks/TASK-083.md) | P0 | DONE | cs-tiles | TASK-081 TASK-082 |
+| [TASK-084 网页文件与同步](../../tasks/TASK-084.md) | P0 | DONE | cs-stream | TASK-081 TASK-082 |
+| [TASK-085 本地引擎适配](../../tasks/TASK-085.md) | P0 | DONE | cs-worker | TASK-081 TASK-082 |
+| [TASK-086 云端客户端](../../tasks/TASK-086.md) | P0 | DONE | cs-client | TASK-081 TASK-082 |
+| [TASK-087 规则和计分](../../tasks/TASK-087.md) | P0 | DONE | cs-score | TASK-083 |
+| [TASK-088 搜索与风险](../../tasks/TASK-088.md) | P0 | DONE | cs-search | TASK-083 |
+| [TASK-089 事件和牌局状态](../../tasks/TASK-089.md) | P0 | READY | - | TASK-087 |
+| [TASK-090 回放与诊断](../../tasks/TASK-090.md) | P0 | WAIT | - | TASK-089 |
+| [TASK-091 决策与校验](../../tasks/TASK-091.md) | P0 | WAIT | - | TASK-088 TASK-089 |
+| [TASK-092 网页建议匹配](../../tasks/TASK-092.md) | P0 | WAIT | - | TASK-084 TASK-089 |
+| [TASK-093 网页离线闭环](../../tasks/TASK-093.md) | P0 | WAIT | - | TASK-086 TASK-091 TASK-092 |
+| [TASK-094 设置与桌面外壳](../../tasks/TASK-094.md) | P0 | DONE | cs-shell | TASK-081 TASK-082 |
+| [TASK-095 捕获和视觉边界](../../tasks/TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |
+| [TASK-096 Windows 应用组装](../../tasks/TASK-096.md) | P0 | WAIT | - | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
+| [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | WAIT | - | TASK-096 |
+| [TASK-098 打包与回退演练](../../tasks/TASK-098.md) | P0 | WAIT | - | TASK-097 |
+| [TASK-099 实机与切换评审](../../tasks/TASK-099.md) | P0 | WAIT | - | TASK-098 |

@@ -24,3 +24,6 @@ scratch/
 target/
 .vscode/
 .idea/
+/dotnet/**/obj/
+/dotnet/**/bin/
+/dotnet/.vs/

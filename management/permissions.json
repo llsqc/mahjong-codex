@@ -1,5 +1,23 @@
 {
-  "controller": ["assign","open","refresh","sync","audit","next"],
-  "subcontroller": ["assign","open","refresh","sync","audit","next"],
+  "controller": [
+    "assign",
+    "open",
+    "refresh",
+    "sync",
+    "audit",
+    "next",
+    "plan",
+    "merge",
+    "archive"
+  ],
+  "subcontroller": [
+    "assign",
+    "open",
+    "refresh",
+    "sync",
+    "audit",
+    "next",
+    "archive"
+  ],
   "developer": []
 }

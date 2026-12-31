@@ -1,0 +1,339 @@
+[
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "phase": "last",
+      "transition": {
+        "action": "end",
+        "next_hand": null,
+        "ranking": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "reason": "target",
+        "scores": [
+          30000,
+          25000,
+          25000,
+          20000
+        ],
+        "sticks": 0
+      }
+    },
+    "id": "rules.east_four_east_only",
+    "input": {
+      "outcome": {
+        "kind": "win",
+        "winner": 0
+      },
+      "rules": {
+        "bust": "negative",
+        "draw_stop": false,
+        "extra_rounds": 4,
+        "final_pot": "leader",
+        "hard_cap": true,
+        "repeat_abort": true,
+        "repeat_draw": "tenpai",
+        "repeat_win": true,
+        "sudden_death": true,
+        "target": 30000,
+        "tie_order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "win_stop": true
+      },
+      "state": {
+        "dealer": 3,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": "9m",
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "4m",
+          "5m",
+          "6m",
+          "3p",
+          "4p",
+          "5p",
+          "6s",
+          "7s",
+          "5z",
+          "5z",
+          "9m"
+        ],
+        "honba": 0,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": null,
+        "round_number": 4,
+        "round_wind": "E",
+        "scores": [
+          30000,
+          25000,
+          25000,
+          20000
+        ],
+        "self": 0,
+        "sticks": 0
+      }
+    },
+    "module": "rules",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.rules.match.phase + resolve",
+    "tags": [
+      "rules",
+      "east_four_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "phase": "regular",
+      "transition": {
+        "action": "advance",
+        "next_hand": {
+          "dealer": 0,
+          "honba": 0,
+          "round_number": 1,
+          "round_wind": "S"
+        },
+        "ranking": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "reason": "win",
+        "scores": [
+          30000,
+          25000,
+          25000,
+          20000
+        ],
+        "sticks": 0
+      }
+    },
+    "id": "rules.east_four_hanchan",
+    "input": {
+      "outcome": {
+        "kind": "win",
+        "winner": 0
+      },
+      "rules": {
+        "bust": "negative",
+        "draw_stop": false,
+        "extra_rounds": 4,
+        "final_pot": "leader",
+        "hard_cap": true,
+        "repeat_abort": true,
+        "repeat_draw": "tenpai",
+        "repeat_win": true,
+        "sudden_death": true,
+        "target": 30000,
+        "tie_order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "win_stop": true
+      },
+      "state": {
+        "dealer": 3,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": "9m",
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "4m",
+          "5m",
+          "6m",
+          "3p",
+          "4p",
+          "5p",
+          "6s",
+          "7s",
+          "5z",
+          "5z",
+          "9m"
+        ],
+        "honba": 0,
+        "match_format": "hanchan",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": null,
+        "round_number": 4,
+        "round_wind": "E",
+        "scores": [
+          30000,
+          25000,
+          25000,
+          20000
+        ],
+        "self": 0,
+        "sticks": 0
+      }
+    },
+    "module": "rules",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.rules.match.phase + resolve",
+    "tags": [
+      "rules",
+      "east_four_hanchan"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "phase": "unknown",
+      "transition": {
+        "action": "unknown",
+        "next_hand": null,
+        "ranking": null,
+        "reason": "calendar",
+        "scores": null,
+        "sticks": null
+      }
+    },
+    "id": "rules.east_four_unknown",
+    "input": {
+      "outcome": {
+        "kind": "win",
+        "winner": 0
+      },
+      "rules": {
+        "bust": "negative",
+        "draw_stop": false,
+        "extra_rounds": 4,
+        "final_pot": "leader",
+        "hard_cap": true,
+        "repeat_abort": true,
+        "repeat_draw": "tenpai",
+        "repeat_win": true,
+        "sudden_death": true,
+        "target": 30000,
+        "tie_order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "win_stop": true
+      },
+      "state": {
+        "dealer": 3,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "2p"
+        ],
+        "draw": "9m",
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "4m",
+          "5m",
+          "6m",
+          "3p",
+          "4p",
+          "5p",
+          "6s",
+          "7s",
+          "5z",
+          "5z",
+          "9m"
+        ],
+        "honba": 0,
+        "match_format": "unknown",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": null,
+        "round_number": 4,
+        "round_wind": "E",
+        "scores": [
+          30000,
+          25000,
+          25000,
+          20000
+        ],
+        "self": 0,
+        "sticks": 0
+      }
+    },
+    "module": "rules",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.rules.match.phase + resolve",
+    "tags": [
+      "rules",
+      "east_four_unknown"
+    ]
+  }
+]

@@ -60,6 +60,8 @@ def allowed(scopes, name, key, path):
         return True
     if path.startswith((f"tests/{key}/",f"reports/{key}/")):
         return True
+    if "TASK-105" <= key <= "TASK-109":
+        return False
     spec = scopes[name]
     if path in spec.get("exceptions",{}).get(key,[]):
         return True

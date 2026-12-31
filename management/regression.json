@@ -1,0 +1,63 @@
+{
+  "profiles": {
+    "TASK-105": [
+      "TASK-046",
+      "TASK-055",
+      "TASK-100"
+    ],
+    "TASK-106": [
+      "TASK-075",
+      "TASK-076",
+      "TASK-100",
+      "TASK-103"
+    ],
+    "TASK-107": [
+      "TASK-055",
+      "TASK-064",
+      "TASK-100"
+    ],
+    "TASK-108": [
+      "TASK-068",
+      "TASK-103",
+      "TASK-104"
+    ],
+    "TASK-109": [
+      "TASK-052",
+      "TASK-101",
+      "TASK-102",
+      "TASK-104"
+    ]
+  },
+  "offline": [
+    "TASK-046",
+    "TASK-052",
+    "TASK-055",
+    "TASK-064",
+    "TASK-068",
+    "TASK-075",
+    "TASK-076",
+    "TASK-100",
+    "TASK-101",
+    "TASK-102",
+    "TASK-103",
+    "TASK-104"
+  ],
+  "paths": {
+    "src/web/": [
+      "TASK-100",
+      "TASK-101",
+      "TASK-102",
+      "TASK-103"
+    ],
+    "src/overlay/": [
+      "TASK-101"
+    ],
+    "src/codex_client/": [
+      "TASK-104"
+    ],
+    "src/mahjong/": [
+      "TASK-046",
+      "TASK-100"
+    ]
+  }
+}

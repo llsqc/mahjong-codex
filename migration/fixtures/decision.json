@@ -1,0 +1,2070 @@
+[
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [
+        {
+          "action": {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "agrees": true,
+          "applied_style": null,
+          "decision_id": "synthetic/1/2",
+          "elapsed_ms": 0,
+          "fallback_reason": null,
+          "reason": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。",
+          "reference": {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "source": "cloud"
+        }
+      ],
+      "reference": {
+        "action_id": "a1",
+        "decision_id": "synthetic/1/2",
+        "ranked": [
+          "a1"
+        ]
+      },
+      "request_count": 1,
+      "result": {
+        "action": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "agrees": true,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 0,
+        "fallback_reason": null,
+        "reason": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。",
+        "reference": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "source": "cloud"
+      }
+    },
+    "id": "decision.normal_east_only",
+    "input": {
+      "deadline": 16,
+      "match_format": "east_only",
+      "match_id": "synthetic",
+      "mock": "normal",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "E",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "action": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "actor_id": 0,
+            "kind": "bot_reaction",
+            "trigger": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "bot_reaction",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "normal_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [],
+      "reference": null,
+      "request_count": 0,
+      "result": {
+        "action": null,
+        "agrees": null,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 0,
+        "fallback_reason": "missing_reference",
+        "reason": "本地参考不可用，请自行判断",
+        "reference": null,
+        "source": "none"
+      }
+    },
+    "id": "decision.missing_east_only",
+    "input": {
+      "deadline": 16,
+      "match_format": "east_only",
+      "match_id": "synthetic",
+      "mock": "missing",
+      "now": [
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "E",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "missing_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [],
+      "reference": {
+        "action_id": "a1",
+        "decision_id": "synthetic/1/2",
+        "ranked": [
+          "a1"
+        ]
+      },
+      "request_count": 1,
+      "result": {
+        "action": null,
+        "agrees": null,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 125,
+        "fallback_reason": "cancelled",
+        "reason": "",
+        "reference": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "source": "none"
+      }
+    },
+    "id": "decision.cancel_east_only",
+    "input": {
+      "deadline": 16,
+      "match_format": "east_only",
+      "match_id": "synthetic",
+      "mock": "cancel",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "E",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "action": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "actor_id": 0,
+            "kind": "bot_reaction",
+            "trigger": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "bot_reaction",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "cancel_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [
+        {
+          "action": {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "agrees": null,
+          "applied_style": null,
+          "decision_id": "synthetic/1/2",
+          "elapsed_ms": 4500,
+          "fallback_reason": "timeout",
+          "reason": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。",
+          "reference": {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "source": "fallback"
+        }
+      ],
+      "reference": {
+        "action_id": "a1",
+        "decision_id": "synthetic/1/2",
+        "ranked": [
+          "a1"
+        ]
+      },
+      "request_count": 1,
+      "result": {
+        "action": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "agrees": null,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 4500,
+        "fallback_reason": "timeout",
+        "reason": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。",
+        "reference": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "source": "fallback"
+      }
+    },
+    "id": "decision.timeout_east_only",
+    "input": {
+      "deadline": 16,
+      "match_format": "east_only",
+      "match_id": "synthetic",
+      "mock": "timeout",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "E",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "action": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "actor_id": 0,
+            "kind": "bot_reaction",
+            "trigger": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "bot_reaction",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "timeout_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [],
+      "reference": {
+        "action_id": "a1",
+        "decision_id": "synthetic/1/2",
+        "ranked": [
+          "a1"
+        ]
+      },
+      "request_count": 0,
+      "result": {
+        "action": null,
+        "agrees": null,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 0,
+        "fallback_reason": "timeout",
+        "reason": "",
+        "reference": null,
+        "source": "none"
+      }
+    },
+    "id": "decision.expired_east_only",
+    "input": {
+      "deadline": 10,
+      "match_format": "east_only",
+      "match_id": "synthetic",
+      "mock": "expired",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "E",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "action": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "actor_id": 0,
+            "kind": "bot_reaction",
+            "trigger": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "bot_reaction",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "expired_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [
+        {
+          "action": {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "agrees": true,
+          "applied_style": null,
+          "decision_id": "synthetic/1/2",
+          "elapsed_ms": 0,
+          "fallback_reason": null,
+          "reason": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。",
+          "reference": {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "source": "cloud"
+        }
+      ],
+      "reference": {
+        "action_id": "a1",
+        "decision_id": "synthetic/1/2",
+        "ranked": [
+          "a1"
+        ]
+      },
+      "request_count": 1,
+      "result": {
+        "action": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "agrees": true,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 0,
+        "fallback_reason": null,
+        "reason": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。",
+        "reference": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "source": "cloud"
+      }
+    },
+    "id": "decision.normal_hanchan",
+    "input": {
+      "deadline": 16,
+      "match_format": "hanchan",
+      "match_id": "synthetic",
+      "mock": "normal",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "S",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "action": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "actor_id": 0,
+            "kind": "bot_reaction",
+            "trigger": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "bot_reaction",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "normal_hanchan"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [],
+      "reference": null,
+      "request_count": 0,
+      "result": {
+        "action": null,
+        "agrees": null,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 0,
+        "fallback_reason": "missing_reference",
+        "reason": "本地参考不可用，请自行判断",
+        "reference": null,
+        "source": "none"
+      }
+    },
+    "id": "decision.missing_hanchan",
+    "input": {
+      "deadline": 16,
+      "match_format": "hanchan",
+      "match_id": "synthetic",
+      "mock": "missing",
+      "now": [
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "S",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "missing_hanchan"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [],
+      "reference": {
+        "action_id": "a1",
+        "decision_id": "synthetic/1/2",
+        "ranked": [
+          "a1"
+        ]
+      },
+      "request_count": 1,
+      "result": {
+        "action": null,
+        "agrees": null,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 125,
+        "fallback_reason": "cancelled",
+        "reason": "",
+        "reference": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "source": "none"
+      }
+    },
+    "id": "decision.cancel_hanchan",
+    "input": {
+      "deadline": 16,
+      "match_format": "hanchan",
+      "match_id": "synthetic",
+      "mock": "cancel",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "S",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "action": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "actor_id": 0,
+            "kind": "bot_reaction",
+            "trigger": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "bot_reaction",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "cancel_hanchan"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [
+        {
+          "action": {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "agrees": null,
+          "applied_style": null,
+          "decision_id": "synthetic/1/2",
+          "elapsed_ms": 4500,
+          "fallback_reason": "timeout",
+          "reason": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。",
+          "reference": {
+            "id": "a1",
+            "kind": "discard",
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "source": "fallback"
+        }
+      ],
+      "reference": {
+        "action_id": "a1",
+        "decision_id": "synthetic/1/2",
+        "ranked": [
+          "a1"
+        ]
+      },
+      "request_count": 1,
+      "result": {
+        "action": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "agrees": null,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 4500,
+        "fallback_reason": "timeout",
+        "reason": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。",
+        "reference": {
+          "id": "a1",
+          "kind": "discard",
+          "tile": "0p",
+          "tsumogiri": true
+        },
+        "source": "fallback"
+      }
+    },
+    "id": "decision.timeout_hanchan",
+    "input": {
+      "deadline": 16,
+      "match_format": "hanchan",
+      "match_id": "synthetic",
+      "mock": "timeout",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "S",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "action": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "actor_id": 0,
+            "kind": "bot_reaction",
+            "trigger": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "bot_reaction",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "timeout_hanchan"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "delivered": [],
+      "reference": {
+        "action_id": "a1",
+        "decision_id": "synthetic/1/2",
+        "ranked": [
+          "a1"
+        ]
+      },
+      "request_count": 0,
+      "result": {
+        "action": null,
+        "agrees": null,
+        "applied_style": null,
+        "decision_id": "synthetic/1/2",
+        "elapsed_ms": 0,
+        "fallback_reason": "timeout",
+        "reason": "",
+        "reference": null,
+        "source": "none"
+      }
+    },
+    "id": "decision.expired_hanchan",
+    "input": {
+      "deadline": 10,
+      "match_format": "hanchan",
+      "match_id": "synthetic",
+      "mock": "expired",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "S",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "action": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "actor_id": 0,
+            "kind": "bot_reaction",
+            "trigger": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "bot_reaction",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "decision",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.unified.Session + MockCodex + Tracker + Matcher",
+    "tags": [
+      "decision",
+      "expired_hanchan"
+    ]
+  }
+]

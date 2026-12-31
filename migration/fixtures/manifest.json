@@ -1,0 +1,99 @@
+{
+  "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+  "clock": "monotonic seconds: seen, now, ttl; event timestamps: ts_ms",
+  "count": 53,
+  "known_gaps": [
+    "Structured Steam observations only; no capture or recognition.",
+    "Sanitized event rows only; mock transport only, no file tailing or UI.",
+    "Tracker suppresses uncertain windows; null does not certify no legal moves.",
+    "Matcher and verify return null without detailed rejection codes.",
+    "No live services, performance measurements or C# results."
+  ],
+  "modules": [
+    {
+      "count": 5,
+      "file": "actions.json",
+      "module": "actions",
+      "sha256": "2b11585e76b0a127a8cd50ce19422fe3f718054ff7f75d7d6f3797770b373302"
+    },
+    {
+      "count": 10,
+      "file": "decision.json",
+      "module": "decision",
+      "sha256": "a091330e147d6762b14703aeac63651b2ced3072119df9a77b995347da23c6a1"
+    },
+    {
+      "count": 3,
+      "file": "domain.json",
+      "module": "domain",
+      "sha256": "b150f1b3125328bd8884cca1375708c42fcfdb33491632f79dd98d24e9ed7599"
+    },
+    {
+      "count": 4,
+      "file": "guard.json",
+      "module": "guard",
+      "sha256": "11413c5d407a2309731e3148a63da3eb9b9f410db0fb05745ab5c4e146a4db5d"
+    },
+    {
+      "count": 7,
+      "file": "match.json",
+      "module": "match",
+      "sha256": "043444c576a96526c7a1f2733db6a34d60e329efa8daea550f4b00b99c85a334"
+    },
+    {
+      "count": 3,
+      "file": "rules.json",
+      "module": "rules",
+      "sha256": "cf20fd31042b456acb48efa93801fd6b6d01f5fd2101d8c90fbc7a5fe4ab7e74"
+    },
+    {
+      "count": 6,
+      "file": "score.json",
+      "module": "score",
+      "sha256": "32463f973931d1437020c0c0dccbb00ea60f6b25b6cbe4078d68e9910ce96ad6"
+    },
+    {
+      "count": 4,
+      "file": "shanten.json",
+      "module": "shanten",
+      "sha256": "a8a4871504ce2cebfaeea88d5247b4103ab640c31fccb2fa4da24e8e7010bc67"
+    },
+    {
+      "count": 2,
+      "file": "sources.json",
+      "module": "sources",
+      "sha256": "f4686270b573f2edbcca54a3fa0a68e0084f1d15b211a07484ebfcc8887f2358"
+    },
+    {
+      "count": 3,
+      "file": "state.json",
+      "module": "state",
+      "sha256": "5dcbcec3b07c884ce231b4dcb28e20cd76aeca0afc300d8b40db75341f8306e7"
+    },
+    {
+      "count": 2,
+      "file": "ukeire.json",
+      "module": "ukeire",
+      "sha256": "d8653af48dd89d5521e154a6777bb862175d799e0a057b3d567290d121d1fce0"
+    },
+    {
+      "count": 4,
+      "file": "verify.json",
+      "module": "verify",
+      "sha256": "4bc76ce8cb3e7ed1d2486e69f9baf7499d28066ebb9ff8734f9fcce7054d872a"
+    }
+  ],
+  "normalization": {
+    "arrays": "preserve order and duplicates",
+    "encoding": "UTF-8 LF",
+    "enums": "value",
+    "errors": "ValueError code",
+    "nulls": "preserve",
+    "numbers": "exact",
+    "objects": "sorted keys",
+    "sets": "sorted ascending"
+  },
+  "schema_version": 1,
+  "seed": 0,
+  "synthetic": true
+}

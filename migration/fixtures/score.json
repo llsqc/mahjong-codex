@@ -1,0 +1,600 @@
+[
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "basic": 960,
+      "deltas": [
+        0,
+        4500,
+        0,
+        -4500
+      ],
+      "dora": 1,
+      "fu": 30,
+      "han": 3,
+      "pot": 0,
+      "red": 1,
+      "ura": 0,
+      "yaku": [
+        [
+          "平和",
+          1
+        ]
+      ],
+      "yakuman": 0
+    },
+    "id": "score.ron_red_east_only",
+    "input": {
+      "action": {
+        "id": "w",
+        "kind": "ron",
+        "target": 3,
+        "tile": "1m"
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "4m"
+        ],
+        "draw": null,
+        "hand": [
+          "2m",
+          "3m",
+          "4m",
+          "0m",
+          "6m",
+          "2p",
+          "3p",
+          "4p",
+          "5p",
+          "5p",
+          "6s",
+          "7s",
+          "8s"
+        ],
+        "history_complete": true,
+        "honba": 2,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 1,
+        "sticks": 0
+      }
+    },
+    "module": "score",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.scoring.score",
+    "tags": [
+      "score",
+      "ron_red_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "basic": 1280,
+      "deltas": [
+        -2800,
+        5800,
+        -1500,
+        -1500
+      ],
+      "dora": 1,
+      "fu": 20,
+      "han": 4,
+      "pot": 0,
+      "red": 1,
+      "ura": 0,
+      "yaku": [
+        [
+          "门前清自摸和",
+          1
+        ],
+        [
+          "平和",
+          1
+        ]
+      ],
+      "yakuman": 0
+    },
+    "id": "score.tsumo_east_only",
+    "input": {
+      "action": {
+        "id": "w",
+        "kind": "tsumo",
+        "target": 1,
+        "tile": "1m"
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "4m"
+        ],
+        "draw": "1m",
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "4m",
+          "0m",
+          "6m",
+          "2p",
+          "3p",
+          "4p",
+          "5p",
+          "5p",
+          "6s",
+          "7s",
+          "8s"
+        ],
+        "history_complete": true,
+        "honba": 2,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 1,
+        "sticks": 0
+      }
+    },
+    "module": "score",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.scoring.score",
+    "tags": [
+      "score",
+      "tsumo_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": null,
+    "id": "score.no_yaku_east_only",
+    "input": {
+      "action": {
+        "id": "w",
+        "kind": "ron",
+        "target": 3,
+        "tile": "2m"
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "4m"
+        ],
+        "draw": null,
+        "hand": [
+          "1m",
+          "3m",
+          "4m",
+          "0m",
+          "6m",
+          "2p",
+          "3p",
+          "4p",
+          "5p",
+          "5p",
+          "6s",
+          "7s",
+          "8s"
+        ],
+        "history_complete": true,
+        "honba": 2,
+        "match_format": "east_only",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 1,
+        "sticks": 0
+      }
+    },
+    "module": "score",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.scoring.score",
+    "tags": [
+      "score",
+      "no_yaku_east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "basic": 960,
+      "deltas": [
+        0,
+        4500,
+        0,
+        -4500
+      ],
+      "dora": 1,
+      "fu": 30,
+      "han": 3,
+      "pot": 0,
+      "red": 1,
+      "ura": 0,
+      "yaku": [
+        [
+          "平和",
+          1
+        ]
+      ],
+      "yakuman": 0
+    },
+    "id": "score.ron_red_hanchan",
+    "input": {
+      "action": {
+        "id": "w",
+        "kind": "ron",
+        "target": 3,
+        "tile": "1m"
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "4m"
+        ],
+        "draw": null,
+        "hand": [
+          "2m",
+          "3m",
+          "4m",
+          "0m",
+          "6m",
+          "2p",
+          "3p",
+          "4p",
+          "5p",
+          "5p",
+          "6s",
+          "7s",
+          "8s"
+        ],
+        "history_complete": true,
+        "honba": 2,
+        "match_format": "hanchan",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 1,
+        "sticks": 0
+      }
+    },
+    "module": "score",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.scoring.score",
+    "tags": [
+      "score",
+      "ron_red_hanchan"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "basic": 1280,
+      "deltas": [
+        -2800,
+        5800,
+        -1500,
+        -1500
+      ],
+      "dora": 1,
+      "fu": 20,
+      "han": 4,
+      "pot": 0,
+      "red": 1,
+      "ura": 0,
+      "yaku": [
+        [
+          "门前清自摸和",
+          1
+        ],
+        [
+          "平和",
+          1
+        ]
+      ],
+      "yakuman": 0
+    },
+    "id": "score.tsumo_hanchan",
+    "input": {
+      "action": {
+        "id": "w",
+        "kind": "tsumo",
+        "target": 1,
+        "tile": "1m"
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "4m"
+        ],
+        "draw": "1m",
+        "hand": [
+          "1m",
+          "2m",
+          "3m",
+          "4m",
+          "0m",
+          "6m",
+          "2p",
+          "3p",
+          "4p",
+          "5p",
+          "5p",
+          "6s",
+          "7s",
+          "8s"
+        ],
+        "history_complete": true,
+        "honba": 2,
+        "match_format": "hanchan",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 1,
+        "sticks": 0
+      }
+    },
+    "module": "score",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.scoring.score",
+    "tags": [
+      "score",
+      "tsumo_hanchan"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": null,
+    "id": "score.no_yaku_hanchan",
+    "input": {
+      "action": {
+        "id": "w",
+        "kind": "ron",
+        "target": 3,
+        "tile": "2m"
+      },
+      "state": {
+        "dealer": 0,
+        "discards": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "dora_indicators": [
+          "4m"
+        ],
+        "draw": null,
+        "hand": [
+          "1m",
+          "3m",
+          "4m",
+          "0m",
+          "6m",
+          "2p",
+          "3p",
+          "4p",
+          "5p",
+          "5p",
+          "6s",
+          "7s",
+          "8s"
+        ],
+        "history_complete": true,
+        "honba": 2,
+        "match_format": "hanchan",
+        "melds": [
+          [],
+          [],
+          [],
+          []
+        ],
+        "remaining": 69,
+        "riichi": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "round_number": 1,
+        "round_wind": "E",
+        "rule_profile": "web",
+        "scores": [
+          28000,
+          23000,
+          27000,
+          22000
+        ],
+        "self": 1,
+        "sticks": 0
+      }
+    },
+    "module": "score",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.mahjong.scoring.score",
+    "tags": [
+      "score",
+      "no_yaku_hanchan"
+    ]
+  }
+]

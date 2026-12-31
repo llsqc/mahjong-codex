@@ -35,3 +35,7 @@ ASSIGNED → ACTIVE → REVIEW → DONE。出现外部依赖改 BLOCKED，保留
 在项目总控树运行 python scripts/manage.py board --all，先核对分支、实际卡、提交和交接。board 的任务行优先显示工作树状态，同时列出与主表的差异。主线 verify 检查已注册的未完成任务；已验收旧树不参与回写。
 
 核对完成后，BLOCKED 或 REVIEW 先在主线补充经过审核的交接，再执行 python scripts/manage.py sync 和 python scripts/manage.py verify。sync 只同步干净且分支、路径、编号与工作树名相符的任务状态并重建索引，不复制开发代码，不接受开发树自行标记 DONE。主线卡进度正文和汇总由总控另行核实。refresh 只用于主线卡本身已更新的情况。新克隆缺少工作树时保留已提交状态。
+
+第十七批离线任务按[验收与恢复](16-acceptance.md)执行。已登记的自动流程优先。
+
+每批验收和换机交接都执行 [GitHub 同步清单](15-integration.md)，核实远端实际提交并单列未上传的工作。

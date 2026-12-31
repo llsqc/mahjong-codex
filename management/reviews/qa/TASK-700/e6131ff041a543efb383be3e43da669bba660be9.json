@@ -1,0 +1,9 @@
+{
+  "task": "TASK-700",
+  "sha": "e6131ff041a543efb383be3e43da669bba660be9",
+  "reviewer": "qa",
+  "result": "FAIL",
+  "checks": "构建 0 警告 0 错误。20 场 140 局 13826 事件 1498 决策与独立基线一致。自测 11 个反例全部拒绝，正常夹具退出 0，缺装配旧版退出 1。",
+  "untested": "一级整合最终包、跨进程冷启动、界面与实机未验",
+  "report": "management/reviews/qa/TASK-700/e6131ff041a543efb383be3e43da669bba660be9.md"
+}

@@ -1,6 +1,6 @@
 # TASK-203 V3.1 三家危险度、候选与 AI 分歧
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-200
@@ -20,3 +20,6 @@
 
 ## 验收
 从 dotnet 目录离线锁定还原，dotnet test tests/Desktop.Tests --no-restore -c Release --filter FullyQualifiedName~Task203，测试类名含 Task203。仅合成数据，视图编译与无窗口逻辑测试，禁止启窗、截图、全局热键实测、真实牌局、网络、账号、推理、发布或全局测试。覆盖正常、异常、撤销及缺数据，逐项列未验、接线边界和命令。按 AGENTS.md 提交 REVIEW。
+
+## 进度
+已实现 ComparisonView 与无窗口模型，离线 Release 仅 Task203 合成测试 15/15 通过。未启窗或实机验证。见[报告](../reports/TASK-203/README.md)和[交接](../progress/handoffs/TASK-203.md)，待迁移子总控复验。

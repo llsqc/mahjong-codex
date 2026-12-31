@@ -1,6 +1,6 @@
 # TASK-056 过牌与特殊动作理由核验
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-018 TASK-019 TASK-024 TASK-045 TASK-046 TASK-047 TASK-053
@@ -17,3 +17,5 @@ src/decision/facts.py、src/decision/verify/ 及 tests/TASK-056/、reports/TASK-
 
 ## 进度
 第十批独立工作树 .worktrees/special，基于第九批已验收接口，不依赖同批分支。
+
+已完成同动作事实生成、局部重算核验与模拟过牌交付。056 的 8 项和指定回归 52 项通过。详见 [报告](../reports/TASK-056/README.md) 与 [交接](../progress/handoffs/TASK-056.md)。仅离线，待总控验收。

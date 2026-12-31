@@ -10,9 +10,10 @@ from src.mahjong.ukeire import for_discards
 _FORMATS = {"east_only": "东风战", "hanchan": "半庄战"}
 _RULES = ActionRules("manual", "strict", "off")
 _SAMPLE = "12340m123p123s77z"
+_COMMAND = "MahjongCodexPreview.exe" if getattr(sys, "frozen", False) else "python -m src.manual"
 _HELP = f"""四人日麻 · 本地算法（离线）
 无参数进入交互，--demo 查看样例，--help 查看帮助。
-python -m src.manual --hand {_SAMPLE} --draw 1z --format east_only
+{_COMMAND} --hand {_SAMPLE} --draw 1z --format east_only
 --hand 传入摸牌前的 13 张牌，可分组连写或用引号包住空格分隔的牌码。
 --draw 单独传入 1 张摸牌。--format 可选 east_only（默认，东风战）或 hanchan（半庄战）。
 m 万、p 筒、s 索，1–9 为普通牌，0m/0p/0s 为赤五。1z–7z 依次为东南西北白发中。

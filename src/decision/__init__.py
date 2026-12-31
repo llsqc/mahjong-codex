@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from math import isfinite
 from threading import Event, RLock
 from time import monotonic
+from types import MappingProxyType
 from typing import Callable
 
 from src import akagi
@@ -14,6 +15,8 @@ from src.mahjong.actions import Result
 from src.mahjong.cache import Analysis
 from src.mahjong.scoring import Events
 from src.replay import Prefix
+from src.rules.match import Rules
+from .endgame import contextual_comparison
 from .facts import collect, local_reason
 
 # TASK-024 returns a checked/repaired Answer for the same action, or None to reject.
@@ -47,6 +50,7 @@ class Ticket:
         self.reference = self.cloud = None
         self.late = 0
         self.stages = {}
+        self.strategy = MappingProxyType({})  # Local action notes only.
         self.warm = None
         self.client_code = self.reference_error = None
         self._delivered = False
@@ -68,12 +72,14 @@ class Scheduler:
 
     def start(self, prefix: Prefix, state: State, legal: Result, *, started: float,
               deadline: float | None = None, style="balanced",
-              scoring_events: Events | None = None) -> Ticket:
+              scoring_events: Events | None = None, match_rules: Rules | None = None,
+              goal: str | None = None) -> Ticket:
         return self._start(prefix, state, legal, started=started, deadline=deadline,
-                           style=style, scoring_events=scoring_events, confirmed=None)
+                           style=style, scoring_events=scoring_events, confirmed=None,
+                           match_rules=match_rules, goal=goal)
 
     def _start(self, prefix, state, legal, *, started, deadline, style, scoring_events,
-               confirmed: Analysis | None) -> Ticket:
+               confirmed: Analysis | None, match_rules=None, goal=None) -> Ticket:
         with self._lock:
             if (not isfinite(started) or started > self.clock()
                     or deadline is not None and not isfinite(deadline)):
@@ -114,10 +120,23 @@ class Scheduler:
                 return t
             t.ref_job = self.executor.submit(self._stage, t, "akagi", self._reference, t, prefix)
             # Only Offline can confirm the parent event prefix and live version.
-            reuse = (confirmed,) if confirmed is not None else ()
-            t.facts = self.executor.submit(self._stage, t, "local", collect,
-                                           state, actions, prefix.events, scoring_events, *reuse)
+            t.facts = self.executor.submit(self._stage, t, "local", self._facts, t,
+                                           prefix.events, scoring_events, confirmed, match_rules, goal)
             return t
+
+    def _facts(self, t, events, scoring, confirmed, rules, goal):
+        actions = tuple(t.actions.values())
+        reuse = (confirmed,) if confirmed is not None else ()
+        facts = collect(t.state, actions, events, scoring, *reuse)
+        # DrawCache certifies base analysis only. Use this ticket's context.
+        if goal is not None and not t.stop.is_set():
+            comparison = contextual_comparison(t.state, actions, rules, goal, scoring, events)
+            if comparison is not None:
+                facts.update(comparison.v1_facts())
+                with self._lock:
+                    if self._current is t and not t.stop.is_set() and t.result is None:
+                        t.strategy = MappingProxyType(comparison.strategy)
+        return facts
 
     def _stage(self, t, name, fn, *args, **kwargs):
         before = self.clock()

@@ -197,3 +197,15 @@ def compare(state: State, actions: Iterable[Action], rules: Rules | None, goal: 
             note = "牌山已尽，不能指望后续摸牌追位。"
         strategy[a.id] = f"{goal}：{note}"
     return Comparison(facts, strategy, p, passed)
+
+
+def contextual_comparison(state, actions, rules, goal, scoring, events) -> Comparison | None:
+    """Do not infer a target, calendar or tie priority from play style or seat."""
+    if (not isinstance(goal, str) or goal not in GOALS or not isinstance(rules, Rules)
+            or phase(state) == "unknown" or _order(state.scores, rules) is None):
+        return None
+    try:
+        return compare(state, actions, rules, goal, scoring=scoring, events=events)
+    except ValueError:
+        # Optional projections must not replace or relax the base fact checks.
+        return None

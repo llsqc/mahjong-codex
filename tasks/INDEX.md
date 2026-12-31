@@ -57,4 +57,4 @@
 | [TASK-051 Windows x64 EXE 预打包](TASK-051.md) | P0 | DONE | portable | TASK-006 TASK-042 TASK-047 |
 | [TASK-052 本地配置管理](TASK-052.md) | P0 | DONE | settings | TASK-007 TASK-021 TASK-023 |
 | [TASK-053 离线决策质量评估](TASK-053.md) | P0 | DONE | quality | TASK-015 TASK-018 TASK-020 TASK-033 TASK-034 TASK-044 TASK-046 TASK-047 |
-| [TASK-054 长周期稳定性验证](TASK-054.md) | P0 | ASSIGNED | endurance | TASK-045 TASK-048 TASK-049 |
+| [TASK-054 长周期稳定性验证](TASK-054.md) | P0 | DONE | endurance | TASK-045 TASK-048 TASK-049 |

@@ -1,6 +1,6 @@
 # TASK-054 长周期稳定性验证
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-045 TASK-048 TASK-049
@@ -17,3 +17,6 @@ benchmarks/endurance/ 及 tests/TASK-054/、reports/TASK-054/、本卡和 progre
 
 ## 进度
 第九批独立工作树 .worktrees/endurance，不依赖同批未合入的代码。
+已完成单进程离线长测，预热后 1800.495168 秒，458 轮 916 场，失败 0/19236。7 项单测、短回归和日志核验通过。见[报告](../reports/TASK-054/README.md)和[交接](../progress/handoffs/TASK-054.md)。
+
+总控已复算 458 轮原始日志，完成短测并核验，054、048、049、045 共 30 项测试通过。

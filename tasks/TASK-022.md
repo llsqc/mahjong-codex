@@ -1,6 +1,6 @@
 # TASK-022 Codex 决策客户端
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 codex
 依赖 TASK-003 TASK-007 TASK-018
@@ -17,3 +17,7 @@ src/codex_client/ 及 tests/TASK-022/、reports/TASK-022/、本卡和 progress/h
 
 ## 进度
 第五批 .worktrees/client。基于 003、009 实现生产决策客户端。拆分初始化、隔离、鉴权、额度及推理计时，复用预热进程，保留账号额度和工具隔离校验。用模拟服务测断线、重复、取消和迟到，避免错误复用上下文。009 的60次请求已用完，不新增真实模型请求或收费回退，不外推实测收益。
+
+已实现 DecisionClient。模拟服务 15 项通过，关联回归 49 项通过、1 项跳过。只做本机协议核对，未调用真实模型。见[验收报告](../reports/TASK-022/README.md)及[交接](../progress/handoffs/TASK-022.md)。
+
+总控验收通过。常驻客户端离线 16 项通过，含真实 Akagi 与模拟 App Server 联测。

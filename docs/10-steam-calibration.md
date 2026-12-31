@@ -1,5 +1,7 @@
 # 第五批 Steam 共享校准约定
 
+当前暂停所有视觉与捕获验证。用户明确恢复后才执行下列流程。
+
 唯一数据根目录为主项目 D:\tools\MahjongCopilot\MahjongCodex\scratch\calibration\steam-v1。工作树内可通过 Path("..", "..", "scratch", "calibration", "steam-v1").resolve() 从工作树根定位。目录由 Git 忽略，不得复制进报告、云端请求或 Git。
 
 ## 所有权与采集

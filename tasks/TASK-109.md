@@ -1,6 +1,6 @@
 # TASK-109 配置异常与降级验收矩阵
 
-状态 REVIEW
+状态 DONE
 优先级 P1
 模块 ui
 依赖 TASK-052 TASK-101 TASK-102 TASK-104
@@ -28,4 +28,4 @@ python -B -m unittest discover -s tests/TASK-109 -v。至少包含正反例、�
 
 ## 进度
 
-待开发。
+已完成 22 例合成矩阵及校验器，8 项测试通过，无跳过。9 例对照内存配置读取，其余为规则校验。详见 reports/TASK-109/README.md 和 progress/handoffs/TASK-109.md，待总控复验。

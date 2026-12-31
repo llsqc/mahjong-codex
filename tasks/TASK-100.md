@@ -1,6 +1,6 @@
 # TASK-100 网页特殊动作与复杂牌局回归
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 state
 依赖 TASK-018 TASK-046 TASK-056 TASK-074 TASK-075

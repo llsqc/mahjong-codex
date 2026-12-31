@@ -1,6 +1,6 @@
 # TASK-104 Codex 会话预热与截止模拟
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P1
 模块 codex
 依赖 TASK-022 TASK-023 TASK-060 TASK-068

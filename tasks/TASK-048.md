@@ -1,6 +1,6 @@
 # TASK-048 长时间运行稳定性
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-027 TASK-031 TASK-042 TASK-044
@@ -17,3 +17,4 @@ benchmarks/soak/ 及 tests/TASK-048/、reports/TASK-048/、本卡和 progress/ha
 
 ## 进度
 第八批独立工作树 .worktrees/soak，以第七批已验收接口为准。
+已有离线短测与长测入口。4 项测试通过，短测 44 场、77.3618 秒，非预期失败 0/924。长测未跑。见[报告](../reports/TASK-048/README.md)及[交接](../progress/handoffs/TASK-048.md)。

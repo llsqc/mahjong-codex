@@ -1,10 +1,10 @@
 # TASK-085 本地引擎适配
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 akagi
 依赖 TASK-081 TASK-082
-工作树 -
+工作树 cs-worker
 
 ## 目标
 C#。保留 Rust 二进制边界，封装启动、逐巡输入、响应关联与退出。

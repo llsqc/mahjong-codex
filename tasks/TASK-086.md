@@ -1,10 +1,10 @@
 # TASK-086 云端客户端
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 codex
 依赖 TASK-081 TASK-082
-工作树 -
+工作树 cs-client
 
 ## 目标
 C#。迁移紧凑请求、消息解析、取消及故障分类，模拟传输。

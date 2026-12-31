@@ -1,10 +1,10 @@
 # TASK-083 基础牌效
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 math
 依赖 TASK-081 TASK-082
-工作树 -
+工作树 cs-tiles
 
 ## 目标
 C#。迁移牌编码、三类向听、有效牌和缓存。

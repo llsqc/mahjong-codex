@@ -1,10 +1,10 @@
 # TASK-084 网页文件与同步
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 akagi
 依赖 TASK-081 TASK-082
-工作树 -
+工作树 cs-stream
 
 ## 目标
 C#。按 12-web-contract 实现增量读取、清洗、代次及同步控制。

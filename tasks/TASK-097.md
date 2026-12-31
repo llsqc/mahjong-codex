@@ -1,10 +1,10 @@
 # TASK-097 性能与回归验收
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 control
 依赖 TASK-096
-工作树 -
+工作树 cs-perf
 
 ## 目标
 C# + Python。同机同数据对照主线与 Release，分开记录本地计算、全链模拟、内存和冷启动。

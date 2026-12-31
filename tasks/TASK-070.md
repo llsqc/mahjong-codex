@@ -1,6 +1,6 @@
 # TASK-070 真实 Codex 与 Akagi 限次联测
 
-状态 ASSIGNED
+状态 BLOCKED
 优先级 P0
 模块 codex
 依赖 TASK-009 TASK-021 TASK-022 TASK-023 TASK-056 TASK-060 TASK-062 TASK-067
@@ -17,3 +17,5 @@ benchmarks/joint/ 及 tests/TASK-070/、reports/TASK-070/、本卡和 progress/h
 
 ## 进度
 第十三批独立工作树 .worktrees/joint，基于第十二批已验收接口，不依赖同批分支。
+
+限次联测已封存，账号检查约 3906 ms，额度预检遇截止，额度未知。两场占位与实发均为零，Akagi 兜底分别为 4500.50 和 102.63 ms。总控仅复跑 17 项模拟测试，全部通过。真实推理未验证，本批禁止追加预检或推理。保留 dev/task-070 的 a62366e 和原工作树账本，未合并。

@@ -3,7 +3,7 @@
 状态 TODO
 优先级 P0
 模块 release
-依赖 TASK-028 TASK-050 TASK-051 TASK-057 TASK-063 TASK-069 TASK-071
+依赖 TASK-028 TASK-050 TASK-051 TASK-057 TASK-063 TASK-069 TASK-071 TASK-078 TASK-101 TASK-102
 工作树 -
 
 ## 目标
@@ -17,3 +17,7 @@ packaging/ scripts/package/ 及 tests/TASK-029/、reports/TASK-029/、本卡和 
 
 ## 进度
 尚未开始。依赖全部合入并验收后方可分配。
+
+双端正式目录包同时验证 078 入口可选且默认不读取任何日志。网页单独验收无需等待本卡。
+
+双端打包时检查 101 的清屏降级和 102 的会话选择，不因文件存在而自动读取。

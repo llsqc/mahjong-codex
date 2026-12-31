@@ -9,6 +9,52 @@ def require(ok, message):
         raise SystemExit(message)
 def read(name):
     return (R/name).read_text(encoding="utf-8-sig")
+
+def worktree_states(tasks):
+    """Match open reservations by registered directory AND exact task branch."""
+    roots = {}
+    for entry in git("worktree","list","--porcelain").split("\n\n"):
+        fields = dict(line.split(" ",1) for line in entry.splitlines() if " " in line)
+        if "worktree" in fields:
+            roots[Path(fields["worktree"]).resolve()] = fields
+    for key, task in tasks.items():
+        if task["state"] in ("DONE", "TODO"):
+            continue
+        root = R/".worktrees"/task["lane"]
+        info = roots.get(root.resolve())
+        if not info or not root.is_dir():
+            continue  # clean clone or assigned before worktree creation
+        require(info.get("branch") == "refs/heads/dev/"+key.lower(),key+" 工作树分支不符")
+        card = root/"tasks"/(key+".md")
+        require(card.is_file() and not card.is_symlink(),key+" 缺工作树卡")
+        lines = read(card).splitlines()
+        require(len(lines)>=7 and lines[0].startswith("# "+key+" ")
+                and lines[6]=="工作树 "+task["lane"],key+" 工作树卡不符")
+        state = lines[2].removeprefix("状态 ")
+        require(lines[2]=="状态 "+state and state in ("ASSIGNED","ACTIVE","BLOCKED","REVIEW"),
+                key+" 工作树状态无效，只有总控可验收 DONE")
+        if state != task["state"]:
+            dirty = bool(git("-C",str(root),"status","--porcelain"))
+            yield key, state, root, info["HEAD"], dirty
+
+def sync_states(tasks, changes):
+    # Preflight the entire batch before changing any files.
+    updates = []
+    for key,state,root,head,dirty in changes:
+        require(not dirty,key+" 工作树未提交，先核对")
+        path = "tasks/"+key+".md"
+        require(not git("status","--porcelain","--",path),key+" 主线卡有修改")
+        if state in ("REVIEW","BLOCKED"):
+            handoff = "progress/handoffs/"+key+".md"
+            require((root/handoff).is_file(),key+" 分支缺交接")
+            require((R/handoff).is_file(),key+" 请先核对并补充主线交接")
+        require(git("-C",str(root),"rev-parse","HEAD")==head,key+" 分支已变动")
+        body = read(path).splitlines()
+        body[2] = "状态 "+state
+        updates.append((R/path, "\n".join(body)+"\n"))
+    for path,body in updates:
+        path.write_text(body,encoding="utf8",newline="\n")
+
 def load():
     tasks={}
     lanes=set()
@@ -43,7 +89,7 @@ def load():
     for k in tasks: visit(k,[])
     return tasks
 def render(tasks):
-    rows=["# 任务总表","","由主分支运行 python scripts/manage.py refresh 生成。工作树中的总表是分配时快照，实时状态用 board 查看。","","| 任务 | 优先级 | 状态 | 分工 | 依赖 |","|---|---|---|---|---|"]
+    rows=["# 任务总表","","主线用 python scripts/manage.py sync 同步已提交状态，手动调整主线卡后用 refresh。工作树中的总表是快照，实时状态用 board 查看。","","| 任务 | 优先级 | 状态 | 分工 | 依赖 |","|---|---|---|---|---|"]
     for k,t in tasks.items():
         rows.append("| [{} {}]({}.md) | {} | {} | {} | {} |".format(k,t["title"],k,t["priority"],t["display"],t["lane"]," ".join(t["deps"]) or "-"))
     return "\n".join(rows)+"\n"
@@ -62,20 +108,30 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     sys.stderr.reconfigure(encoding='utf-8')
     p=argparse.ArgumentParser()
-    p.add_argument("command",choices=["check","board","refresh","verify","open"])
+    p.add_argument("command",choices=["check","board","refresh","verify","open","sync"])
     p.add_argument("task",nargs="?")
     a=p.parse_args()
     t=load()
     check_sample()
-    index=render(t)
-    if a.command=="refresh":
+    changes = []
+    if a.command in ("board","sync","verify") and git("branch","--show-current")=="main":
+        changes = list(worktree_states(t))
+        for k,state,root,head,dirty in changes:
+            print(k,"主表",t[k]["state"],"工作树",state,head[:8],"未提交" if dirty else "已提交")
+        if a.command=="verify":
+            require(not changes,"工作树状态未同步，请核对后执行 sync")
+    if a.command in ("refresh","sync"):
         require(git("branch","--show-current")=="main","仅总控更新")
-        (R/"tasks/INDEX.md").write_text(index,encoding="utf8",newline="\n")
+        if a.command=="sync":
+            sync_states(t,changes)
+            t=load()
+        (R/"tasks/INDEX.md").write_text(render(t),encoding="utf8",newline="\n")
     if a.command=="verify":
-        require(read("tasks/INDEX.md")==index,"总表需 refresh")
+        require(read("tasks/INDEX.md")==render(t),"总表需 refresh")
     if a.command=="board":
+        actual={k:state for k,state,*_ in changes}
         for k,v in t.items():
-            if v["display"] not in ("WAIT","DONE"): print(k,v["display"],v["lane"],v["title"])
+            if v["display"] not in ("WAIT","DONE"): print(k,actual.get(k,v["display"]),v["lane"],v["title"])
         for entry in git("worktree","list","--porcelain").split("\n\n"):
             root=Path(entry.splitlines()[0][9:])
             if root==R or not root.is_dir():continue

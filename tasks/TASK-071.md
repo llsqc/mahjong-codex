@@ -1,6 +1,6 @@
 # TASK-071 体验版启用常驻 Akagi
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 decision
 依赖 TASK-021 TASK-050 TASK-052 TASK-057 TASK-063 TASK-066
@@ -17,3 +17,7 @@ src/manual/ 及 tests/TASK-071/、reports/TASK-071/、本卡和 progress/handoff
 
 ## 进度
 第十三批独立工作树 .worktrees/residentcli，基于第十二批已验收接口，不依赖同批分支。
+
+已完成多轮逐巡、显式常驻、重置与失败降级。编号回归 29 项和真实 CPU 入口 1 项通过。见[验证报告](../reports/TASK-071/README.md)与[交接](../progress/handoffs/TASK-071.md)。EXE 由总控合并后重建。
+
+总控离线验收通过。常驻 CPU 复用与重置、统一入口注入及 B13 解压运行通过。

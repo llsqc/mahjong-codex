@@ -1,6 +1,6 @@
 # 任务总表
 
-由主分支运行 python scripts/manage.py refresh 生成。工作树中的总表是分配时快照，实时状态用 board 查看。
+主线用 python scripts/manage.py sync 同步已提交状态，手动调整主线卡后用 refresh。工作树中的总表是快照，实时状态用 board 查看。
 
 | 任务 | 优先级 | 状态 | 分工 | 依赖 |
 |---|---|---|---|---|
@@ -14,9 +14,9 @@
 | [TASK-008 MJAI 逐巡回放](TASK-008.md) | P0 | DONE | replay | TASK-007 |
 | [TASK-009 双路径耗时对照](TASK-009.md) | P0 | DONE | bench | TASK-003 TASK-004 TASK-008 |
 | [TASK-010 分区定位与帧差](TASK-010.md) | P0 | DONE | regions | TASK-005 TASK-007 |
-| [TASK-011 手牌与赤五识别](TASK-011.md) | P0 | ASSIGNED | hand | TASK-010 |
-| [TASK-012 公共牌桌识别](TASK-012.md) | P0 | ASSIGNED | table | TASK-010 |
-| [TASK-013 局况与操作时钟识别](TASK-013.md) | P0 | ASSIGNED | hud | TASK-010 |
+| [TASK-011 手牌与赤五识别](TASK-011.md) | P0 | BLOCKED | hand | TASK-010 |
+| [TASK-012 公共牌桌识别](TASK-012.md) | P0 | BLOCKED | table | TASK-010 |
+| [TASK-013 局况与操作时钟识别](TASK-013.md) | P0 | BLOCKED | hud | TASK-010 |
 | [TASK-014 事件跟踪与恢复](TASK-014.md) | P0 | WAIT | - | TASK-011 TASK-012 TASK-013 |
 | [TASK-015 赛制与终局状态机](TASK-015.md) | P0 | DONE | match | TASK-007 |
 | [TASK-016 向听计算](TASK-016.md) | P0 | DONE | shanten | TASK-007 |
@@ -32,8 +32,8 @@
 | [TASK-026 识别调试视图](TASK-026.md) | P0 | WAIT | - | TASK-014 TASK-025 |
 | [TASK-027 诊断与质量指标](TASK-027.md) | P0 | DONE | metrics | TASK-007 |
 | [TASK-028 桌面主流程联调](TASK-028.md) | P0 | WAIT | - | TASK-009 TASK-014 TASK-015 TASK-024 TASK-025 TASK-026 TASK-027 TASK-042 TASK-043 TASK-044 TASK-045 TASK-046 TASK-047 TASK-048 TASK-049 TASK-052 TASK-055 TASK-056 TASK-060 TASK-062 TASK-067 TASK-072 |
-| [TASK-029 便携包与依赖声明](TASK-029.md) | P0 | WAIT | - | TASK-028 TASK-050 TASK-051 TASK-057 TASK-063 TASK-069 TASK-071 |
-| [TASK-030 Steam 双赛制验收与净机测试](TASK-030.md) | P0 | WAIT | - | TASK-029 TASK-053 TASK-054 TASK-064 TASK-065 TASK-070 |
+| [TASK-029 便携包与依赖声明](TASK-029.md) | P0 | WAIT | - | TASK-028 TASK-050 TASK-051 TASK-057 TASK-063 TASK-069 TASK-071 TASK-078 TASK-101 TASK-102 |
+| [TASK-030 Steam 双赛制验收与净机测试](TASK-030.md) | P0 | WAIT | - | TASK-029 TASK-053 TASK-054 TASK-064 TASK-065 TASK-070 TASK-100 TASK-103 |
 | [TASK-031 后台摸牌预计算](TASK-031.md) | P1 | DONE | precompute | TASK-007 TASK-016 TASK-017 TASK-018 TASK-020 |
 | [TASK-032 战略记忆与压缩](TASK-032.md) | P1 | DONE | memory | TASK-007 TASK-008 TASK-015 TASK-016 TASK-019 TASK-020 |
 | [TASK-033 顺位收益计算](TASK-033.md) | P1 | DONE | rank | TASK-007 TASK-015 TASK-019 |
@@ -73,6 +73,17 @@
 | [TASK-067 完整离线决策链路整合](TASK-067.md) | P0 | DONE | pipeline | TASK-021 TASK-042 TASK-056 TASK-060 TASK-061 TASK-062 TASK-063 |
 | [TASK-068 Codex 决策输入压缩](TASK-068.md) | P1 | DONE | compact | TASK-007 TASK-022 TASK-032 TASK-056 TASK-060 |
 | [TASK-069 自动化综合验收与发布检查](TASK-069.md) | P0 | DONE | releasecheck | TASK-051 TASK-057 TASK-063 TASK-064 |
-| [TASK-070 真实 Codex 与 Akagi 限次联测](TASK-070.md) | P0 | ASSIGNED | joint | TASK-009 TASK-021 TASK-022 TASK-023 TASK-056 TASK-060 TASK-062 TASK-067 |
-| [TASK-071 体验版启用常驻 Akagi](TASK-071.md) | P0 | ASSIGNED | residentcli | TASK-021 TASK-050 TASK-052 TASK-057 TASK-063 TASK-066 |
-| [TASK-072 统一体验版与桌面决策入口](TASK-072.md) | P0 | ASSIGNED | unified | TASK-023 TASK-042 TASK-056 TASK-060 TASK-061 TASK-062 TASK-066 TASK-067 TASK-068 |
+| [TASK-070 真实 Codex 与 Akagi 限次联测](TASK-070.md) | P0 | BLOCKED | joint | TASK-009 TASK-021 TASK-022 TASK-023 TASK-056 TASK-060 TASK-062 TASK-067 |
+| [TASK-071 体验版启用常驻 Akagi](TASK-071.md) | P0 | DONE | residentcli | TASK-021 TASK-050 TASK-052 TASK-057 TASK-063 TASK-066 |
+| [TASK-072 统一体验版与桌面决策入口](TASK-072.md) | P0 | DONE | unified | TASK-023 TASK-042 TASK-056 TASK-060 TASK-061 TASK-062 TASK-066 TASK-067 TASK-068 |
+| [TASK-073 Akagi 普通日志增量监听](TASK-073.md) | P0 | DONE | webtail | TASK-004 TASK-006 |
+| [TASK-074 网页 MJAI 事件与牌局状态同步](TASK-074.md) | P0 | DONE | webstate | TASK-007 TASK-008 TASK-015 TASK-018 TASK-072 |
+| [TASK-075 Akagi 参考动作与触发事件匹配](TASK-075.md) | P0 | DONE | webmatch | TASK-007 TASK-008 TASK-018 TASK-021 TASK-056 |
+| [TASK-076 网页日志断线恢复与时效控制](TASK-076.md) | P0 | DONE | webguard | TASK-008 TASK-023 TASK-060 |
+| [TASK-077 网页协同与统一决策入口集成](TASK-077.md) | P0 | DONE | webflow | TASK-023 TASK-056 TASK-060 TASK-062 TASK-067 TASK-072 |
+| [TASK-078 网页协同五模块整链路验收](TASK-078.md) | P0 | BLOCKED | webcheck | TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
+| [TASK-100 网页特殊动作与复杂牌局回归](TASK-100.md) | P0 | READY | - | TASK-018 TASK-046 TASK-056 TASK-074 TASK-075 |
+| [TASK-101 网页决策与悬浮窗展示适配](TASK-101.md) | P0 | READY | - | TASK-025 TASK-047 TASK-062 TASK-072 TASK-077 |
+| [TASK-102 Akagi 会话发现与只读连接](TASK-102.md) | P0 | READY | - | TASK-052 TASK-073 TASK-076 |
+| [TASK-103 网页长时回放与异常恢复压测](TASK-103.md) | P0 | READY | - | TASK-048 TASK-049 TASK-054 TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
+| [TASK-104 Codex 会话预热与截止模拟](TASK-104.md) | P1 | READY | - | TASK-022 TASK-023 TASK-060 TASK-068 |

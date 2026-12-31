@@ -50,3 +50,5 @@
 - TASK-022 · client · Codex 常驻客户端与延迟优化
 
 共用 docs/10-steam-calibration.md 的校准版本，仅 011 负责采集。真实校准是否可用以主项目 scratch/calibration/steam-v1/current.json 为准。
+
+- TASK-021 已验收。真实 CPU 三组回放和十二项故障与映射模拟通过。

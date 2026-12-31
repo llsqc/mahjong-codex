@@ -10,7 +10,9 @@ import numpy as np
 
 from src.capture import Frame
 from src.vision.regions import Anchor, SteamRegions
-from . import Hud, REGIONS, Templates
+from . import Hud, MIN_CONFIDENCE, REGIONS, SCORES, Templates
+
+STATIC_FIELDS = ("match_format", "round_wind", "round_number", *SCORES)
 
 ROOT = Path("../../scratch/calibration/steam-v1")
 
@@ -41,7 +43,29 @@ def _manifest(path):
     return data
 
 
-def verify(root, templates, expected_batch=None):
+def _static_labels(labels, frames, expected_batch):
+    """Labels keyed by manifest path, including only independently known fields."""
+    if labels is None:
+        return {}
+    if (not expected_batch or not isinstance(labels, dict) or not labels
+            or not labels.keys() <= set(frames)):
+        raise ValueError("unbound labels")
+    for row in labels.values():
+        if not isinstance(row, dict) or not row or not row.keys() <= set(STATIC_FIELDS):
+            raise ValueError("static fields")
+        for key, value in row.items():
+            if key == "match_format":
+                valid = value in ("east_only", "hanchan")
+            elif key == "round_wind":
+                valid = value in ("E", "S", "W", "N")
+            else:
+                valid = type(value) is int and (key in SCORES or 1 <= value <= 4)
+            if not valid:
+                raise ValueError("static label")
+    return labels
+
+
+def verify(root, templates, expected_batch=None, *, labels=None):
     root = root.resolve()
     manifest = _manifest(_file(root, "current.json"))
     batch = manifest["calibration_id"]
@@ -68,6 +92,9 @@ def verify(root, templates, expected_batch=None):
     if (not isinstance(frames, list) or not frames or not all(isinstance(f, str) for f in frames)
             or len(set(f.casefold() for f in frames)) != len(frames)):
         raise ValueError("frames")
+    labels = _static_labels(labels, frames, expected_batch)
+    results = {k: dict(total=0, matched=0, wrong=0, unknown=0, low_confidence=0)
+               for k in STATIC_FIELDS}
     # The published image is already aligned. No live anchor or temporal claims.
     rect = (0, 0, width, height)
     tracker = SteamRegions((width, height), layout, lambda _: Anchor(rect, 1.),
@@ -86,6 +113,7 @@ def verify(root, templates, expected_batch=None):
         pixels = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_UNCHANGED)
         if pixels is None or pixels.shape != (height, width, 3) or pixels.dtype != np.uint8:
             raise ValueError("frame geometry")
+        observations = {}
         if tracker:
             scan = tracker.scan(Frame(i, i, rect, dpi, pixels, True))
             if scan.reason:
@@ -106,11 +134,26 @@ def verify(root, templates, expected_batch=None):
             # A privacy mask cannot confirm an idle button strip.
             if masked:
                 scan = replace(scan, pending=tuple(masked))
-            for k, observation in Hud(templates).observe(scan, i, batch).items():
+            observations = Hud(templates).observe(scan, i, batch)
+            for k, observation in observations.items():
                 counts[k] += int(observation.value is not None)
+        for key, expected in labels.get(name, {}).items():
+            obs = observations.get(key)
+            if obs is None or obs.value is None:
+                outcome = "unknown"
+            elif obs.confidence < MIN_CONFIDENCE:
+                outcome = "low_confidence"
+            else:
+                outcome = "matched" if obs.value == expected else "wrong"
+            results[key]["total"] += 1
+            results[key][outcome] += 1
+    for row in results.values():
+        row["status"] = ("untested" if not row["total"] else
+                         "pass" if row["matched"] == row["total"] else "fail")
     return dict(calibration_id=batch, base=[width, height], dpi=dpi, frames=len(frames),
                 regions=sorted(layout), missing=sorted(set(REGIONS) - layout.keys()),
-                diagnostics=stats, non_null=counts)
+                diagnostics=stats, non_null=counts, static_fields=results,
+                dynamic_clock="untested", deadline_ms=None)
 
 
 if __name__ == "__main__":

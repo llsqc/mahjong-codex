@@ -10,6 +10,8 @@ from src.vision.regions import Scan
 SCORES = tuple(f"score_{i}" for i in range(4))
 REGIONS = ("center", *SCORES, "buttons", "timer")
 UNKNOWN = (None, 0.0)
+MIN_CONFIDENCE = .90
+MAX_TIMER_AGE_MS = 1000
 BUTTONS = {"chi", "pon", "kan", "riichi", "ron", "tsumo", "pass"}
 
 
@@ -136,16 +138,29 @@ class Templates:
 class Hud:
     """Supply capture time in ms and the pinned batch ID for shared replays."""
 
-    def __init__(self, templates: Templates):
+    def __init__(self, templates: Templates, *, live_clock=False):
+        self._live_clock = live_clock is True
         self.templates = templates
         self.reset()
 
     def reset(self):
         self._version = self._last = self._clock = self._actions = None
         self._cache = {}
+        self._deadline = self._limit = self._tick_ms = None
+
+    def deadline_ms(self, now_ms: int) -> int | None:
+        """Optional game expiry estimate, only for the latest live observation."""
+        if self._deadline is None or type(now_ms) is not int:
+            return None
+        age = now_ms - self._tick_ms
+        if self._last[1] <= now_ms < self._deadline and age < MAX_TIMER_AGE_MS:
+            return self._deadline
+        return None
 
     def observe(self, scan: Scan, captured_ms: int, batch_id=None) -> dict[str, Observation]:
-        if scan.reason or not scan.calibration_id:
+        self._deadline = None
+        if (scan.reason or not scan.calibration_id
+                or type(captured_ms) is not int or captured_ms < 0):
             self.reset()
             return {}
         version = batch_id, scan.calibration_id
@@ -170,17 +185,23 @@ class Hud:
             values.update(self._cache[name])
 
         actions = values.get("buttons", UNKNOWN)[0]
+        if min(scan.confidence, values.get("buttons", UNKNOWN)[1]) < MIN_CONFIDENCE:
+            actions = None
         if actions is not None and actions != self._actions:
-            self._clock, self._actions = None, actions
-        seconds = values.get("timer", UNKNOWN)[0]
-        if actions == [] or (actions is None and (
-                self._actions or "buttons" in scan.pending or "buttons" in scan.regions)):
+            if not actions or not self._actions:
+                self._limit = self._clock = None
+            self._actions = actions
+        seconds, quality = values.get("timer", UNKNOWN)
+        if (min(quality, scan.confidence) < MIN_CONFIDENCE or actions == []
+                or (actions is None and (self._live_clock or self._actions
+                    or "buttons" in scan.pending or "buttons" in scan.regions))):
             values["timer"] = UNKNOWN
         elif seconds is not None:
             # Integer rounding can shift the apparent expiry by one tick.
             # Compare to the first sample too, so successive drops cannot drift.
             expiry = captured_ms + seconds * 1000
             if self._clock is None:
+                self._tick_ms = captured_ms
                 self._clock = seconds, expiry
             else:
                 old, initial = self._clock
@@ -188,7 +209,16 @@ class Hud:
                         seconds > 0 and expiry > initial + 1200):
                     values["timer"] = UNKNOWN
                 else:
+                    if seconds < old:
+                        self._tick_ms = captured_ms
                     self._clock = seconds, initial
+
+        # A later sample may shorten the estimate, never restart the countdown.
+        if self._live_clock and actions and values.get("timer", UNKNOWN)[0] is not None:
+            estimate = captured_ms + seconds * 1000
+            self._limit = estimate if self._limit is None else min(self._limit, estimate)
+            if seconds > 0 and captured_ms < self._limit:
+                self._deadline = self._limit
 
         output = {}
         for key in ("match_format", "round_wind", "round_number", *SCORES, "buttons", "timer"):

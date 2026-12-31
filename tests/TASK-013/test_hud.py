@@ -1,3 +1,4 @@
+from dataclasses import replace
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -116,6 +117,61 @@ class HudTest(unittest.TestCase):
         self.assertIsNone(self.stable(2600, timer="")["timer"])
         self.assertEqual(self.stable(2700, timer="5")["timer"], 5)
 
+    def test_deadline_opt_in_age_and_non_extension(self):
+        self.stable()
+        self.assertIsNone(self.hud.deadline_ms(20))
+        self.hud = Hud(templates(), live_clock=True)
+        self.step(30)
+        self.assertIsNone(self.hud.deadline_ms(29))
+        self.assertEqual(self.hud.deadline_ms(1029), 8030)
+        self.assertIsNone(self.hud.deadline_ms(1030))
+        self.step(1040)
+        self.assertIsNone(self.hud.deadline_ms(1040))
+        self.assertEqual(self.stable(1100, timer="7")["timer"], 7)
+        self.assertEqual(self.hud.deadline_ms(1120), 8030)
+        self.step(1200, buttons="")
+        self.assertIsNone(self.hud.deadline_ms(1200))
+
+    def test_low_timer_match_and_static_timer_diagnostic(self):
+        bank = templates()
+        bank.number = lambda image, timer: (8, .899) if timer else (25000, 1.)
+        self.hud = Hud(bank, live_clock=True)
+        self.assertIsNone(self.stable()["timer"])
+        self.assertIsNone(self.hud.deadline_ms(20))
+        self.assertEqual(self.obs["score_0"].value, 25000)
+
+    def test_expired_zero_and_missing_timer(self):
+        self.hud = Hud(templates(), live_clock=True)
+        self.stable(timer="1")
+        self.step(900, timer="1")
+        self.assertEqual(self.hud.deadline_ms(1019), 1020)
+        self.assertIsNone(self.hud.deadline_ms(1020))
+        self.step(1050, timer="1")
+        self.assertIsNone(self.hud.deadline_ms(1050))
+        self.stable(1100, timer="0")
+        self.assertIsNone(self.hud.deadline_ms(1120))
+        self.hud.reset()
+        self.stable(1300)
+        self.step(1400, timer="")
+        self.assertIsNone(self.hud.deadline_ms(1400))
+
+    def test_low_confidence_missing_buttons_and_invalid_order(self):
+        self.hud = Hud(templates(), live_clock=True)
+        self.stable()
+        self.assertIsNotNone(self.hud.deadline_ms(20))
+        self.assertEqual(self.hud.observe(self.scan, 25, "steam-001"), {})
+        self.assertIsNone(self.hud.deadline_ms(25))
+        for scan in (replace(self.scan, confidence=.899),
+                     replace(self.scan, pending=("buttons",)),
+                     replace(self.scan, regions={"timer": self.scan.regions["timer"]})):
+            self.hud.reset()
+            obs = self.hud.observe(scan, 30)
+            self.assertIsNone(obs["timer"].value)
+            self.assertIsNone(self.hud.deadline_ms(30))
+        self.hud.reset()
+        self.hud.observe(replace(self.scan, confidence=.90), 40)
+        self.assertEqual(self.hud.deadline_ms(40), 8040)
+
     def test_repeated_fast_drops(self):
         self.stable()
         self.assertEqual(self.stable(100, timer="7")["timer"], 7)
@@ -159,6 +215,8 @@ class ReplayTest(unittest.TestCase):
         result = self.replay()
         self.assertEqual(result["regions"], sorted(REGIONS))
         self.assertEqual(result["non_null"]["timer"], 1)
+        self.assertIsNone(result["deadline_ms"])
+        self.assertEqual(result["dynamic_clock"], "untested")
         self.meta["regions"] = {"timer": LAYOUT["timer"]}
         self.assertEqual(self.replay()["non_null"]["buttons"], 0)
 
@@ -167,6 +225,37 @@ class ReplayTest(unittest.TestCase):
             self.meta["frames"] = [path]
             with self.assertRaises(ValueError):
                 self.replay()
+
+    def test_static_without_dynamic_regions(self):
+        self.meta["regions"] = {k: v for k, v in LAYOUT.items() if k not in ("buttons", "timer")}
+        self.replay()
+        labels = {self.meta["frames"][0]: dict(match_format="hanchan", round_number=2,
+                                              round_wind="E", score_0=25000, score_1=1)}
+        result = verify(self.root, templates(), "steam-001", labels=labels)
+        fields = result["static_fields"]
+        for key in ("match_format", "round_wind", "round_number", "score_0"):
+            self.assertEqual(fields[key]["status"], "pass")
+        self.assertEqual(fields["score_1"]["wrong"], 1)
+        self.assertEqual(fields["score_1"]["status"], "fail")
+        self.assertEqual(fields["score_2"]["status"], "untested")
+        self.assertEqual(result["dynamic_clock"], "untested")
+        self.assertIsNone(result["deadline_ms"])
+
+    def test_static_unknown_and_low_confidence(self):
+        self.meta["regions"] = {"score_0": LAYOUT["score_0"]}
+        self.replay()
+        labels = {self.meta["frames"][0]: dict(round_number=2, score_0=25000)}
+        bank = templates()
+        bank.number = lambda image, timer: (25000, .89)
+        fields = verify(self.root, bank, "steam-001", labels=labels)["static_fields"]
+        self.assertEqual(fields["score_0"]["low_confidence"], 1)
+        self.assertEqual(fields["round_number"]["unknown"], 1)
+        self.assertEqual(fields["round_number"]["total"], 1)
+        for row in (dict(timer=8), dict(score_0=True), dict(round_number=5), {}):
+            with self.assertRaises(ValueError):
+                verify(self.root, bank, "steam-001", labels={self.meta["frames"][0]: row})
+        with self.assertRaises(ValueError):
+            verify(self.root, bank, labels=labels)
 
     def test_no_hud(self):
         self.meta["regions"] = {"hand": [0, 0, 80, 20]}

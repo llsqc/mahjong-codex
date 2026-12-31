@@ -47,3 +47,21 @@ BLOCKED。验证命令返回 BLOCKED: no published current.json。无 calibratio
 截至本次交接，多次运行第四条命令均返回 BLOCKED: no published current.json。011 提交 f9575d7 已记录单次采集阻塞。无可锁定批次，分辨率、DPI、帧数未知，center、score_0 至 score_3、buttons 和 timer 均无可核验输入。未进行真实模板标定或识别，未测真实按钮消失、分数方向、读秒时序及延迟。
 
 独立留出未测，无按对局隔离的标注数据。须待 011 发布后再核对同版区域，后续按第五批所述单独验证。
+
+## 第十四批离线续作 · 基线 b4e5387
+
+原验证仅统计非空识别，未逐项核对局况。原读秒有抖动检查，缺少面向调用方的时效与置信门槛。本轮仅用自建合成包与确定性时钟，未读取或写入真实数据包。
+
+### 静态局况
+
+使用 `verify(root, templates, expected_batch, labels=labels)`。labels 在内存中按清单相对帧名映射到已知字段字典，必须指定匹配批次。允许分别核对 match_format、round_wind、round_number、score_0 至 score_3。禁止将按钮和计时标签混入。未标注的字段为 untested。static_fields 的 total 包含漏检，matched、wrong、unknown、low_confidence 互斥。只有该字段全部已标注项正确且置信度至少 0.90 才标 pass。部分字段通过不代表其他字段通过，单包标签核对也不代表独立留出准确率。
+
+模拟仅含中心和四家点数的包，已知局况和正确点数通过，故意标错的点数失败，未给标签的点数未测。缺失中心及低置信点数均计入分母。即使静态图含可读秒数，dynamic_clock 恒为 untested，deadline_ms 恒为 null。命令行不加载标签，仅提供诊断。
+
+### 动态时钟
+
+默认 Hud 不提供截止。仅在有真实单调采集时间的连续源上显式启用 `Hud(templates, live_clock=True)`，每帧 observe 后用同一时基调用 `deadline_ms(now_ms)`。返回可选的游戏计时终点估计，不能将 timer.value 自行加到当前时间。应用层仍须执行原有操作余量、固定上限和决策失效规则，返回 None 时不得沿用旧截止。
+
+要求当前按钮非空，按钮、数字和锚点置信度均至少 0.90。未知、待稳定、乱序、零秒、早于采集、达到预计终点或距最近有效数字变化已满 1000 ms 均无有效截止。重复读数不刷新时效，同一轮估计只可提前。新决策须 reset。0.90 和 1000 ms 是本轮保守离线参数，缺少真实动态标定。
+
+运行 `..\env\.venv\Scripts\python.exe -m unittest discover -s tests/TASK-013 -v`，24 项通过，含新增 6 项。覆盖 0.899 与 0.90、999 与 1000 ms、同秒重读、截止等号、按钮撤回及静态标签核对。真实静态校准、动态时钟及独立留出分别未测，维持 BLOCKED。

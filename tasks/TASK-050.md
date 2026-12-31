@@ -1,6 +1,6 @@
 # TASK-050 手动输入离线体验版
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-017 TASK-018 TASK-020 TASK-042 TASK-045 TASK-047
@@ -17,3 +17,4 @@ src/manual/ 及 tests/TASK-050/、reports/TASK-050/、本卡和 progress/handoff
 
 ## 进度
 第九批独立工作树 .worktrees/manual，不依赖同批未合入的代码。
+一并提供交互、参数、样例及 UTF-8 入口。9 项离线测试通过，详见[报告](../reports/TASK-050/README.md)和[交接](../progress/handoffs/TASK-050.md)。

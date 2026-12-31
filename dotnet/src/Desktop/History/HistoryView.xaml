@@ -1,0 +1,79 @@
+<UserControl x:Class="MahjongCodex.Desktop.History.HistoryView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    SizeChanged="OnResize" IsTabStop="False">
+    <UserControl.Resources>
+        <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
+    </UserControl.Resources>
+    <Grid Background="{StaticResource V31.Canvas}" TextElement.FontFamily="{StaticResource V31.Font}"
+          TextElement.Foreground="{StaticResource V31.Ink}" TextElement.FontSize="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <TextBlock Style="{StaticResource V31.Caption}" Margin="0,0,0,8"
+                   Text="历史回看 · 仅供复盘，不影响实时建议"/>
+        <ComboBox x:Name="Hands" Grid.Row="1" AutomationProperties.Name="选择局"
+                  DisplayMemberPath="Label" Height="44" SelectionChanged="OnSelection"/>
+        <TextBlock Grid.Row="2" x:Name="Notice" Style="{StaticResource V31.Heading}" Margin="0,16"/>
+        <Grid x:Name="Review" Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="ListColumn" Width="240"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <ListBox x:Name="Turns" DisplayMemberPath="Label" AutomationProperties.Name="逐巡列表"
+                     SelectionChanged="OnSelection" PreviewKeyDown="OnTurnKey">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="MinHeight" Value="56"/>
+                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                        <Setter Property="Padding" Value="10,4"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+            <DockPanel Grid.Column="1" x:Name="Body" Margin="16,0,0,0">
+                <ComboBox x:Name="Picker" DockPanel.Dock="Top" DisplayMemberPath="Label"
+                          AutomationProperties.Name="选择巡次" Visibility="Collapsed" Height="44"
+                          Margin="0,0,0,8" SelectionChanged="OnSelection"/>
+                <UniformGrid Columns="2" DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <Button x:Name="Back" Style="{StaticResource V31.Button}" Content="上一巡"
+                            Margin="0,0,4,0" Click="OnStep"/>
+                    <Button x:Name="Forward" Style="{StaticResource V31.Button}" Content="下一巡"
+                            Margin="4,0,0,0" Click="OnStep"/>
+                </UniformGrid>
+                <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <Border Style="{StaticResource V31.Panel}">
+                        <Expander x:Name="Details" IsExpanded="True" PreviewKeyDown="OnDetailKey">
+                            <Expander.Header>
+                                <TextBlock Style="{StaticResource V31.Heading}" Text="查看当巡详情"/>
+                            </Expander.Header>
+                            <StackPanel Margin="0,12,0,0">
+                                <TextBlock Style="{StaticResource V31.Heading}" Text="{Binding Heading}"/>
+                                <TextBlock Style="{StaticResource V31.Body}" Margin="0,14,0,6" Text="{Binding HandLabel}"/>
+                                <Border Background="{StaticResource V31.Felt}" CornerRadius="8" Padding="8">
+                                    <WrapPanel x:Name="Tiles"/>
+                                </Border>
+                                <Border BorderBrush="{StaticResource V31.Gold}" BorderThickness="4,0,0,0"
+                                        Padding="12,0" Margin="0,18,0,14">
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource V31.Caption}" Text="当时建议"/>
+                                        <TextBlock Style="{StaticResource V31.Heading}" Text="{Binding Recommendation}"/>
+                                        <TextBlock Style="{StaticResource V31.Caption}" Text="{Binding Origin, StringFormat=建议来源 · {0}}"/>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Style="{StaticResource V31.Caption}" Text="当时理由"/>
+                                <TextBlock Style="{StaticResource V31.Body}" Text="{Binding Reason}"/>
+                                <Separator Margin="0,14"/>
+                                <TextBlock Style="{StaticResource V31.Caption}" Text="玩家实际动作"/>
+                                <TextBlock Style="{StaticResource V31.Heading}" Text="{Binding Played}"/>
+                                <TextBlock Style="{StaticResource V31.Body}" Text="{Binding Difference}"/>
+                            </StackPanel>
+                        </Expander>
+                    </Border>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</UserControl>

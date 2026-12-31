@@ -1,0 +1,9 @@
+{
+  "reviewer": "visual",
+  "result": "FAIL",
+  "checks": "PlaybackChecks 20 matches, 1498 decisions, 21 reviews. 9 page pairs, 4 overlay pairs. 1120x760 at 168 DPI clips turn counter after match 06.",
+  "untested": "125% 缩放、完整焦点与拖动、保存失败画面、跨进程与正式包",
+  "task": "TASK-500",
+  "report": "management/reviews/visual/TASK-500/0a303a00f9fae935c19affbedc94657f54efe5c2.md",
+  "sha": "0a303a00f9fae935c19affbedc94657f54efe5c2"
+}

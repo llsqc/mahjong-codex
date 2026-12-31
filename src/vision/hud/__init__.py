@@ -68,7 +68,12 @@ class Templates:
     """Bright BGR labels on dark backgrounds, in calibrated orientation and scale."""
 
     def __init__(self, *, digits=None, rounds=None, formats=None, buttons=None,
-                 idle=None):
+                 idle=None, score_turns=None):
+        # Only use externally confirmed counterclockwise quarter turns.
+        self.score_turns = dict(score_turns or {})
+        if any(k not in SCORES or type(v) is not int or v not in range(4)
+               for k, v in self.score_turns.items()):
+            raise ValueError("score orientation")
         self.digits = _templates(digits or {}, set("0123456789-"))
         self.rounds = _templates(rounds or {}, {(w, i) for w in "ESWN" for i in range(1, 5)})
         self.formats = _templates(formats or {}, {"east_only", "hanchan"})
@@ -123,6 +128,8 @@ class Templates:
                     "round_number": (number, score)}
         if region == "buttons":
             return {region: self.actions(image)}
+        if turns := self.score_turns.get(region):
+            image = np.ascontiguousarray(np.rot90(image, turns))
         return {region: self.number(image, region == "timer")}
 
 

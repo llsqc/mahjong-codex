@@ -81,6 +81,17 @@ class HudTest(unittest.TestCase):
         for bad in ("", "?", "1+2", "-1", "123"):
             self.assertIsNone(bank.number(render(bad), True)[0])
 
+    def test_score_orientation(self):
+        bank = Templates(digits={k: render(k) for k in "0123456789-"},
+                         score_turns={f"score_{i}": i for i in range(4)})
+        for seat in range(4):
+            key = f"score_{seat}"
+            image = np.rot90(render("-3600"), -seat)
+            self.assertEqual(bank.read(key, image)[key][0], -3600)
+        for invalid in ({"timer": 1}, {"score_4": 1}, {"score_0": True}, {"score_0": 4}):
+            with self.assertRaises(ValueError):
+                Templates(score_turns=invalid)
+
     def test_partial_and_ambiguous_buttons(self):
         self.assertIsNone(self.stable(buttons="pon   ???")["buttons"])
         self.assertIsNone(self.stable(100, buttons="pon   pon")["buttons"])
@@ -156,6 +167,54 @@ class ReplayTest(unittest.TestCase):
             self.meta["frames"] = [path]
             with self.assertRaises(ValueError):
                 self.replay()
+
+    def test_no_hud(self):
+        self.meta["regions"] = {"hand": [0, 0, 80, 20]}
+        result = self.replay()
+        self.assertEqual(result["missing"], sorted(REGIONS))
+        self.assertFalse(any(result["non_null"].values()))
+
+    def test_batch_pin_and_copy(self):
+        self.replay()
+        with self.assertRaisesRegex(ValueError, "unexpected batch"):
+            verify(self.root, templates(), "steam-002")
+        (self.batch / "manifest.json").write_text(json.dumps(dict(self.meta, dpi=96)))
+        with self.assertRaisesRegex(ValueError, "manifest mismatch"):
+            verify(self.root, templates(), "steam-001")
+
+    def test_black_low_and_changed(self):
+        second = table(buttons="")
+        second[:40] = 70
+        (self.batch / "second.png").write_bytes(cv2.imencode(".png", second)[1].tobytes())
+        self.meta["frames"].append("steam-001/second.png")
+        result = self.replay()
+        stats = result["diagnostics"]
+        self.assertEqual(stats["buttons"]["black"], 1)
+        self.assertEqual(stats["buttons"]["changes"], 1)
+        self.assertEqual(stats["score_1"]["changes"], 0)
+        self.assertEqual(stats["center"]["low_contrast"], 1)
+        self.assertEqual(result["non_null"]["buttons"], 1)
+        self.assertEqual(result["non_null"]["timer"], 1)
+
+    def test_malformed(self):
+        for bad in (dict(regions={"score_2": [0, 0, True, 5]}),
+                    dict(regions={"hand": [-1, 0, 2, 5]}), dict(schema=True),
+                    dict(frames=[None]), dict(frames=None), dict(base=[100])):
+            original = self.meta
+            self.meta = dict(original, **bad)
+            with self.assertRaises(ValueError):
+                self.replay()
+            self.meta = original
+
+    def test_duplicate_keys_and_corrupt_png(self):
+        self.replay()
+        current = self.root / "current.json"
+        current.write_text('{"schema":1,' + json.dumps(self.meta)[1:], encoding="utf8")
+        with self.assertRaisesRegex(ValueError, "duplicate key"):
+            verify(self.root, templates())
+        (self.batch / "frame-001.png").write_bytes(b"not a png")
+        with self.assertRaisesRegex(ValueError, "png"):
+            self.replay()
 
     def test_geometry(self):
         self.meta["base"] = [261, 280]

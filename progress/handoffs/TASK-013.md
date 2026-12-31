@@ -6,3 +6,10 @@
 - Windows 11、Python 3.13.3。使用 ..\env\.venv\Scripts\python.exe -m unittest discover -s tests/TASK-013 -v，合成 12 项通过，010 和 007 回归 27 项通过。详见[报告](../../reports/TASK-013/README.md)。
 - 真实验证阻塞。未发布 current.json，无真实模板、带时间戳序列或独立留出。未自行采集、上传、调用云端或更改共享环境。合成测试不代表 Steam 准确率。
 - 下次在上述目录先运行 git status -sb，再运行 ..\env\.venv\Scripts\python.exe -m src.vision.hud.verify。待 011 发布后核实同版元数据和可用区域，再按报告接入已核实标签并验证留出。总控勿将空模板或合成模板当作产品配置。
+
+## 第十四批交接
+
+- BLOCKED，从本分支 4d7ebd8 继续，保留第五批记录。本轮更新原有六个文件，未改共享接口。
+- 只读验证新增 --batch 锁定、区域与文件校验、缺失及遮罩诊断，点数支持显式四向旋转。上述 TASK-013 命令 18 项合成测试通过，本轮未跑全局测试。
+- 011 的 f9575d7 记录本轮采集阻塞。共享根多次复查无 current.json，无可用版本、真实 HUD 区域或独立留出。未抓窗、写共享目录或调用云端。
+- 下次仍先 git status -sb。待 011 发布，按[报告](../../reports/TASK-013/README.md)第十四批命令锁定同一版本，检查 diagnostics，再依据已核实的朝向和标签验证真实读数。

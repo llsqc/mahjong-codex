@@ -1,10 +1,10 @@
 # TASK-300 离线视觉证据配对与复验准备
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 ui
 依赖 -
-工作树 -
+工作树 vis-compare
 
 ## 归属
 visual，integration/visual，visual 子总控验收。TASK-500 的实际视觉结论另由子总控独立出具。

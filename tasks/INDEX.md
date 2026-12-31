@@ -79,6 +79,6 @@
 | [TASK-073 Akagi 普通日志增量监听](TASK-073.md) | P0 | DONE | webtail | TASK-004 TASK-006 |
 | [TASK-074 网页 MJAI 事件与牌局状态同步](TASK-074.md) | P0 | DONE | webstate | TASK-007 TASK-008 TASK-015 TASK-018 TASK-072 |
 | [TASK-075 Akagi 参考动作与触发事件匹配](TASK-075.md) | P0 | DONE | webmatch | TASK-007 TASK-008 TASK-018 TASK-021 TASK-056 |
-| [TASK-076 网页日志断线恢复与时效控制](TASK-076.md) | P0 | ASSIGNED | webguard | TASK-008 TASK-023 TASK-060 |
+| [TASK-076 网页日志断线恢复与时效控制](TASK-076.md) | P0 | DONE | webguard | TASK-008 TASK-023 TASK-060 |
 | [TASK-077 网页协同与统一决策入口集成](TASK-077.md) | P0 | ASSIGNED | webflow | TASK-023 TASK-056 TASK-060 TASK-062 TASK-067 TASK-072 |
 | [TASK-078 网页协同五模块整链路验收](TASK-078.md) | P0 | WAIT | - | TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |

@@ -1,6 +1,6 @@
 # TASK-118 特殊牌型与攻守主题补充库
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P1
 模块 replay
 依赖 TASK-046 TASK-100 TASK-105

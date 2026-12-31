@@ -1,0 +1,1638 @@
+{
+  "state.east_only/synthetic/1/10": {
+    "facts": {
+      "defense.1.a0": {
+        "action_id": "a0",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a1": {
+        "action_id": "a1",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见2张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a10": {
+        "action_id": "a10",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a11": {
+        "action_id": "a11",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a12": {
+        "action_id": "a12",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a2": {
+        "action_id": "a2",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a3": {
+        "action_id": "a3",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a4": {
+        "action_id": "a4",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a5": {
+        "action_id": "a5",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a6": {
+        "action_id": "a6",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a7": {
+        "action_id": "a7",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a8": {
+        "action_id": "a8",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a9": {
+        "action_id": "a9",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.2.a0": {
+        "action_id": "a0",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a1": {
+        "action_id": "a1",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见2张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a10": {
+        "action_id": "a10",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a11": {
+        "action_id": "a11",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a12": {
+        "action_id": "a12",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a2": {
+        "action_id": "a2",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a3": {
+        "action_id": "a3",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a4": {
+        "action_id": "a4",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a5": {
+        "action_id": "a5",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a6": {
+        "action_id": "a6",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a7": {
+        "action_id": "a7",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a8": {
+        "action_id": "a8",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a9": {
+        "action_id": "a9",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.3.a0": {
+        "action_id": "a0",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a1": {
+        "action_id": "a1",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见2张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a10": {
+        "action_id": "a10",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a11": {
+        "action_id": "a11",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a12": {
+        "action_id": "a12",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a2": {
+        "action_id": "a2",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a3": {
+        "action_id": "a3",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a4": {
+        "action_id": "a4",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a5": {
+        "action_id": "a5",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a6": {
+        "action_id": "a6",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a7": {
+        "action_id": "a7",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a8": {
+        "action_id": "a8",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a9": {
+        "action_id": "a9",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "endgame.standing.a0": {
+        "action_id": "a0",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a1": {
+        "action_id": "a1",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a10": {
+        "action_id": "a10",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a11": {
+        "action_id": "a11",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a12": {
+        "action_id": "a12",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a2": {
+        "action_id": "a2",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a3": {
+        "action_id": "a3",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a4": {
+        "action_id": "a4",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a5": {
+        "action_id": "a5",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a6": {
+        "action_id": "a6",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a7": {
+        "action_id": "a7",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a8": {
+        "action_id": "a8",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a9": {
+        "action_id": "a9",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "ukeire.a0": {
+        "action_id": "a0",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见70张（含他家暗手等）。"
+      },
+      "ukeire.a1": {
+        "action_id": "a1",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见21张（含他家暗手等）。"
+      },
+      "ukeire.a10": {
+        "action_id": "a10",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见67张（含他家暗手等）。"
+      },
+      "ukeire.a11": {
+        "action_id": "a11",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a12": {
+        "action_id": "a12",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a2": {
+        "action_id": "a2",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见70张（含他家暗手等）。"
+      },
+      "ukeire.a3": {
+        "action_id": "a3",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见64张（含他家暗手等）。"
+      },
+      "ukeire.a4": {
+        "action_id": "a4",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a5": {
+        "action_id": "a5",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见64张（含他家暗手等）。"
+      },
+      "ukeire.a6": {
+        "action_id": "a6",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见23张（含他家暗手等）。"
+      },
+      "ukeire.a7": {
+        "action_id": "a7",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见30张（含他家暗手等）。"
+      },
+      "ukeire.a8": {
+        "action_id": "a8",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a9": {
+        "action_id": "a9",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见68张（含他家暗手等）。"
+      }
+    },
+    "order": [
+      "a4",
+      "a8",
+      "a11",
+      "a12",
+      "a0",
+      "a2",
+      "a9",
+      "a10",
+      "a3",
+      "a5",
+      "a7",
+      "a6",
+      "a1"
+    ]
+  },
+  "state.east_only/synthetic/1/2": {
+    "facts": {
+      "defense.1.a0": {
+        "action_id": "a0",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a1": {
+        "action_id": "a1",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a10": {
+        "action_id": "a10",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a11": {
+        "action_id": "a11",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a12": {
+        "action_id": "a12",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a2": {
+        "action_id": "a2",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a3": {
+        "action_id": "a3",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a4": {
+        "action_id": "a4",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a5": {
+        "action_id": "a5",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a6": {
+        "action_id": "a6",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a7": {
+        "action_id": "a7",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a8": {
+        "action_id": "a8",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a9": {
+        "action_id": "a9",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.2.a0": {
+        "action_id": "a0",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a1": {
+        "action_id": "a1",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a10": {
+        "action_id": "a10",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a11": {
+        "action_id": "a11",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a12": {
+        "action_id": "a12",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a2": {
+        "action_id": "a2",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a3": {
+        "action_id": "a3",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a4": {
+        "action_id": "a4",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a5": {
+        "action_id": "a5",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a6": {
+        "action_id": "a6",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a7": {
+        "action_id": "a7",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a8": {
+        "action_id": "a8",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a9": {
+        "action_id": "a9",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.3.a0": {
+        "action_id": "a0",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a1": {
+        "action_id": "a1",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a10": {
+        "action_id": "a10",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a11": {
+        "action_id": "a11",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a12": {
+        "action_id": "a12",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a2": {
+        "action_id": "a2",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a3": {
+        "action_id": "a3",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a4": {
+        "action_id": "a4",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a5": {
+        "action_id": "a5",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a6": {
+        "action_id": "a6",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a7": {
+        "action_id": "a7",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a8": {
+        "action_id": "a8",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a9": {
+        "action_id": "a9",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "endgame.standing.a0": {
+        "action_id": "a0",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a1": {
+        "action_id": "a1",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a10": {
+        "action_id": "a10",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a11": {
+        "action_id": "a11",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a12": {
+        "action_id": "a12",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a2": {
+        "action_id": "a2",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a3": {
+        "action_id": "a3",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a4": {
+        "action_id": "a4",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a5": {
+        "action_id": "a5",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a6": {
+        "action_id": "a6",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a7": {
+        "action_id": "a7",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a8": {
+        "action_id": "a8",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a9": {
+        "action_id": "a9",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "ukeire.a0": {
+        "action_id": "a0",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见71张（含他家暗手等）。"
+      },
+      "ukeire.a1": {
+        "action_id": "a1",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。"
+      },
+      "ukeire.a10": {
+        "action_id": "a10",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见69张（含他家暗手等）。"
+      },
+      "ukeire.a11": {
+        "action_id": "a11",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a12": {
+        "action_id": "a12",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a2": {
+        "action_id": "a2",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见71张（含他家暗手等）。"
+      },
+      "ukeire.a3": {
+        "action_id": "a3",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见65张（含他家暗手等）。"
+      },
+      "ukeire.a4": {
+        "action_id": "a4",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a5": {
+        "action_id": "a5",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见65张（含他家暗手等）。"
+      },
+      "ukeire.a6": {
+        "action_id": "a6",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见23张（含他家暗手等）。"
+      },
+      "ukeire.a7": {
+        "action_id": "a7",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见30张（含他家暗手等）。"
+      },
+      "ukeire.a8": {
+        "action_id": "a8",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a9": {
+        "action_id": "a9",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见69张（含他家暗手等）。"
+      }
+    },
+    "order": [
+      "a4",
+      "a8",
+      "a11",
+      "a12",
+      "a0",
+      "a2",
+      "a9",
+      "a10",
+      "a3",
+      "a5",
+      "a7",
+      "a6",
+      "a1"
+    ]
+  },
+  "state.hanchan/synthetic/1/10": {
+    "facts": {
+      "defense.1.a0": {
+        "action_id": "a0",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a1": {
+        "action_id": "a1",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见2张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a10": {
+        "action_id": "a10",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a11": {
+        "action_id": "a11",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a12": {
+        "action_id": "a12",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a2": {
+        "action_id": "a2",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a3": {
+        "action_id": "a3",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a4": {
+        "action_id": "a4",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a5": {
+        "action_id": "a5",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a6": {
+        "action_id": "a6",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a7": {
+        "action_id": "a7",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a8": {
+        "action_id": "a8",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a9": {
+        "action_id": "a9",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.2.a0": {
+        "action_id": "a0",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a1": {
+        "action_id": "a1",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见2张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a10": {
+        "action_id": "a10",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a11": {
+        "action_id": "a11",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a12": {
+        "action_id": "a12",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a2": {
+        "action_id": "a2",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a3": {
+        "action_id": "a3",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a4": {
+        "action_id": "a4",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a5": {
+        "action_id": "a5",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a6": {
+        "action_id": "a6",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a7": {
+        "action_id": "a7",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a8": {
+        "action_id": "a8",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a9": {
+        "action_id": "a9",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.3.a0": {
+        "action_id": "a0",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a1": {
+        "action_id": "a1",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见2张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a10": {
+        "action_id": "a10",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a11": {
+        "action_id": "a11",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a12": {
+        "action_id": "a12",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a2": {
+        "action_id": "a2",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a3": {
+        "action_id": "a3",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a4": {
+        "action_id": "a4",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a5": {
+        "action_id": "a5",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a6": {
+        "action_id": "a6",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a7": {
+        "action_id": "a7",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a8": {
+        "action_id": "a8",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a9": {
+        "action_id": "a9",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "endgame.standing.a0": {
+        "action_id": "a0",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a1": {
+        "action_id": "a1",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a10": {
+        "action_id": "a10",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a11": {
+        "action_id": "a11",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a12": {
+        "action_id": "a12",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a2": {
+        "action_id": "a2",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a3": {
+        "action_id": "a3",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a4": {
+        "action_id": "a4",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a5": {
+        "action_id": "a5",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a6": {
+        "action_id": "a6",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a7": {
+        "action_id": "a7",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a8": {
+        "action_id": "a8",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a9": {
+        "action_id": "a9",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "ukeire.a0": {
+        "action_id": "a0",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见70张（含他家暗手等）。"
+      },
+      "ukeire.a1": {
+        "action_id": "a1",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见21张（含他家暗手等）。"
+      },
+      "ukeire.a10": {
+        "action_id": "a10",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见67张（含他家暗手等）。"
+      },
+      "ukeire.a11": {
+        "action_id": "a11",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a12": {
+        "action_id": "a12",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a2": {
+        "action_id": "a2",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见70张（含他家暗手等）。"
+      },
+      "ukeire.a3": {
+        "action_id": "a3",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见64张（含他家暗手等）。"
+      },
+      "ukeire.a4": {
+        "action_id": "a4",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a5": {
+        "action_id": "a5",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见64张（含他家暗手等）。"
+      },
+      "ukeire.a6": {
+        "action_id": "a6",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见23张（含他家暗手等）。"
+      },
+      "ukeire.a7": {
+        "action_id": "a7",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见30张（含他家暗手等）。"
+      },
+      "ukeire.a8": {
+        "action_id": "a8",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a9": {
+        "action_id": "a9",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见68张（含他家暗手等）。"
+      }
+    },
+    "order": [
+      "a4",
+      "a8",
+      "a11",
+      "a12",
+      "a0",
+      "a2",
+      "a9",
+      "a10",
+      "a3",
+      "a5",
+      "a7",
+      "a6",
+      "a1"
+    ]
+  },
+  "state.hanchan/synthetic/1/2": {
+    "facts": {
+      "defense.1.a0": {
+        "action_id": "a0",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a1": {
+        "action_id": "a1",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a10": {
+        "action_id": "a10",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a11": {
+        "action_id": "a11",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a12": {
+        "action_id": "a12",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a2": {
+        "action_id": "a2",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a3": {
+        "action_id": "a3",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a4": {
+        "action_id": "a4",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a5": {
+        "action_id": "a5",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a6": {
+        "action_id": "a6",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a7": {
+        "action_id": "a7",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a8": {
+        "action_id": "a8",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.1.a9": {
+        "action_id": "a9",
+        "actor": 1,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位1（未立直）未确认现物。"
+      },
+      "defense.2.a0": {
+        "action_id": "a0",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a1": {
+        "action_id": "a1",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a10": {
+        "action_id": "a10",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a11": {
+        "action_id": "a11",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a12": {
+        "action_id": "a12",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a2": {
+        "action_id": "a2",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a3": {
+        "action_id": "a3",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a4": {
+        "action_id": "a4",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a5": {
+        "action_id": "a5",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a6": {
+        "action_id": "a6",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a7": {
+        "action_id": "a7",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a8": {
+        "action_id": "a8",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.2.a9": {
+        "action_id": "a9",
+        "actor": 2,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位2（未立直）未确认现物。"
+      },
+      "defense.3.a0": {
+        "action_id": "a0",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍0m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a1": {
+        "action_id": "a1",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍0p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a10": {
+        "action_id": "a10",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍7s，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a11": {
+        "action_id": "a11",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍8m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a12": {
+        "action_id": "a12",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍9p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a2": {
+        "action_id": "a2",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍1m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a3": {
+        "action_id": "a3",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍2m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a4": {
+        "action_id": "a4",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍3p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a5": {
+        "action_id": "a5",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍4m，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a6": {
+        "action_id": "a6",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍4p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a7": {
+        "action_id": "a7",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍5z，同种牌已知可见2张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a8": {
+        "action_id": "a8",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍6p，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "defense.3.a9": {
+        "action_id": "a9",
+        "actor": 3,
+        "precision": "exact",
+        "text": "舍6s，同种牌已知可见1张（含手牌）。对座位3（未立直）未确认现物。"
+      },
+      "endgame.standing.a0": {
+        "action_id": "a0",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a1": {
+        "action_id": "a1",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a10": {
+        "action_id": "a10",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a11": {
+        "action_id": "a11",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a12": {
+        "action_id": "a12",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a2": {
+        "action_id": "a2",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a3": {
+        "action_id": "a3",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a4": {
+        "action_id": "a4",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a5": {
+        "action_id": "a5",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a6": {
+        "action_id": "a6",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a7": {
+        "action_id": "a7",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a8": {
+        "action_id": "a8",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "endgame.standing.a9": {
+        "action_id": "a9",
+        "actor": 0,
+        "precision": "exact",
+        "text": "常规局，舍牌暂计28000点，按同分顺序第1，与座位1差+5000点（未结算）。"
+      },
+      "ukeire.a0": {
+        "action_id": "a0",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见71张（含他家暗手等）。"
+      },
+      "ukeire.a1": {
+        "action_id": "a1",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见22张（含他家暗手等）。"
+      },
+      "ukeire.a10": {
+        "action_id": "a10",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见69张（含他家暗手等）。"
+      },
+      "ukeire.a11": {
+        "action_id": "a11",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a12": {
+        "action_id": "a12",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a2": {
+        "action_id": "a2",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见71张（含他家暗手等）。"
+      },
+      "ukeire.a3": {
+        "action_id": "a3",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见65张（含他家暗手等）。"
+      },
+      "ukeire.a4": {
+        "action_id": "a4",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a5": {
+        "action_id": "a5",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见65张（含他家暗手等）。"
+      },
+      "ukeire.a6": {
+        "action_id": "a6",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见23张（含他家暗手等）。"
+      },
+      "ukeire.a7": {
+        "action_id": "a7",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见30张（含他家暗手等）。"
+      },
+      "ukeire.a8": {
+        "action_id": "a8",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为2，改善牌中未见16张（含他家暗手等）。"
+      },
+      "ukeire.a9": {
+        "action_id": "a9",
+        "actor": 0,
+        "precision": "exact",
+        "text": "舍牌后向听数为3，改善牌中未见69张（含他家暗手等）。"
+      }
+    },
+    "order": [
+      "a4",
+      "a8",
+      "a11",
+      "a12",
+      "a0",
+      "a2",
+      "a9",
+      "a10",
+      "a3",
+      "a5",
+      "a7",
+      "a6",
+      "a1"
+    ]
+  }
+}

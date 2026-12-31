@@ -1,6 +1,6 @@
 # TASK-201 V3.1 主面板与对局助手
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-200

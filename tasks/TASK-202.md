@@ -1,6 +1,6 @@
 # TASK-202 V3.1 悬浮窗与自动切换
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-200

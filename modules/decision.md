@@ -20,3 +20,4 @@
 - [TASK-045 缓存与决策调度整合](../tasks/TASK-045.md)
 - [TASK-047 可核验的战略理由](../tasks/TASK-047.md)
 - [TASK-049 异常恢复与故障注入](../tasks/TASK-049.md)
+- [TASK-050 手动输入离线体验版](../tasks/TASK-050.md)

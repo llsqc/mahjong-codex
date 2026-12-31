@@ -23,3 +23,5 @@
 - [TASK-044 双赛制模拟整局回放](../tasks/TASK-044.md)
 - [TASK-046 复杂副露与振听回放](../tasks/TASK-046.md)
 - [TASK-048 长时间运行稳定性](../tasks/TASK-048.md)
+- [TASK-053 离线决策质量评估](../tasks/TASK-053.md)
+- [TASK-054 长周期稳定性验证](../tasks/TASK-054.md)

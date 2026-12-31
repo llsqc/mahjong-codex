@@ -3,7 +3,7 @@
 状态 TODO
 优先级 P0
 模块 release
-依赖 TASK-029
+依赖 TASK-029 TASK-053 TASK-054
 工作树 -
 
 ## 目标

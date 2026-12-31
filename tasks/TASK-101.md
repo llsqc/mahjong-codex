@@ -1,6 +1,6 @@
 # TASK-101 网页决策与悬浮窗展示适配
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-025 TASK-047 TASK-062 TASK-072 TASK-077
@@ -17,3 +17,5 @@ src/overlay/web/、tests/TASK-101/、reports/TASK-101/、本卡、progress/hando
 
 ## 进度
 第十六批。只新增本卡子目录及配套测试、报告、交接，不修改已有 Python 基线文件、父包、共享契约或 C# 迁移内容。可独立离线验收，不代替 070、078 或 Steam 实测。
+
+已完成网页纯展示模型及注入式模拟渲染。东风、半庄与生命周期共 12 项离线测试通过，待总控复验。见[报告](../reports/TASK-101/README.md)和[交接](../progress/handoffs/TASK-101.md)。未打开窗口或连接实机。

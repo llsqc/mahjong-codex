@@ -1,6 +1,6 @@
 # TASK-223 实时牌局生命周期
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-219 TASK-093

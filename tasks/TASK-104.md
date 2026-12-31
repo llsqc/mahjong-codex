@@ -1,6 +1,6 @@
 # TASK-104 Codex 会话预热与截止模拟
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P1
 模块 codex
 依赖 TASK-022 TASK-023 TASK-060 TASK-068
@@ -17,3 +17,5 @@ src/codex_client/warmup/、tests/TASK-104/、reports/TASK-104/、本卡、progre
 
 ## 进度
 第十六批。只新增本卡子目录及配套测试、报告、交接，不修改已有 Python 基线文件、父包、共享契约或 C# 迁移内容。可独立离线验收，不代替 070、078 或 Steam 实测。
+
+已完成进程内预热与截止模拟，13 项离线测试通过。合成冷启动在额度阶段到达 4500 ms，暖决策 4456 ms，另需预热 4456 ms。网页 3500 ms 窗口两者均超时。实发为零，未改线上配置。见 [报告](../reports/TASK-104/README.md) 与 [交接](../progress/handoffs/TASK-104.md)。

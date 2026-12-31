@@ -1,6 +1,6 @@
 # TASK-114 决策质量验收标准
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P1
 模块 decision
 依赖 TASK-064 TASK-107 TASK-108
@@ -17,3 +17,6 @@
 
 ## 验收
 报告入口 reports/TASK-114/README.md。给出边界、复现、限制与后续交接。至少一组可重复正反例校验，python -B -m unittest discover -s tests/TASK-114 -v 无失败无跳过。仅提交普通文本、小型合成数据和设计稿。
+
+## 进度
+第十八批 qualitygate，基线 d99fce2。完成安全、分层质量、时延及证据不足的离线判定。13 项合成测试通过，零跳过。真实上线未知，待总控复验[报告](../reports/TASK-114/README.md)与[交接](../progress/handoffs/TASK-114.md)。

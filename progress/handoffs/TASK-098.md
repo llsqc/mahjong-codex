@@ -1,8 +1,11 @@
 # TASK-098 交接
 
 - REVIEW，dev/task-098，工作树 cs-bundle，起点 0926601，提交取 git rev-parse dev/task-098。授权变更限于本卡打包、测试、文档和 App 启动、演示设置桥接。无共享工程或 UI 样式变更。
-- 本树 scratch/MahjongCodex-V31-Portable-win-x64-098.zip 与 .zip.sha256，运行、哈希、回退说明及复跑步骤见[报告](../../reports/TASK-098/README.md)。524 文件，.NET 10.0.16 x64 私有运行时。
+- 原 cs-bundle 的 098 ZIP 已撤出交付，改用 csharp/scratch/MahjongCodex-V31-Portable-win-x64-098-R2.zip 与 .zip.sha256，运行、哈希、回退说明及复跑步骤见[报告](../../reports/TASK-098/README.md)。524 文件，.NET 10.0.16 x64 私有运行时。
 - 开发树 098 通过 2/2，209、216、217 通过 5/5。中文路径两次候选启动和 RC3 原版回退均私有加载，原版和原配置未变。无净机、真实服务、游戏或账号验证。未启动 099，不推送、不发布。
 
 ## 迁移线验收 DONE
 审核 ddcea50b3325fcb2d96d45d8374794f99ff0ca23。迁移树复验 7/7，重建件中文目录两次启动、RC3 私有运行时回退、原设置保护均通过。开发树交付 ZIP 摘要、CRC 和清单复核通过。详见报告末节。099 未派发。
+
+## R2 补丁
+正式交付仅用迁移树 R2，SHA256 0820AD239BAADC060D637E16D16DE3DB5AE013819128D9DDAE5B613F2312692B。初版 DLL 本机路径问题由独立构建目录及二进制检查修复。复跑 7/7，测试后再次构建清单一致，R2 中文目录两次启动及 RC3 回退均私有加载。详见报告 R2 节。

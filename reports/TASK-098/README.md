@@ -4,11 +4,11 @@
 
 ## 交付
 
-目录 D:/tools/MahjongCopilot/MahjongCodex/.worktrees/cs-bundle/scratch/。
+目录 D:/tools/MahjongCopilot/MahjongCodex/.worktrees/csharp/scratch/。
 
-- MahjongCodex-V31-Portable-win-x64-098.zip，76,818,819 字节，SHA256 为 8FCD233DB0B6675F7D2E83C6633DC91402CBAAF225F61DFA0706DC1633098CA9。相邻 .zip.sha256 供核对。
+- MahjongCodex-V31-Portable-win-x64-098-R2.zip，76,817,851 字节，SHA256 为 0820AD239BAADC060D637E16D16DE3DB5AE013819128D9DDAE5B613F2312692B。相邻 .zip.sha256 供核对。
 - 整包解压至本地可写目录，进入同名文件夹，双击 MahjongCodex.App.exe。使用系统 Windows x64，保留完整目录，无需用户安装 SDK、.NET 或 Python。不要直接在 ZIP 中启动。
-- 解压后 524 个文件共 182,060,214 字节。SHA256SUMS.txt 覆盖其余 523 个文件，自身 SHA256 为 0FE066BCFF4FCBB20EECF62A4FA9890092EF0FC90CFA316DA38B1F74DF120B7D。EXE 的 SHA256 为 E65EFEEFBC871B58D6AF5D6D71DBDE0ED72B333ACCF5C5DA4C753AA5AE955A45。首次启动后新增 config/demo.json。
+- 解压后 524 个文件共 182,046,369 字节。SHA256SUMS.txt 覆盖其余 523 个文件，自身 SHA256 为 D61344C0DAC2B044074FF51F313CAD61DA32717AF15BE42AB641F2DFE3DD8E1E。EXE 的 SHA256 为 C9B0CCE3040C107D7C4294F878089C3746CDDAE9A3006A23D31BAFE903AA2C17。首次启动后新增 config/demo.json。
 - 旧包位于同级工作树 cs-render/scratch/MahjongCodex-V31-win-x64-217rc3.zip，SHA256 为 5E9E1E2664625B3F9D95F31C3A2FB32314FFD48FC13C42FE0D437245D40C72AA。
 
 ## 构建和许可核对
@@ -42,7 +42,15 @@ Pop-Location
 & ./tests/TASK-098/Verify.ps1 -Zip "scratch/$name.zip" -OldZip ../cs-render/scratch/MahjongCodex-V31-win-x64-217rc3.zip -Run
 ~~~
 
-## 开发树证据
+## R2 修复与复验
+
+仅交付本报告开头的 098-R2。总控发现旧 8FCD233D 包的 15 个项目 DLL 均残留开发树绝对 PDB 路径，该包撤出交付。以下初版记录仅用于追溯。RC3 旧版摘要仍为 5E9E1E26 开头的原值。
+
+- 迁移树在 38c6492 后按授权修正打包脚本。每次 locked restore 与 publish 共用全新 GUID 的 --artifacts-path，独立 bin、obj，避免复用常规测试的中间程序集和 apphost。构建前后由 CheckBinaries.ps1 和 Verify.ps1 对项目二进制检查工作树路径、托管 CodeView、嵌入 PDB、.pdb 残留及 SDK 10.0.405 的原生私有搜索配置。旧包被检查拒绝。微软原生 apphost 自带上游构建信息，未改厂商二进制的调试信息。
+- 实际 R2 ZIP 通过 SHA256、CRC 和 524 项检查。逐项检查 UTF-8、UTF-16LE，不含本机工作树名、用户目录及构建目录前缀。15 个托管 DLL 无 CodeView 或 PDB 引用。再次跑 098 和 209、216、217 共 7/7 后，用新的独立中间目录构建 V31-098-post-test，523 项清单逐项相同，ZIP 顶层目录名和时间戳不同。
+- 在 csharp/scratch/便携 复验 e4e5c71e 解压 R2。候选 170760、168756 及回退 199276 均实际加载包内 hostfxr、hostpolicy、coreclr、wpfgfx_cor3 10.0.16，主窗口正常启动、退出码 0。相同 20 份合成记录、配置副本、旧设置和原 RC3 的 39 个文件复验通过。无净机、游戏或网络验证。后续复验请使用 integration/csharp 最新的脚本。
+
+## 初版开发树证据（已撤出交付）
 
 - 098 Release 2/2，通过真实 PreferenceEditor 保存再构造控制器读取、独立副本、无标志、无数据目录、异常文件、非法透明度和重复按键。209、216、217 Release 5/5，合成数据 20 场、140 局、1498 窗口。未更改界面样式或共享契约。
 - scratch/便携 复验 c1abb246 下分开解压。候选进程 35120 和 144016 将 PATH 限为系统目录、两个 DOTNET_ROOT 设为不存在路径，工作目录位于程序目录外。第一次生成默认偏好，第二次用独立的 safe、0.75 合成配置副本，退出后副本哈希不变。候选均退出后脚本启动原 RC3 进程 70116，三个程序均出现 Mahjong Codex 主窗口并正常退出。
@@ -53,4 +61,4 @@ Pop-Location
 
 已审 ddcea50b3325fcb2d96d45d8374794f99ff0ca23。integration/csharp 独立构建 scratch/V31-098-integration.zip，仅用于复验。锁定离线还原，098 2/2、209、216、217 共 5/5。scratch/便携 复验 71edb9d1 下的候选进程 218596、96652 与回退 RC3 进程 202576 均使用该测试包内 10.0.16 的四个指定模块，窗口正常关闭、返回码 0。候选配置副本、原设置与原版文件保持不变。回退流程不依赖系统已安装的桌面运行时。实测主机装有全局 .NET，仍需区别于净机验证。
 
-两包相对文件名一致，479 项运行时及许可、20 份合成数据逐字节相同。独立构建的程序集、EXE 和总清单摘要有差异，5 个随附文本的换行符由 Git 规范化。未声明可逐字节复现。Verify.ps1 会按当前构建树核对随附文本，应用于本树新构建的 ZIP。另在集成树独立核对开发树交付 ZIP 的固定 SHA256、CRC、524 项与内置清单。交付认准本报告开头 8FCD233D 开头的 ZIP，不以重建件替换。无净机或真实链路结论，未启动 099。
+两包相对文件名一致，479 项运行时及许可、20 份合成数据逐字节相同。独立构建的程序集、EXE 和总清单摘要有差异，5 个随附文本的换行符由 Git 规范化。未声明可逐字节复现。Verify.ps1 会按当前构建树核对随附文本，应用于本树新构建的 ZIP。另在集成树独立核对开发树交付 ZIP 的固定 SHA256、CRC、524 项与内置清单。初版已在 R2 修复后撤出交付。无净机或真实链路结论，未启动 099。

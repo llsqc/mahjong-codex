@@ -17,16 +17,21 @@ $env:NUGET_PACKAGES = "$scratch/packages"
 $env:DOTNET_NOLOGO = '1'
 $source = (Resolve-Path -LiteralPath $DotNetHome).Path
 $dotnet = Join-Path $source 'dotnet.exe'
+# Never reuse the normal build/test obj, including SDK apphost intermediate files.
+$artifacts = Join-Path $scratch ('build098-' + [guid]::NewGuid().ToString('N'))
+if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
 Push-Location "$root/dotnet"
 try {
-    & $dotnet restore src/App --source $Feed --locked-mode -p:NuGetAudit=false -v:q
+    & $dotnet restore src/App --artifacts-path $artifacts --source $Feed --locked-mode -p:NuGetAudit=false -v:q
     if ($LASTEXITCODE) { throw 'Locked restore failed' }
-    & $dotnet publish src/App -c Release --no-restore --no-self-contained -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Portable.targets" -o $out -v:q
+    & $dotnet publish src/App --artifacts-path $artifacts -c Release --no-restore --no-self-contained -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Portable.targets" -o $out -v:q
     if ($LASTEXITCODE) { throw 'Release build failed' }
 } finally { Pop-Location }
 $modules = 'Akagi App Codex Decision Desktop Domain GameState Replay Scoring Strategy Tiles Vision WebFlow WebMatch WebStream'.Split(' ')
 $allowed = @($modules | ForEach-Object { "MahjongCodex.$_.dll" }) + @('MahjongCodex.App.exe','MahjongCodex.App.deps.json','MahjongCodex.App.runtimeconfig.json')
 if (Compare-Object $allowed @(Get-ChildItem -LiteralPath $out -Force -Name)) { throw 'Unexpected app output' }
+. "$PSScriptRoot/CheckBinaries.ps1"
+Assert-PortableBinaries $out $root
 $deps = Get-Content -LiteralPath "$out/MahjongCodex.App.deps.json" -Raw | ConvertFrom-Json -AsHashtable
 foreach ($item in $deps.libraries.GetEnumerator()) {
     if ($item.Value.type -notin 'project','reference' -or $item.Key -notmatch '^MahjongCodex\.([A-Za-z]+)(\.Reference)?/[0-9.]+$' -or $Matches[1] -notin $modules) { throw "Unexpected dependency $($item.Key)" }

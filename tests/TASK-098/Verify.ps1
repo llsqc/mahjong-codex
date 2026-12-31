@@ -38,6 +38,8 @@ $runtime = Join-Path $dir 'runtime'
 $manifest = Join-Path $dir 'SHA256SUMS.txt'
 $known = "$root/migration/package"
 Assert-Tree $dir $manifest 524
+. "$known/CheckBinaries.ps1"
+Assert-PortableBinaries $dir $root
 Assert-Tree $runtime "$known/runtime-10.0.16.sha256" 479
 Assert-Tree $old "$known/RC3.sha256" 39
 foreach ($f in 'Rollback.ps1','runtime-10.0.16.sha256','RC3.sha256','README.txt','NOTICE.txt') {

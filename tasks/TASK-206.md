@@ -1,10 +1,10 @@
 # TASK-206 V3.1 数据接线与整体离线验收
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 ui
 依赖 TASK-201 TASK-202 TASK-203 TASK-204 TASK-205
-工作树 -
+工作树 cs-ui
 
 ## 归属及技术选型
 第十九批，integration/csharp，C# 迁移子总控验收，仅本线 DONE。Windows x64、.NET 10 WPF/MVVM，C# 与 XAML，生产桌面和 xUnit 测试。沿用 094、096，100–104 仅参考。无新包或 Python 运行时。

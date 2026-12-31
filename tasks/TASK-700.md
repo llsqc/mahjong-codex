@@ -1,6 +1,6 @@
 # TASK-700 离线整场验收工具与故障回归
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 -

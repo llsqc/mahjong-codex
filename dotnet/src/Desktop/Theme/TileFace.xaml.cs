@@ -1,3 +1,5 @@
+using System.Windows.Media;
+using System.Windows.Media.Effects;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -49,11 +51,18 @@ public partial class TileFace : UserControl
     private void Refresh()
     {
         var label = TileLabel.Describe(Tile, Mark);
-        Rank.Text = label.Rank;
-        Suit.Text = label.Suit;
-        Badge.Text = label.Badge;
-        Rank.SetResourceReference(TextBlock.ForegroundProperty, label.Ink);
-        Suit.SetResourceReference(TextBlock.ForegroundProperty, label.Ink);
+        Artwork.Source = TileArtwork.For(Tile);
+        var primary = Mark == TileMark.Primary;
+        var candidate = Mark == TileMark.Candidate;
+        Body.RenderTransform = new TranslateTransform(0, -Body.Height * (primary ? .13 : candidate ? .09 : 0));
+        Pointer.Visibility = primary ? Visibility.Visible : Visibility.Collapsed;
+        Compare.Visibility = candidate ? Visibility.Visible : Visibility.Collapsed;
+        Outline.BorderBrush = primary ? Pointer.Fill : candidate ? TileArtwork.Brush("#86DEEC") : null;
+        Edge.Visibility = primary ? Visibility.Collapsed : Visibility.Visible;
+        Base.Background = TileArtwork.Brush(primary ? "#BC9851" : "#A7A891");
+        Base.Effect = primary
+            ? new DropShadowEffect { Color = Color.FromRgb(255, 206, 104), ShadowDepth = 0, BlurRadius = 19, Opacity = .35 }
+            : new DropShadowEffect { Color = Color.FromRgb(9, 38, 29), Direction = 270, ShadowDepth = 2.5, BlurRadius = 7, Opacity = .35 };
         AutomationProperties.SetName(this, label.Name);
         ToolTip = label.Name;
     }

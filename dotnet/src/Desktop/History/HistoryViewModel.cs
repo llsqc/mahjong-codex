@@ -18,6 +18,7 @@ public sealed record HistoryRow(HistoryKey Key, string Label, HistoryDetail Deta
 public sealed record HistoryDetail(string Heading, ImmutableArray<Tile?> Hand, string HandLabel,
     string Recommendation, string Origin, string Reason, string Played, string Difference)
 {
+    public Tile? Draw { get; init; }
     const string Missing = "未记录";
 
     internal static string Round(State? state)
@@ -45,10 +46,10 @@ public sealed record HistoryDetail(string Heading, ImmutableArray<Tile?> Hand, s
         return text;
     }
 
-    internal static HistoryDetail From(HistoryEntry entry)
+    internal static HistoryDetail From(HistoryEntry entry, bool demo = false)
     {
         var state = entry.Position;
-        var source = entry.Source switch
+        var source = demo ? "合成演示" : entry.Source switch
         {
             TableSourceKind.AkagiLog => "Akagi 日志", TableSourceKind.SteamVision => "Steam 视觉", _ => "来源未知"
         };
@@ -61,6 +62,7 @@ public sealed record HistoryDetail(string Heading, ImmutableArray<Tile?> Hand, s
         {
             AdviceSource.Cloud => "Codex", AdviceSource.Akagi => "Akagi", AdviceSource.Offline => "离线", _ => Missing
         };
+        if (demo && origin != Missing) origin += " · 模拟";
         var difference = advised == null || entry.Played == null ? "证据不足，无法比较" :
             DisplayTurn.SameMove(advised, entry.Played) ? "动作相同" : "动作不同";
         var reason = entry.Reason;
@@ -68,10 +70,10 @@ public sealed record HistoryDetail(string Heading, ImmutableArray<Tile?> Hand, s
             evidence.Action.Id == advised.Id && DisplayTurn.SameMove(evidence.Action, advised))
             reason = evidence.Reason;
         // Only accept the host's redacted explanation. Never render keys, IDs or raw records.
-        if (advised == null || string.IsNullOrWhiteSpace(reason) || reason.IndexOfAny(['/', '\\', '@']) >= 0 ||
+        if ((!demo && advised == null) || string.IsNullOrWhiteSpace(reason) || reason.IndexOfAny(['/', '\\', '@']) >= 0 ||
             reason.Any(char.IsControl)) reason = Missing;
         return new(heading, state?.Hand ?? [], handLabel, Describe(advised), origin, reason,
-            Describe(entry.Played), difference);
+            Describe(entry.Played), difference) { Draw = state?.Draw };
     }
 }
 
@@ -82,6 +84,11 @@ public sealed class HistoryViewModel(DisplayCommands commands) : IDisplaySink
     public ImmutableArray<HistoryGroup> Groups { get; private set; } = [];
     public HistoryGroup? Group { get; private set; }
     public HistoryRow? Current { get; private set; }
+    public string Title { get; private set; } = "对局记录";
+    public string Result { get; private set; } = "";
+    public string Annotation { get; private set; } = "";
+    public System.Windows.Input.ICommand? Home { get; } = commands.DemoCommand;
+    bool simulated;
     public bool CanSelect => select != null && !Groups.IsEmpty;
     public string Status { get; private set; } = "暂无可复盘的牌局";
     public static bool IsNarrow(double width) => width < 680;
@@ -89,10 +96,14 @@ public sealed class HistoryViewModel(DisplayCommands commands) : IDisplaySink
     public void Present(DisplaySnapshot snapshot)
     {
         var data = snapshot.History is { IsDefault: false } rows ? rows : [];
-        if (entries == data && (snapshot.SelectedHistory == null && Current != null ||
-            snapshot.SelectedHistory != null && snapshot.SelectedHistory == Current?.Key)) return;
-        if (entries != data)
+        var demo = snapshot.Demo;
+        Title = demo == null ? "对局记录" :
+            $"{demo.MatchTitle} · {demo.HandLabel} · 第 {demo.TurnNumber} 巡";
+        Result = demo == null ? "" :
+            $"合成演示　 本局结算 · {Known(demo.Settlement)}　 全场终分 · {Known(demo.FinalScores)}";
+        if (entries != data || simulated != (demo != null))
         {
+            simulated = demo != null;
             entries = data;
             var keys = new HashSet<HistoryKey>();
             if (entries.Any(e => e?.Key is not { Generation: > 0, Turn: > 0 } k ||
@@ -107,15 +118,33 @@ public sealed class HistoryViewModel(DisplayCommands commands) : IDisplaySink
                         [.. hand.OrderBy(e => e.Key.Turn).Select(ToRow)]))];
             }
         }
-        var key = snapshot.SelectedHistory ?? Current?.Key;
+        var key = snapshot.SelectedHistory ?? (simulated ? null : Current?.Key);
         var row = Groups.SelectMany(g => g.Rows).FirstOrDefault(r => r.Key == key);
-        if (row == null && snapshot.SelectedHistory == null) row = Groups.FirstOrDefault()?.Rows[0];
+        if (!simulated && row == null && snapshot.SelectedHistory == null) row = Groups.FirstOrDefault()?.Rows[0];
         SetCurrent(row);
+        if (simulated && snapshot.SelectedHistory == null && !Groups.IsEmpty) Status = "请选择一巡";
+        // Playback notes belong only to the explicitly selected turn.
+        if (demo != null && row != null && row.Key.Turn == demo.TurnNumber)
+        {
+            var notes = new List<string>();
+            void Add(string label, string? value)
+            {
+                if (!string.IsNullOrWhiteSpace(value) && value.IndexOfAny(['/', '\\', '@']) < 0 &&
+                    !value.Any(char.IsControl)) notes.Add($"{label} · {value}");
+            }
+            Add("模拟批注", demo.Explanation);
+            Add("Akagi 模拟", demo.AkagiText);
+            Add("Codex 模拟", demo.CodexText);
+            Add("动作批注", demo.ActualText);
+            Annotation = string.Join("　", notes);
+        }
     }
 
-    static HistoryRow ToRow(HistoryEntry entry)
+    static string Known(string? value) => string.IsNullOrWhiteSpace(value) ? "未知" : value;
+
+    HistoryRow ToRow(HistoryEntry entry)
     {
-        var detail = HistoryDetail.From(entry);
+        var detail = HistoryDetail.From(entry, simulated);
         var incomplete = entry.Position == null || entry.Position.HistoryComplete == false ||
             entry.Position.Hand.Contains(null) || entry.Recommended == null || entry.Played == null ||
             entry.Origin == null || detail.Reason == "未记录";
@@ -125,6 +154,7 @@ public sealed class HistoryViewModel(DisplayCommands commands) : IDisplaySink
 
     void SetCurrent(HistoryRow? row)
     {
+        Annotation = "";
         Current = row;
         Group = row == null ? null : Groups.First(g => g.Rows.Contains(row));
         Status = entries.IsEmpty ? "暂无可复盘的牌局" : Groups.IsEmpty ? "记录不完整，无法定位巡次" :

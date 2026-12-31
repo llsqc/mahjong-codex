@@ -14,7 +14,21 @@ public sealed record DisplayPreferences(TableSourceKind? Source = null, string? 
     string ToggleLayoutKey = "V", string ToggleVisibilityKey = "H", string HideKey = "Esc");
 
 public sealed record SeatRisk(Opponent Seat, string? Text = null, bool? Riichi = null,
-    string? RiverEvidence = null, string? Estimate = null);
+    string? RiverEvidence = null, string? Estimate = null)
+{
+    public string? Brief
+    {
+        get
+        {
+            if (RiverEvidence is not { } full || !full.Contains("同种牌已知可见")) return null;
+            var count = System.Text.RegularExpressions.Regex.Match(full, "同种牌已知可见([0-4])张");
+            var reason = full.Contains("该家曾舍同种牌") ? "曾打出同种牌" :
+                full.Contains("该家立直后同种牌已通过") ? "立直后已通过" :
+                full.Contains("未确认现物") ? "未确认现物" : "依据未知";
+            return count.Success ? $"{reason} · 可见 {count.Groups[1].Value} 张（含手牌）" : reason;
+        }
+    }
+}
 public sealed record Improvement(Tile Tile, int? Unseen);
 public sealed record CandidateEvidence(GameAction Action, int? Shanten = null, int? UnseenUpper = null,
     ImmutableArray<Improvement>? Improvements = null, ImmutableArray<SeatRisk>? Risks = null,
@@ -83,6 +97,7 @@ public sealed record DisplayTurn(DecisionKey Key, TimeSpan Deadline, LegalAction
 public sealed record DisplaySnapshot
 {
     public TableSession? Session { get; init; }
+    public DemoStatus? Demo { get; init; }
     public long? Sequence { get; init; }
     public SyncStatus? Sync { get; init; }
     public bool Live { get; init; }
@@ -96,6 +111,30 @@ public sealed record DisplaySnapshot
     public DisplayPreferences? Preferences { get; init; }
     public ImmutableArray<HistoryEntry>? History { get; init; }
     public HistoryKey? SelectedHistory { get; init; }
+
+    public bool IsPlayback => Demo != null && Session == null && !Live;
+
+    // Used only by read-only views. Offline snapshots never become Ready.
+    public DisplaySnapshot ForView(TimeSpan now)
+    {
+        if (!IsPlayback) return At(now);
+        if (Demo!.Mode == "other" || Turn is not { } t || Position == null ||
+            t.Deadline <= now || !t.Legal.Complete || t.Legal.Actions.IsDefaultOrEmpty ||
+            (Demo.Mode == "call" ? !t.IsResponse : t.IsSelfTurn != true))
+            return this with { Turn = null, Trial = null };
+        Suggestion? Offline(Suggestion? s) => s is { Source: AdviceSource.Offline, Reference: null } &&
+            s.Key == t.Key && t.Allows(s.Action) && s.VerifiedAt <= now ? s : null;
+        return this with
+        {
+            Turn = t with { Primary = Offline(t.Primary), Codex = Offline(t.Codex), Akagi = Offline(t.Akagi),
+                Candidates = t.Candidates?.Where(c => t.Allows(c.Action)).ToImmutableArray() },
+            Trial = Trial?.Key == t.Key && t.Allows(Trial.Action) ? Trial : null
+        };
+    }
+
+    public bool Split(TimeSpan now) => IsPlayback
+        ? ForView(now).Turn is { Codex: { } c, Akagi: { } a } && !DisplayTurn.SameMove(c.Action, a.Action)
+        : Turn?.HasDisagreement(now) == true;
 
     public bool Ready => Session != null && Connected && Live && Focused && TargetConfirmed &&
         Sync == SyncStatus.Synchronized;
@@ -124,10 +163,19 @@ public sealed record DisplaySnapshot
     // Automatic baseline only. TASK-202 owns manual visibility and per-decision overrides.
     public DisplayMode AutomaticMode(TimeSpan now)
     {
-        var current = At(now);
-        if (!current.Ready) return DisplayMode.Hidden;
+        var current = ForView(now);
+        if (!current.Ready && !current.IsPlayback) return DisplayMode.Hidden;
         if (current.Turn is not { } turn) return DisplayMode.Status;
-        return turn.IsResponse || current.OpponentRiichi || turn.HasDisagreement(now) ||
+        return turn.IsResponse || current.OpponentRiichi || current.Split(now) ||
             Preferences?.Layout == BaseLayout.Detailed ? DisplayMode.Detailed : DisplayMode.Compact;
     }
+}
+
+// Display metadata only. The simulated session never enters a live source or client.
+public sealed record DemoStatus(string MatchTitle, string HandLabel, int TurnNumber,
+    string? Settlement, string? FinalScores, bool Playing, string Mode,
+    string? AkagiText = null, string? CodexText = null, string? ActualText = null,
+    string? Explanation = null)
+{
+    public string? Exercise { get; init; }
 }

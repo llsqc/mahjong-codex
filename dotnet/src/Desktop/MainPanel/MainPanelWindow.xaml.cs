@@ -17,6 +17,11 @@ public partial class MainPanelWindow : Window, IDisplaySink
         InitializeComponent();
         DataContext = model;
         Surface.SizeChanged += (_, e) => model.Resize(e.NewSize.Width);
+        Surface.SelectionChanged += (_, e) =>
+        {
+            if (e.OriginalSource == Surface)
+                (Surface.Template?.FindName("Scroll", Surface) as ScrollViewer)?.ScrollToTop();
+        };
         Closed += (_, _) =>
         {
             closed = true;
@@ -32,6 +37,19 @@ public partial class MainPanelWindow : Window, IDisplaySink
         face.SetBinding(TileFace.TileProperty, new Binding(nameof(PanelTile.Tile)));
         face.SetBinding(TileFace.MarkProperty, new Binding(nameof(PanelTile.Mark)));
         host.Content = face;
+    }
+
+    public void ShowAssistant()
+    {
+        Dispatcher.VerifyAccess();
+        if (!closed) Surface.SelectedIndex = 0;
+    }
+
+    private void TryTile(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: PanelTile tile } &&
+            model.TileSelection(tile) is { } trial && model.Commands.SelectTrial is { } command &&
+            command.CanExecute(trial)) command.Execute(trial);
     }
 
     public void Present(DisplaySnapshot snapshot)

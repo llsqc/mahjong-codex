@@ -1,79 +1,132 @@
 <UserControl x:Class="MahjongCodex.Desktop.History.HistoryView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    SizeChanged="OnResize" IsTabStop="False">
+    IsTabStop="False" UseLayoutRounding="True">
     <UserControl.Resources>
-        <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
-    </UserControl.Resources>
-    <Grid Background="{StaticResource V31.Canvas}" TextElement.FontFamily="{StaticResource V31.Font}"
-          TextElement.Foreground="{StaticResource V31.Ink}" TextElement.FontSize="15">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition/>
-        </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource V31.Caption}" Margin="0,0,0,8"
-                   Text="历史回看 · 仅供复盘，不影响实时建议"/>
-        <ComboBox x:Name="Hands" Grid.Row="1" AutomationProperties.Name="选择局"
-                  DisplayMemberPath="Label" Height="44" SelectionChanged="OnSelection"/>
-        <TextBlock Grid.Row="2" x:Name="Notice" Style="{StaticResource V31.Heading}" Margin="0,16"/>
-        <Grid x:Name="Review" Grid.Row="3" Margin="0,12,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition x:Name="ListColumn" Width="240"/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <ListBox x:Name="Turns" DisplayMemberPath="Label" AutomationProperties.Name="逐巡列表"
-                     SelectionChanged="OnSelection" PreviewKeyDown="OnTurnKey">
-                <ListBox.ItemContainerStyle>
-                    <Style TargetType="ListBoxItem">
-                        <Setter Property="MinHeight" Value="56"/>
-                        <Setter Property="VerticalContentAlignment" Value="Center"/>
-                        <Setter Property="Padding" Value="10,4"/>
-                    </Style>
-                </ListBox.ItemContainerStyle>
-            </ListBox>
-            <DockPanel Grid.Column="1" x:Name="Body" Margin="16,0,0,0">
-                <ComboBox x:Name="Picker" DockPanel.Dock="Top" DisplayMemberPath="Label"
-                          AutomationProperties.Name="选择巡次" Visibility="Collapsed" Height="44"
-                          Margin="0,0,0,8" SelectionChanged="OnSelection"/>
-                <UniformGrid Columns="2" DockPanel.Dock="Top" Margin="0,0,0,12">
-                    <Button x:Name="Back" Style="{StaticResource V31.Button}" Content="上一巡"
-                            Margin="0,0,4,0" Click="OnStep"/>
-                    <Button x:Name="Forward" Style="{StaticResource V31.Button}" Content="下一巡"
-                            Margin="4,0,0,0" Click="OnStep"/>
-                </UniformGrid>
-                <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" Focusable="False">
-                    <Border Style="{StaticResource V31.Panel}">
-                        <Expander x:Name="Details" IsExpanded="True" PreviewKeyDown="OnDetailKey">
-                            <Expander.Header>
-                                <TextBlock Style="{StaticResource V31.Heading}" Text="查看当巡详情"/>
-                            </Expander.Header>
-                            <StackPanel Margin="0,12,0,0">
-                                <TextBlock Style="{StaticResource V31.Heading}" Text="{Binding Heading}"/>
-                                <TextBlock Style="{StaticResource V31.Body}" Margin="0,14,0,6" Text="{Binding HandLabel}"/>
-                                <Border Background="{StaticResource V31.Felt}" CornerRadius="8" Padding="8">
-                                    <WrapPanel x:Name="Tiles"/>
-                                </Border>
-                                <Border BorderBrush="{StaticResource V31.Gold}" BorderThickness="4,0,0,0"
-                                        Padding="12,0" Margin="0,18,0,14">
-                                    <StackPanel>
-                                        <TextBlock Style="{StaticResource V31.Caption}" Text="当时建议"/>
-                                        <TextBlock Style="{StaticResource V31.Heading}" Text="{Binding Recommendation}"/>
-                                        <TextBlock Style="{StaticResource V31.Caption}" Text="{Binding Origin, StringFormat=建议来源 · {0}}"/>
-                                    </StackPanel>
-                                </Border>
-                                <TextBlock Style="{StaticResource V31.Caption}" Text="当时理由"/>
-                                <TextBlock Style="{StaticResource V31.Body}" Text="{Binding Reason}"/>
-                                <Separator Margin="0,14"/>
-                                <TextBlock Style="{StaticResource V31.Caption}" Text="玩家实际动作"/>
-                                <TextBlock Style="{StaticResource V31.Heading}" Text="{Binding Played}"/>
-                                <TextBlock Style="{StaticResource V31.Body}" Text="{Binding Difference}"/>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="Quiet" TargetType="TextBlock" BasedOn="{StaticResource V31.Caption}">
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="LineHeight" Value="21"/>
+            </Style>
+            <Style x:Key="Action" TargetType="Button">
+                <Setter Property="Foreground" Value="{StaticResource V31.Ink}"/>
+                <Setter Property="Background" Value="{StaticResource V31.Card}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource V31.Line}"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="15,8"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border CornerRadius="9" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}"
+                                    Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#F3F7F3"/>
+                                    <Setter Property="BorderBrush" Value="#92B6A3"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource V31.Felt}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#E7F2EA"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <DataTemplate x:Key="SelectedReview">
+                <Border Background="#EFF6F0" CornerRadius="9" Margin="0,6,0,0" Padding="17,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Row.Detail.HandLabel}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <WrapPanel Loaded="OnHandLoaded" DataContextChanged="OnHandChanged" Margin="0,7"/>
+                        <TextBlock TextWrapping="Wrap" FontWeight="SemiBold">
+                            <Run Text="当时建议　"/><Run Text="{Binding Row.Detail.Recommendation, Mode=OneWay}"/>
+                            <Run Text="　"/><Run Text="{Binding Row.Detail.Origin, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Margin="0,5,0,0">
+                            <Run Text="实际动作　"/><Run Text="{Binding Row.Detail.Played, Mode=OneWay}"/>
+                            <Run Text="　"/><Run Text="{Binding Row.Detail.Difference, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock Text="{Binding Annotation}" TextWrapping="Wrap" Margin="0,6,0,0" x:Name="Notes"/>
+                    </StackPanel>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Annotation}" Value="">
+                        <Setter TargetName="Notes" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+            <DataTemplate x:Key="HistoryRow">
+                <StackPanel Margin="0,12,0,0">
+                    <Button Style="{StaticResource Action}" Padding="17" MinHeight="80" Click="OnTurn"
+                            AutomationProperties.Name="{Binding Detail.Heading}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Detail.Heading}" TextWrapping="Wrap" LineHeight="22"/>
+                                <TextBlock Text="{Binding Detail.Reason}" Style="{StaticResource Quiet}"/>
                             </StackPanel>
-                        </Expander>
-                    </Border>
+                            <TextBlock Grid.Column="1" Text="{Binding Detail.Played}" TextAlignment="Right"
+                                       Margin="8,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            <Path Grid.Column="2" Data="M2,8 H14 M9,3 L14,8 9,13" VerticalAlignment="Center"
+                                  Stroke="{StaticResource V31.Ink}" StrokeThickness="1.5"/>
+                        </Grid>
+                    </Button>
+                    <ContentControl Loaded="OnCardLoaded" IsVisibleChanged="OnDetailVisible" Focusable="False" HorizontalContentAlignment="Stretch">
+                        <ContentControl.Style>
+                            <Style TargetType="ContentControl">
+                                <Setter Property="ContentTemplate" Value="{StaticResource SelectedReview}"/>
+                                <Style.Triggers>
+                                    <Trigger Property="Content" Value="{x:Null}">
+                                        <Setter Property="ContentTemplate" Value="{x:Null}"/>
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ContentControl.Style>
+                    </ContentControl>
+                </StackPanel>
+            </DataTemplate>
+            <DataTemplate x:Key="HistoryGroup">
+                <StackPanel Margin="0,14,0,0">
+                    <TextBlock Text="{Binding Label}" FontWeight="SemiBold" Foreground="{StaticResource V31.Felt}"
+                               TextWrapping="Wrap"/>
+                    <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource HistoryRow}"/>
+                </StackPanel>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <DockPanel MaxWidth="1140" VerticalAlignment="Stretch" TextElement.FontFamily="{StaticResource V31.Font}"
+               TextElement.Foreground="{StaticResource V31.Ink}" TextElement.FontSize="14">
+        <DockPanel DockPanel.Dock="Top" Margin="0,19,0,14" MinHeight="44">
+            <Button x:Name="Home" DockPanel.Dock="Right" Style="{StaticResource Action}" Content="返回对局"
+                    Height="42" CommandParameter="home"/>
+            <TextBlock Style="{StaticResource V31.Title}" FontSize="30" VerticalAlignment="Center" Text="逐巡复盘"/>
+        </DockPanel>
+        <Border Background="{StaticResource V31.Card}" CornerRadius="16" BorderThickness="1"
+                BorderBrush="{StaticResource V31.Line}" Padding="21,19" VerticalAlignment="Top">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock x:Name="Title" Style="{StaticResource V31.Heading}" FontSize="19"/>
+                    <TextBlock x:Name="Result" Style="{StaticResource Quiet}" Margin="0,4,0,0"/>
+                    <TextBlock Style="{StaticResource Quiet}" Text="选择一巡，查看当时的手牌、动作和理由。"/>
+                    <TextBlock x:Name="Notice" Style="{StaticResource Quiet}" Margin="0,12,0,0"/>
+                </StackPanel>
+                <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <ItemsControl x:Name="Groups" ItemTemplate="{StaticResource HistoryGroup}" AutomationProperties.Name="逐巡列表"/>
                 </ScrollViewer>
             </DockPanel>
-        </Grid>
-    </Grid>
+        </Border>
+    </DockPanel>
 </UserControl>

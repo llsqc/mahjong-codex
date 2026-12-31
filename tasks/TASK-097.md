@@ -1,9 +1,9 @@
 # TASK-097 性能与回归验收
 
-状态 REVIEW
+状态 ASSIGNED
 优先级 P0
 模块 control
-依赖 TASK-096 TASK-206 TASK-209
+依赖 TASK-096 TASK-206 TASK-209 TASK-217
 工作树 cs-perf
 
 ## 目标
@@ -23,5 +23,7 @@ migration/bench/、tests/TASK-097/、reports/TASK-097/、正式任务卡和 prog
 
 206 和 209 已验收。原工作树仅快进至本次分配，保留历史。复验 V3.1 和双来源仅用合成数据，无窗口。
 
-## 开发记录
-c74c5f4 上完成无窗口 C# Release 与 Python 离线对照。限定测试 3/3，快速 3/3，正式 30/30，双来源状态各 30/30，演示 5/5。首轮全链和内存回退、演示首载及未测范围见[报告](../reports/TASK-097/README.md)。仅本卡工程和自有锁，交子总控复审。
+保留 cs-perf 旧版离线测量，UI 还原优先，217 通过后才能重新验收。
+
+## 217 后恢复
+总控授权迁移子总控亲自执行和复验。基线 625fb10，复用原 dev/task-097 和 cs-perf，以合并保留 fca97b8 和原始报告。无窗口比较 Python 与 Release，另测正式主页 DemoController 与 Preview，区分旧 DemoPlayer。覆盖同巡切场、回放、旧建议撤销与 20 场 140 局 1498 窗口。仅合成、只读离线包源，不启动 098。

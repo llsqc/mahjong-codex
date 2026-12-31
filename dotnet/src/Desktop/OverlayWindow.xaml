@@ -1,53 +1,152 @@
 <Window x:Class="MahjongCodex.Desktop.OverlayWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- WindowStyle="None" AllowsTransparency="True" Background="Transparent" Topmost="True"
+ Title="Mahjong Codex · 悬浮窗" WindowStyle="None" AllowsTransparency="True"
+ Background="Transparent" Topmost="True" Foreground="White" FontSize="13"
+ FontFamily="Segoe UI, Microsoft YaHei UI" UseLayoutRounding="True"
  Focusable="False" ShowActivated="False" ShowInTaskbar="False" ResizeMode="NoResize"
- Width="390" SizeToContent="Height" IsHitTestVisible="False">
+ Width="315" SizeToContent="Height" IsHitTestVisible="False">
  <Window.Resources>
-  <ResourceDictionary>
-   <ResourceDictionary.MergedDictionaries>
-    <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
-   </ResourceDictionary.MergedDictionaries>
-   <Style TargetType="TextBlock" BasedOn="{StaticResource V31.Body}">
-    <Setter Property="Margin" Value="0,3"/>
-   </Style>
-  </ResourceDictionary>
+  <Style TargetType="TextBlock">
+   <Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+   <Style.Triggers>
+    <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Foreground" Value="White"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="6"
+              BorderBrush="#38FFFFFF" BorderThickness="{TemplateBinding BorderThickness}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#36FFFFFF"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <ItemsPanelTemplate x:Key="Wrap"><WrapPanel/></ItemsPanelTemplate>
+  <DataTemplate x:Key="Risk">
+   <StackPanel Orientation="Horizontal">
+    <TextBlock Text="{Binding Seat}" FontSize="12" Margin="0,0,4,0"/>
+    <TextBlock Text="{Binding Text}" MaxWidth="52" FontWeight="Bold" Foreground="{Binding Color}"/>
+   </StackPanel>
+  </DataTemplate>
  </Window.Resources>
- <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Top">
-  <Border x:Name="Card" Width="390" Background="{StaticResource V31.Canvas}" CornerRadius="12">
+ <Viewbox StretchDirection="DownOnly" VerticalAlignment="Top">
+  <Border x:Name="Card" Width="315" Background="#123A33" BorderThickness="1"
+          BorderBrush="#48746B" CornerRadius="16" Padding="17,13">
    <StackPanel>
-    <Border Background="{StaticResource V31.Felt}" CornerRadius="12,12,0,0" Padding="14,6">
+    <Border x:Name="Grip" BorderBrush="#25FFFFFF" BorderThickness="0,0,0,1" Padding="0,0,0,8">
      <DockPanel>
-      <TextBlock x:Name="ClockLabel" DockPanel.Dock="Right" Foreground="White" FontWeight="Bold"/>
-      <TextBlock Text="{Binding Header}" Foreground="White" Margin="0,3,8,3"/>
+      <Button DockPanel.Dock="Right" Width="22" Height="22" Click="CloseClick" AutomationProperties.Name="关闭悬浮窗">
+       <Path Stroke="White" StrokeThickness="1.4" Data="M0,0 L10,10 M0,10 L10,0"/>
+      </Button>
+      <Button x:Name="Switch" DockPanel.Dock="Right" Background="#18FFFFFF" BorderThickness="1"
+              Width="59" Height="25" FontWeight="SemiBold" FontSize="12" Margin="0,0,8,0" Click="LayoutClick"/>
+      <TextBlock x:Name="ClockLabel" DockPanel.Dock="Right" Margin="0,0,6,0" Foreground="#FFDA87"/>
+      <DockPanel Background="Transparent" MouseLeftButtonDown="DragGrip" Cursor="SizeAll">
+       <Path Fill="#C1D7CF" Margin="2,0,14,0" VerticalAlignment="Center">
+        <Path.Data>
+         <GeometryGroup>
+          <EllipseGeometry Center="1,1" RadiusX="1.3" RadiusY="1.3"/>
+          <EllipseGeometry Center="5,1" RadiusX="1.3" RadiusY="1.3"/>
+          <EllipseGeometry Center="1,5" RadiusX="1.3" RadiusY="1.3"/>
+          <EllipseGeometry Center="5,5" RadiusX="1.3" RadiusY="1.3"/>
+          <EllipseGeometry Center="1,9" RadiusX="1.3" RadiusY="1.3"/>
+          <EllipseGeometry Center="5,9" RadiusX="1.3" RadiusY="1.3"/>
+         </GeometryGroup>
+        </Path.Data>
+       </Path>
+       <TextBlock Text="{Binding Caption}" Margin="0,0,8,0" Foreground="#C1D7CF"/>
+      </DockPanel>
      </DockPanel>
     </Border>
-    <StackPanel x:Name="Body" Margin="12">
-     <Border Background="{StaticResource V31.Card}" Padding="10" CornerRadius="6"
-             BorderThickness="4,0,0,0" BorderBrush="{StaticResource V31.Gold}">
+    <StackPanel x:Name="Body">
+     <DockPanel Margin="0,10">
+      <Viewbox x:Name="Face" Width="35" Height="50" Stretch="Uniform" Margin="0,0,13,0">
+       <ContentControl Focusable="False" Loaded="LoadFace"/>
+      </Viewbox>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock x:Name="Headline" Text="{Binding ActionLabel}" FontWeight="Bold" FontSize="19"/>
+       <TextBlock x:Name="Origin" Text="{Binding Attribution}" FontSize="12" Foreground="#CADAD5" Margin="0,3,0,0"/>
+       <TextBlock x:Name="CallReason" Text="{Binding Explanation}" FontSize="14" LineHeight="22"/>
+      </StackPanel>
+     </DockPanel>
+     <TextBlock x:Name="Options" Text="{Binding Options}" Foreground="#CADAD5" FontSize="12"/>
+     <StackPanel x:Name="Discard">
       <DockPanel>
-       <ContentControl x:Name="Face" Focusable="False" Margin="0,0,12,0"/>
-       <StackPanel VerticalAlignment="Center">
-        <TextBlock Text="{Binding Primary}" Style="{StaticResource V31.Heading}" FontSize="24"/>
-        <TextBlock Text="{Binding Summary}" FontSize="17"/>
-       </StackPanel>
+       <Border x:Name="Warning" DockPanel.Dock="Right" Background="#25F4C069" Padding="8,4" CornerRadius="6">
+        <TextBlock Text="{Binding Alert}" Foreground="#FFDA87" FontSize="12" FontWeight="Bold"/>
+       </Border>
+       <TextBlock Text="{Binding Metrics}" FontWeight="Bold" LineHeight="21"/>
       </DockPanel>
-     </Border>
-     <TextBlock Text="{Binding Options}" x:Name="Options" FontWeight="Bold"/>
-     <TextBlock Text="{Binding Risks}" x:Name="Risks"/>
-     <TextBlock Text="{Binding Comparison}" x:Name="Comparison"/>
-     <ItemsControl x:Name="Rows" ItemsSource="{Binding Candidates}">
-      <ItemsControl.ItemTemplate>
-       <DataTemplate>
-        <Border Background="{StaticResource V31.Card}" Padding="10,4" Margin="0,4,0,0"
-                BorderBrush="{StaticResource V31.Blue}" BorderThickness="3,0,0,0">
-         <TextBlock Text="{Binding}"/>
-        </Border>
-       </DataTemplate>
-      </ItemsControl.ItemTemplate>
-     </ItemsControl>
-     <ContentControl x:Name="Extra" Focusable="False" IsHitTestVisible="False"/>
+      <Grid x:Name="Seats" Margin="0,10,0,0" MinHeight="21">
+       <ContentControl Content="{Binding Upper}" ContentTemplate="{StaticResource Risk}" HorizontalAlignment="Left"/>
+       <ContentControl Content="{Binding Across}" ContentTemplate="{StaticResource Risk}" HorizontalAlignment="Center"/>
+       <ContentControl Content="{Binding Lower}" ContentTemplate="{StaticResource Risk}" HorizontalAlignment="Right"/>
+      </Grid>
+     </StackPanel>
+     <TextBlock Text="{Binding Split}" Foreground="#FFCF8D" Margin="0,7,0,3"/>
+     <StackPanel x:Name="Details">
+      <DockPanel x:Name="Tray" Margin="0,10,0,0">
+       <TextBlock Text="{Binding OutLabel}" Margin="0,0,20,0"/>
+       <ItemsControl ItemsSource="{Binding Outs}" ItemsPanel="{StaticResource Wrap}">
+        <ItemsControl.ItemTemplate>
+         <DataTemplate>
+          <StackPanel Orientation="Horizontal">
+           <Viewbox Width="22" Height="32" Stretch="Uniform"><ContentControl Focusable="False" Loaded="LoadFace"/></Viewbox>
+           <TextBlock Text="{Binding Count}" Margin="5,0,8,0"/>
+          </StackPanel>
+         </DataTemplate>
+        </ItemsControl.ItemTemplate>
+       </ItemsControl>
+      </DockPanel>
+      <TextBlock Text="{Binding Explanation}" Foreground="#ECDFBD" Margin="0,9,0,12" LineHeight="21"/>
+      <TextBlock Text="{Binding Goal}" Foreground="#B5CFC9" FontSize="12" LineHeight="19"/>
+      <ItemsControl ItemsSource="{Binding Three}" HorizontalContentAlignment="Stretch">
+       <ItemsControl.ItemTemplate>
+        <DataTemplate>
+         <TextBlock Text="{Binding Evidence}" Foreground="#B5CFC9" FontSize="12" Margin="0,3,0,0"/>
+        </DataTemplate>
+       </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <DockPanel x:Name="Labels" Margin="0,10,0,3">
+       <TextBlock Text="其他候选" Foreground="#CADAD5"/>
+       <TextBlock Text="{Binding Watch}" Foreground="#CADAD5" HorizontalAlignment="Right"/>
+      </DockPanel>
+      <ItemsControl ItemsSource="{Binding Alternatives}">
+       <ItemsControl.ItemTemplate>
+        <DataTemplate>
+         <Border Padding="0,6" BorderBrush="#24FFFFFF" BorderThickness="0,1,0,0">
+          <Grid>
+           <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/><ColumnDefinition Width="Auto"/>
+           </Grid.ColumnDefinitions>
+           <DockPanel>
+            <Viewbox Width="22" Height="32" Stretch="Uniform" Margin="0,0,7,0"><ContentControl Focusable="False" Loaded="LoadFace"/></Viewbox>
+            <TextBlock Text="{Binding Name}"/>
+           </DockPanel>
+           <TextBlock Grid.Column="1" Text="{Binding Stats}" HorizontalAlignment="Center"/>
+           <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Risk.Bars}" Foreground="{Binding Risk.Color}" FontSize="10" Margin="0,0,6,0"/>
+            <TextBlock Text="{Binding Risk.Text}" Foreground="{Binding Risk.Color}" FontWeight="Bold"/>
+           </StackPanel>
+          </Grid>
+         </Border>
+        </DataTemplate>
+       </ItemsControl.ItemTemplate>
+      </ItemsControl>
+     </StackPanel>
     </StackPanel>
    </StackPanel>
   </Border>

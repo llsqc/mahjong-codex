@@ -17,3 +17,6 @@
 共享输入见 [契约](../docs/04-contracts.md)。遇到接口差异时提交兼容性说明，保留原始失败证据并脱敏。
 
 - [TASK-042 离线决策整合](../tasks/TASK-042.md)
+- [TASK-045 缓存与决策调度整合](../tasks/TASK-045.md)
+- [TASK-047 可核验的战略理由](../tasks/TASK-047.md)
+- [TASK-049 异常恢复与故障注入](../tasks/TASK-049.md)

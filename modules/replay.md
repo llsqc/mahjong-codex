@@ -21,3 +21,5 @@
 - [TASK-043 本地性能压测](../tasks/TASK-043.md)
 
 - [TASK-044 双赛制模拟整局回放](../tasks/TASK-044.md)
+- [TASK-046 复杂副露与振听回放](../tasks/TASK-046.md)
+- [TASK-048 长时间运行稳定性](../tasks/TASK-048.md)

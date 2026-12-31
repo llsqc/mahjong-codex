@@ -1,6 +1,6 @@
 # TASK-087 规则和计分
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 math
 依赖 TASK-083
@@ -17,3 +17,6 @@ dotnet/src/Scoring/、dotnet/tests/Scoring.Tests/、tests/TASK-087/、reports/TA
 
 ## 验收
 东风与半庄、连庄、鸣牌、立直、和牌边界及非法动作集合逐例一致。按迁移方案执行本卡限定验证，记录命令、基线、通过数、差异与未验项。仅正式分配后执行，未经单独放行不得实测、调用外部服务或发布。
+
+## 进度
+已实现 IRules、赛制推进和单家计分。限定 Release 两轮各 66/66，080 规则、动作和计分共 14 条对照一致。见[报告](../reports/TASK-087/README.md)与[交接](../progress/handoffs/TASK-087.md)。仅合成验证，待子总控复验。

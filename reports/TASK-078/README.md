@@ -8,7 +8,7 @@ python -m unittest discover -s tests/TASK-078 -v -k resync_after_bad_draw
 python -m unittest discover -s tests/TASK-078 -v -k no_replay_after_tracker_error
 ```
 
-14 项中 12 项通过，2 项失败。保留普通失败断言，未跳过。暂不通知用户打开 Akagi。
+总控同步主线 77b14e5 后复测 14/14 通过，未更改或跳过原断言。初次为 12/14，复现及修复证据见下。073–077 同步回归 77 项通过，其中 076 新增两项。实机另计。
 
 | 合成场景 | 预期与实测 |
 |---|---|
@@ -18,14 +18,16 @@ python -m unittest discover -s tests/TASK-078 -v -k no_replay_after_tracker_erro
 | 同批响应后实际舍牌、等待中关闭 | 无展示，关闭可重入，关闭后 Tail 和 Flow 不产出 |
 | 替换文件、失读重连 | 旧窗口取消，历史和旧响应不触发，新巡摸赤五筒恢复一次请求和展示 |
 | 单独损坏行后同字节重放 | 仅首次提交和展示 |
-| Tracker 报错后直接新开局或再损坏重放 | 两项失败，见下 |
+| Tracker 报错后直接新开局或再损坏重放 | 初次两项失败，修复后均通过 |
 
-## 总控需修复 076 与 077 的恢复接口
+## 076 与 077 恢复问题（初次复现，现已修复）
 
 1. test_resync_after_bad_draw。追加 start_game(id=0)、start_kyoku(oya=0)、tsumo(actor=2)。首摸错序后立即追加新时间戳的 start_game、start_kyoku、本人摸牌和匹配响应。应建第二个 Session 并展示一次。实际只有 1 份复盘，第二个开局被丢弃。
 2. test_no_replay_after_tracker_error。先追加开局、本人摸牌和匹配响应并等首次展示。本人尚未打牌时追加 actor=2 摸牌。随后追加一行 bad 和首次四行的原始合成字节。应新增展示 0、累计请求 1，实际新增展示 1、累计请求 2。对照 test_replayed_prefix_after_damage 仅少错序摸牌，无重复。
 
 Flow.poll 在处理行发生 ValueError 后调用 Guard.reset，清空序号和已见摘要。第一例同代 seq=4 被当成缺口，第二例跨代重放失去去重依据。建议 Guard 提供保留水位、时钟和摘要的失同步方法，切换到等待可信开局并更新内部代次。Flow 在下游报错时撤销在途并调用该方法。完整 reset 仅用于全新流或关闭。请总控修复并复跑，078 未改共享模块。
+
+77b14e5 将下游出错时的全量 reset 改为 desync，取消在途窗口并等待可信开局，保留同一输入流的时间、序号与去重摘要。新开局恢复一次展示，重放后新增零次展示。未验证改写时间戳的重放。
 
 ## 可选练习桌核对，尚未执行
 

@@ -151,6 +151,11 @@ def main():
     clean(tree)
 
     def validate(tmp):
+        if key == "TASK-121":
+            ensure(all(tasks[f"TASK-{i}"]["state"] == "DONE" for i in range(115,121)),
+                   "Records gate needs accepted TASK-115 through TASK-120")
+            subprocess.run([sys.executable,"-B","tests/TASK-121/gate.py","--root",str(tmp)],
+                           cwd=tmp, check=True, timeout=900)
         for suite in suites:
             test(tmp,suite)
         git(tmp,"diff","--exit-code")

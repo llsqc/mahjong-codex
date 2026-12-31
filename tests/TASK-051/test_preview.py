@@ -100,6 +100,21 @@ class Frozen(unittest.TestCase):
                     self.assertIn("预打包", run.stderr)
             self.assertEqual(list(cwd.iterdir()), [])
 
+    def test_turn_import_without_worker(self):
+        with TemporaryDirectory(dir=ROOT / "scratch") as tmp:
+            copy = Path(tmp) / "逐巡 体验"
+            shutil.copytree(PACKAGE, copy)
+            exe = copy / EXE.name
+            template = self.invoke(exe, tmp, "--turn-template", "hanchan")
+            self.assertEqual(template.returncode, 0, template.stderr)
+            path = Path(tmp) / "合成 逐巡.json"
+            path.write_text(template.stdout, encoding="utf-8")
+            run = self.invoke(exe, tmp, "--turn-file", str(path))
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn("本人视角导入 半庄战", run.stdout)
+            self.assertIn("Akagi 未启用", run.stdout)
+            self.assertIn("【本地牌效】", run.stdout)
+
     def test_native(self):
         files = [p for p in PACKAGE.rglob("*") if p.is_file()]
         self.assertIn(EXE, files)
@@ -137,7 +152,8 @@ class Frozen(unittest.TestCase):
                                         "domain", "mahjong", "replay")}
         allowed.update(build.optional_modules(ROOT))
         for name in pyz.toc:
-            if name == "src":
+            # Endgame projections use the match calendar and settlement rules.
+            if name in {"src", "src.rules", "src.rules.match"}:
                 continue
             if name.startswith("src."):
                 self.assertIn(".".join(name.split(".")[:2]), allowed)

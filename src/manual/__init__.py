@@ -22,7 +22,25 @@ _HELP += "".join(f"\n{key} {hint}" for key, hint in FIELDS.items())
 _HELP += """
 chi 吃、pon 碰、daiminkan 大明杠。kakan 加杠填原来源、新增牌、原碰三张。
 暗杠如 3:ankan:9999s。被鸣牌若录入牌河需单独写成 6m@2 并填对应副露。
---save "练习.json" 新建本地文件，--load "练习.json" 单独重载。"""
+--save "练习.json" 新建本地文件，--load "练习.json" 单独重载。
+逐巡模式（仅无鸣牌、无立直、本人刚摸牌的完整单局前缀）
+--turn-demo east_only 或 --turn-demo hanchan 运行合成示例。
+--turn-template east_only 输出 UTF-8 JSON 模板，--turn-file "逐巡.json" 导入。
+从 seq=0 配牌逐条写到本人摸牌。对手起手与摸牌用 ?，赤五用 5mr/5pr/5sr，
+字牌用 E/S/W/N/P/F/C。buttons 填当前特殊动作（riichi、ankan、tsumo、pass），无则 []。
+在 --turn-demo 或 --turn-file 后加 --akagi-worker "可信本机 akagi-worker.exe 路径"
+才启动本机 Akagi，可另加 --timeout-ms 5000。手牌快照不能补作历史。"""
+
+
+def _rank_discards(state, actions):
+    facts = for_discards(state, actions)
+
+    def rank(a):
+        u = facts[a.id]
+        return u.shanten.minimum, -u.total_unseen, a.tile.startswith("0"), not a.tsumogiri
+
+    actions.sort(key=rank)
+    return facts
 
 
 def _show(state):
@@ -37,13 +55,7 @@ def _show(state):
     if not actions:
         print("无法确认合法舍牌，停止建议。")
         return 1
-    facts = for_discards(state, actions)
-
-    def rank(a):
-        u = facts[a.id]
-        return u.shanten.minimum, -u.total_unseen, a.tile.startswith("0"), not a.tsumogiri
-
-    actions.sort(key=rank)
+    facts = _rank_discards(state, actions)
     best = actions[0]
     u = facts[best.id]
     mode = "摸切" if best.tsumogiri else "手切"
@@ -143,6 +155,9 @@ def main(argv: list[str]) -> int:
         print("合成样例")
         return _run({"--hand": _SAMPLE, "--draw": "1z"})
     try:
+        if argv[0] in ("--turn-demo", "--turn-template", "--turn-file"):
+            from .turns import run
+            return run(argv)
         options = {}
         for key, value in zip(argv[::2], argv[1::2]):
             if key not in OPTIONS | {"--load", "--save"} or key in options:

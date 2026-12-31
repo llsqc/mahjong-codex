@@ -3,6 +3,7 @@ import json
 import re
 from copy import deepcopy
 from pathlib import Path
+from threading import Event
 
 from src.decision import Decision
 from src.domain import Action, Answer, Reference, State
@@ -36,21 +37,22 @@ class ReviewLog:
 
     def __init__(self):
         self._rows = []
+        self._late_signals = {}
         self._hands = {}
         self._matches = {}
         self._current = None
 
     def begin(self, decision_id: str, state: State, legal, *, cutoff_ms=None):
-        """legal is the independent complete enumeration for this visible state."""
+        """legal is the independent complete enumeration or None for an incomplete snapshot."""
         check(type(decision_id) is str and
               re.fullmatch(r"[^/]+/[^/]+/[0-9]+", decision_id), "decision")
         match, hand, seq = decision_id.split("/")
         check(match.strip() and hand.strip() and type(state) is State, "checkpoint")
         if cutoff_ms is not None:
             integer(cutoff_ms, 0)
-        actions = tuple(legal)
+        actions = tuple(legal) if legal is not None else ()
         check(all(type(a) is Action for a in actions), "legal")
-        index = index_actions(state, actions)
+        index = index_actions(state, actions) if legal is not None else {}
         key = match, hand
         if decision_id == self._current:
             check(index == self._index and cutoff_ms == self._cutoff
@@ -101,7 +103,7 @@ class ReviewLog:
         check(set(ref.ranked) <= self._index.keys(), "ranked")
         self._put(akagi=self._lookup(ref.action_id))
 
-    def returned(self, answer: Answer, elapsed_ms: int):
+    def returned(self, answer: Answer, elapsed_ms: int, *, before_terminal=False):
         """Observe a validated original answer, never a reconstructed one."""
         check(type(answer) is Answer, "answer")
         self._require(answer.decision_id)
@@ -110,13 +112,19 @@ class ReviewLog:
         if self._cutoff is not None and elapsed_ms >= self._cutoff:
             self.late(answer.decision_id)
             return
-        self._put(codex=move, returned_ms=elapsed_ms)
+        check(type(before_terminal) is bool, "order")
+        self._put(codex=move, returned_ms=elapsed_ms, _before=before_terminal)
+
+    def late_signal(self, decision_id):
+        """Bind a one-way late flag before sealing. Workers never access rows."""
+        self._require(decision_id)
+        return self._late_signals.setdefault(len(self._rows) - 1, Event())
 
     def late(self, decision_id):
         self._require(decision_id)
         self._put(late=True)
 
-    def finish(self, result: Decision, *, corrected=None):
+    def finish(self, result: Decision, *, corrected=None, reference_timeout=False):
         """Observed terminal delivery or explicit none/cancellation."""
         check(type(result) is Decision, "terminal")
         self._require(result.decision_id)
@@ -132,6 +140,9 @@ class ReviewLog:
         values = dict(source=source, elapsed_ms=integer(result.elapsed_ms, 0),
                       displayed=self._action(result.action) if result.action else None,
                       code=code if type(code) is str and code in _CODES else None)
+        if reference_timeout:
+            check(code == "missing_reference", "reference_timeout")
+            values["_reference_timeout"] = True
         if corrected is not None:
             values["corrected"] = corrected
         if result.reference is not None:
@@ -150,14 +161,18 @@ class ReviewLog:
         for key in ("akagi", "codex", "returned_ms", "displayed", "source",
                     "code", "elapsed_ms", "corrected", "player", "late"):
             row.setdefault(key, None)
+        before = row.pop("_before", False)
         source = row["source"]
         if (row["returned_ms"] is not None and row["elapsed_ms"] is not None
                 and (row["returned_ms"] > row["elapsed_ms"]
-                     or (row["returned_ms"] == row["elapsed_ms"] and source != "cloud"))):
+                     or (row["returned_ms"] == row["elapsed_ms"]
+                         and source != "cloud" and not before))):
             row.update(codex=None, returned_ms=None, late=True)
         row["fallback"] = None if source is None else source == "fallback"
         row["timeout"] = (row["code"] == "timeout" if row["code"] is not None
                           else False if source == "cloud" else None)
+        if row.pop("_reference_timeout", False):
+            row["timeout"] = True
         row["cancelled"] = (row["code"] == "cancelled" if row["code"] is not None
                             else False if source in ("cloud", "fallback") else None)
         row["disagree"] = (_different(row["akagi"], row["codex"])
@@ -168,6 +183,9 @@ class ReviewLog:
 
     def report(self):
         rows = [self._project(row) for row in self._rows]
+        for index, signal in self._late_signals.items():
+            if signal.is_set():
+                rows[index]["late"] = True
         rates = {k: _rate(rows, k) for k in ("agree", "disagree", "player_changed",
                                              "corrected", "fallback", "timeout", "cancelled")}
         return dict(schema_version=1, total=len(rows), rates=rates,

@@ -39,7 +39,7 @@
 | [TASK-211 正式对局助手主页](../../tasks/TASK-211.md) | P0 | DONE | cs-home | TASK-209 |
 | [TASK-212 独立悬浮窗还原](../../tasks/TASK-212.md) | P0 | DONE | cs-float | TASK-209 |
 | [TASK-213 偏好页还原](../../tasks/TASK-213.md) | P0 | DONE | cs-options | TASK-209 |
-| [TASK-214 复盘页还原](../../tasks/TASK-214.md) | P0 | REVIEW | cs-review | TASK-209 |
+| [TASK-214 复盘页还原](../../tasks/TASK-214.md) | P0 | DONE | cs-review | TASK-209 |
 | [TASK-215 建议与三家风险双卡](../../tasks/TASK-215.md) | P0 | REVIEW | cs-cards | TASK-209 |
 | [TASK-216 正式主页演示控制器](../../tasks/TASK-216.md) | P0 | REVIEW | cs-sim | TASK-209 |
 | [TASK-217 正式主页入口与实窗验收](../../tasks/TASK-217.md) | P0 | WAIT | - | TASK-210 TASK-211 TASK-212 TASK-213 TASK-214 TASK-215 TASK-216 |

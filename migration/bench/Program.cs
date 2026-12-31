@@ -11,6 +11,12 @@ using MahjongCodex.Strategy;
 using MahjongCodex.Tiles;
 using MahjongCodex.WebFlow;
 
+if (args[0] == "home")
+{
+    for (int i = 0; i <= int.Parse(args[1]); i++)
+        Console.WriteLine(JsonSerializer.Serialize(await HomeProbe.Run(i == 0)));
+    return;
+}
 if (args[0] == "demo")
 {
     for (int i = 0; i <= int.Parse(args[1]); i++)

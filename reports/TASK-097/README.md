@@ -1,3 +1,9 @@
+# TASK-097 · 217 后离线验收
+
+本次结果见 [217 后同机对照](after-217.md)，配对样本见 [paired-217.json](paired-217.json)，正式主页样本见 [home-217.json](home-217.json)。下方保留 fca97b8 的原始报告与 [results.json](results.json)，其中 DemoPlayer 数据只代表旧演示路径。
+
+---
+
 # TASK-097 无窗口性能与回归
 
 基线 c74c5f4，Windows 10.0.26100 x64，Intel64 Family 6 Model 183，Python 3.13.3，SDK 10.0.405，.NET / WindowsDesktop 10.0.16。旧 Python 取本树只读 src 和 benchmarks/offline/latency.py。C# 为独立 Release 控制台，仅引用项目，编译 App 后只调用库类型。测试工程沿用仓库测试包版本。

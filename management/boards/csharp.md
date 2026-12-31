@@ -54,4 +54,4 @@
 | [TASK-226 复杂合成日志回放](../../tasks/TASK-226.md) | P0 | DONE | cs-longlog | TASK-222 TASK-103 TASK-106 |
 | [TASK-227 离线整体装配与验收](../../tasks/TASK-227.md) | P0 | DONE | cs-accept | TASK-221 TASK-224 TASK-225 TASK-226 TASK-121 |
 | [TASK-228 便携 EXE 离线交付](../../tasks/TASK-228.md) | P0 | DONE | cs-portable | TASK-227 TASK-098 TASK-113 |
-| [TASK-229 合成对局逐巡游标](../../tasks/TASK-229.md) | P0 | ASSIGNED | cs-cursor | TASK-228 |
+| [TASK-229 合成对局逐巡游标](../../tasks/TASK-229.md) | P0 | REVIEW | cs-cursor | TASK-228 |

@@ -1,6 +1,6 @@
 # TASK-053 离线决策质量评估
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-015 TASK-018 TASK-020 TASK-033 TASK-034 TASK-044 TASK-046 TASK-047
@@ -17,3 +17,5 @@ benchmarks/quality/ 及 tests/TASK-053/、reports/TASK-053/、本卡和 progress
 
 ## 进度
 第九批独立工作树 .worktrees/quality，不依赖同批未合入的代码。
+
+双赛制 22 次离线评估完成，9 项非视觉测试通过。合法交付 20，目标 16，理由准确 20，含 2 次模拟缺答。详见 [报告](../reports/TASK-053/README.md) 与 [交接](../progress/handoffs/TASK-053.md)。

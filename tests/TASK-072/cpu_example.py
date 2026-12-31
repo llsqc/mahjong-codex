@@ -1,5 +1,6 @@
 """Explicit local CPU check. Run from the worktree root via python -m."""
 import argparse
+from contextlib import ExitStack
 from time import monotonic, sleep
 
 from src.decision.pipeline import FORMATS, ROOM, MockCodex, cpu_reference
@@ -7,7 +8,7 @@ from src.decision.unified import Session, Snapshot
 from src.decision.unified.adapters import desktop_event, manual_turn
 from src.mahjong.actions import ActionRules, PassedWin, Window
 from src.mahjong.scoring import Events
-from src.manual.turns import example, prepare
+from src.manual.turns import _Worker, example, prepare
 from src.replay import Replay
 
 
@@ -47,9 +48,16 @@ def compare_input(doc, provider, desktop):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--akagi-worker", required=True)
-    reference = cpu_reference(parser.parse_args().akagi_worker)
-    for fmt in FORMATS:
-        doc = example(fmt)
-        doc["rows"][0].update(kyoku=4, scores=[29200, 31200, 21000, 18600])
-        if compare_input(doc, reference, False) != compare_input(doc, reference, True):
-            raise RuntimeError("inconsistent decisions")
+    parser.add_argument("--resident", action="store_true")
+    args = parser.parse_args()
+    with ExitStack() as stack:
+        if args.resident:
+            reference = _Worker(args.akagi_worker, 5000, True)
+            stack.callback(reference.close)
+        else:
+            reference = cpu_reference(args.akagi_worker)
+        for fmt in FORMATS:
+            doc = example(fmt)
+            doc["rows"][0].update(kyoku=4, scores=[29200, 31200, 21000, 18600])
+            if compare_input(doc, reference, False) != compare_input(doc, reference, True):
+                raise RuntimeError("inconsistent decisions")

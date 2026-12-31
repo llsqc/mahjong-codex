@@ -1,6 +1,6 @@
 # TASK-066 Akagi 常驻进程优化
 
-状态 ASSIGNED
+状态 DONE
 优先级 P1
 模块 akagi
 依赖 TASK-004 TASK-021 TASK-049 TASK-063
@@ -17,3 +17,7 @@ src/akagi/ 及 tests/TASK-066/、reports/TASK-066/、本卡和 progress/handoffs
 
 ## 进度
 第十二批独立工作树 .worktrees/resident，基于第十一批已验收接口，不依赖同批分支。
+
+已实现显式 ResidentClient 和 --resident。真实 CPU 合成双赛制 42/42 与单次一致，主树原版另核 5/5。故障、释放和回归通过，见 [报告](../reports/TASK-066/README.md)。
+
+总控离线验收通过。6 项通过，Rust 单测通过，真实 CPU 常驻与单次对照 42/42 一致。

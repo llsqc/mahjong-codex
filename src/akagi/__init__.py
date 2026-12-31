@@ -167,17 +167,30 @@ def _exchange(command, payload, remaining):
 def decide(prefix: Prefix, decision_id: str, legal: Result, *, timeout_ms=1500,
            cancel=None, worker=WORKER) -> Reference:
     """Replay from opening on every call. cancel is an optional threading.Event."""
+    def exchange(payload, remaining):
+        raw = _exchange([os.fspath(worker)], payload, remaining)
+        remaining()
+        return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_number)
+
+    return _decide(prefix, decision_id, legal, _budget(timeout_ms, cancel), exchange)
+
+
+def _budget(timeout_ms, cancel, closed=None):
     _require(type(timeout_ms) is int and timeout_ms > 0)
     deadline = time.monotonic() + timeout_ms / 1000
 
     def remaining():
-        if cancel is not None and cancel.is_set():
+        if (cancel is not None and cancel.is_set()) or (closed is not None and closed.is_set()):
             raise AdapterError("cancelled")
         left = deadline - time.monotonic()
         if left <= 0:
             raise AdapterError("timeout")
         return left
 
+    return remaining
+
+
+def _decide(prefix, decision_id, legal, remaining, exchange):
     try:
         remaining()
         _require(isinstance(prefix, Prefix) and prefix.decision_id == decision_id
@@ -189,9 +202,8 @@ def decide(prefix: Prefix, decision_id: str, legal: Result, *, timeout_ms=1500,
                                   events=list(_rows(prefix)))).encode()
         _check_window(prefix, actions)
         remaining()
-        raw = _exchange([os.fspath(worker)], payload, remaining)
+        reply = exchange(payload, remaining)
         remaining()
-        reply = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_number)
         ref = _reference(reply, decision_id, actions)
         remaining()
         return ref

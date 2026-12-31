@@ -1,6 +1,6 @@
 # TASK-301 验证中心布局与 DPI 离线检查
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-300
@@ -19,3 +19,5 @@ Python 3.13 标准库，Windows x64 开发机，纯测试与对照，复用 TASK
 
 ## 进度
 已交付合成几何检查器、示例和复验方案，6 项自测通过。见 reports/TASK-301/README.md。未启窗，实际候选与系统 DPI 另验。
+
+visual 已接受 4a78f41be52528637d71e43699fcdd8ac15b92bc，合入前复测示例、6 项单测、28 项独立合成输入均符合预期。审核记录见 management/reviews/visual/TASK-301/。本轮停派。

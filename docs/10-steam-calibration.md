@@ -1,6 +1,6 @@
 # 第五批 Steam 共享校准约定
 
-当前暂停所有视觉与捕获验证。用户明确恢复后才执行下列流程。
+第十四批用户已确认 Steam 牌桌就绪，仅恢复 011–013 共用的一组真实数据采集和校准。下次采集需重新确认就绪。
 
 唯一数据根目录为主项目 D:\tools\MahjongCopilot\MahjongCodex\scratch\calibration\steam-v1。工作树内可通过 Path("..", "..", "scratch", "calibration", "steam-v1").resolve() 从工作树根定位。目录由 Git 忽略，不得复制进报告、云端请求或 Git。
 

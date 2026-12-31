@@ -1,6 +1,6 @@
 # TASK-112 Akagi 安装兼容性检查规范
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 akagi
 依赖 TASK-085 TASK-102 TASK-109
@@ -17,3 +17,6 @@
 
 ## 验收
 报告入口 reports/TASK-112/README.md。给出边界、复现、限制与后续交接。至少一组可重复正反例校验，python -B -m unittest discover -s tests/TASK-112 -v 无失败无跳过。仅提交普通文本、小型合成数据和设计稿。
+
+## 进度
+已完成 32 条合成场景、2520 种组合检查和 096 接入建议。7 项测试通过，未做真实安装验证。见[报告](../reports/TASK-112/README.md)和[交接](../progress/handoffs/TASK-112.md)。

@@ -117,4 +117,14 @@ def annotate(record):
         if trigger:
             pending = _decision(seq, turn)
             notes.append(pending)
+    # TASK-117 exercises loss of the final winning draw on a disposable copy.
+    # Add the replay-only marker after the complete stream, never to a prefix.
+    if (record.get("theme") == "special" and len(events) >= 4
+            and [e.get("type") for e in events[-4:]] ==
+                ["tsumo", "hora", "end_kyoku", "end_game"]
+            and events[-4].get("actor") == events[-3].get("actor") == events[-3].get("target") == 0
+            and notes and notes[-1].get("actual") == "自摸和了"
+            and notes[-1]["seq"] == len(events) - 3):
+        notes.append(dict(seq=notes[-1]["seq"], kind="fault",
+                          text="模拟恢复演练 · 副本缺失本次摸牌时停止回放，从完整牌谱重新载入"))
     return notes

@@ -47,6 +47,18 @@ def discard(tile, drawn=True):
 
 
 class ReviewNotes(unittest.TestCase):
+    def test_recovery_marker_is_review_only(self):
+        r = fragment("1m 2m 3m 4m 5m 6m 2p 3p 4p 6s 7s 8s E", draw("E"),
+                     dict(type="hora", actor=0, target=0, pai="E"),
+                     dict(type="end_kyoku"), dict(type="end_game"))
+        original = annotate(r)
+        r["theme"] = "special"
+        marked = annotate(r)
+        self.assertEqual(marked[:-1], original)
+        self.assertEqual((marked[-1]["seq"], marked[-1]["kind"]), (3, "fault"))
+        r["events"].pop()
+        self.assertEqual(annotate(r), original)
+
     def test_044_both_calendars(self):
         for fmt, hands in (("east_only", 5), ("hanchan", 9)):
             r = sample(fmt)

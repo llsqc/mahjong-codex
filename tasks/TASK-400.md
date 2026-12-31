@@ -1,10 +1,10 @@
 # TASK-400 完整离线对局存档与复盘重开
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-228
-工作树 -
+工作树 feat-journal
 
 ## 归属与委托
 

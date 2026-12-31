@@ -1,6 +1,6 @@
 # TASK-113 Windows 便携发布准备
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P1
 模块 release
 依赖 TASK-051 TASK-069 TASK-079 TASK-085

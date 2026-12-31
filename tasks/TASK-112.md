@@ -1,6 +1,6 @@
 # TASK-112 Akagi 安装兼容性检查规范
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 akagi
 依赖 TASK-085 TASK-102 TASK-109

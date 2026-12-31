@@ -65,9 +65,9 @@ sealed class Candidate
     }
 
     // The journal has its own subdirectory, but the contract does not fix its layout.
-    string JournalState()
+    HashSet<(string Path, string Hash)> JournalState()
     {
-        var files = new List<string>();
+        var files = new HashSet<(string Path, string Hash)>();
         void Visit(string dir)
         {
             Local(dir);
@@ -75,13 +75,26 @@ sealed class Candidate
             {
                 Local(path);
                 if (Directory.Exists(path)) Visit(path);
-                else files.Add(Path.GetRelativePath(root, path) + "=" +
-                    Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))));
+                else files.Add((Path.GetRelativePath(root, path),
+                    Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)))));
             }
         }
         foreach (var dir in Directory.EnumerateDirectories(root))
             if (Path.GetFileName(dir) != "demo-v1") Visit(dir);
-        return string.Join("|", files.Order(StringComparer.Ordinal));
+        return files;
+    }
+
+    void CheckRecord(Game game, string phase)
+    {
+        bool observed = false;
+        Func<string,string,int,IReadOnlyList<long>,IReadOnlyList<int>,bool> validate =
+            (id, format, n, seq, scores) =>
+            {
+                bool match = game.Matches(id, format, n, seq, scores);
+                observed |= match;
+                return match;
+            };
+        Need((string?)load.Invoke(null, [root,validate]) == game.Id && observed, game.Id + " " + phase);
     }
 
     public void Check(Game[] games)
@@ -90,23 +103,23 @@ sealed class Candidate
         var state = JournalState();
         using (var r = Start(0))
             Need(Step(r) == (0,0) && !Saved(r), "early save");
-        Need(Last() is null && JournalState() == state, "saved on dispose");
+        Need(Last() is null && JournalState().SetEquals(state), "saved on dispose");
         for (int i = 0; i < games.Length; i++)
         {
             var g = games[i];
             using (var r = Start(i))
                 Complete(g, () => Step(r), () => Saved(r));
-            string current = JournalState();
-            Need(current.Length > 0 && current != state, g.Id + " no journal write");
+            var current = JournalState();
+            Need(state.IsProperSubsetOf(current), g.Id + " journal did not append or history changed");
             state = current;
-            bool observed = false;
-            Func<string,string,int,IReadOnlyList<long>,IReadOnlyList<int>,bool> validate =
-                (id, format, n, seq, scores) => observed = g.Matches(id, format, n, seq, scores);
-            Need((string?)load.Invoke(null, [root,validate]) == g.Id && observed, g.Id + " journal");
+            CheckRecord(g, "journal");
             Configure();
             Need(Last() == g.Id, g.Id + " reopen");
             Console.WriteLine($"{g.Id} saved + reopened");
         }
+        // Load intentionally checks only the latest record. All earlier snapshots must survive.
+        Need(state.SetEquals(JournalState()), "history changed after reopen");
+        Console.WriteLine($"history verified={games.Length}");
         // Damage only the private staging copy, after the library has been read.
         var file = Path.Combine(root, "demo-v1", "demo-01.json");
         var original = File.ReadAllBytes(file);
@@ -115,7 +128,7 @@ sealed class Candidate
         File.Delete(file);
         RejectStart("missing");
         File.WriteAllBytes(file, original);
-        Need(Last() == games[^1].Id && JournalState() == state, "journal changed after faults");
+        Need(Last() == games[^1].Id && JournalState().SetEquals(state), "journal changed after faults");
         using var reopened = Start(games.Length - 1);
         Need(Step(reopened) == (0,0) && !Saved(reopened), "cannot resume from first decision");
     }

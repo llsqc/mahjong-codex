@@ -39,3 +39,18 @@ $LASTEXITCODE
 工具在 scratch/qa700-随机标识 下创建全新副本，记录每个托管模块 SHA。只加载指定项目的程序集并调用离线方法，不启动桌面程序。检查 DemoLibrary 对照表、MatchComposition.Configure、MatchBridge.Start / Next 零基坐标和完整结束、Saved 时点、子目录文件变化、MatchJournal.Load 回调的场次与赛制、事件数、全部决策引用和四座终分。逐场重新 Configure 并查 LastCompleted，最后重开第 20 场首巡。仅在私有副本中改坏及移除首场文件。成功需退出 0、20 条 saved + reopened 和 PASS candidate 汇总，异常退出 1。请保留日志并注明候选来源。
 
 未验证正式包、跨进程冷启动、UI 及净机行为。重开指同进程重新装配与重读记录。未触及实机、真实日志、真实推理、账号或额度。
+
+## 首轮复核退回与复验
+
+e6131ff041a543efb383be3e43da669bba660be9 只检查每场写入后文件发生变化，覆盖全部旧记录的夹具仍退出 0，已复现。现按 MatchJournal 追加写入、Load 仅校验最新条目的实现逐场检查。每次保存后，私有副本中记录文件的相对路径和 SHA-256 集合必须严格包含前次快照，缺失、替换和无新增均失败。每场另验最新记录内容及重开 ID，最后确认重开未改变快照。历史检查不假定子目录名、文件名或序列化格式。
+
+~~~powershell
+foreach ($fault in @('', 'overwrite')) {
+    $env:QA_FAULT = $fault
+    dotnet scratch/tool/bin/Check/debug/Check.dll candidate scratch/fixture
+    "fault=$fault exit=$LASTEXITCODE"
+}
+Remove-Item Env:QA_FAULT -ErrorAction SilentlyContinue
+~~~
+
+仅在 QA 临时合成夹具上运行上述注入。修订后正常模式输出 history verified=20，退出 0。overwrite 模式在第 2 场报 demo-02 journal did not append or history changed，退出 1。selftest 重跑通过。未以夹具代替最终包。

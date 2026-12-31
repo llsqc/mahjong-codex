@@ -25,7 +25,7 @@
 | [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | WAIT | - | TASK-096 TASK-206 |
 | [TASK-098 打包与回退演练](../../tasks/TASK-098.md) | P0 | WAIT | - | TASK-097 |
 | [TASK-099 实机与切换评审](../../tasks/TASK-099.md) | P0 | WAIT | - | TASK-098 |
-| [TASK-200 V3.1 主题、麻将牌组件与展示数据契约](../../tasks/TASK-200.md) | P0 | READY | - | TASK-096 |
+| [TASK-200 V3.1 主题、麻将牌组件与展示数据契约](../../tasks/TASK-200.md) | P0 | ASSIGNED | cs-theme | TASK-096 |
 | [TASK-201 V3.1 主面板与对局助手](../../tasks/TASK-201.md) | P0 | WAIT | - | TASK-200 |
 | [TASK-202 V3.1 悬浮窗与自动切换](../../tasks/TASK-202.md) | P0 | WAIT | - | TASK-200 |
 | [TASK-203 V3.1 三家危险度、候选与 AI 分歧](../../tasks/TASK-203.md) | P0 | WAIT | - | TASK-200 |

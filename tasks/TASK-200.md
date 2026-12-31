@@ -1,10 +1,10 @@
 # TASK-200 V3.1 主题、麻将牌组件与展示数据契约
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 ui
 依赖 TASK-096
-工作树 -
+工作树 cs-theme
 
 ## 归属及技术选型
 第十九批，integration/csharp，C# 迁移子总控验收，仅本线 DONE。Windows x64、.NET 10 WPF/MVVM，C# 与 XAML，生产桌面和 xUnit 测试。沿用 094、096，100–104 仅参考。无新包或 Python 运行时。

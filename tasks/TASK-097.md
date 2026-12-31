@@ -1,6 +1,6 @@
 # TASK-097 性能与回归验收
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 control
 依赖 TASK-096 TASK-206 TASK-209 TASK-217
@@ -27,3 +27,9 @@ migration/bench/、tests/TASK-097/、reports/TASK-097/、正式任务卡和 prog
 
 ## 217 后恢复
 总控授权迁移子总控亲自执行和复验。基线 625fb10，复用原 dev/task-097 和 cs-perf，以合并保留 fca97b8 和原始报告。无窗口比较 Python 与 Release，另测正式主页 DemoController 与 Preview，区分旧 DemoPlayer。覆盖同巡切场、回放、旧建议撤销与 20 场 140 局 1498 窗口。仅合成、只读离线包源，不启动 098。
+
+## 217 后开发交付
+详见 reports/TASK-097/after-217.md。配对 30/30、两来源各 30/30、旧播放器 5 遍、正式主页模型 12 遍、定向测试 5/5。冷启动和工作集仍需关注。本卡不修改生产或包装工程。
+
+## 迁移线验收
+审核 b75f511，集成树独立锁定还原、构建、复验完整配对和正式主页，结果见 reports/TASK-097/after-217.md 末节。仅离线验收。保留启动与内存风险，098 未启动。

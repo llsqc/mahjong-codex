@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "MahjongCodex.Akagi": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.App": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Akagi": "[1.0.0, )",
+          "MahjongCodex.Codex": "[1.0.0, )",
+          "MahjongCodex.Decision": "[1.0.0, )",
+          "MahjongCodex.Desktop": "[1.0.0, )",
+          "MahjongCodex.Domain": "[1.0.0, )",
+          "MahjongCodex.Replay": "[1.0.0, )",
+          "MahjongCodex.Vision": "[1.0.0, )",
+          "MahjongCodex.WebFlow": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Codex": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Decision": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )",
+          "MahjongCodex.GameState": "[1.0.0, )",
+          "MahjongCodex.Strategy": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Desktop": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Domain": {
+        "type": "Project"
+      },
+      "MahjongCodex.GameState": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )",
+          "MahjongCodex.Scoring": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Parity": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Replay": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )",
+          "MahjongCodex.GameState": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Scoring": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )",
+          "MahjongCodex.Tiles": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Strategy": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )",
+          "MahjongCodex.Tiles": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Tiles": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.Vision": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.WebFlow": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Decision": "[1.0.0, )",
+          "MahjongCodex.Domain": "[1.0.0, )",
+          "MahjongCodex.GameState": "[1.0.0, )",
+          "MahjongCodex.WebMatch": "[1.0.0, )",
+          "MahjongCodex.WebStream": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.WebMatch": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )",
+          "MahjongCodex.GameState": "[1.0.0, )",
+          "MahjongCodex.WebStream": "[1.0.0, )"
+        }
+      },
+      "MahjongCodex.WebStream": {
+        "type": "Project",
+        "dependencies": {
+          "MahjongCodex.Domain": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

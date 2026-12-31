@@ -1,6 +1,6 @@
 # TASK-084 网页文件与同步
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 akagi
 依赖 TASK-081 TASK-082
@@ -17,3 +17,6 @@ dotnet/src/WebStream/、dotnet/tests/WebStream.Tests/、tests/TASK-084/、report
 
 ## 验收
 半行、轮换、历史、乱序、损坏重建及同流去重，日志无身份与暗牌。按迁移方案执行本卡限定验证，记录命令、基线、通过数、差异与未验项。仅正式分配后执行，未经单独放行不得实测、调用外部服务或发布。
+
+## 进度
+已实现 Tail 与 Guard。仅合成离线 Release 24/24，冻结 guard 4 例 19 行差异 0。见[报告](../reports/TASK-084/README.md)和[交接](../progress/handoffs/TASK-084.md)。

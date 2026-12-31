@@ -1,6 +1,6 @@
 # TASK-600 冻结合成对局事件源
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 -
@@ -28,4 +28,4 @@
 
 ## 进度
 
-待分配。
+已完成合成事件源与 13 项定向测试，20 场共 13,826 条事件，完整夹具零失败零跳过。详见 reports/TASK-600/README.md。integration-game 已通过 audit、独立复验与 accept。合并候选 dotnet test dotnet/tests/WebStream.Tests --no-restore 37 项通过，零失败零跳过。[复验记录](../management/reviews/integration-game/TASK-600/3f06a4a9dc5b7ccaf05c7d3fa641514c4574ecbc.md)。跨线装配待一级。

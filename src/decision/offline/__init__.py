@@ -149,9 +149,10 @@ class Offline:
 
     def start(self, state: State, window: Window, rules: ActionRules, *, started,
               deadline=None, passed=PassedWin.UNKNOWN, eligible=None,
-              match_rules: Rules | None = None, scoring_events=None, style="balanced"):
+              match_rules: Rules | None = None, scoring_events=None, style="balanced",
+              goal: str | None = None):
         p = self._active(state)
-        key = (state, window, rules, passed, eligible, match_rules, scoring_events, style)
+        key = (state, window, rules, passed, eligible, match_rules, scoring_events, style, goal)
         if self._run:
             if self._key != key:
                 raise ValueError("conflicting_snapshot")
@@ -176,7 +177,8 @@ class Offline:
                 hit = entry
         self._invalidate()
         ticket = self._scheduler._start(p, state, legal, started=started, deadline=deadline,
-                                        scoring_events=scoring_events, style=style, confirmed=hit)
+                                        scoring_events=scoring_events, style=style, confirmed=hit,
+                                        match_rules=match_rules, goal=goal)
         analysis = hit or _optional(_full, self._version, state, legal, p.events)
         placements = _optional(scenarios, state, match_rules) if match_rules else None
         risks = _optional(assess, state, legal.actions, p.events) if legal.complete else None

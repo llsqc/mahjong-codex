@@ -1,6 +1,6 @@
 # TASK-060 终局策略接入决策调度器
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-023 TASK-042 TASK-045 TASK-055 TASK-056
@@ -17,3 +17,5 @@ src/decision/__init__.py、src/decision/offline/__init__.py、src/decision/endga
 
 ## 进度
 第十一批独立工作树 .worktrees/strategy，基于第十批主线，不依赖同批分支。
+
+已完成同轮终局事实合入、策略本地保留及 6 项离线测试，指定回归 63 项通过。见 reports/TASK-060/README.md 与 progress/handoffs/TASK-060.md。仅模拟，待总控验收。

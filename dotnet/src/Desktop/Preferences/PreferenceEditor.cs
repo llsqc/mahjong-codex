@@ -14,6 +14,20 @@ public sealed class PreferenceEditor(DisplayCommands commands) : INotifyProperty
     public string Message { get; private set; } = "";
     public string? FirstError { get; private set; }
     public bool HasSave => commands.SavePreferences != null;
+    public bool IsDemo { get; private set; }
+    public bool CanApply => IsDemo && HasSave;
+    public bool IsDirty => draft != saved;
+    public bool HasMessage => Message.Length != 0;
+    public bool SaveFailed { get; private set; }
+
+    // Preserve millisecond budgets from older files alongside the five HTML presets.
+    public IReadOnlyList<KeyValuePair<string, string>> Budgets { get; private set; } = Choices(5000);
+
+    private static KeyValuePair<string, string>[] Choices(int? current) =>
+        new[] { 1000, 2000, 3000, 4000, 5000, current ?? 5000 }.Distinct().Order()
+            .Select(ms => KeyValuePair.Create(ms.ToString(CultureInfo.InvariantCulture),
+                (ms / 1000m).ToString("0.###", CultureInfo.InvariantCulture))).ToArray();
+
     public TableSourceKind? Source { get => draft.Source; set => Change(draft with { Source = value }); }
     public string? Format { get => draft.MatchFormat; set => Change(draft with { MatchFormat = value }); }
     public string? Mode { get => draft.DecisionMode; set => Change(draft with { DecisionMode = value }); }
@@ -41,6 +55,7 @@ public sealed class PreferenceEditor(DisplayCommands commands) : INotifyProperty
     {
         draft = value;
         Message = "";
+        SaveFailed = false;
         FirstError = null;
         Notify();
     }
@@ -59,27 +74,40 @@ public sealed class PreferenceEditor(DisplayCommands commands) : INotifyProperty
             DecisionMode = p.DecisionMode ?? "deep", PlayStyle = p.PlayStyle ?? "balanced",
             TimeoutMs = p.TimeoutMs ?? 5000, Opacity = p.Opacity ?? 1
         };
-        if (next != saved) Restore(saved = next);
+        bool demo = snapshot.Demo != null;
+        if (demo == IsDemo && next == saved) return;
+        IsDemo = demo;
+        Budgets = Choices(next.TimeoutMs);
+        Restore(saved = next);
     }
 
     public void Cancel() => Restore(saved);
-    public void Reset() => Restore(PreferenceRules.Defaults);
+    public void Reset() => Restore(IsDemo ? PreferenceRules.Defaults with
+    {
+        Source = saved.Source, MatchFormat = saved.MatchFormat, DecisionMode = saved.DecisionMode
+    } : PreferenceRules.Defaults);
+
+    internal void Home()
+    {
+        if (commands.DemoCommand is { } command && command.CanExecute("home"))
+            command.Execute("home");
+    }
 
     public bool Save()
     {
-        var errors = PreferenceRules.Errors(draft).ToArray();
+        var errors = PreferenceRules.Errors(draft, IsDemo).ToArray();
         FirstError = errors.FirstOrDefault().Field;
         if (errors.Length > 0) Message = string.Join("。", errors.Select(e => e.Message).Distinct());
         else
         {
-            var next = PreferenceRules.Validate(draft);
+            var next = PreferenceRules.Keys(draft);
             try
             {
                 if (commands.SavePreferences is { } save && save.CanExecute(next))
                 {
                     save.Execute(next);
                     Restore(saved = next);
-                    Message = "偏好已保存。启动前仍需确认目标。";
+                    Message = IsDemo ? "演示设置已应用。" : "偏好已保存。启动前仍需确认目标。";
                     Notify();
                     return true;
                 }
@@ -96,6 +124,7 @@ public sealed class PreferenceEditor(DisplayCommands commands) : INotifyProperty
                 };
             }
         }
+        SaveFailed = true;
         Notify();
         return false;
     }

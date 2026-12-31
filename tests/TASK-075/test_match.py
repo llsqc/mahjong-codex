@@ -48,11 +48,11 @@ class MatchTest(unittest.TestCase):
         self.seq = 0
         self.turn = turn_for()
 
-    def feed(self, data, turn, now=1, **kw):
+    def feed(self, data, turn, now=1, stamp=0, **kw):
         self.seq += 1
         kind = "mjai_event" if "event" in data else "bot_reaction"
         row = dict(kind=kind, epoch=1, seq=self.seq, live=True, seen=now,
-                   data=dict(kind=kind, ts_ms=0, **data))
+                   data=dict(kind=kind, ts_ms=stamp, **data))
         row.update(kw)
         return self.matcher.feed(row, turn=turn, now=now)
 
@@ -114,6 +114,56 @@ class MatchTest(unittest.TestCase):
         self.event(turn, changed)
         self.assertIsNone(self.reply(turn, OTHER, NONE))
         self.assertEqual(self.reply(turn, changed, NONE).action_id, "a0")
+
+    def repeated_turn(self):
+        draw = dict(DRAW, pai="5m")
+        play = dict(DROP, pai="5m")
+        discard = dict(DISCARD, tile="5m")
+        first = turn_for(draw, discard)
+        self.event(first, draw, stamp=100)
+        self.assertIsNotNone(self.reply(first, draw, play, stamp=101))
+        self.event(None, play, stamp=105)
+        return turn_for(draw, discard, before=[draw, play]), draw, play
+
+    def test_repeat_stale_reply_does_not_consume_new_window(self):
+        turn, draw, play = self.repeated_turn()
+        self.matcher.cancel()
+        self.event(turn, draw, stamp=300)
+        self.assertIsNone(self.reply(turn, draw, play, stamp=101))
+        self.assertIsNone(self.reply(turn, draw, play, stamp=299))
+        ref = self.reply(turn, draw, play, stamp=300)
+        self.assertEqual(ref.decision_id, turn["prefix"].decision_id)
+        self.assertIsNone(self.reply(turn, draw, play, stamp=301))
+
+    def test_repeat_early_reply_with_current_stamp(self):
+        turn, draw, play = self.repeated_turn()
+        self.assertIsNone(self.reply(None, draw, play, stamp=302))
+        ref = self.event(turn, draw, stamp=300, now=1.2)
+        self.assertEqual(ref.decision_id, turn["prefix"].decision_id)
+
+    def test_repeat_old_early_reply_is_not_carried_forward(self):
+        turn, draw, play = self.repeated_turn()
+        self.reply(None, draw, play, stamp=101)
+        self.assertIsNone(self.event(turn, draw, stamp=300))
+        self.assertIsNotNone(self.reply(turn, draw, play, stamp=301))
+
+    def test_repeat_requires_progress_and_previous_completion(self):
+        for fault in ("no_discard", "unresolved", "clock", "reset"):
+            with self.subTest(fault=fault):
+                self.matcher.reset()
+                turn, draw, play = self.repeated_turn()
+                before = [draw, play]
+                if fault == "no_discard":
+                    before = [draw]
+                if fault == "unresolved":
+                    self.event(turn, draw, stamp=200)
+                    self.event(None, play, stamp=210)
+                    before *= 2
+                if fault == "reset":
+                    self.matcher.reset()
+                turn = turn_for(draw, dict(DISCARD, tile="5m"), before=before)
+                self.event(turn, draw, stamp=101 if fault == "clock" else 300)
+                self.assertIsNone(self.reply(turn, draw, play, stamp=301))
 
     def test_wrong_seat_and_trigger(self):
         self.event(self.turn)

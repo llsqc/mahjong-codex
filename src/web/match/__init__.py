@@ -87,7 +87,7 @@ def _window(turn, key, now):
     seat = _seat(p.opening.self)
     last, w = p.events[-1], snapshot.window
     _require(snapshot.state.self == seat and (last.match_id, last.hand_id) == (p.match_id, p.hand_id))
-    _require(_event_key(last) == key and sum(_event_key(e) == key for e in p.events) == 1)
+    _require(_event_key(last) == key)
     actor, kind, _ = key
     if actor == seat:
         _require(kind in ("draw", "chi", "pon"))
@@ -132,10 +132,22 @@ class Matcher:
     def reset(self):
         self._epoch = self._seq = 0
         self._now = float("-inf")
-        self._active = None
-        self._early = {}
         self._seen = set()
         self._ids = set()
+        self._resolved = {}
+        self.cancel()
+
+    def cancel(self):
+        """Drop in-flight joins, but keep the evidence for completed draws."""
+        self._active = None
+        self._early = {}
+
+    def _resolve(self, key, window, signature, draw_ms, reply_ms):
+        ref = _reference(window, signature)
+        p = window[0]
+        if key[1] == "draw":
+            self._resolved[key] = (p.events[-1], max(draw_ms, reply_ms))
+        return ref
 
     def feed(self, row, *, turn, now):
         try:
@@ -166,42 +178,59 @@ class Matcher:
         if event["type"] in ("start_game", "start_kyoku", "end_game", "end_kyoku"):
             self._seen.clear()
             self._ids.clear()
+            self._resolved.clear()
             return None
         key = _trigger(event)
         repeated = key in self._seen
         self._seen.add(key)
-        if repeated or turn is None or row["live"] is not True:
+        if turn is None or row["live"] is not True:
             return None
         window = _window(turn, key, now)
         p, seat, *_ = window
+        draw_ms = row["data"]["ts_ms"]
+        _require(type(draw_ms) is int and draw_ms >= 0)
+        previous = next((e for e in reversed(p.events[:-1]) if _event_key(e) == key), None)
+        if repeated or previous is not None:
+            # Only reopen a self draw if its most recent identical predecessor
+            # was answered in this hand. Unresolved old requests are ambiguous.
+            _require(key[1] == "draw" and previous is not None and key in self._resolved)
+            answered, through_ms = self._resolved[key]
+            _require(previous == answered and draw_ms > through_ms)
+            _require(any(e.actor == seat and e.kind == "discard" and e.seq > previous.seq
+                         for e in p.events[:-1]))
         _require(p.decision_id not in self._ids)
         self._ids.add(p.decision_id)
         pending = early.get((key, seat))
         if pending is not None:
-            _, signature = pending
-            _require(signature is not None)
-            return _reference(window, signature)
-        self._active = key, window
+            _, signature, reply_ms = pending
+            if previous is None or reply_ms >= draw_ms:
+                _require(signature is not None)
+                return self._resolve(key, window, signature, draw_ms, reply_ms)
+        self._active = key, window, draw_ms, previous is not None
         return None
 
     def _reply(self, row, turn, now):
         data = row["data"]
         key, seat = _trigger(data["trigger"]), _seat(data["actor_id"])
+        reply_ms = data["ts_ms"]
+        _require(type(reply_ms) is int and reply_ms >= 0)
         if turn is None:
             self._active = None
         if self._active is not None:
-            current, window = self._active
+            current, window, draw_ms, repeated = self._active
             _require(_window(turn, current, now) == window)
             if current == key and seat == window[1]:
+                if repeated and reply_ms < draw_ms:
+                    return None
                 self._active = None
-                return _reference(window, _move(data["action"], seat))
+                return self._resolve(key, window, _move(data["action"], seat), draw_ms, reply_ms)
         elif turn is not None:
             # Stale turn after cancellation or a previously consumed window.
             return None
-        if key not in self._seen and now < row["seen"] + _EARLY:
+        if (key not in self._seen or key in self._resolved) and now < row["seen"] + _EARLY:
             # Bound both residence and cardinality. Conflicts poison this key.
             _require(len(self._early) < 32)
             signature = _move(data["action"], seat)
-            expires, prior = self._early.get((key, seat), (row["seen"] + _EARLY, signature))
-            self._early[key, seat] = expires, signature if prior == signature else None
+            expires, prior, stamp = self._early.get((key, seat), (row["seen"] + _EARLY, signature, reply_ms))
+            self._early[key, seat] = expires, signature if prior == signature else None, min(stamp, reply_ms)
         return None

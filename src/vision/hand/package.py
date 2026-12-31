@@ -80,7 +80,11 @@ def publish(root, frames, regions):
         check(frame.valid and frame.rect == first.rect and frame.dpi == first.dpi
               and frame.pixels.dtype == np.uint8 and frame.pixels.shape == (*base[::-1], 3))
         image = redact(frame.pixels, regions)
-        check(image.any() and (not clean or np.array_equal(image, clean[0])))
+        for x, y, w, h in regions.values():
+            roi = image[y:y+h, x:x+w]
+            check(roi.any())
+            if clean:
+                check(np.array_equal(roi, clean[0][y:y+h, x:x+w]))
         clean.append(image)
 
     number = 1 + max((int(p.name[6:]) for p in root.iterdir()

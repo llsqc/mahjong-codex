@@ -10,7 +10,7 @@ import numpy as np
 
 from src.capture import Frame
 from src.vision.hand import HandReader, Templates
-from src.vision.hand.capture import collect, detect_hand
+from src.vision.hand.capture import collect, detect_hand, review, stable_region, KEYS
 from src.vision.hand.evaluate import evaluate
 from src.vision.hand.package import publish, read_batch
 from src.vision.regions import Anchor, SteamRegions
@@ -101,6 +101,29 @@ class LocalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             detect_hand(self.frames)
 
+    def test_local_review(self):
+        self.assertEqual(len(KEYS), 18)
+        with patch.object(cv2, "imshow"), patch.object(cv2, "destroyWindow"), patch.object(
+                cv2, "destroyAllWindows"), patch.object(cv2, "selectROI", side_effect=[
+                    LAYOUT["hand"], (500,210,100,80), (480,310,100,80)]), patch.object(
+                cv2, "waitKey", side_effect=map(ord, "hc0\ry")):
+            regions = review(self.frames)
+        self.assertEqual(set(regions), {"hand", "center", "river_0"})
+        publish(self.root, self.frames, regions)
+        _, images = read_batch(self.root)
+        self.assertFalse(images[0][:,720:].any())
+
+    def test_reject_unstable_empty_and_outside(self):
+        self.frames[1].pixels[460,50] = 0
+        self.assertFalse(stable_region(self.frames, "hand", LAYOUT["hand"]))
+        self.assertTrue(stable_region(self.frames, "draw", LAYOUT["draw"]))
+        with self.assertRaises(ValueError):
+            stable_region(self.frames, "hand", [-1,0,40,40])
+        for f in self.frames:
+            f.pixels[:10,:10] = 0
+        with self.assertRaises(ValueError):
+            publish(self.root, self.frames, {"draw": LAYOUT["draw"], "center": [0,0,10,10]})
+
     def test_no_marker(self):
         with patch("src.vision.hand.capture.select_window") as select:
             with self.assertRaisesRegex(RuntimeError, "not_ready"):
@@ -173,7 +196,7 @@ class LocalTests(unittest.TestCase):
             if i >= 3:
                 image = cv2.add(image, rng.integers(0, 9, image.shape, dtype=np.uint8))
             if i == 39:
-                image[460:532,720:770] = 0
+                image[460:532,720:770] = 32
             info = publish(self.root, [frame(j, image) for j in range(3)], LAYOUT)
             labels.append(dict(match=str(i), split="test" if i >= 3 else "train",
                                batch=info["calibration_id"], row=row, draw=draw))

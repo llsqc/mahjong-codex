@@ -1,6 +1,6 @@
 # TASK-088 搜索与风险
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 math
 依赖 TASK-083

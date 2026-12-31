@@ -1,6 +1,6 @@
 # TASK-087 规则和计分
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 math
 依赖 TASK-083

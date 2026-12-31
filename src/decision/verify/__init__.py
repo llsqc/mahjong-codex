@@ -1,18 +1,17 @@
 """Ground a Scheduler answer in exact local facts for the chosen action."""
 import re
 
-from src.decision.facts import collect
+from src.decision.facts import _collect
 from src.domain import Action, Answer, Fact, Request
 
 _LIMIT = 80
 
 
 def _evidence(request: Request, action: Action) -> dict[str, str]:
-    if action.kind in ("discard", "riichi"):
-        # Recompute only the selected discard. The callback lacks the event
-        # prefix, so a post-riichi pass alone cannot certify genbutsu here.
+    if action.kind not in ("ron", "tsumo"):
+        # Rebuild only this action, with the same alternatives but no private events.
         try:
-            local = collect(request.state, (action,), (), None)
+            local = _collect(request.state, (action,), (), None, candidates=request.actions)
         except ValueError:
             return {}
         return {key: row["text"] for key, row in local.items()

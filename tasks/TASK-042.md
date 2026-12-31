@@ -1,6 +1,6 @@
 # TASK-042 离线决策整合
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 decision
 依赖 TASK-023 TASK-027 TASK-031 TASK-032 TASK-033 TASK-034
@@ -17,3 +17,6 @@ src/decision/offline/ 及 tests/TASK-042/、reports/TASK-042/、本卡和 progre
 
 ## 进度
 第七批离线开发，独立工作树 .worktrees/offline。
+已接入 023、031–034 与 027。16 项合成离线验证通过，024 注入方式见交接。未验证真实服务或实机。
+
+总控离线验收通过。17 项通过，含总控新增的 024 联测，错误现物、进张差和点差已替换为同动作事实。

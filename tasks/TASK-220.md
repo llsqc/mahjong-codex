@@ -1,0 +1,22 @@
+# TASK-220 Codex 标准流进程通信适配
+
+状态 ASSIGNED
+优先级 P0
+模块 codex
+依赖 TASK-086
+工作树 cs-pipe
+
+## 归属与技术选型
+第二十二批，C# 迁移线 integration/csharp 子总控验收。C# 生产功能与测试，Windows x64，net10.0，dotnet/src/Codex 与 dotnet/tests/Codex.Tests。Python 仅只读对照，无新增依赖。先读 docs/migration/gaps-218.md、modules/codex.md、docs/12-web-contract.md 和相关卡。基准 353ff57 含 d9c1f49，按当前开发树已验前置实施。
+
+## 目标
+实现现有 ISimulatedTransport 兼容的异步子进程 JSONL 适配器和受控启动描述。复用 Protocol 与 DecisionClient，启动仅显式注入，真实进程入口默认拒绝，无 shell、无命令拼接，无环境凭据复制。自建纯本地模拟子进程在 tests/TASK-220/，不得启动 Codex。
+
+## 写入范围
+相对 dotnet/src/ 的范围为 Codex/Transport/。测试 dotnet/tests/Codex.Tests/Task220/、tests/TASK-220/，报告 reports/TASK-220/、本卡、progress/handoffs/TASK-220.md。公共签名、工程文件、依赖与越界修正由子总控协调。旧 src、样本、其他卡、总表和共享规则只读。
+
+## 验收
+验证与现有客户端握手、正常收发、分片、非法 UTF8、超长帧、EOF、stderr 背压、取消阻塞与进程退出回收。不得记录原文或重发。给 221 留接入说明。
+
+仅分配后改 ACTIVE。用本地 ../csharp/scratch/packages 锁定还原，禁联网。定向 dotnet test dotnet/tests/Codex.Tests -c Release --no-restore --filter FullyQualifiedName~Task220，新增测试命名含 Task220。记录实际命令、差异和未验项，交接 REVIEW 前 python scripts/manage.py check 和 git diff --check，限本卡提交。
+仅合成与模拟子进程。禁止真实日志、自动扫描、账号额度、真实 Codex 或 Akagi、真实推理、游戏、抓窗、外部服务、计划任务、全局测试、发布推送和 099。视觉仅 225、227、228 按 AGENTS.md 对本应用与离线原型目标窗口，禁截桌面。禁止提交产物。

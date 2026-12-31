@@ -1,6 +1,6 @@
 # TASK-033 顺位收益计算
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P1
 模块 math
 依赖 TASK-007 TASK-015 TASK-019
@@ -17,3 +17,5 @@ src/mahjong/rank/ 及 tests/TASK-033/、reports/TASK-033/、本卡和 progress/h
 
 ## 进度
 第六批，独立工作树 .worktrees/rank。覆盖东四、南四、同分、延长与庄闲。复用计分结果，避免重复计入供托和本场。
+
+已完成四家自摸、十二种荣和、逆转及守位门槛，复用 019 支付与 015 局界。TASK-033 离线测试 11 项通过，详见 [报告](../reports/TASK-033/README.md) 和 [交接](../progress/handoffs/TASK-033.md)。未验证实机房规。

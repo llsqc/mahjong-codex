@@ -1,10 +1,10 @@
 # TASK-702 跨进程复盘与存档可靠性自动化
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-700
-工作树 -
+工作树 qa-702
 
 ## 归属
 qa，integration/qa，QA 子总控独立复验，一级组织跨线候选与最终包复验。

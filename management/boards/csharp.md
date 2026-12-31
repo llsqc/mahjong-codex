@@ -51,6 +51,6 @@
 | [TASK-223 实时牌局生命周期](../../tasks/TASK-223.md) | P0 | WAIT | - | TASK-219 TASK-093 |
 | [TASK-224 五秒响应预算与降级](../../tasks/TASK-224.md) | P0 | ACTIVE | cs-budget | TASK-218 TASK-091 TASK-108 |
 | [TASK-225 正式主面板与悬浮窗接线](../../tasks/TASK-225.md) | P0 | WAIT | - | TASK-223 TASK-101 TASK-217 |
-| [TASK-226 复杂合成日志回放](../../tasks/TASK-226.md) | P0 | READY | - | TASK-222 TASK-103 TASK-106 |
+| [TASK-226 复杂合成日志回放](../../tasks/TASK-226.md) | P0 | ASSIGNED | cs-longlog | TASK-222 TASK-103 TASK-106 |
 | [TASK-227 离线整体装配与验收](../../tasks/TASK-227.md) | P0 | WAIT | - | TASK-221 TASK-224 TASK-225 TASK-226 TASK-121 |
 | [TASK-228 便携 EXE 离线交付](../../tasks/TASK-228.md) | P0 | WAIT | - | TASK-227 TASK-098 TASK-113 |

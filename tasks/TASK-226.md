@@ -1,10 +1,10 @@
 # TASK-226 复杂合成日志回放
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-222 TASK-103 TASK-106
-工作树 -
+工作树 cs-longlog
 
 ## 归属与技术选型
 第二十二批，C# 迁移线 integration/csharp 子总控验收。C# 回归测试，Windows x64，net10.0，dotnet/src/WebFlow 与 dotnet/tests/WebFlow.Tests。Python 仅只读对照，无新增依赖。先读 docs/migration/gaps-218.md、modules/replay.md、docs/12-web-contract.md 和相关卡。基准 353ff57 含 d9c1f49，按当前开发树已验前置实施。

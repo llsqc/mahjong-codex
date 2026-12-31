@@ -1,6 +1,6 @@
 # TASK-230 验证中心指定窗口帧源
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 capture
 依赖 TASK-005
@@ -22,4 +22,5 @@ csharp 子总控在 integration/csharp 复验。依据 management/orders/TASK-23
 仅定向合成注入或直接给自建测试窗 HWND，严禁真实枚举和探测其他窗口。测试身份、前后变化、遮挡、最小化、坐标、DPI、帧布局、异常和取消。锁定还原用指定离线 feed，记录复跑命令、Unity 兼容性和未验项，check 及差异检查通过。
 
 ## 进度
-待派单。
+已实现 WindowFeed。Domain 和测试 Release 均零警告零错误，139 项合成断言通过。无授权标题默认关闭。未验原生捕获、Unity 与跨模块装配，详见 reports/TASK-230/README.md。
+路线验收通过。按一级补充指令，进程内 MAHJONG_VALIDATION_TITLE 缺省关闭，拒绝通配与模糊匹配。开发提交 4e7db4bf3d9dd2666d0dac3bdb1293c60876bae4 通过 audit、accept，独立导出和合并候选复测均通过 139 项合成断言、50 项独立检查、自建非游戏窗拒绝和合成身份原生取帧 12 帧。见 [独立复核](../management/reviews/csharp/TASK-230/4e7db4bf3d9dd2666d0dac3bdb1293c60876bae4.md)。真实 Unity 兼容性与跨线未验。

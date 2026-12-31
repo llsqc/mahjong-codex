@@ -162,3 +162,4 @@
 | [TASK-300 离线视觉证据配对与复验准备](TASK-300.md) | P0 | DONE | vis-compare | - |
 | [TASK-400 完整离线对局存档与复盘重开](TASK-400.md) | P0 | DONE | feat-journal | TASK-228 |
 | [TASK-600 冻结合成对局事件源](TASK-600.md) | P0 | DONE | frozen600 | - |
+| [TASK-700 离线整场验收工具与故障回归](TASK-700.md) | P0 | DONE | qa-700 | - |

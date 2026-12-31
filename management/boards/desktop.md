@@ -5,4 +5,4 @@
 | 任务 | 优先级 | 状态 | 分工 | 依赖 |
 |---|---|---|---|---|
 | [TASK-500 离线整场播放与复盘](../../tasks/TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
-| [TASK-501 独立中文验证中心与合成宿主](../../tasks/TASK-501.md) | P0 | READY | - | - |
+| [TASK-501 独立中文验证中心与合成宿主](../../tasks/TASK-501.md) | P0 | ASSIGNED | desktop501 | - |

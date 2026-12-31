@@ -24,43 +24,67 @@ public partial class App : Application
                 code = 1;
                 return;
             }
-            var clock = new MonotonicClock(TimeProvider.System);
-            var overlay = new OverlayWindow(clock);
-            var host = new OfflineHost(overlay.Model, clock, TimeProvider.System,
-                () => throw new InvalidOperationException());
-            var timer = new DispatcherTimer(DispatcherPriority.Input, Dispatcher)
-                { Interval = TimeSpan.FromMilliseconds(16) };
-            try
+            var directory = Demo.DemoStartup.DirectoryFor(AppContext.BaseDirectory);
+            if (directory is null)
             {
-                var file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "MahjongCodex", "settings.json");
-                var session = host.AttachDisplay(file);
-                var commands = session.Commands;
-                var comparison = new ComparisonView(commands);
-                var preferences = new PreferencesView(commands);
-                var history = new HistoryView(commands);
-                var panel = new MainPanelWindow(new(comparison, preferences, history), commands);
-                MainWindow = panel;
-                session.Overlay.ComparisonContent = new ComparisonView(commands);
-                session.Overlay.Attach(overlay);
-                session.Attach(panel, comparison, preferences, history);
-                timer.Tick += (_, _) => session.Tick();
-                timer.Start();
-                panel.ShowDialog();
+                await ShowAssistantAsync(null);
+                return;
             }
-            finally
+            var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, CancellationToken.None));
+            var demo = new Demo.DemoWindow(matches);
+            MainWindow = demo;
+            var busy = false;
+            demo.OpenAssistantRequested += async (_, _) =>
             {
-                timer.Stop();
-                await host.DisposeAsync();
-                overlay.Close();
-            }
+                if (busy) return;
+                busy = true;
+                try { await ShowAssistantAsync(demo); }
+                catch (Exception) { MessageBox.Show("助手未能打开，仍可继续离线复盘。", "对局助手"); }
+                finally { busy = false; }
+            };
+            demo.ShowDialog();
         }
         catch (Exception)
         {
             code = 1;
-            MessageBox.Show("初始化失败，已停止启动。", "启动自检");
+            MessageBox.Show("启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
         }
         finally { Shutdown(code); }
+    }
+
+    private async Task ShowAssistantAsync(Window? owner)
+    {
+        var clock = new MonotonicClock(TimeProvider.System);
+        var overlay = new OverlayWindow(clock);
+        var host = new OfflineHost(overlay.Model, clock, TimeProvider.System,
+            () => throw new InvalidOperationException());
+        var timer = new DispatcherTimer(DispatcherPriority.Input, Dispatcher)
+            { Interval = TimeSpan.FromMilliseconds(16) };
+        try
+        {
+            var file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                owner == null ? "MahjongCodex" : "MahjongCodex.Demo", "settings.json");
+            var session = host.AttachDisplay(file);
+            var commands = session.Commands;
+            var comparison = new ComparisonView(commands);
+            var preferences = new PreferencesView(commands);
+            var history = new HistoryView(commands);
+            var panel = new MainPanelWindow(new(comparison, preferences, history), commands);
+            if (owner == null) MainWindow = panel;
+            else panel.Owner = owner;
+            session.Overlay.ComparisonContent = new ComparisonView(commands);
+            session.Overlay.Attach(overlay);
+            session.Attach(panel, comparison, preferences, history);
+            timer.Tick += (_, _) => session.Tick();
+            timer.Start();
+            panel.ShowDialog();
+        }
+        finally
+        {
+            timer.Stop();
+            await host.DisposeAsync();
+            overlay.Close();
+        }
     }
 }
 

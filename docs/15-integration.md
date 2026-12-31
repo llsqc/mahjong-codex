@@ -28,4 +28,4 @@ python scripts/manage.py open TASK-081
 
 ## 里程碑
 
-子总控提交里程碑 SHA、测试证据和未验项。项目总控用 git merge-tree --write-tree HEAD <SHA> 预检，确认范围后在 control 逐线合入指定 SHA，刷新全局索引、状态与回归证据，验证后在干净 main 用 git merge --ff-only <已验收的总控提交>。如果分叉先回 control 解决，不强推。需要回退时在所属集成分支提交 revert，复核依赖和状态后再走里程碑流程。远端推送须获授权。
+子总控提交里程碑 SHA、测试证据和未验项。项目总控用 git merge-tree --write-tree HEAD <SHA> 预检，确认范围后在 control 逐线合入指定 SHA，刷新全局索引、状态与回归证据，验证后按[保护规则](16-acceptance.md)获授权后通过 PR 合入远端 main，再快进本地 main。如果分叉先回 control 解决，不强推。需要回退时在所属集成分支提交 revert，复核依赖和状态后再走里程碑流程。远端推送须获授权。

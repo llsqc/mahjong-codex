@@ -69,3 +69,6 @@
 
 ## C# 迁移 079–099
 先读 docs/migration/README.md 与 sources.md。仅按正式分配卡执行，旧 src 只读，限制为合成数据和模拟服务，遵守实机暂停。079 由迁移子总控在 cs-build 负责 SDK、依赖还原、骨架构建和本卡验证；080 在 cs-fixtures 用 Python 导出对照，不依赖 079。两树独立提交，不交叉写入。081 等待两卡验收。禁止全局测试、推送或发布。
+
+## 第十七批与验收
+105–109 为离线测试和对照工具，只写各自 tests/TASK-NNN/、reports/TASK-NNN/、本卡和交接。禁止改旧源码、迁移工程、公共依赖及其他任务。实机、视觉捕获、真实日志、真实推理和额度查询继续暂停。项目总控先核对完整提交和交接，再按 docs/16-acceptance.md 使用 scripts/integrate.py plan 与 merge。未登记套件沿用人工复验，不扩大权限。归档默认仅预检。远端 main 只走 PR。

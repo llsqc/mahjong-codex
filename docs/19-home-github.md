@@ -1,6 +1,6 @@
 # 家庭电脑接棒 · GitHub 方案 A
 
-本文件位于 integration/control 的 docs/19-home-github.md。只使用一台电脑开发。项目根目录保留 main，在根目录打开 Codex，便于访问同级工作树。无需迁移 Codex 私有目录、登录状态、模型或旧工作树缓存。新会话以任务卡、分支与交接为准。
+从 main 根目录的 [HOME.md](../HOME.md) 接棒。只使用一台电脑开发。项目根目录保留 main，在根目录打开 Codex，便于访问同级工作树。无需迁移 Codex 私有目录、登录状态、模型或旧工作树缓存。新会话以任务卡、分支与交接为准。
 
 ## 首次恢复
 
@@ -9,8 +9,7 @@
 ~~~powershell
 git clone --branch main https://github.com/llsqc/mahjong-codex.git MahjongCodex
 Set-Location MahjongCodex
-git worktree add --track -b integration/control .worktrees/control origin/integration/control
-python -B .worktrees/control/scripts/restore_home_rc3.py
+python -B scripts/restore_home_rc3.py
 ~~~
 
 逐行检查退出码。需要时用 py -3.13 代替 python。若已有仓库先检查 git remote -v、git status -sb、git worktree list、git fetch origin 及分支差异。已有的同名工作树不得重复创建。本脚本用于首次恢复此快照及相同快照复核，不会拉取或重置已有树。出现分叉、目录冲突、未提交工作、远端漂移或缺引用时停止并单列。若采用 SSH 克隆，后续命令相同。禁止浅克隆或只取 main。
@@ -21,14 +20,14 @@ python -B .worktrees/control/scripts/restore_home_rc3.py
 - 迁移子总控在 .worktrees/csharp 的 integration/csharp，217 已验收，基线 625fb10。读取该树 reports/TASK-217/README.md、tasks/TASK-097.md 和管理脚本。沿用总控的视觉验收规则。若以后获准恢复开发，再按项目总控、迁移子总控、独立任务会话三级派工。首次只恢复环境与权限分工，不启动开发会话、定时器或自动合并。
 - .worktrees/cs-perf 的 dev/task-097 基线 fca97b8 是旧版基准与报告。该分支与新版有分叉，保留原提交。主表 READY 是依赖已满足，仍暂停。不得直接合入或宣布通过。恢复 097 需要用户另行安排。
 - 011/012/013/070/078 的源码树保留 BLOCKED。070 原测试仅限原机，禁止运行、重新占位、重建账本或查询账号额度。不得打开游戏、读取真实日志、捕获游戏画面、执行真实推理或启用实时链路。家庭视觉专项保留 origin/validation/steam-home，不切换、不合并。完成任务的历史树不必重建。
-- 保留 V3.1 RC3、暂停新桌面功能。仅离线合成演示。脚本还原 9 棵树（含主仓库），复验两条线，重建并校验两份供 C# 使用的 20 场数据。历史分支未带开发机绝对路径的本地依赖，不应自动执行旧脚本。
+- 保留 V3.1 RC3、暂停新桌面功能。仅离线合成演示。脚本还原 9 棵树（含主仓库），复验 main 和两条集成线。在 main 生成 20 场合成数据，并向 control、csharp、cs-perf 提供哈希一致的本地副本。历史分支未带开发机绝对路径的本地依赖，不应自动执行旧脚本。
 
 ## 重建本地演示
 
-从项目根目录进入 C# 树。先确认 SDK 与运行时版本。下列命令按顺序单独执行，每一步检查退出码。包源可使用按原锁文件还原的本地缓存。禁止执行整仓测试。
+从主仓 main 构建已验收版本。先完成恢复或在 main 运行 python -B scripts/export_demo_v1.py，确认 scratch/demo-v1 有 20 场，再运行测试。先确认 SDK 与运行时版本。下列命令按顺序单独执行，每一步检查退出码。包源可使用按原锁文件还原的本地缓存。禁止执行整仓测试。
 
 ~~~powershell
-Set-Location .worktrees/csharp/dotnet
+Set-Location dotnet
 dotnet --version
 dotnet --list-runtimes
 dotnet restore tests/Desktop.Tests --locked-mode
@@ -39,7 +38,7 @@ Set-Location ..
 ./migration/demo/Build.ps1 -Name HomeRC3
 ~~~
 
-输出位于 .worktrees/csharp/scratch/HomeRC3/MahjongCodex.App.exe。构建脚本包含 209 包内定向回归，保留整个目录。若输出已存在，先核对历史交付，再使用新名称，禁止覆盖。公司验收基线为 42+4+1 项、20 场、140 局、1498 个决策窗口、39 文件。本机重建不承诺二进制逐字节一致。若 PowerShell 受限，检查脚本后按项目许可逐条执行，不修改系统策略。重建后不自动启窗。
+输出位于主仓 scratch/HomeRC3/MahjongCodex.App.exe。构建脚本包含 209 包内定向回归，保留整个目录。若输出已存在，先核对历史交付，再使用新名称，禁止覆盖。公司验收基线为 42+4+1 项、20 场、140 局、1498 个决策窗口、39 文件。本机重建不承诺二进制逐字节一致。若 PowerShell 受限，检查脚本后按项目许可逐条执行，不修改系统策略。重建后不自动启窗。
 
 ## 换回另一台电脑
 

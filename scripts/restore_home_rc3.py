@@ -5,10 +5,12 @@ import json
 import subprocess
 import sys
 
-CONTROL = Path(__file__).resolve().parents[1]
-TREES = CONTROL.parent
-ROOT = TREES.parent
+ENTRY = Path(__file__).resolve().parents[1]
+ROOT = ENTRY.parent.parent if ENTRY.name == "control" and ENTRY.parent.name == ".worktrees" else ENTRY
+TREES = ROOT / ".worktrees"
+CONTROL = TREES / "control"
 LANES = {
+    "control": ("integration/control", "bea1dd965fd876ea990ca582f52dbca12cf61fef"),
     "csharp": ("integration/csharp", "625fb100605bbdfdb12960c73b36fbe65b5137e3"),
     "cs-perf": ("dev/task-097", "fca97b8edd1f48bedfec5d400ea42c02e2c23c89"),
     "hand": ("dev/task-011", "50660f6367970b39d1e928aef71a7399e522596b"),
@@ -42,10 +44,12 @@ def run(path, script, *args):
 
 def restore():
     require(sys.version_info[:2] == (3, 13), "Use Python 3.13")
-    require(CONTROL.name == "control" and TREES.name == ".worktrees", "Use .worktrees/control")
+    require(TREES.resolve() == TREES, "Unexpected linked worktree directory")
     require(git(ROOT, "rev-parse", "--is-shallow-repository") == "false", "Need full history")
     check_tree(ROOT, "main", git(ROOT, "rev-parse", "origin/main"))
-    check_tree(CONTROL, "integration/control", git(ROOT, "rev-parse", "origin/integration/control"))
+    for lane in ("control", "csharp"):
+        git(ROOT, "merge-base", "--is-ancestor", LANES[lane][1], "HEAD")
+    require((ROOT / "dotnet/src/App").is_dir(), "Missing merged desktop project")
     refs = set(git(ROOT, "for-each-ref", "--format=%(refname:short)", "refs/heads").splitlines())
     pending = []
     for lane, (branch, baseline) in LANES.items():
@@ -53,6 +57,7 @@ def restore():
         remote = "origin/" + branch
         tip = git(ROOT, "rev-parse", "--verify", remote)
         git(ROOT, "merge-base", "--is-ancestor", baseline, tip)
+        require(path.resolve() == path, f"Unexpected linked worktree: {path}")
         if path.exists():
             check_tree(path, branch, tip)
         else:
@@ -62,11 +67,11 @@ def restore():
         git(ROOT, "worktree", "add", "--track", "-b", branch, str(path), remote)
         check_tree(path, branch, git(ROOT, "rev-parse", remote))
 
-    for folder in (CONTROL, TREES / "csharp"):
+    for folder in (ROOT, CONTROL, TREES / "csharp"):
         run(folder, "manage.py", "verify")
-    run(CONTROL, "export_demo_v1.py")
-    hashes = json.loads((CONTROL / "reports/TASK-121/demo-v1-hashes.json").read_bytes())
-    for lane in ("csharp", "cs-perf"):
+    run(ROOT, "export_demo_v1.py")
+    hashes = json.loads((ROOT / "reports/TASK-121/demo-v1-hashes.json").read_bytes())
+    for lane in ("control", "csharp", "cs-perf"):
         dst = TREES / lane / "scratch/demo-v1"
         require(dst.resolve() == dst, f"Unexpected link: {dst}")
         dst.mkdir(parents=True, exist_ok=True)
@@ -78,9 +83,11 @@ def restore():
             file = dst / name
             if not file.exists():
                 with file.open("xb") as stream:
-                    stream.write((CONTROL / "scratch/demo-v1" / name).read_bytes())
+                    stream.write((ROOT / "scratch/demo-v1" / name).read_bytes())
             require(hashlib.sha256(file.read_bytes()).hexdigest() == digest, name)
         print(lane, len(hashes), "verified")
+    for path in (ROOT, *(TREES / lane for lane in LANES)):
+        require(not git(path, "status", "--porcelain"), f"Unexpected changes in {path}")
     print(git(ROOT, "worktree", "list"))
     run(CONTROL, "manage.py", "board", "--all")
     require((TREES / "cs-perf/reports/TASK-097/results.json").is_file(), "Missing old 097 results")

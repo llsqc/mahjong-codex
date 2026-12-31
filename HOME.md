@@ -21,28 +21,22 @@ git remote -v
 git status -sb
 git worktree list
 git fetch origin
-git show origin/integration/control:docs/19-home-github.md
+git show origin/main:docs/19-home-github.md
 ```
 
-主仓保留 main。若从 integration/control 克隆到全新干净的主仓，先核对分支与远端一致，再让主仓使用 main。总控应位于 .worktrees/control。仅在对应目录、分支都不存在时，在仓库根执行：
-
-```powershell
-git worktree add --track -b integration/control .worktrees/control origin/integration/control
-```
-
-本地已有同名分支但尚无工作树时，核对它与远端一致，再使用 git worktree add .worktrees/control integration/control。已有树不重复创建。遇到脏树、分叉或目录冲突时保护现场，不强行切换。
+主仓保留 main。首次恢复从 main 根目录运行脚本，它自动创建总控和其他必要树，不要提前重复建树。已有仓库先检查工作树、上游和未提交改动。确认当前 main 包含 bea1dd9 和 625fb10，分支与远端一致再继续。有变更、分叉或不明目录时保留现场，报告差异。
 
 ## 3. 恢复管理体系
 
-从 .worktrees/control 阅读 AGENTS.md、progress/STATUS.md、tasks/INDEX.md、docs/05-workflow.md、docs/15-integration.md、docs/16-acceptance.md、docs/17-desktop-ui.md、docs/18-demo-records.md、docs/19-home-github.md，以及 management/scopes.json、management/permissions.json 和 scripts/restore_home_rc3.py。总控分支应包含 5c5998a 及本文件，以实际远端提交为准。
+先从 main 阅读 AGENTS.md、progress/STATUS.md、tasks/INDEX.md、docs/05-workflow.md、docs/15-integration.md、docs/16-acceptance.md、docs/17-desktop-ui.md、docs/18-demo-records.md、docs/19-home-github.md，以及 management/scopes.json、management/permissions.json 和 scripts/restore_home_rc3.py。恢复后在 .worktrees/control 继续总控工作，对照该树的最新管理规则。
 
 在主仓根目录运行：
 
 ```powershell
-python -B .worktrees/control/scripts/restore_home_rc3.py
+python -B scripts/restore_home_rc3.py
 ```
 
-核查主仓及 control、csharp、cs-perf、hand、table、hud、joint、webcheck 共九棵树。对照远端完整 SHA，确认两条管理线的 verify 与总控 board --all 均正常。以项目总控、C# 迁移子总控、独立任务会话三级权限接棒。恢复分工和交接状态即可，不自动创建会话。
+核查主仓及 control、csharp、cs-perf、hand、table、hud、joint、webcheck 共九棵树。对照远端完整 SHA，确认 main 与两条管理线的 verify 与总控 board --all 均正常。以项目总控、C# 迁移子总控、独立任务会话三级权限接棒。恢复分工和交接状态即可，不自动创建会话。
 
 读 .worktrees/csharp 下的 AGENTS.md、reports/TASK-217/README.md 和 tasks/TASK-097.md 至 TASK-099.md。217 已验收，基线 625fb10，用户认可现有 UI。097 依赖已满足但仍暂停，dev/task-097 的 fca97b8 是旧证据，核对 cs-perf 中的报告与 results.json，不重跑、不合并、不宣布通过。098 等 097，099 等 098。011、012、013、070、078 保持 BLOCKED。origin/validation/steam-home 保持独立。
 

@@ -1,0 +1,191 @@
+using System.Text.Json;
+using MahjongCodex.Domain;
+using Action = MahjongCodex.Domain.Action;
+
+namespace MahjongCodex.WebMatch;
+
+/// <summary>Single ordered stream. Retain the trigger's immutable snapshot until the next event.</summary>
+public sealed class Matcher : IMatcher
+{
+    private sealed record Window(Trigger Trigger, TableSnapshot Turn, long Stamp, bool Repeated);
+    private sealed record Pending(TimeSpan Seen, string? Signature, long Stamp);
+    private sealed record Pair(Event Draw, long Through);
+    private sealed record Clock(TimeSpan Now) : IClock;
+
+    private static readonly TimeSpan Wait = TimeSpan.FromMilliseconds(500);
+    private static readonly TimeSpan Limit = TimeSpan.FromSeconds(5);
+    private readonly Dictionary<(Trigger, int), Pending> early = [];
+    private readonly HashSet<Trigger> seen = [];
+    private readonly HashSet<DecisionKey> ids = [];
+    private readonly Dictionary<Trigger, Pair> answered = [];
+    private TableSession? session;
+    private Window? active;
+    private long epoch, sequence;
+    private TimeSpan last;
+
+    public void Cancel()
+    {
+        active = null;
+        early.Clear();
+    }
+
+    private void ClearHand()
+    {
+        Cancel();
+        seen.Clear();
+        ids.Clear();
+        answered.Clear();
+    }
+
+    public void Reset()
+    {
+        ClearHand();
+        session = null;
+        epoch = sequence = 0;
+        last = default;
+    }
+
+    public BoundReference? Feed(WebRow row, TableSnapshot? turn, TimeSpan now)
+    {
+        if (row.Epoch < epoch) return null;
+        if (row.Epoch > epoch)
+        {
+            Reset();
+            epoch = row.Epoch;
+        }
+        if (epoch == 0 || row.Seq <= sequence || row.Seen < TimeSpan.Zero || now < row.Seen || now < last)
+        {
+            Cancel();
+            return null;
+        }
+        if (row.Seq != sequence + 1) Cancel();
+        sequence = row.Seq;
+        last = now;
+        if (row.Kind == RowKind.Reset)
+        {
+            ClearHand();
+            session = null;
+            return null;
+        }
+        try
+        {
+            if (turn != null)
+            {
+                if (turn.Session.Source != TableSourceKind.AkagiLog ||
+                    session != null && session != turn.Session) throw new FormatException();
+                if (row.Kind == RowKind.MjaiEvent) session = turn.Session;
+                if (turn.Key == null) turn = null;
+            }
+            foreach (var item in early)
+                if (now - item.Value.Seen >= Wait) early.Remove(item.Key);
+            var data = row.Data;
+            long stamp = data.GetProperty("ts_ms").GetInt64();
+            if (stamp < 0) throw new FormatException();
+            if (row.Kind == RowKind.MjaiEvent && data.GetProperty("kind").GetString() == "mjai_event")
+            {
+                active = null;
+                try { return Open(row, turn, stamp); }
+                finally { early.Clear(); }
+            }
+            if (row.Kind != RowKind.BotReaction || data.GetProperty("kind").GetString() != "bot_reaction")
+                throw new FormatException();
+            if (row.Live && now - row.Seen < Limit) return Reply(row, turn, stamp);
+        }
+        catch (Exception ex) when (ex is FormatException or InvalidOperationException or KeyNotFoundException
+            or JsonException or OverflowException or ArgumentException)
+        {
+            Cancel();
+        }
+        return null;
+    }
+
+    private BoundReference? Open(WebRow row, TableSnapshot? turn, long stamp)
+    {
+        var raw = row.Data.GetProperty("event");
+        string? type = raw.GetProperty("type").GetString();
+        if (type is "start_game" or "start_kyoku" or "end_game" or "end_kyoku")
+        {
+            ClearHand();
+            return null;
+        }
+        if (type is not ("tsumo" or "dahai" or "chi" or "pon" or "ankan" or "kakan") ||
+            type == "tsumo" && raw.GetProperty("pai").GetString() == "?") return null;
+
+        var key = Trigger.Parse(raw);
+        bool repeated = !seen.Add(key);
+        if (!row.Live || turn?.Key == null || turn.Sequence != row.Seq ||
+            !turn.IsCurrent(turn.Key, new Clock(last), default) || turn.Deadline - row.Seen > Limit ||
+            !turn.PrefixComplete || turn.Prefix.IsEmpty || !turn.Legal!.Reasons.IsDefaultOrEmpty ||
+            Trigger.From(turn.Prefix[^1]) != key || !ids.Add(turn.Key)) return null;
+
+        int self = turn.State!.Self;
+        if (key.Actor == self)
+        {
+            if (key.Kind is not ("draw" or "chi" or "pon")) return null;
+            if (key.Kind == "draw" && key.Tile != turn.State.Draw?.Code) return null;
+        }
+        else if (key.Kind is not ("discard" or "ankan" or "kakan")) return null;
+
+        var before = turn.Prefix.Take(turn.Prefix.Length - 1);
+        var previous = before.LastOrDefault(e => Trigger.From(e) == key);
+        if (repeated || previous != null)
+        {
+            // The immediately preceding identical draw must itself have been resolved.
+            if (key.Kind != "draw" || previous == null || !answered.Remove(key, out var pair) ||
+                previous.MatchId != pair.Draw.MatchId || previous.HandId != pair.Draw.HandId ||
+                previous.Seq != pair.Draw.Seq || stamp <= pair.Through ||
+                !before.Any(e => e.Seq > previous.Seq && e.Actor == self && e.Kind == "discard")) return null;
+        }
+
+        var window = new Window(key, turn, stamp, previous != null);
+        if (early.TryGetValue((key, self), out var pending) && (!window.Repeated || pending.Stamp >= stamp))
+            return pending.Signature == null ? null : Resolve(window, pending.Signature, pending.Stamp);
+        active = window;
+        return null;
+    }
+
+    private BoundReference? Reply(WebRow row, TableSnapshot? turn, long stamp)
+    {
+        var data = row.Data;
+        var key = Trigger.Parse(data.GetProperty("trigger"));
+        int seat = Trigger.Seat(data.GetProperty("actor_id"));
+        string Signature() => Trigger.Parse(data.GetProperty("action"), seat).Signature();
+        if (turn == null) active = null;
+        if (active is { } window)
+        {
+            if (turn != window.Turn || last >= window.Turn.Deadline) throw new FormatException();
+            if (key == window.Trigger && seat == turn.State!.Self)
+            {
+                if (window.Repeated && stamp < window.Stamp) return null;
+                active = null;
+                return Resolve(window, Signature(), stamp);
+            }
+        }
+        else if (turn != null) return null;
+
+        if (last - row.Seen >= Wait || seen.Contains(key) && !answered.ContainsKey(key)) return null;
+        string signature = Signature();
+        if (early.TryGetValue((key, seat), out var prior))
+            early[(key, seat)] = prior with { Signature = prior.Signature == signature ? signature : null,
+                Stamp = Math.Min(prior.Stamp, stamp) };
+        else if (early.Count < 32) early.Add((key, seat), new(row.Seen, signature, stamp));
+        else Cancel();
+        return null;
+    }
+
+    private BoundReference? Resolve(Window window, string signature, long stamp)
+    {
+        var turn = window.Turn;
+        var action = Action.MatchSignature(signature, turn.Legal!.Actions);
+        if (!window.Trigger.Allows(turn.State!.Self, action.Move)) return null;
+        var value = Reference.FromJson(JsonSerializer.Serialize(new
+        {
+            decision_id = turn.Key!.DecisionId, action_id = action.Id, ranked = new[] { action.Id }
+        }));
+        var result = new BoundReference(turn.Key, ReferenceSource.BotReaction, value);
+        if (!turn.Accepts(result, new Clock(last), default)) return null;
+        if (window.Trigger.Kind == "draw")
+            answered[window.Trigger] = new(turn.Prefix[^1], Math.Max(window.Stamp, stamp));
+        return result;
+    }
+}

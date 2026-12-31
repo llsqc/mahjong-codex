@@ -6,17 +6,22 @@ public sealed record AdvicePanel(string Context, string Action, string Reason, s
 {
     internal static AdvicePanel Create(string status, State state, Advice advice)
     {
-        var format = state.MatchFormat switch { "east_only" => "东风战", "hanchan" => "半庄战", _ => "赛制待确认" };
-        var wind = state.RoundWind switch { "E" => "东", "S" => "南", "W" => "西", "N" => "北", _ => "？" };
-        var number = "？一二三四"[state.RoundNumber ?? 0];
         var source = advice.Source switch { AdviceSource.Cloud => "Codex", AdviceSource.Akagi => "Akagi", _ => "本地" };
         var style = advice.AppliedStyle switch { "balanced" => "均衡", "safe" => "安全", "high_value" => "高打点", _ => "未应用" };
-        return new($"{format} · {wind}{number}局 · {state.Honba?.ToString() ?? "？"} 本场",
+        return new(ContextFor(state),
             Describe(advice.Action.Move), advice.Reason, $"{status} · {source}",
             $"策略 {style}    已用 {advice.Elapsed.TotalSeconds:F1} 秒");
     }
 
-    private static string Describe(Move move)
+    internal static string ContextFor(State state)
+    {
+        var format = state.MatchFormat switch { "east_only" => "东风战", "hanchan" => "半庄战", _ => "赛制待确认" };
+        var wind = state.RoundWind switch { "E" => "东", "S" => "南", "W" => "西", "N" => "北", _ => "？" };
+        var number = "？一二三四"[state.RoundNumber ?? 0];
+        return $"{format} · {wind}{number}局 · {state.Honba?.ToString() ?? "？"} 本场";
+    }
+
+    internal static string Describe(Move move)
     {
         var verb = move.Kind switch
         {

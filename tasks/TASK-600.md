@@ -1,6 +1,6 @@
 # TASK-600 冻结合成对局事件源
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 -

@@ -1,0 +1,9 @@
+{
+  "task": "TASK-500",
+  "sha": "0a303a00f9fae935c19affbedc94657f54efe5c2",
+  "result": "PASS",
+  "report": "management/reviews/desktop/TASK-500/0a303a00f9fae935c19affbedc94657f54efe5c2.md",
+  "untested": "visual V3.1, DPI, final composition and persistent reopen, live sources",
+  "checks": "audit 11 paths, Release build, 20 matches / 140 hands / 1498 decisions, 1623 snapshots, 21 review requests, lifecycle and faults",
+  "reviewer": "desktop"
+}

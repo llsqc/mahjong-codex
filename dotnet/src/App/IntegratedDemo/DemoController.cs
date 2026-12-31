@@ -9,7 +9,7 @@ using MahjongCodex.Scoring;
 namespace MahjongCodex.App.IntegratedDemo;
 
 // Owned by the UI dispatcher. Only the caller supplies ticks and handles window requests.
-public sealed class DemoController : IDisposable
+public sealed partial class DemoController : IDisposable
 {
     private readonly Pulse pulse = new();
     private readonly IClock clock;
@@ -30,6 +30,7 @@ public sealed class DemoController : IDisposable
 
     public DemoController(ImmutableArray<DemoMatch> matches, IClock clock)
     {
+        this.matches = matches;
         this.clock = clock;
         Player = new(matches, pulse);
         Player.Changed += Refresh;
@@ -46,10 +47,14 @@ public sealed class DemoController : IDisposable
         Refresh();
     }
 
-    public void SelectMatch(int index) => Player.SelectMatch(index);
-    public void SelectHand(int index) => Player.SelectHand(index);
-    public void Seek(int index) => Player.Seek(index);
-    public void Tick() => pulse.Step();
+    public void SelectMatch(int index) { if (run == null) Player.SelectMatch(index); }
+    public void SelectHand(int index) { if (run == null) Player.SelectHand(index); }
+    public void Seek(int index) { if (run == null) Player.Seek(index); }
+    public void Tick()
+    {
+        if (run == null) pulse.Step();
+        else if (!paused) Advance();
+    }
     internal Action<DisplayPreferences>? PersistPreferences { get; set; }
 
     public void SetPreferences(DisplayPreferences value)
@@ -62,6 +67,7 @@ public sealed class DemoController : IDisposable
     private void Execute(object? parameter)
     {
         if (disposed) return;
+        if (HandleMatch(parameter)) return;
         switch (parameter)
         {
             case "home": HomeRequested?.Invoke(this, EventArgs.Empty); break;
@@ -87,7 +93,7 @@ public sealed class DemoController : IDisposable
 
     private void SelectHistory(object? parameter)
     {
-        if (disposed || parameter is not HistoryKey key || !index.TryGetValue(key, out var target)) return;
+        if (disposed || run != null || Current.History is not { Length: > 0 } || parameter is not HistoryKey key || !index.TryGetValue(key, out var target)) return;
         // Selecting a hand seeks to zero. Never publish that intermediate position.
         selecting = true;
         try
@@ -102,6 +108,8 @@ public sealed class DemoController : IDisposable
     private void Refresh(object? sender = null, EventArgs? args = null)
     {
         if (disposed || selecting) return;
+        MatchNotice = "";
+        completed = false;
         if (indexedMatch != Player.MatchIndex)
         {
             index.Clear();
@@ -125,20 +133,26 @@ public sealed class DemoController : IDisposable
     {
         var key = Player.Turn.Entry.Key;
         var evidence = index[key].Evidence;
-        var self = mode == "self";
+        var active = run != null;
+        var self = mode == "self" && !(active && paused);
+        // Free-form replay notes can describe the recorded move. Only project verified actions.
+        if (active) evidence = evidence with { Entry = evidence.Entry with { Reason = "依据本巡可见手牌的离线模拟建议" } };
         var decision = new DecisionKey(new(evidence.Entry.Source, key.Generation),
             $"{Player.Match.Id}/{key.HandInstance}/{++revision}");
         var frame = Player.Frame;
-        var demo = new DemoStatus(Player.MatchLabels[Player.MatchIndex], Player.Hand.Label,
-            Player.TurnIndex + 1, frame.Settlement, frame.Final, Player.Playing, mode,
+        var title = active ? $"第 {Player.MatchIndex + 1:00} 场 · {(Player.Match.Format == "east_only" ? "东风战" : "半庄战")}"
+            : Player.MatchLabels[Player.MatchIndex];
+        var demo = new DemoStatus(title, Player.Hand.Label,
+            Player.TurnIndex + 1, active ? null : frame.Settlement, active ? null : frame.Final,
+            active ? !paused : Player.Playing, mode,
             self ? DemoEvidence.Label(evidence.Akagi) : null,
             self ? DemoEvidence.Label(evidence.Codex) : null,
-            self ? frame.Played : null, self ? evidence.Entry.Reason : null) { Exercise = mode == "call" ? exercise : null };
+            self && !active ? frame.Played : null, self ? evidence.Entry.Reason : null) { Exercise = mode == "call" ? exercise : null };
         Publish(new()
         {
             Demo = demo, Sequence = Player.Turn.Seq, Position = evidence.Entry.Position,
             Turn = self ? evidence.Project(decision, clock.Now) : null,
-            History = history, SelectedHistory = key, Preferences = Current.Preferences,
+            History = active ? [] : history, SelectedHistory = active ? null : key, Preferences = Current.Preferences,
             Status = "合成牌谱 · 离线演示，未连接游戏或模型"
         });
     }
@@ -154,6 +168,8 @@ public sealed class DemoController : IDisposable
     {
         if (disposed) return;
         disposed = true;
+        ReleaseRun();
+        ReviewRequested = null;
         Player.Changed -= Refresh;
         Player.Dispose();
         Changed = HomeRequested = OverlayRequested = null;

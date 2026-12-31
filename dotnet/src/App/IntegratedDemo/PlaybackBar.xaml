@@ -77,57 +77,76 @@
             </Setter>
         </Style>
     </UserControl.Resources>
-    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"><Grid MinWidth="710" Margin="0,6,0,0">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.5*" MaxWidth="330" MinWidth="135"/>
-            <ColumnDefinition Width="184"/>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*" MinWidth="70"/>
-            <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-        <ComboBox x:Name="Matches" AutomationProperties.Name="选择场次" ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}"/>
-        <ComboBox x:Name="Hands" Grid.Column="1" AutomationProperties.Name="选择局次"/>
-        <StackPanel Grid.Column="2" Orientation="Horizontal">
-            <Button x:Name="Previous" Content="上一巡"/>
-            <Button x:Name="Play" Background="#10634B" BorderBrush="#10634B" Foreground="White"/>
-            <Button x:Name="Next" Content="下一巡"/>
-        </StackPanel>
-        <Slider x:Name="Progress" Grid.Column="3" Margin="6,0,10,0" VerticalAlignment="Center"
-            AutomationProperties.Name="本局进度" IsSnapToTickEnabled="True" TickFrequency="1"
-            IsMoveToPointEnabled="True" SmallChange="1" Height="30">
-            <Slider.Template>
-                <ControlTemplate TargetType="Slider">
-                    <Grid Background="Transparent">
-                        <Border Background="#DAE4DA" CornerRadius="2" Height="4"/>
-                        <Track x:Name="PART_Track">
-                            <Track.DecreaseRepeatButton>
-                                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
-                                    <RepeatButton.Template>
-                                        <ControlTemplate TargetType="RepeatButton">
-                                            <Border Background="#10634B" CornerRadius="2" Height="4"/>
-                                        </ControlTemplate>
-                                    </RepeatButton.Template>
-                                </RepeatButton>
-                            </Track.DecreaseRepeatButton>
-                            <Track.Thumb>
-                                <Thumb Width="14" Height="14">
-                                    <Thumb.Template>
-                                        <ControlTemplate TargetType="Thumb">
-                                            <Ellipse Fill="White" Stroke="#10634B" StrokeThickness="3"/>
-                                        </ControlTemplate>
-                                    </Thumb.Template>
-                                </Thumb>
-                            </Track.Thumb>
-                            <Track.IncreaseRepeatButton>
-                                <RepeatButton Command="Slider.IncreaseLarge" Focusable="False" Opacity="0"/>
-                            </Track.IncreaseRepeatButton>
-                        </Track>
-                    </Grid>
-                </ControlTemplate>
-            </Slider.Template>
-        </Slider>
-        <TextBlock x:Name="Count" Grid.Column="4" VerticalAlignment="Center" Foreground="#10634B"
-            FontWeight="SemiBold" MinWidth="76" TextAlignment="Right"/>
-    </Grid>
-</ScrollViewer>
+    <DockPanel Margin="0,6,0,0">
+        <ScrollViewer x:Name="Actions" DockPanel.Dock="Right" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
+                    <Button x:Name="Start" Content="整场开始" CommandParameter="start" MinWidth="76"/>
+                    <Button x:Name="Recent" Content="最近对局" CommandParameter="recent" MinWidth="76"/>
+                    <Button x:Name="Review" Content="进入复盘" CommandParameter="review" MinWidth="76"
+                            Background="#10634B" Foreground="White" Visibility="Collapsed"/>
+                    <Button x:Name="Pause" CommandParameter="play" Background="#10634B" Foreground="White" Visibility="Collapsed"/>
+                    <Button x:Name="Stop" Content="停止" CommandParameter="stop" Visibility="Collapsed"/>
+                </StackPanel>
+                <TextBlock x:Name="Notice" DockPanel.Dock="Right" Foreground="#10634B" FontWeight="SemiBold"
+                           VerticalAlignment="Center" Margin="8,0,0,0" Visibility="Collapsed"/>
+            </DockPanel>
+        </ScrollViewer>
+        <TextBlock x:Name="Running" MinHeight="24" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                   Foreground="#10634B" Visibility="Collapsed"/>
+        <ScrollViewer x:Name="Standard" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <Grid MinWidth="710">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.5*" MaxWidth="330" MinWidth="135"/>
+                    <ColumnDefinition Width="184"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*" MinWidth="70"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="Matches" AutomationProperties.Name="选择场次" ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}"/>
+                <ComboBox x:Name="Hands" Grid.Column="1" AutomationProperties.Name="选择局次"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button x:Name="Previous" Content="上一巡"/>
+                    <Button x:Name="Play" Background="#10634B" BorderBrush="#10634B" Foreground="White"/>
+                    <Button x:Name="Next" Content="下一巡"/>
+                </StackPanel>
+                <Slider x:Name="Progress" Grid.Column="3" Margin="6,0,10,0" VerticalAlignment="Center"
+                    AutomationProperties.Name="本局进度" IsSnapToTickEnabled="True" TickFrequency="1"
+                    IsMoveToPointEnabled="True" SmallChange="1" Height="30">
+                    <Slider.Template>
+                        <ControlTemplate TargetType="Slider">
+                            <Grid Background="Transparent">
+                                <Border Background="#DAE4DA" CornerRadius="2" Height="4"/>
+                                <Track x:Name="PART_Track">
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+                                            <RepeatButton.Template>
+                                                <ControlTemplate TargetType="RepeatButton">
+                                                    <Border Background="#10634B" CornerRadius="2" Height="4"/>
+                                                </ControlTemplate>
+                                            </RepeatButton.Template>
+                                        </RepeatButton>
+                                    </Track.DecreaseRepeatButton>
+                                    <Track.Thumb>
+                                        <Thumb Width="14" Height="14">
+                                            <Thumb.Template>
+                                                <ControlTemplate TargetType="Thumb">
+                                                    <Ellipse Fill="White" Stroke="#10634B" StrokeThickness="3"/>
+                                                </ControlTemplate>
+                                            </Thumb.Template>
+                                        </Thumb>
+                                    </Track.Thumb>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton Command="Slider.IncreaseLarge" Focusable="False" Opacity="0"/>
+                                    </Track.IncreaseRepeatButton>
+                                </Track>
+                            </Grid>
+                        </ControlTemplate>
+                    </Slider.Template>
+                </Slider>
+                <TextBlock x:Name="Count" Grid.Column="4" VerticalAlignment="Center" Foreground="#10634B"
+                    FontWeight="SemiBold" MinWidth="76" TextAlignment="Right"/>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
 </UserControl>

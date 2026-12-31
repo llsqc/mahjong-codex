@@ -14,7 +14,7 @@
 | [TASK-086 云端客户端](../../tasks/TASK-086.md) | P0 | DONE | cs-client | TASK-081 TASK-082 |
 | [TASK-087 规则和计分](../../tasks/TASK-087.md) | P0 | DONE | cs-score | TASK-083 |
 | [TASK-088 搜索与风险](../../tasks/TASK-088.md) | P0 | DONE | cs-search | TASK-083 |
-| [TASK-089 事件和牌局状态](../../tasks/TASK-089.md) | P0 | READY | - | TASK-087 |
+| [TASK-089 事件和牌局状态](../../tasks/TASK-089.md) | P0 | ASSIGNED | cs-state | TASK-087 |
 | [TASK-090 回放与诊断](../../tasks/TASK-090.md) | P0 | WAIT | - | TASK-089 |
 | [TASK-091 决策与校验](../../tasks/TASK-091.md) | P0 | WAIT | - | TASK-088 TASK-089 |
 | [TASK-092 网页建议匹配](../../tasks/TASK-092.md) | P0 | WAIT | - | TASK-084 TASK-089 |

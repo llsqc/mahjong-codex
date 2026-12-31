@@ -1,6 +1,6 @@
 # TASK-200 V3.1 主题、麻将牌组件与展示数据契约
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-096

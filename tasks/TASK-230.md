@@ -1,6 +1,6 @@
 # TASK-230 验证中心指定窗口帧源
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 capture
 依赖 TASK-005

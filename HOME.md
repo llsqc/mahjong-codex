@@ -38,7 +38,7 @@ python -B scripts/restore_home_rc3.py
 
 核查主仓及 control、csharp、cs-perf、hand、table、hud、joint、webcheck 共九棵树。对照远端完整 SHA，确认 main 与两条管理线的 verify 与总控 board --all 均正常。以项目总控、C# 迁移子总控、独立任务会话三级权限接棒。恢复分工和交接状态即可，不自动创建会话。
 
-读 .worktrees/csharp 下的 AGENTS.md、reports/TASK-217/README.md 和 tasks/TASK-097.md 至 TASK-099.md。217 已验收，基线 625fb10，用户认可现有 UI。097 依赖已满足但仍暂停，dev/task-097 的 fca97b8 是旧证据，核对 cs-perf 中的报告与 results.json，不重跑、不合并、不宣布通过。098 等 097，099 等 098。011、012、013、070、078 保持 BLOCKED。origin/validation/steam-home 保持独立。
+读 .worktrees/csharp 下的 AGENTS.md、reports/TASK-217/README.md 和 tasks/TASK-097.md 至 TASK-099.md。217 已验收，基线 625fb10，用户认可现有 UI。以 C# 集成树任务卡和交接为准核对 097，保留 fca97b8 的旧证据。若仅恢复到旧版，不得据此认定新版通过。恢复时不重跑基准、不合并、不启动 098 或 099。011、012、013、070、078 保持 BLOCKED。origin/validation/steam-home 保持独立。
 
 ## 4. 验证并交接
 

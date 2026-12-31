@@ -90,8 +90,10 @@ def restore():
         require(not git(path, "status", "--porcelain"), f"Unexpected changes in {path}")
     print(git(ROOT, "worktree", "list"))
     run(CONTROL, "manage.py", "board", "--all")
-    require((TREES / "cs-perf/reports/TASK-097/results.json").is_file(), "Missing old 097 results")
-    print("Home snapshot restored. TASK-097 still paused. No live tests.")
+    require((TREES / "cs-perf/reports/TASK-097/results.json").is_file(), "Missing 097 results")
+    card = (TREES / "csharp/tasks/TASK-097.md").read_text(encoding="utf8")
+    status, = [line.split()[1] for line in card.splitlines() if line.startswith("状态 ")]
+    print(f"Home snapshot restored. TASK-097 (integration/csharp) {status}. No live tests.")
 
 
 if __name__ == "__main__":

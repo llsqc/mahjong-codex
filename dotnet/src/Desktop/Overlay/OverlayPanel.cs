@@ -42,7 +42,7 @@ public sealed partial record OverlayPanel(string Header, string? Primary = null,
 
     internal static OverlayPanel Create(DisplaySnapshot snapshot, DisplayMode mode, TimeSpan now)
     {
-        var source = snapshot.Demo != null ? "模拟" : snapshot.Session!.Source == TableSourceKind.AkagiLog ? "Akagi 日志" : "Steam 视觉";
+        var source = snapshot.Status == "合成联调" ? "合成模拟" : snapshot.Demo != null ? "模拟" : snapshot.Session!.Source == TableSourceKind.AkagiLog ? "Akagi 日志" : "Steam 视觉";
         var state = snapshot.Position;
         var alerts = string.Join(" ", Seats.Where((_, i) => Riichi(state, i) == true).Select(x => x + "立直"));
         if (snapshot.Turn is not { } turn || state == null)

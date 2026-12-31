@@ -42,4 +42,4 @@
 | [TASK-214 复盘页还原](../../tasks/TASK-214.md) | P0 | DONE | cs-review | TASK-209 |
 | [TASK-215 建议与三家风险双卡](../../tasks/TASK-215.md) | P0 | DONE | cs-cards | TASK-209 |
 | [TASK-216 正式主页演示控制器](../../tasks/TASK-216.md) | P0 | DONE | cs-sim | TASK-209 |
-| [TASK-217 正式主页入口与实窗验收](../../tasks/TASK-217.md) | P0 | ASSIGNED | cs-render | TASK-210 TASK-211 TASK-212 TASK-213 TASK-214 TASK-215 TASK-216 |
+| [TASK-217 正式主页入口与实窗验收](../../tasks/TASK-217.md) | P0 | REVIEW | cs-render | TASK-210 TASK-211 TASK-212 TASK-213 TASK-214 TASK-215 TASK-216 |

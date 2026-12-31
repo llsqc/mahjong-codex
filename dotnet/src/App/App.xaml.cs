@@ -1,5 +1,10 @@
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Threading;
+using MahjongCodex.Desktop.Comparison;
+using MahjongCodex.Desktop.MainPanel;
+using MahjongCodex.Desktop.History;
+using MahjongCodex.Desktop.Preferences;
 using MahjongCodex.Desktop;
 using MahjongCodex.Domain;
 
@@ -7,7 +12,7 @@ namespace MahjongCodex.App;
 
 public partial class App : Application
 {
-    protected override void OnStartup(StartupEventArgs e)
+    protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
         var code = 0;
@@ -19,10 +24,36 @@ public partial class App : Application
                 code = 1;
                 return;
             }
-            var settings = StartupPolicy.Settings();
-            var dialog = new SettingsWindow(settings);
-            if (dialog.ShowDialog() == true && dialog.Selection is { } selected)
-                MessageBox.Show(StartupPolicy.Disabled(selected.Source), "未启动牌局");
+            var clock = new MonotonicClock(TimeProvider.System);
+            var overlay = new OverlayWindow(clock);
+            var host = new OfflineHost(overlay.Model, clock, TimeProvider.System,
+                () => throw new InvalidOperationException());
+            var timer = new DispatcherTimer(DispatcherPriority.Input, Dispatcher)
+                { Interval = TimeSpan.FromMilliseconds(16) };
+            try
+            {
+                var file = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "MahjongCodex", "settings.json");
+                var session = host.AttachDisplay(file);
+                var commands = session.Commands;
+                var comparison = new ComparisonView(commands);
+                var preferences = new PreferencesView(commands);
+                var history = new HistoryView(commands);
+                var panel = new MainPanelWindow(new(comparison, preferences, history), commands);
+                MainWindow = panel;
+                session.Overlay.ComparisonContent = new ComparisonView(commands);
+                session.Overlay.Attach(overlay);
+                session.Attach(panel, comparison, preferences, history);
+                timer.Tick += (_, _) => session.Tick();
+                timer.Start();
+                panel.ShowDialog();
+            }
+            finally
+            {
+                timer.Stop();
+                await host.DisposeAsync();
+                overlay.Close();
+            }
         }
         catch (Exception)
         {

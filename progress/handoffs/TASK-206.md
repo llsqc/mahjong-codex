@@ -5,3 +5,6 @@
 - [报告及完整命令](../../reports/TASK-206/README.md)。Windows x64 SDK 10.0.405，本树 dotnet 目录锁定离线还原，Release 仅 FullyQualifiedName~Task206 最终 20/20 通过。根目录 python scripts/manage.py check、git diff --check、git diff --cached --check。
 - 无卡内阻塞。未验窗口、截图、实际快捷键、DPI、真实来源、网络、账号额度、推理、20 场、全局测试和发布。未接逐候选打点与顺位、独立参考理由与原始核验时刻、未开放的特殊应答、历史推荐。回放只接合成事件，注释旁路，真实入口关闭。
 - 停写后请 integration/csharp 在上述目录先 git status -sb，按报告复验并审阅。验收合入后再派 097，098 关注配置隔离与 v1 回退。未改看板，未推送。
+
+## C# 路线验收 DONE
+审核 35259b3d，开发树与集成树分别复验。App Release 20/20，仅限任务卡范围。 仅离线，无实机或云端验证。

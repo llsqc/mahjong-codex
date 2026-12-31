@@ -1,6 +1,6 @@
 # TASK-061 两巡搜索优化与后台缓存
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P1
 模块 math
 依赖 TASK-016 TASK-017 TASK-031 TASK-043 TASK-058
@@ -17,3 +17,4 @@ src/mahjong/lookahead/、src/mahjong/search/ 及 tests/TASK-061/、reports/TASK-
 
 ## 进度
 第十一批独立工作树 .worktrees/searchpool，基于第十批主线，不依赖同批分支。
+已完成后台搜索、完整结果缓存与离线对照。058、061 各 7 项通过。10 ms 未命中未完成候选，详见[报告](../reports/TASK-061/README.md)及[交接](../progress/handoffs/TASK-061.md)。

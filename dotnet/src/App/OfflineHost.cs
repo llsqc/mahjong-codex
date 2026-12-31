@@ -27,6 +27,25 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
          turn.IsCurrent(key, clock, b.Stop.Token) ? key : null);
     public TableSnapshot? Snapshot => current?.Web?.Snapshot ?? current?.Observation;
 
+    private UI.DesktopSession? display;
+
+    public UI.DesktopSession AttachDisplay(string settingsFile)
+    {
+        if (closed || current != null || display != null) throw new InvalidOperationException();
+        return display = new(model, clock, settingsFile,
+            () => Session is { } session ? StopAsync(session) : Task.CompletedTask);
+    }
+
+    private IAdviceView? Begin(TableSnapshot view, TimeSpan seen, CancellationToken token) =>
+        display == null ? model.Begin(view, token) : display.Begin(view, seen, token,
+            () => Session == view.Session && ActiveKey == view.Key && Snapshot?.State == view.State);
+
+    private void Deliver(IAdviceView? port, Advice result)
+    {
+        if (display == null) port?.Show(result);
+        else display.Deliver(port, result);
+    }
+
     public Task BindLogAsync(string syntheticPath, string format) =>
         SwitchAsync(TableSourceKind.AkagiLog, format, b =>
             b.Web = new Flow(syntheticPath, b.Session, format, clock, timers, b.Client, Classify));
@@ -103,16 +122,17 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
                 b.Last = snapshot;
                 b.LastKey = key;
                 var revision = ++b.Revision;
-                var view = key == null || snapshot == null
+                var view = snapshot == null || snapshot.Key != null && key == null
                     ? new TableSnapshot(session, revision, flow.Sync, false)
                     : new TableSnapshot(session, revision, flow.Sync, snapshot.Live, snapshot.State,
-                        snapshot.Prefix, snapshot.PrefixComplete, key.DecisionId, snapshot.Legal, snapshot.Deadline);
-                b.Port = model.Begin(view, b.Stop.Token);
+                        snapshot.Prefix, snapshot.PrefixComplete, key?.DecisionId, snapshot.Legal, snapshot.Deadline);
+                // 089 fixes the MJAI deadline at row.Seen + 5 seconds.
+                b.Port = Begin(view, view.Deadline - TimeSpan.FromSeconds(5), b.Stop.Token);
             }
             Error = flow.Sync == SyncStatus.Desynchronized ? "日志失同步，等待可信开局。" : null;
             model.Expire();
             if (result != null && result.Key == flow.ActiveKey && result.Key.Session == session)
-                b.Port?.Show(result);
+                Deliver(b.Port, result);
             return;
         }
         catch (Exception) when (current != b) { return; }
@@ -157,17 +177,22 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
                 context.Prefix.Ended || seen < TimeSpan.Zero || seen > clock.Now ||
                 turn.Deadline - seen > TimeSpan.FromSeconds(5))
             {
-                model.Begin(new TableSnapshot(turn.Session, turn.Sequence, turn.Sync, false), b.Stop.Token);
+                Begin(turn.Key == null ? turn : new TableSnapshot(turn.Session, turn.Sequence, turn.Sync, false),
+                    seen, b.Stop.Token);
                 return;
             }
-            var port = model.Begin(turn, b.Stop.Token);
-            if (port == null) return;
             b.Context = context;
+            var port = Begin(turn, seen, b.Stop.Token);
+            if (port == null)
+            {
+                b.Context = null;
+                return;
+            }
             var result = await scheduler.DecideAsync(turn, null,
                 new Opportunity(context.Window, seen, turn.Deadline, Context: context), b.Stop.Token);
             if (current == b && turn.Sequence == b.Revision)
             {
-                if (result != null && result.Key == ActiveKey) port.Show(result);
+                if (result != null && result.Key == ActiveKey) Deliver(port, result);
                 else
                 {
                     b.Context = null;
@@ -235,6 +260,7 @@ public sealed class OfflineHost(ShellViewModel model, IClock clock, TimeProvider
             if (closed) return;
             closed = true;
             await ReleaseAsync();
+            display?.Dispose();
             model.Dispose();
         }
         finally { transitions.Release(); }

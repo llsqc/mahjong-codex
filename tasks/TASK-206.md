@@ -1,6 +1,6 @@
 # TASK-206 V3.1 数据接线与整体离线验收
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-201 TASK-202 TASK-203 TASK-204 TASK-205
@@ -24,3 +24,6 @@
 ## 20 场合成牌谱的离线边界
 固定依据 git show c164f2c1eeb41d75f614031858df0dfd7e80e899:docs/18-demo-records.md。090 使用 8c8abb0 已有 Replay.Simulation，完整裸 MJAI events 按序从 1 编号，(match_id, seq) 唯一关联触发事件，禁止按牌名绑定。annotations 只作复盘旁路，严禁传入 WebRow、实时建议、推理、悬浮窗、训练或真实结果。空证据不补造。118 partial 不当完整局。115–121 数据及验收归项目总控，禁止引用开发树、修改生产签名或新增依赖。
 由 App 离线适配器按 090 构造 WebRow(RowKind.MjaiEvent,1,seq,clock.Now,true,JsonSerializer.SerializeToElement(new {kind="mjai_event", @event=e}))，每场独立 AkagiLog 模拟会话与模拟时钟，送 Simulation.ReadAsync。维护来源键到 HistoryKey 的一一映射，不把内部巡号当来源序号。只在测试内用合成片段验证，不在生产注册来源。
+
+## 开发进度
+已接 WPF 入口、096 当前端口和撤销、088 证据、091 已核验类型、090 合成回放与 205 稳定键。真实入口关闭。离线锁定还原与 Release Task206 定向测试 20/20 通过。缺失证据、未验项及 097/098 映射见[报告](../reports/TASK-206/README.md)和[交接](../progress/handoffs/TASK-206.md)。

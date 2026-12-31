@@ -1,0 +1,186 @@
+{
+  "warmup": {
+    "format": "east_only",
+    "cycles": 6,
+    "burst": 16,
+    "pause": 0.1,
+    "faults": {
+      "missing": 1,
+      "order": 1,
+      "disconnect": 1,
+      "rotation": 1,
+      "rollback": 1,
+      "replay": 1
+    },
+    "rows": 228,
+    "peak_unread": 128,
+    "remaining": 0,
+    "resets": {
+      "unreadable": 1,
+      "replaced": 1
+    },
+    "guard": {
+      "boundary": 49,
+      "history": 4,
+      "missing_hand": 1,
+      "unsynced": 3,
+      "live": 37,
+      "source_reset": 2,
+      "replay": 6,
+      "duplicate": 128
+    },
+    "read_ms": {
+      "n": 24,
+      "p50": 0.341,
+      "p95": 0.753,
+      "p99": 1.548,
+      "max": 1.548
+    },
+    "decision_ms": {
+      "n": 6,
+      "p50": 48.636,
+      "p95": 91.421,
+      "p99": 91.421,
+      "max": 91.421
+    },
+    "total_ms": {
+      "n": 6,
+      "p50": 48.962,
+      "p95": 91.926,
+      "p99": 91.926,
+      "max": 91.926
+    },
+    "requests": 9,
+    "cancelled": 3,
+    "stale": 0,
+    "duplicates": 0,
+    "threads_left": 0,
+    "handles_before": 118,
+    "handles_after": 125,
+    "seconds": 1.159
+  },
+  "runs": [
+    {
+      "format": "east_only",
+      "cycles": 240,
+      "burst": 32,
+      "pause": 0.25,
+      "faults": {
+        "missing": 40,
+        "order": 40,
+        "disconnect": 40,
+        "rotation": 40,
+        "rollback": 40,
+        "replay": 40
+      },
+      "rows": 13928,
+      "peak_unread": 256,
+      "remaining": 0,
+      "resets": {
+        "unreadable": 40,
+        "replaced": 40
+      },
+      "guard": {
+        "boundary": 1804,
+        "history": 4,
+        "missing_hand": 40,
+        "unsynced": 120,
+        "live": 1480,
+        "source_reset": 80,
+        "replay": 240,
+        "duplicate": 10240
+      },
+      "read_ms": {
+        "n": 921,
+        "p50": 0.372,
+        "p95": 0.701,
+        "p99": 2.123,
+        "max": 2.522
+      },
+      "decision_ms": {
+        "n": 240,
+        "p50": 49.17,
+        "p95": 51.816,
+        "p99": 54.284,
+        "max": 56.874
+      },
+      "total_ms": {
+        "n": 240,
+        "p50": 49.513,
+        "p95": 52.268,
+        "p99": 54.789,
+        "max": 57.219
+      },
+      "requests": 360,
+      "cancelled": 120,
+      "stale": 0,
+      "duplicates": 0,
+      "threads_left": 0,
+      "handles_before": 125,
+      "handles_after": 126,
+      "seconds": 80.455
+    },
+    {
+      "format": "hanchan",
+      "cycles": 240,
+      "burst": 32,
+      "pause": 0.25,
+      "faults": {
+        "missing": 40,
+        "order": 40,
+        "disconnect": 40,
+        "rotation": 40,
+        "rollback": 40,
+        "replay": 40
+      },
+      "rows": 13928,
+      "peak_unread": 256,
+      "remaining": 0,
+      "resets": {
+        "unreadable": 40,
+        "replaced": 40
+      },
+      "guard": {
+        "boundary": 1804,
+        "history": 4,
+        "missing_hand": 40,
+        "unsynced": 120,
+        "live": 1480,
+        "source_reset": 80,
+        "replay": 240,
+        "duplicate": 10240
+      },
+      "read_ms": {
+        "n": 921,
+        "p50": 0.355,
+        "p95": 0.767,
+        "p99": 2.087,
+        "max": 3.71
+      },
+      "decision_ms": {
+        "n": 240,
+        "p50": 49.163,
+        "p95": 51.945,
+        "p99": 58.142,
+        "max": 66.163
+      },
+      "total_ms": {
+        "n": 240,
+        "p50": 49.543,
+        "p95": 52.496,
+        "p99": 58.675,
+        "max": 66.65
+      },
+      "requests": 360,
+      "cancelled": 120,
+      "stale": 0,
+      "duplicates": 0,
+      "threads_left": 0,
+      "handles_before": 126,
+      "handles_after": 124,
+      "seconds": 80.517
+    }
+  ],
+  "wall_s": 162.13,
+  "cpu_s": 33.094
+}

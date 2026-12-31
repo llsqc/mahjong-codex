@@ -1,6 +1,6 @@
 # TASK-103 网页长时回放与异常恢复压测
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 control
 依赖 TASK-048 TASK-049 TASK-054 TASK-073 TASK-074 TASK-075 TASK-076 TASK-077
@@ -17,3 +17,5 @@ benchmarks/web_stability/、tests/TASK-103/、reports/TASK-103/、本卡、progr
 
 ## 进度
 第十六批。只新增本卡子目录及配套测试、报告、交接，不修改已有 Python 基线文件、父包、共享契约或 C# 迁移内容。可独立离线验收，不代替 070、078 或 Steam 实测。
+
+已完成合成回放及六类异常恢复，5 项测试通过。正式复测含预热 105.282 秒，两赛制共 240 次恢复，旧建议和重复展示均为零。预热关闭后空闲约 30 秒句柄增加 1，来源未定，之后两赛制前后均 126。详见 [报告](../reports/TASK-103/README.md) 和 [交接](../progress/handoffs/TASK-103.md)。

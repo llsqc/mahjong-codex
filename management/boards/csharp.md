@@ -11,7 +11,7 @@
 | [TASK-083 基础牌效](../../tasks/TASK-083.md) | P0 | DONE | cs-tiles | TASK-081 TASK-082 |
 | [TASK-084 网页文件与同步](../../tasks/TASK-084.md) | P0 | DONE | cs-stream | TASK-081 TASK-082 |
 | [TASK-085 本地引擎适配](../../tasks/TASK-085.md) | P0 | DONE | cs-worker | TASK-081 TASK-082 |
-| [TASK-086 云端客户端](../../tasks/TASK-086.md) | P0 | REVIEW | cs-client | TASK-081 TASK-082 |
+| [TASK-086 云端客户端](../../tasks/TASK-086.md) | P0 | DONE | cs-client | TASK-081 TASK-082 |
 | [TASK-087 规则和计分](../../tasks/TASK-087.md) | P0 | READY | - | TASK-083 |
 | [TASK-088 搜索与风险](../../tasks/TASK-088.md) | P0 | READY | - | TASK-083 |
 | [TASK-089 事件和牌局状态](../../tasks/TASK-089.md) | P0 | WAIT | - | TASK-087 |

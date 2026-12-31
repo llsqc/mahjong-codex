@@ -1,22 +1,44 @@
+using System.Globalization;
+using MahjongCodex.Desktop.Theme;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
+using System.Windows.Data;
 using MahjongCodex.Desktop.Presentation;
-using MahjongCodex.Desktop.Theme;
 
 namespace MahjongCodex.Desktop.History;
+
+public sealed record SelectedReview(HistoryRow Row, string Annotation);
+
+// Only materialize the hand for the selected card, even in a long match.
+public sealed class SelectedReviewConverter : IMultiValueConverter
+{
+    public object? Convert(object[] values, Type targetType, object parameter, CultureInfo culture) =>
+        values is [HistoryRow row, SelectedReview review] && ReferenceEquals(row, review.Row) ? review : null;
+
+    public object[] ConvertBack(object value, Type[] types, object parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
 
 public partial class HistoryView : UserControl, IDisplaySink
 {
     readonly HistoryViewModel model;
     System.Collections.Immutable.ImmutableArray<HistoryGroup> displayedGroups;
-    HistoryGroup? displayedGroup;
-    bool refreshing;
+
+    public static readonly DependencyProperty SelectionProperty =
+        DependencyProperty.Register(nameof(Selection), typeof(SelectedReview), typeof(HistoryView));
+
+    public SelectedReview? Selection
+    {
+        get => (SelectedReview?)GetValue(SelectionProperty);
+        private set => SetValue(SelectionProperty, value);
+    }
 
     public HistoryView(DisplayCommands commands)
     {
         model = new(commands);
         InitializeComponent();
+        Home.Command = model.Home;
+        Home.Visibility = model.Home == null ? Visibility.Collapsed : Visibility.Visible;
         Refresh();
     }
 
@@ -29,97 +51,65 @@ public partial class HistoryView : UserControl, IDisplaySink
 
     void Refresh()
     {
-        refreshing = true;
-        try
+        Title.Text = model.Title;
+        Result.Text = model.Result;
+        Result.Visibility = model.Result.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        Notice.Text = model.Status;
+        Notice.Visibility = model.Status.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+        if (displayedGroups != model.Groups)
         {
-            // Avoid reboxing the arrays and resetting keyboard focus on each live refresh.
-            if (displayedGroups != model.Groups)
-            {
-                displayedGroups = model.Groups;
-                Hands.ItemsSource = displayedGroups;
-            }
-            Hands.SelectedItem = model.Group;
-            Hands.IsEnabled = model.CanSelect;
-            Notice.Text = model.Status;
-            Notice.Visibility = model.Status.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
-            Review.Visibility = model.Current == null ? Visibility.Collapsed : Visibility.Visible;
-            if (!ReferenceEquals(displayedGroup, model.Group))
-            {
-                displayedGroup = model.Group;
-                Turns.ItemsSource = Picker.ItemsSource = displayedGroup?.Rows;
-            }
-            var changed = !ReferenceEquals(Turns.SelectedItem, model.Current);
-            Turns.SelectedItem = Picker.SelectedItem = model.Current;
-            Turns.IsEnabled = Picker.IsEnabled = model.CanSelect;
-            if (changed && model.Current != null && Turns.IsVisible) Turns.ScrollIntoView(model.Current);
-            Back.IsEnabled = model.CanChoose(model.Neighbor(-1));
-            Forward.IsEnabled = model.CanChoose(model.Neighbor(1));
-            if (!ReferenceEquals(Details.DataContext, model.Current?.Detail))
-            {
-                Details.DataContext = model.Current?.Detail;
-                Tiles.Children.Clear();
-                if (model.Current is { } row)
-                    foreach (var tile in row.Detail.Hand)
-                        Tiles.Children.Add(new TileFace { Tile = tile, Margin = new Thickness(2) });
-                Scroll.ScrollToTop();
-            }
+            displayedGroups = model.Groups;
+            Groups.ItemsSource = displayedGroups;
+            Scroll.ScrollToTop();
         }
-        finally { refreshing = false; }
+        if (!ReferenceEquals(Selection?.Row, model.Current) || Selection?.Annotation != model.Annotation)
+            Selection = model.Current is { } row ? new(row, model.Annotation) : null;
     }
 
-    void OnSelection(object sender, SelectionChangedEventArgs e)
+    void OnCardLoaded(object sender, RoutedEventArgs e)
     {
-        if (refreshing || e.AddedItems.Count == 0) return;
-        model.Choose(e.AddedItems[0] switch
+        var card = (ContentControl)sender;
+        if (BindingOperations.IsDataBound(card, ContentControl.ContentProperty)) return;
+        card.SetBinding(ContentControl.ContentProperty, new MultiBinding
         {
-            HistoryGroup group => group.Rows[0],
-            HistoryRow row => row,
-            _ => null
+            Mode = BindingMode.OneWay,
+            Converter = new SelectedReviewConverter(),
+            Bindings = { new Binding(), new Binding(nameof(Selection)) { Source = this } }
         });
-        Refresh();
     }
 
-    void OnStep(object sender, RoutedEventArgs e)
+    void OnHandLoaded(object sender, RoutedEventArgs e) => ShowHand((WrapPanel)sender);
+    void OnHandChanged(object sender, DependencyPropertyChangedEventArgs e) => ShowHand((WrapPanel)sender);
+
+    static void ShowHand(WrapPanel panel)
     {
-        var button = (Button)sender;
-        var focused = button.IsKeyboardFocused;
-        model.Choose(model.Neighbor(button == Back ? -1 : 1));
-        Refresh();
-        if (focused && !button.IsEnabled) FocusTurns();
+        if (ReferenceEquals(panel.Tag, panel.DataContext)) return;
+        panel.Tag = panel.DataContext;
+        panel.Children.Clear();
+        if (panel.DataContext is not SelectedReview review) return;
+        foreach (var tile in review.Row.Detail.Hand)
+            panel.Children.Add(new Viewbox
+            {
+                Width = 34, Height = 50, Margin = new Thickness(0, 0, 3, 3),
+                Child = new TileFace { Tile = tile }
+            });
     }
 
-    void FocusTurns()
+    void OnTurn(object sender, RoutedEventArgs e)
     {
-        if (Picker.IsVisible) Picker.Focus();
-        else if (Turns.ItemContainerGenerator.ContainerFromItem(model.Current) is ListBoxItem item) item.Focus();
-        else Turns.Focus();
-    }
-
-    void OnResize(object sender, SizeChangedEventArgs e)
-    {
-        var narrow = HistoryViewModel.IsNarrow(e.NewSize.Width);
-        ListColumn.Width = new GridLength(narrow ? 0 : 240);
-        Body.Margin = new Thickness(narrow ? 0 : 16, 0, 0, 0);
-        Picker.Visibility = narrow ? Visibility.Visible : Visibility.Collapsed;
-        Turns.Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
-        if (!narrow && model.Current != null) Turns.ScrollIntoView(model.Current);
-    }
-
-    void OnTurnKey(object sender, KeyEventArgs e)
-    {
-        if (e.Key == Key.Enter)
+        if (sender is Button { DataContext: HistoryRow row })
         {
-            Details.IsExpanded = true;
-            e.Handled = true;
+            model.Choose(row);
+            Refresh();
         }
-        else OnDetailKey(sender, e);
     }
 
-    void OnDetailKey(object sender, KeyEventArgs e)
+    void OnDetailVisible(object sender, DependencyPropertyChangedEventArgs e)
     {
-        if (e.Key != Key.Escape || !Details.IsExpanded) return;
-        Details.IsExpanded = false;
-        FocusTurns();
-        e.Handled = true;
+        if (sender is FrameworkElement { IsVisible: true } element)
+            element.Dispatcher.InvokeAsync(() =>
+            {
+                if (element.IsVisible && element.Parent is StackPanel turn) turn.BringIntoView();
+            }, System.Windows.Threading.DispatcherPriority.Loaded);
     }
 }

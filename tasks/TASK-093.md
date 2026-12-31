@@ -1,6 +1,6 @@
 # TASK-093 网页离线闭环
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 akagi
 依赖 TASK-086 TASK-091 TASK-092

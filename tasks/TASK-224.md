@@ -1,6 +1,6 @@
 # TASK-224 五秒响应预算与降级
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 decision
 依赖 TASK-218 TASK-091 TASK-108

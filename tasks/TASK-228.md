@@ -1,6 +1,6 @@
 # TASK-228 便携 EXE 离线交付
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 release
 依赖 TASK-227 TASK-098 TASK-113

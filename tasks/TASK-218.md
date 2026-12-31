@@ -1,6 +1,6 @@
 # TASK-218 正式运行模式与共享接口
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-096 TASK-217 TASK-098

@@ -1,6 +1,6 @@
 # TASK-220 Codex 标准流进程通信适配
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 codex
 依赖 TASK-086

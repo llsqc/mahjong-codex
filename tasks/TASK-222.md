@@ -1,6 +1,6 @@
 # TASK-222 特殊动作及双赛制对照
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 math
 依赖 TASK-087 TASK-089 TASK-092 TASK-100 TASK-105

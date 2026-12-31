@@ -36,19 +36,44 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
             null, null, []), seen), cancellationToken);
     }
 
-    public async ValueTask<Advice?> DecideAsync(TableSnapshot turn, BoundReference? reference,
-        Opportunity opportunity, CancellationToken cancellationToken = default)
+    public ValueTask<Advice?> DecideAsync(TableSnapshot turn, BoundReference? reference,
+        Opportunity opportunity, CancellationToken cancellationToken = default) =>
+        DecideCoreAsync(turn, reference, opportunity, cancellationToken, null);
+
+    /// <summary>Submit once after matching ends. Missing and ambiguous references are terminal.</summary>
+    public async ValueTask<BudgetResult> DecideBudgetedAsync(ResponseBudget budget,
+        IReadOnlyList<BoundReference> matches, CancellationToken cancellationToken = default)
     {
-        if (turn.Session != session || cancellationToken.IsCancellationRequested) return null;
+        var turn = budget.Turn;
+        var reference = matches.Count == 1 ? matches[0] : null;
+        var rejection = cancellationToken.IsCancellationRequested ? "cancelled" :
+            turn.Legal is not { Complete: true, Actions.Length: >= 2 } ? "no_legal_choice" :
+            clock.Now >= budget.PresentationDeadline ? "expired" :
+            matches.Count == 0 ? "missing_reference" :
+            matches.Count > 1 ? "ambiguous_reference" :
+            reference?.Value == null || !turn.Accepts(reference, clock, cancellationToken) ? "invalid_reference" :
+            budget.Remaining(clock) == TimeSpan.Zero ? "late_reference" : null;
+        var advice = await DecideCoreAsync(turn, reference, budget.Opportunity, cancellationToken,
+            budget, rejection != null).ConfigureAwait(false);
+        if (advice != null) return new(advice, advice.FallbackReason ?? advice.Source.ToString().ToLowerInvariant());
+        if (cancellationToken.IsCancellationRequested) return new(null, "cancelled");
+        return new(null, rejection ?? (clock.Now >= budget.PresentationDeadline ? "expired" :
+            clock.Now >= budget.Cutoff ? "timeout" : "rejected"));
+    }
+
+    private async ValueTask<Advice?> DecideCoreAsync(TableSnapshot turn, BoundReference? reference,
+        Opportunity opportunity, CancellationToken cancellationToken, ResponseBudget? budget, bool rejected = false)
+    {
+        if (turn.Session != session || budget == null && cancellationToken.IsCancellationRequested) return null;
         var start = opportunity.Seen;
         if (start < TimeSpan.Zero || start > clock.Now || start > TimeSpan.MaxValue - TimeSpan.FromSeconds(5))
             return null;
         var game = opportunity.GameDeadline ?? TimeSpan.MaxValue;
         if (game < TimeSpan.Zero) return null;
-        var end = Earlier(game, Earlier(turn.Deadline, start + TimeSpan.FromSeconds(5)));
-        bool shortTime = game - start < TimeSpan.FromSeconds(3);
-        var cutoff = shortTime ? end : Earlier(end, Earlier(start + TimeSpan.FromMilliseconds(4500),
-            game - TimeSpan.FromMilliseconds(1500)));
+        var end = budget?.PresentationDeadline ?? Earlier(game, Earlier(turn.Deadline, start + TimeSpan.FromSeconds(5)));
+        bool shortTime = budget?.ShortTime ?? game - start < TimeSpan.FromSeconds(3);
+        var cutoff = budget?.Cutoff ?? (shortTime ? end : Earlier(end, Earlier(start + TimeSpan.FromMilliseconds(4500),
+            game - TimeSpan.FromMilliseconds(1500))));
         CancellationTokenSource? old;
         CancellationTokenSource run;
         lock (gate)
@@ -69,6 +94,7 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
             lock (gate)
                 if (active != run || !consumed.Add(key.DecisionId)) return null;
 
+            if (rejected) return null;
             if (opportunity.Context is { } context && !Matches(turn, context, opportunity.Window)) return null;
             // Validate event/river consistency even when already past the cloud cutoff.
             Defense.Opponents(turn.State!, turn.Prefix);
@@ -84,7 +110,8 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
                     if (active != run || !turn.IsCurrent(key, clock, token) ||
                         reference != null && !turn.Accepts(reference, clock, token)) return null;
                     var now = clock.Now;
-                    if (now >= end || source == AdviceSource.Cloud && now >= cutoff) return null;
+                    if (now < start || now >= end || now >= cutoff &&
+                        (source == AdviceSource.Cloud || budget != null && source == AdviceSource.Offline)) return null;
                     return new(key, action, source, reason, now - start, reference, FallbackReason: failure);
                 }
             }
@@ -92,7 +119,10 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
             if (client == null)
             {
                 reference = null;
-                var ranked = await Wait(Task.Run(() => ranking.Rank(turn, end, token), token), end, token);
+                var localLimit = budget?.Cutoff ?? end;
+                if (clock.Now >= localLimit) return null;
+                var ranked = await Wait(Task.Run(() => ranking.Rank(turn, localLimit, token), token), localLimit, token);
+                if (budget != null && clock.Now >= localLimit) return null;
                 if (ranked.IsDefault || ranked.Length != actions.Length ||
                     ranked.DistinctBy(c => c.Action.Id).Count() != actions.Length ||
                     ranked.Any(c => !actions.Any(a => Same(a, c.Action)))) return null;
@@ -113,6 +143,7 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
                 return Finish(chosen, AdviceSource.Akagi, Evidence.Local(chosen, facts), code);
             }
 
+            if (budget != null && shortTime) return Fallback("short_time");
             if (clock.Now >= cutoff) return reference == null ? null : Fallback("timeout");
             var computation = Task.Run(() => Evidence.Collect(turn, legality, opportunity.Goal, token), token);
             Observe(computation);
@@ -126,6 +157,7 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
             try
             {
                 facts = await Wait(computation, cutoff, token);
+                if (budget != null && clock.Now >= cutoff) return Fallback("timeout");
                 request = Request.Create(key.DecisionId, turn.State!, actions, facts, reference.Value, opportunity.Style);
                 request.ValidateComplete(legal.Actions);
             }

@@ -83,6 +83,7 @@ public sealed record DisplayTurn(DecisionKey Key, TimeSpan Deadline, LegalAction
 public sealed record DisplaySnapshot
 {
     public TableSession? Session { get; init; }
+    public DemoStatus? Demo { get; init; }
     public long? Sequence { get; init; }
     public SyncStatus? Sync { get; init; }
     public bool Live { get; init; }
@@ -131,3 +132,9 @@ public sealed record DisplaySnapshot
             Preferences?.Layout == BaseLayout.Detailed ? DisplayMode.Detailed : DisplayMode.Compact;
     }
 }
+
+// Display metadata only. The simulated session never enters a live source or client.
+public sealed record DemoStatus(string MatchTitle, string HandLabel, int TurnNumber,
+    string? Settlement, string? FinalScores, bool Playing, string Mode,
+    string? AkagiText = null, string? CodexText = null, string? ActualText = null,
+    string? Explanation = null);

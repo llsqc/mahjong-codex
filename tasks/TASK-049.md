@@ -1,6 +1,6 @@
 # TASK-049 异常恢复与故障注入
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-021 TASK-022 TASK-023 TASK-027 TASK-042
@@ -17,3 +17,4 @@ src/decision/recovery/ 及 tests/TASK-049/、reports/TASK-049/、本卡和 progr
 
 ## 进度
 第八批独立工作树 .worktrees/faults，以第七批已验收接口为准。
+已通过 13 项离线故障注入和 41 项非视觉回归。沿用现有恢复机制，详见 [报告](../reports/TASK-049/README.md) 和 [交接](../progress/handoffs/TASK-049.md)。

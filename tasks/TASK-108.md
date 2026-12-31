@@ -1,6 +1,6 @@
 # TASK-108 五秒响应预算分析
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 control
 依赖 TASK-068 TASK-103 TASK-104
@@ -28,4 +28,4 @@ python -B -m unittest discover -s tests/TASK-108 -v。至少包含正反例、�
 
 ## 进度
 
-待开发。
+已完成虚拟时钟预算分析和 6 组 120 条合成对照。本卡 10 项测试通过，无跳过。仅模拟，未验证实机时延。见[报告](../reports/TASK-108/README.md)与[交接](../progress/handoffs/TASK-108.md)。

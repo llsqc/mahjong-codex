@@ -1,6 +1,6 @@
 # TASK-300 离线视觉证据配对与复验准备
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 -
@@ -25,4 +25,4 @@ tests/TASK-300/、reports/TASK-300/、本卡、progress/handoffs/TASK-300.md。�
 提供单条 pwsh 离线自测命令，合成图验证左右像素、尺寸、错配和覆盖拒绝，记录命令与结果、未测项。check 和 git diff --check 通过。
 
 ## 进度
-合成像素与路径保护自测通过，见 reports/TASK-300/README.md。工具和清单待子总控复核，TASK-500 视觉另验。
+合成像素与路径保护自测通过，见 reports/TASK-300/README.md。visual 已复验并接受 51680c7ca7be92b2c4a6f12186dbc66daeffa0bc，合并前复跑通过，原型与离线基线并排图 5040×1575 位于 scratch/base/pair.png，TASK-500 视觉另验。

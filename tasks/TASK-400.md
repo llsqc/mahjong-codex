@@ -1,6 +1,6 @@
 # TASK-400 完整离线对局存档与复盘重开
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-228
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+已实现独立存档与重开，定向合成 10/10，features 独立复验与合并候选定向测试均 10/10，冻结库 20 场 1498 个决策、21 次往返通过。见 [复验报告](../management/reviews/features/TASK-400/5cebc37dc050edbd1907deb5f54029651c204f06.md)。整包装配待一级验收。异常约定、命令、未测项见 reports/TASK-400/verification.md 与 progress/handoffs/TASK-400.md。

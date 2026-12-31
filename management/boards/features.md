@@ -4,4 +4,4 @@
 
 | 任务 | 优先级 | 状态 | 分工 | 依赖 |
 |---|---|---|---|---|
-| [TASK-400 完整离线对局存档与复盘重开](../../tasks/TASK-400.md) | P0 | REVIEW | feat-journal | TASK-228 |
+| [TASK-400 完整离线对局存档与复盘重开](../../tasks/TASK-400.md) | P0 | DONE | feat-journal | TASK-228 |

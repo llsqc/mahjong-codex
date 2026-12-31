@@ -12,6 +12,8 @@ def validate(scopes, roles):
         if not re.fullmatch(r"[a-z][a-z0-9-]*", name):
             raise ValueError("invalid scope")
         role = "controller" if name == "control" else "subcontroller"
+        if not isinstance(spec.get("enabled", True), bool):
+            raise ValueError("invalid enabled flag")
         if spec["role"] != role or role not in roles or not spec["ranges"]:
             raise ValueError("invalid role or empty range")
         for a, b in spec["ranges"]:
@@ -49,11 +51,17 @@ def owner(scopes, key):
 def authorize(scopes, roles, name, branch, action, key=None):
     if name not in scopes or branch != "integration/"+name:
         raise ValueError("wrong integration branch")
+    if not scopes[name].get("enabled", True):
+        raise ValueError("disabled route")
     if action not in roles[scopes[name]["role"]] or (key and owner(scopes,key)!=name):
         raise ValueError("out of scope")
 
 
 def allowed(scopes, name, key, path):
+    if not path or "\\" in path or ":" in path or any(
+            part in ("", ".", "..") or part.endswith((" ", ".")) or part.lower() == ".git"
+            for part in path.split("/")):
+        return False
     if owner(scopes,key) != name:
         return False
     if path in {f"tasks/{key}.md", f"progress/handoffs/{key}.md"}:
@@ -66,8 +74,9 @@ def allowed(scopes, name, key, path):
     if path in spec.get("exceptions",{}).get(key,[]):
         return True
     if name == "control":
-        return (not path.startswith(("tasks/","tests/TASK-","reports/TASK-","progress/","management/","scripts/","docs/migration/"))
-                and path != "AGENTS.md" and not any(path.startswith(tuple(v["paths"])) for v in scopes.values()))
+        return (not path.lower().startswith((".agents/",".codex/","tests/management/","docs/","prompts/","dotnet/","migration/","tasks/","tests/task-","reports/task-","progress/","management/","scripts/","docs/migration/"))
+                and path.lower() not in {"agents.md", "home.md", ".gitignore", ".gitattributes"}
+                and not any(path.lower().startswith(p.lower()) for v in scopes.values() for p in v["paths"]))
     return path.startswith(tuple(spec["paths"]))
 
 

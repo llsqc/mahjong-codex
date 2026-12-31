@@ -2,6 +2,10 @@
 
 先运行 git status -sb、git branch --show-current、git worktree list 和 python scripts/manage.py check。只在本项目或指定工作树中工作。父级 MahjongCopilot 和外部 Akagi 安装均为只读参考。不要在主目录递归扫描 .worktrees。
 
+## 三级管理入口
+
+先读 [角色与授权](docs/14-governance.md) 和 [管理操作](management/README.md)。以当前 integration/control 的 scopes、permissions 和 workflow 为准。历史段落中的旧目录授权、派单命令和实测许可不自动延续。派单前核对 sessions、独立委托与冻结表。只在获用户明确授权后创建会话或发送消息。三级不能再分派。全局停派时不因 READY 启动工作。
+
 ## 判断角色
 - main 只接收已验收里程碑。项目总控使用 .worktrees/control 的 integration/control，独占全局规则、共享契约、总表与主线合并。先读 progress/STATUS.md、docs/05-workflow.md、docs/14-governance.md、docs/15-integration.md，运行 python scripts/manage.py board --all。
 - integration/<路线> 由已登记子总控管理。按 management/scopes.json 和 permissions.json 自主拆卡、派单、创建开发树、组织会话、复验、退回、合并、写路线 DONE 和推进依赖。C# 迁移由 .worktrees/csharp 独立负责。下文总控按职责归属解释，旧提示中的 main 开发指令以新流程为准。实机与真实 Codex 联测继续暂停，不查额度，不推送或发布。

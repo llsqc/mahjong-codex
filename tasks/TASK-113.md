@@ -1,6 +1,6 @@
 # TASK-113 Windows 便携发布准备
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P1
 模块 release
 依赖 TASK-051 TASK-069 TASK-079 TASK-085
@@ -17,3 +17,6 @@
 
 ## 验收
 报告入口 reports/TASK-113/README.md。给出边界、复现、限制与后续交接。至少一组可重复正反例校验，python -B -m unittest discover -s tests/TASK-113 -v 无失败无跳过。仅提交普通文本、小型合成数据和设计稿。
+
+## 进度
+已完成候选目录、许可待核表和配置升级回退演练设计。[报告](../reports/TASK-113/README.md)与[交接](../progress/handoffs/TASK-113.md)已提交评审。仅离线模拟，8 项通过，无跳过。未组包或验证真实环境。

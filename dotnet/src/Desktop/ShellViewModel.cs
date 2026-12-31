@@ -21,6 +21,7 @@ public sealed class ShellViewModel(IClock clock, Action<System.Action> post) : I
 
     private readonly CancellationTokenSource lifetime = new();
     public CancellationToken Lifetime => lifetime.Token;
+    internal IClock Clock => clock;
     public bool HasTurn => current != null;
     private long sequence = -1;
     private readonly Dictionary<TableSourceKind, long> generations = [];

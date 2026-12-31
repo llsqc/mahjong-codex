@@ -3,22 +3,53 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  WindowStyle="None" AllowsTransparency="True" Background="Transparent" Topmost="True"
  Focusable="False" ShowActivated="False" ShowInTaskbar="False" ResizeMode="NoResize"
- Width="390" SizeToContent="Height" FontFamily="Microsoft YaHei UI" FontSize="14">
- <Border Background="#F2101E2B" BorderBrush="#476271" BorderThickness="1" CornerRadius="14" Padding="18,12">
-  <StackPanel>
-   <StackPanel.Resources>
-    <Style TargetType="TextBlock">
-     <Setter Property="Foreground" Value="#B4C9D9"/>
-     <Setter Property="TextWrapping" Value="Wrap"/>
-     <Setter Property="Margin" Value="0,4"/>
-    </Style>
-   </StackPanel.Resources>
-   <TextBlock Text="{Binding Panel.Context}"/>
-   <TextBlock Text="{Binding Panel.Action}" FontSize="24" FontWeight="Bold" Foreground="#71EBCB"/>
-   <TextBlock Text="{Binding Panel.Reason}" FontSize="17" Foreground="White"/>
-   <TextBlock Text="{Binding Panel.Details}"/>
-   <Separator Background="#395364"/>
-   <TextBlock Text="{Binding Panel.Attribution}" Foreground="#FFC987"/>
-  </StackPanel>
- </Border>
+ Width="390" SizeToContent="Height" IsHitTestVisible="False">
+ <Window.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+   <Style TargetType="TextBlock" BasedOn="{StaticResource V31.Body}">
+    <Setter Property="Margin" Value="0,3"/>
+   </Style>
+  </ResourceDictionary>
+ </Window.Resources>
+ <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Top">
+  <Border x:Name="Card" Width="390" Background="{StaticResource V31.Canvas}" CornerRadius="12">
+   <StackPanel>
+    <Border Background="{StaticResource V31.Felt}" CornerRadius="12,12,0,0" Padding="14,6">
+     <DockPanel>
+      <TextBlock x:Name="ClockLabel" DockPanel.Dock="Right" Foreground="White" FontWeight="Bold"/>
+      <TextBlock Text="{Binding Header}" Foreground="White" Margin="0,3,8,3"/>
+     </DockPanel>
+    </Border>
+    <StackPanel x:Name="Body" Margin="12">
+     <Border Background="{StaticResource V31.Card}" Padding="10" CornerRadius="6"
+             BorderThickness="4,0,0,0" BorderBrush="{StaticResource V31.Gold}">
+      <DockPanel>
+       <ContentControl x:Name="Face" Focusable="False" Margin="0,0,12,0"/>
+       <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="{Binding Primary}" Style="{StaticResource V31.Heading}" FontSize="24"/>
+        <TextBlock Text="{Binding Summary}" FontSize="17"/>
+       </StackPanel>
+      </DockPanel>
+     </Border>
+     <TextBlock Text="{Binding Options}" x:Name="Options" FontWeight="Bold"/>
+     <TextBlock Text="{Binding Risks}" x:Name="Risks"/>
+     <TextBlock Text="{Binding Comparison}" x:Name="Comparison"/>
+     <ItemsControl x:Name="Rows" ItemsSource="{Binding Candidates}">
+      <ItemsControl.ItemTemplate>
+       <DataTemplate>
+        <Border Background="{StaticResource V31.Card}" Padding="10,4" Margin="0,4,0,0"
+                BorderBrush="{StaticResource V31.Blue}" BorderThickness="3,0,0,0">
+         <TextBlock Text="{Binding}"/>
+        </Border>
+       </DataTemplate>
+      </ItemsControl.ItemTemplate>
+     </ItemsControl>
+     <ContentControl x:Name="Extra" Focusable="False" IsHitTestVisible="False"/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+ </Viewbox>
 </Window>

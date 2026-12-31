@@ -1,10 +1,13 @@
 # TASK-202 V3.1 悬浮窗与自动切换
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-200
 工作树 cs-overlay
+
+## 开发进度
+V3.1 展示与状态策略已提交复验。限定合成测试 16/16，未启窗。见[报告](../reports/TASK-202/README.md)和[交接](../progress/handoffs/TASK-202.md)。
 
 ## 归属及技术选型
 第十九批，integration/csharp，C# 迁移子总控验收，仅本线 DONE。Windows x64、.NET 10 WPF/MVVM，C# 与 XAML，生产桌面和 xUnit 测试。沿用 094、096，100–104 仅参考。无新包或 Python 运行时。

@@ -1,6 +1,6 @@
 # TASK-122 荣和与放铳
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P1
 模块 replay
 依赖 TASK-115 TASK-116 TASK-117 TASK-119 TASK-121
@@ -12,3 +12,6 @@
 ## 边界与交付
 独占 tests/TASK-122/、reports/TASK-122/README.md、本卡和 progress/handoffs/TASK-122.md。只读已合入依赖，禁止改生产代码、其他任务、总表和迁移树。仅合成数据，无实机、捕获、真实日志、外网、账户、模型或推理。禁止全局测试、推送或发布。
 python -B -m unittest discover -s tests/TASK-122 -v 零跳过。交接列命令、场次、未覆盖项。开发者提交 REVIEW 后停写，项目总控验收。
+
+## 进度
+已交付东风和半庄各两场，28 局均为单家荣和。115、119 和 121 固定 090 回放通过，2312 个快照与事件逐一对应。3 项测试通过，零跳过。振听、役、支付依据与 090 决策窗口限制见 reports/TASK-122/README.md。待总控复验。

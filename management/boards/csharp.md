@@ -22,7 +22,7 @@
 | [TASK-094 设置与桌面外壳](../../tasks/TASK-094.md) | P0 | DONE | cs-shell | TASK-081 TASK-082 |
 | [TASK-095 捕获和视觉边界](../../tasks/TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |
 | [TASK-096 Windows 应用组装](../../tasks/TASK-096.md) | P0 | DONE | cs-host | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
-| [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | WAIT | - | TASK-096 TASK-206 TASK-209 |
+| [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | READY | - | TASK-096 TASK-206 TASK-209 |
 | [TASK-098 打包与回退演练](../../tasks/TASK-098.md) | P0 | WAIT | - | TASK-097 |
 | [TASK-099 实机与切换评审](../../tasks/TASK-099.md) | P0 | WAIT | - | TASK-098 |
 | [TASK-200 V3.1 主题、麻将牌组件与展示数据契约](../../tasks/TASK-200.md) | P0 | DONE | cs-theme | TASK-096 |
@@ -34,4 +34,4 @@
 | [TASK-206 V3.1 数据接线与整体离线验收](../../tasks/TASK-206.md) | P0 | DONE | cs-ui | TASK-201 TASK-202 TASK-203 TASK-204 TASK-205 |
 | [TASK-207 桌面演示牌谱加载](../../tasks/TASK-207.md) | P0 | DONE | cs-library | TASK-206 |
 | [TASK-208 桌面 V3.1 播放器](../../tasks/TASK-208.md) | P0 | DONE | cs-player | TASK-206 |
-| [TASK-209 桌面演示接线与本机交付](../../tasks/TASK-209.md) | P0 | REVIEW | cs-delivery | TASK-207 TASK-208 |
+| [TASK-209 桌面演示接线与本机交付](../../tasks/TASK-209.md) | P0 | DONE | cs-delivery | TASK-207 TASK-208 |

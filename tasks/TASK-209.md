@@ -1,6 +1,6 @@
 # TASK-209 桌面演示接线与本机交付
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-207 TASK-208

@@ -9,7 +9,7 @@ namespace MahjongCodex.Desktop.MainPanel;
 public sealed record PanelTile(Tile? Tile, bool Draw, TileMark Mark);
 public sealed record PanelOption(string Label, TrialSelection Selection);
 
-public sealed class PanelModel(ViewSlots slots, DisplayCommands commands) : INotifyPropertyChanged
+public sealed partial class PanelModel(ViewSlots slots, DisplayCommands commands) : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
     private void Changed(string? name = null) => PropertyChanged?.Invoke(this, new(name));
@@ -19,6 +19,7 @@ public sealed class PanelModel(ViewSlots slots, DisplayCommands commands) : INot
     public bool Stacked { get; private set; }
     public void Resize(double width)
     {
+        ResizePage(width);
         bool top = width < 960;
         bool stacked = width - (top ? 0 : 184) - 48 - 20 < 680;
         if (top == TopNavigation && stacked == Stacked) return;
@@ -77,7 +78,7 @@ public sealed class PanelModel(ViewSlots slots, DisplayCommands commands) : INot
     public string Heading => Turn?.IsResponse == true ? "合法应答" : "再选试打";
     public string Recommendation => Primary == null ? "等待本巡建议" : "首选 · " + Describe(Primary.Action);
     public string? Reason => Primary?.Reason;
-    public string Origin => Primary?.Source switch
+    public string Origin => IsDemo && Primary != null ? "离线模拟建议" : Primary?.Source switch
     {
         AdviceSource.Cloud => "建议来自 Codex", AdviceSource.Akagi => "建议来自 Akagi",
         AdviceSource.Offline => "建议来自本地", _ => ""
@@ -98,7 +99,7 @@ public sealed class PanelModel(ViewSlots slots, DisplayCommands commands) : INot
     {
         var previous = current;
         current = !snapshot.Ready ? snapshot.Revoke() : snapshot;
-        if (Turn is not { } turn || turn.Key.Session != current.Session || current.Position == null ||
+        if (Other || (Call && Turn?.IsResponse != true) || Turn is not { } turn || turn.Key.Session != current.Session || current.Position == null ||
             current.Position.Hand.Contains(null) || !turn.Legal.Complete || turn.Legal.Actions.IsDefaultOrEmpty ||
             !(turn.IsResponse || turn.IsSelfTurn == true))
             current = current with { Turn = null, Trial = null };

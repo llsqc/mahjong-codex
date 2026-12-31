@@ -1,6 +1,6 @@
 # TASK-211 正式对局助手主页
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-209
@@ -18,3 +18,6 @@ dotnet/src/Desktop/ 下 MainPanel/，dotnet/tests/Desktop.Tests/Restore/Task211/
 
 ## 验收
 dotnet 下还原锁定本项目，dotnet test tests/Desktop.Tests --no-restore -c Release --filter FullyQualifiedName~Task211，测试类名含卡号。仅合成、无窗口逻辑和构建，未实测不得声称通过。仅迁移子总控在 217 负责启动本程序离线演示、仅截目标窗口与对照，禁止全屏、其他应用、游戏、真实日志、联网、账号、推理、全局测试、发布和推送。报告接口、截图对照要点及实际未验。
+
+## 进度
+完成首页候选和无窗口测试，离线锁定还原、Release 本卡 8/8 通过。视觉待验，仅供路线候选合入。见 reports/TASK-211/README.md 和 progress/handoffs/TASK-211.md。由 217 组装并实窗对照。

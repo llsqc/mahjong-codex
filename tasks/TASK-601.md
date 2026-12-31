@@ -1,6 +1,6 @@
 # TASK-601 合成牌桌像素分析与拒识
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 vision
 依赖 -
@@ -12,7 +12,7 @@
 
 ## 技术选型
 
-生产与测试均 C# / net10.0，dotnet/src/Vision、dotnet/tests/Vision.Tests，复用 Domain.Validation 与已有视觉基线，禁止新增依赖或改共享契约。
+生产与测试均 C# / net10.0-windows（沿用已有 Vision 工程目标，不改共享配置），dotnet/src/Vision、dotnet/tests/Vision.Tests，复用 Domain.Validation 与已有视觉基线，禁止新增依赖或改共享契约。
 
 ## 目标
 
@@ -28,4 +28,4 @@
 
 ## 进度
 
-待分配。
+合成像素识别与拒识完成，16 项定向测试全部通过。详见 reports/TASK-601/README.md，待路线独立复验。未做实机与跨线联测。

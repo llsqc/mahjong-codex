@@ -1,10 +1,10 @@
 # TASK-221 预热复用与故障恢复
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 codex
 依赖 TASK-220 TASK-104
-工作树 -
+工作树 cs-warm
 
 ## 归属与技术选型
 第二十二批，C# 迁移线 integration/csharp 子总控验收。C# 生产功能与测试，Windows x64，net10.0，dotnet/src/Codex 与 dotnet/tests/Codex.Tests。Python 仅只读对照，无新增依赖。先读 docs/migration/gaps-218.md、modules/codex.md、docs/12-web-contract.md 和相关卡。基准 353ff57 含 d9c1f49，按当前开发树已验前置实施。

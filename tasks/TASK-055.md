@@ -1,6 +1,6 @@
 # TASK-055 终局攻守与顺位决策增强
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-015 TASK-018 TASK-019 TASK-033 TASK-034 TASK-053
@@ -17,3 +17,5 @@ src/decision/endgame/ 及 tests/TASK-055/、reports/TASK-055/、本卡和 progre
 
 ## 进度
 第十批独立工作树 .worktrees/endgame，基于第九批已验收接口，不依赖同批分支。
+
+已完成独立终局事实与策略比较。TASK-055 离线 8 项、TASK-053 回归 9 项通过。六例基线复现一致，未接线公共收集器或验证真实交付。见 [报告](../reports/TASK-055/README.md) 和 [交接](../progress/handoffs/TASK-055.md)。

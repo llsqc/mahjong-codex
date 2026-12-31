@@ -1,0 +1,9 @@
+{
+  "task": "TASK-400",
+  "report": "management/reviews/features/TASK-400/5cebc37dc050edbd1907deb5f54029651c204f06.md",
+  "untested": "整包装配、UI、掉电、恶意并发、文件符号链接、非 Windows 与实机",
+  "checks": "audit 5 paths, MatchJournalTests 10/10, DemoLibrary 20 matches 1498 decisions, 21/21 round trips",
+  "sha": "5cebc37dc050edbd1907deb5f54029651c204f06",
+  "reviewer": "features",
+  "result": "PASS"
+}

@@ -29,3 +29,5 @@
 - [TASK-062 决策生命周期复盘接入](../tasks/TASK-062.md)
 - [TASK-064 统一决策质量评估与跨模块回归](../tasks/TASK-064.md)
 - [TASK-065 真实 Akagi 离线质量评估](../tasks/TASK-065.md)
+
+迁移首批遵循 [迁移方案](../docs/migration/README.md) 与正式任务卡。079 负责工程基线，080 负责离线合成数据，两者不改旧运行时代码。

@@ -82,6 +82,27 @@
 | [TASK-076 网页日志断线恢复与时效控制](TASK-076.md) | P0 | DONE | webguard | TASK-008 TASK-023 TASK-060 |
 | [TASK-077 网页协同与统一决策入口集成](TASK-077.md) | P0 | DONE | webflow | TASK-023 TASK-056 TASK-060 TASK-062 TASK-067 TASK-072 |
 | [TASK-078 网页协同五模块整链路验收](TASK-078.md) | P0 | BLOCKED | webcheck | TASK-073 TASK-074 TASK-075 TASK-076 TASK-077 |
+| [TASK-079 工程与依赖基线](TASK-079.md) | P0 | ASSIGNED | cs-build | - |
+| [TASK-080 行为基线与样本](TASK-080.md) | P0 | ASSIGNED | cs-fixtures | - |
+| [TASK-081 领域模型和接口](TASK-081.md) | P0 | WAIT | - | TASK-079 TASK-080 |
+| [TASK-082 跨语言对照工具](TASK-082.md) | P0 | WAIT | - | TASK-081 |
+| [TASK-083 基础牌效](TASK-083.md) | P0 | WAIT | - | TASK-081 TASK-082 |
+| [TASK-084 网页文件与同步](TASK-084.md) | P0 | WAIT | - | TASK-081 TASK-082 |
+| [TASK-085 本地引擎适配](TASK-085.md) | P0 | WAIT | - | TASK-081 TASK-082 |
+| [TASK-086 云端客户端](TASK-086.md) | P0 | WAIT | - | TASK-081 TASK-082 |
+| [TASK-087 规则和计分](TASK-087.md) | P0 | WAIT | - | TASK-083 |
+| [TASK-088 搜索与风险](TASK-088.md) | P0 | WAIT | - | TASK-083 |
+| [TASK-089 事件和牌局状态](TASK-089.md) | P0 | WAIT | - | TASK-087 |
+| [TASK-090 回放与诊断](TASK-090.md) | P0 | WAIT | - | TASK-089 |
+| [TASK-091 决策与校验](TASK-091.md) | P0 | WAIT | - | TASK-088 TASK-089 |
+| [TASK-092 网页建议匹配](TASK-092.md) | P0 | WAIT | - | TASK-084 TASK-089 |
+| [TASK-093 网页离线闭环](TASK-093.md) | P0 | WAIT | - | TASK-086 TASK-091 TASK-092 |
+| [TASK-094 设置与桌面外壳](TASK-094.md) | P0 | WAIT | - | TASK-081 TASK-082 |
+| [TASK-095 捕获和视觉边界](TASK-095.md) | P0 | WAIT | - | TASK-081 TASK-082 |
+| [TASK-096 Windows 应用组装](TASK-096.md) | P0 | WAIT | - | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
+| [TASK-097 性能与回归验收](TASK-097.md) | P0 | WAIT | - | TASK-096 |
+| [TASK-098 打包与回退演练](TASK-098.md) | P0 | WAIT | - | TASK-097 |
+| [TASK-099 实机与切换评审](TASK-099.md) | P0 | WAIT | - | TASK-098 |
 | [TASK-100 网页特殊动作与复杂牌局回归](TASK-100.md) | P0 | READY | - | TASK-018 TASK-046 TASK-056 TASK-074 TASK-075 |
 | [TASK-101 网页决策与悬浮窗展示适配](TASK-101.md) | P0 | READY | - | TASK-025 TASK-047 TASK-062 TASK-072 TASK-077 |
 | [TASK-102 Akagi 会话发现与只读连接](TASK-102.md) | P0 | READY | - | TASK-052 TASK-073 TASK-076 |

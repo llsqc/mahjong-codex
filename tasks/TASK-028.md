@@ -3,11 +3,11 @@
 状态 TODO
 优先级 P0
 模块 control
-依赖 TASK-009 TASK-014 TASK-015 TASK-024 TASK-025 TASK-026 TASK-027
+依赖 TASK-009 TASK-014 TASK-015 TASK-024 TASK-025 TASK-026 TASK-027 TASK-042 TASK-043 TASK-044
 工作树 -
 
 ## 目标
-连接实时帧与回放、状态、决策、展示、日志和关闭清理。先读 [模块设计](../modules/control.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
+先组合 024 与 042，复用 043、044 的基准和场景回归。连接实时帧与回放、状态、决策、展示、日志和关闭清理。先读 [模块设计](../modules/control.md) 和 [公共契约](../docs/04-contracts.md)，使用当前依赖的实际成果。
 
 ## 写入范围
 src/app/ start.ps1 及 tests/TASK-028/、reports/TASK-028/、本卡和 progress/handoffs/TASK-028.md。需要更改共享接口时在交接中提出，交由总控整合。

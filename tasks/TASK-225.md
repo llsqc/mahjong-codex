@@ -1,0 +1,22 @@
+# TASK-225 正式主面板与悬浮窗接线
+
+状态 TODO
+优先级 P0
+模块 ui
+依赖 TASK-223 TASK-101 TASK-217
+工作树 -
+
+## 归属与技术选型
+第二十二批，C# 迁移线 integration/csharp 子总控验收。C# 生产功能与测试，Windows x64，net10.0-windows / WPF，核心库 net10.0，dotnet/src/App 与 dotnet/tests/App.Tests。Python 仅只读对照，无新增依赖。先读 docs/migration/gaps-218.md、modules/ui.md、docs/12-web-contract.md 和相关卡。基准 353ff57 含 d9c1f49，按当前开发树已验前置实施。
+
+## 目标
+使用 218/223 和 101 的状态/撤销，接 V3.1 三页与独立浮窗，提供显式合成会话选择及停止，演示和联调状态隔离。客户端通过注入，未装配拒绝。
+
+## 写入范围
+相对 dotnet/src/ 的范围为 App/Runtime/Presentation/、App/App.xaml.cs、App/UI/、Desktop/MainPanel/、Desktop/Overlay/。测试 dotnet/tests/App.Tests/Task225/、tests/TASK-225/，报告 reports/TASK-225/、本卡、progress/handoffs/TASK-225.md。公共签名、工程文件、依赖与越界修正由子总控协调。旧 src、样本、其他卡、总表和共享规则只读。
+
+## 验收
+验证紧凑、立直、合法鸣牌、同巡分歧、他巡收缩、过期断线清除、Esc/V、复盘与换源。不编造未知，按 docs/05-workflow.md 目标窗口对照，未验视觉标候选。
+
+仅分配后改 ACTIVE。用本地 ../csharp/scratch/packages 锁定还原，禁联网。定向 dotnet test dotnet/tests/App.Tests -c Release --no-restore --filter FullyQualifiedName~Task225，新增测试命名含 Task225。记录实际命令、差异和未验项，交接 REVIEW 前 python scripts/manage.py check 和 git diff --check，限本卡提交。
+仅合成与模拟子进程。禁止真实日志、自动扫描、账号额度、真实 Codex 或 Akagi、真实推理、游戏、抓窗、外部服务、计划任务、全局测试、发布推送和 099。视觉仅 225、227、228 按 AGENTS.md 对本应用与离线原型目标窗口，禁截桌面。禁止提交产物。

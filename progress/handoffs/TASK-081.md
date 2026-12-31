@@ -6,3 +6,6 @@
 - 外发只用 Request，独立 Answer、Reference 对三段决策编号提前检查。本地 TableSession 和 DecisionKey 隔离换源同编号，使用活动快照验回包。历史、取消、过期、不同步、非完整动作集不启用。单源切换、时限调度和真实适配由后续卡实现。
 - 仅合成与模拟。无阻塞。未测实机、真实日志、视觉、云端、worker、性能或发布。VSTest 沿用 079 临时目录回退提示。
 - 恢复目录 D:/tools/MahjongCopilot/MahjongCodex/.worktrees/cs-domain。先 git status -sb，核对分支与提交，再按报告复验。请迁移子总控审核接口和兼容边界，验收后合入并推进 082。
+
+## C# 路线验收 DONE
+审核 0afa53a，开发树与集成树分别复验。Domain Release 50/50，v1 协议、会话代号和过期隔离通过。 仅离线，无实机或云端验证。

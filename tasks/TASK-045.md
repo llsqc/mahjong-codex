@@ -1,6 +1,6 @@
 # TASK-045 缓存与决策调度整合
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 decision
 依赖 TASK-023 TASK-031 TASK-042 TASK-043
@@ -17,3 +17,7 @@ src/decision/__init__.py、src/decision/facts.py、src/decision/offline/ 及 tes
 
 ## 进度
 第八批独立工作树 .worktrees/reuse，以第七批已验收接口为准。
+
+已完成命中复用及逐轮计分。61 项离线测试通过，20 对请求等价。见[报告](../reports/TASK-045/README.md)与[交接](../progress/handoffs/TASK-045.md)。仅模拟验证，待总控验收。
+
+总控离线验收通过。6 项通过，确认命中后复用进张和防守事实。

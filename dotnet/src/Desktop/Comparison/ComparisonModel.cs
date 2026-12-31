@@ -8,12 +8,30 @@ namespace MahjongCodex.Desktop.Comparison;
 
 public sealed record RiskRow(string Seat, bool? Declared, string Risk, string Evidence, string River)
 {
+    public string Level { get; init; } = "未知";
+    public ImmutableArray<Tile> Tiles { get; init; } = [];
+    public string Header => Seat + (Declared == true ? " ⚑" : Declared == null ? " ?" : "");
+    public int Bars => Level switch { "现物" => 0, "低危" => 1, "中危" => 2, "高危" => 3, _ => -1 };
     public string Riichi => Declared switch { true => "立直", false => "未立直", _ => "立直未知" };
 }
 
 public sealed record ComparisonRow(TrialSelection Selection, string Label, bool Primary, bool Selected,
     string Metrics, string Improvements, string Goal, string? Reason, ImmutableArray<RiskRow> Risks)
 {
+    public CandidateEvidence? Facts { get; init; }
+    public string ShortLabel => Selection.Action.Kind == "discard" && Tile is { } t
+        ? TileLabel.Describe(t).Name : Label;
+    public string Distance => Facts?.Shanten switch { null => "未知", 0 => "听牌", -1 => "和牌", var n => $"{n} 向听" };
+    public string After => Facts?.Shanten == 0 ? "听牌 · 0 向听" : Distance;
+    public ImmutableArray<Improvement> Outs => Facts?.Improvements is { IsDefault: false } items ? items : [];
+    public string EmptyOuts => Facts?.Improvements is { IsDefault: false } ? "无进张" : "未知";
+    public string Count => (Facts?.Improvements is { IsDefault: false } ? $"{Outs.Length} 种" : "",
+        Facts?.UnseenUpper is int n ? $"{n} 张" : "") switch
+    {
+        ("", "") => "未知", ("", var total) => total, (var kinds, "") => kinds,
+        (var kinds, var total) => $"{kinds} · {total}"
+    };
+    public string CompactCount => Count.Replace(" · ", " ");
     public TileMark Mark => Primary ? TileMark.Primary : TileMark.Candidate;
     public Tile? Tile => Selection.Action.Move.Tile;
     public string Summary => string.Join("　", Risks.Select(r => $"{r.Seat} {r.Riichi} · {r.Risk}"));
@@ -26,6 +44,28 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
     ComparisonRow? Focus, bool Trial, ImmutableArray<ComparisonRow> Rows, string? Agreement,
     string? Codex, string? Akagi, string? ChoiceReason, DisplayCommands Commands)
 {
+    public string Subtitle { get; init; } = "";
+    public string Note { get; init; } = "";
+    public string Mode { get; init; } = "";
+    public string Badge { get; init; } = "";
+    public ComparisonRow? CloudMove { get; init; }
+    public ComparisonRow? ReferenceMove { get; init; }
+    public bool Split => Triggers.HasFlag(DetailTrigger.Split);
+    public string Title => Trial ? "候选分析" : Triggers.HasFlag(DetailTrigger.Response) ? "合法应答" : "本巡建议";
+    public string ActionText => Focus is null ? "建议未知" : Trial ? $"试打 {Focus.ShortLabel}" :
+        Focus.Selection.Action.Kind == "discard" ? $"打出 {Focus.ShortLabel}" : Focus.Label;
+    public ImmutableArray<RiskRow> Seats { get; init; } = [];
+    public int WatchIndex => Seats[0].Declared == true ? 0 : Seats[1].Declared == true ? 1 :
+        Seats[2].Declared == true ? 2 : 1;
+    public RiskRow Watch => Seats[WatchIndex];
+    public IEnumerable<ComparisonRow> Candidates(bool all)
+    {
+        var ordered = Rows.OrderByDescending(r => r.Primary).ToList();
+        if (all || ordered.Count <= 3) return ordered;
+        if (Focus != null && !ordered.Take(3).Contains(Focus)) ordered[2] = Focus;
+        return ordered.Take(3);
+    }
+
     public bool Detailed => Triggers != DetailTrigger.None;
 
     public bool ExpandAfter(ComparisonModel? previous, bool expanded)
@@ -65,7 +105,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
                 action.Id == turn.Primary?.Action.Id, action.Id == focus?.Id,
                 $"向听 {Value(facts?.Shanten)}　未见进张上限 {Value(facts?.UnseenUpper, " 张")}",
                 Outs(facts), $"打点范围 {Text(facts?.PointsRange)}　顺位目标 {Text(facts?.PlacementGoal)}",
-                facts?.Reason, Risks(state, facts)));
+                facts?.Reason, Risks(state, facts)) { Facts = facts });
         }
 
         string? Advice(Suggestion? item) => item == null ? null :
@@ -87,7 +127,20 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
             pair ? split ? "同巡分歧" : "同巡一致" : null,
             pair ? Advice(turn.Codex) : null, pair ? Advice(turn.Akagi) : null,
             pair && !string.IsNullOrWhiteSpace(turn.ChoiceReason) ? $"选择理由　{turn.ChoiceReason}" : null,
-            commands);
+            commands)
+        {
+            Seats = selected?.Risks ?? Risks(state, null),
+            CloudMove = rows.FirstOrDefault(r => r.Selection.Action.Id == turn.Codex?.Action.Id),
+            ReferenceMove = rows.FirstOrDefault(r => r.Selection.Action.Id == turn.Akagi?.Action.Id),
+            Subtitle = current.Trial != null ? "仅对比 · 首选仍为" + (rows.FirstOrDefault(r => r.Primary)?.ShortLabel ?? "未知") :
+                (turn.Primary?.Source switch { AdviceSource.Cloud => "Codex 判断", AdviceSource.Akagi => "Akagi 参考",
+                    AdviceSource.Offline => "本地判断", _ => "来源未知" }) + (current.Demo != null ? " · 模拟" : ""),
+            Badge = split ? "Codex 与 Akagi 分歧" : pair ? "与 Akagi 一致" :
+                turn.Primary?.Source == AdviceSource.Akagi ? "仅 Akagi 参考" : "对照未知",
+            Note = Text(selected?.Reason ?? (selected?.Primary == true ? turn.Primary?.Reason : null)),
+            Mode = string.Join(" · ", new[] { current.Preferences?.DecisionMode, current.Preferences?.PlayStyle }
+                .Where(v => !string.IsNullOrWhiteSpace(v)))
+        };
     }
 
     private static string Value(int? n, string suffix = "") => n is null ? "未知" : $"{n}{suffix}";
@@ -99,7 +152,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
         tiles.IsEmpty ? "无进张" : $"进张 {tiles.Length} 种　" +
             string.Join("、", tiles.Select(t => $"{Name(t.Tile)} × {Value(t.Unseen)}"));
 
-    private static readonly string[] Seats = ["自己", "下家", "对家", "上家"];
+    private static readonly string[] SeatNames = ["自己", "下家", "对家", "上家"];
 
     private static ImmutableArray<RiskRow> Risks(State state, CandidateEvidence? facts)
     {
@@ -111,9 +164,13 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
             var riichi = state.Riichi?[index] ?? risk?.Riichi;
             var river = state.Discards[index];
             var estimate = string.IsNullOrWhiteSpace(risk?.Estimate) ? "" : $"（估计 {risk.Estimate}）";
-            result.Add(new(Seats[offset], riichi, Text(risk?.Text) + estimate,
+            result.Add(new(SeatNames[offset], riichi, Text(risk?.Text) + estimate,
                 $"依据 {Text(risk?.RiverEvidence)}", river.IsEmpty ? "牌河为空" :
-                "牌河 " + string.Join(" ", river.Select(d => Name(d.Tile) + (d.CalledBy == null ? "" : "（被鸣）")))));
+                "牌河 " + string.Join(" ", river.Select(d => Name(d.Tile) + (d.CalledBy == null ? "" : "（被鸣）"))))
+            {
+                Level = Text(risk?.Text),
+                Tiles = river.Select(d => d.Tile).ToImmutableArray()
+            });
         }
         return result.ToImmutable();
     }
@@ -129,7 +186,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
         };
         if (move.Tile is { } tile) kind += $" {Name(tile)}";
         if (move.Tsumogiri is bool drawn) kind += drawn ? " · 摸切" : " · 手切";
-        if (move.Target is int target) kind += $" · {Seats[(target - self + 4) % 4]}";
+        if (move.Target is int target) kind += $" · {SeatNames[(target - self + 4) % 4]}";
         if (!move.Consumed.IsEmpty) kind += $" · 消耗 {string.Join("、", move.Consumed.Select(Name))}";
         return kind;
     }

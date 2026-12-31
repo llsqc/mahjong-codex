@@ -1,6 +1,6 @@
 # TASK-074 网页 MJAI 事件与牌局状态同步
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 akagi
 依赖 TASK-007 TASK-008 TASK-015 TASK-018 TASK-072
@@ -17,3 +17,5 @@ src/web/state/、tests/TASK-074/、reports/TASK-074/、本卡和 progress/handof
 
 ## 进度
 第十五批独立工作树 .worktrees/webstate，只用合成数据和模拟客户端，不读真实日志，不调用其他同批分支。
+
+已完成 Tracker、合成测试及交接。两赛制共 11 项离线测试通过，普通舍牌窗口经 018 与 072 核验。无可靠特殊动作证据时仅交付前缀。待总控验收，详见 [报告](../reports/TASK-074/README.md)。

@@ -1,0 +1,9 @@
+{
+  "task": "TASK-600",
+  "sha": "3f06a4a9dc5b7ccaf05c7d3fa641514c4574ecbc",
+  "reviewer": "integration-game",
+  "result": "PASS",
+  "checks": "WebStream 37/37，路线额外 2/2，20 场 13826 事件与摘要一致",
+  "untested": "非 Windows、并发替换压力、跨线装配、UI 和实机",
+  "report": "management/reviews/integration-game/TASK-600/3f06a4a9dc5b7ccaf05c7d3fa641514c4574ecbc.md"
+}

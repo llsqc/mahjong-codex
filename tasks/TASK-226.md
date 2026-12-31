@@ -1,6 +1,6 @@
 # TASK-226 复杂合成日志回放
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-222 TASK-103 TASK-106
@@ -20,3 +20,6 @@
 
 仅分配后改 ACTIVE。用本地 ../csharp/scratch/packages 锁定还原，禁联网。定向 dotnet test dotnet/tests/WebFlow.Tests -c Release --no-restore --filter FullyQualifiedName~Task226，新增测试命名含 Task226。记录实际命令、差异和未验项，交接 REVIEW 前 python scripts/manage.py check 和 git diff --check，限本卡提交。
 仅合成与模拟子进程。禁止真实日志、自动扫描、账号额度、真实 Codex 或 Akagi、真实推理、游戏、抓窗、外部服务、计划任务、全局测试、发布推送和 099。视觉仅 225、227、228 按 AGENTS.md 对本应用与离线原型目标窗口，禁截桌面。禁止提交产物。
+
+## 开发进度
+已完成 16 场 113 局、10785 个原事件的连续合成回放和双赛制故障恢复。27 项定向测试通过，零跳过，旧建议零次。3 个缺立直按钮证据的首摸保持静默。227 可复用 tests/TASK-226/ 下两份场景清单。复现、差异和未验范围见 reports/TASK-226/README.md 及 progress/handoffs/TASK-226.md，待子总控复验。

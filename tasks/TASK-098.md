@@ -1,6 +1,6 @@
 # TASK-098 打包与回退演练
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 release
 依赖 TASK-097

@@ -1,5 +1,8 @@
 using System.IO;
 using MahjongCodex.App.Demo;
+using MahjongCodex.App.IntegratedDemo;
+using MahjongCodex.Desktop.Presentation;
+using MahjongCodex.Scoring;
 using MahjongCodex.App.Runtime.Composition;
 using MahjongCodex.Domain;
 using MahjongCodex.Replay;
@@ -10,6 +13,13 @@ namespace MahjongCodex.App.Batch23;
 /// <summary>Bind the portable, offline-only event source to the verified replay library.</summary>
 public static class MatchComposition
 {
+    // Share the desktop's legal-action checks. A missing annotation is never inferred from play.
+    public static HistoryEntry[] ReviewHand(DemoHand hand)
+    {
+        var rules = new Rules();
+        return hand.Turns.Select(t => DemoEvidence.Read(t, rules).Entry).ToArray();
+    }
+
     public static void Configure(string root)
     {
         string home = Path.GetFullPath(root);

@@ -1,7 +1,7 @@
 # Guard against reusing a test-built apphost or managed DLLs from another output.
-function Assert-PortableBinaries([string]$Folder, [string]$Workspace) {
+function Assert-PortableBinaries([string]$Folder, [string]$Workspace, [switch]$WithHistory) {
     $images = @(Get-ChildItem -LiteralPath $Folder -File -Filter 'MahjongCodex.*' | Where-Object Extension -in '.exe','.dll')
-    if ($images.Count -ne 16) { throw 'Expected x64 host and 15 project assemblies' }
+    if ($images.Count -ne (16 + 2 * [int]$WithHistory.IsPresent)) { throw 'Unexpected portable image count' }
     foreach ($image in $images) {
         $bytes = [IO.File]::ReadAllBytes($image.FullName)
         $raw = [Text.Encoding]::Latin1.GetString($bytes)

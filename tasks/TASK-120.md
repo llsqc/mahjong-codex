@@ -1,6 +1,6 @@
 # TASK-120 决策对比与复盘注释生成
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-064 TASK-107 TASK-110 TASK-111 TASK-114
@@ -17,3 +17,6 @@
 
 ## 验收
 python -B -m unittest discover -s tests/TASK-120 -v 全部通过且无跳过。记录正反例、复现命令、来源、限制和接入方法。报告及交接不得包含私人数据。
+
+## 交付进度
+ACTIVE db23c69。已提交范围见[报告](../reports/TASK-120/README.md)与[交接](../progress/handoffs/TASK-120.md)。12 项离线测试通过，无跳过。20 份 044 派生样本用于隔离验证。117 正式库及 C# 090 逐场重放待 121 集成验收。

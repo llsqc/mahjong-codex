@@ -1,6 +1,6 @@
 # TASK-064 统一决策质量评估与跨模块回归
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-042 TASK-046 TASK-049 TASK-053 TASK-055 TASK-056 TASK-058 TASK-059
@@ -17,3 +17,5 @@ benchmarks/regression/ 及 tests/TASK-064/、reports/TASK-064/、本卡和 progr
 
 ## 进度
 第十一批独立工作树 .worktrees/evaluation，基于第十批主线，不依赖同批分支。
+
+完成统一离线入口与脱敏汇总。053 完整基线一致，白名单 85 项及本卡 5 项通过，缺文件退出 1。详见[报告](../reports/TASK-064/README.md)及[交接](../progress/handoffs/TASK-064.md)。

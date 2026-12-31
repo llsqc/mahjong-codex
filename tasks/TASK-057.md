@@ -1,6 +1,6 @@
 # TASK-057 离线手动体验版升级
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-017 TASK-018 TASK-020 TASK-034 TASK-050 TASK-051 TASK-052
@@ -17,3 +17,5 @@ src/manual/ 及 tests/TASK-057/、reports/TASK-057/、本卡和 progress/handoff
 
 ## 进度
 第十批独立工作树 .worktrees/practice，基于第九批已验收接口，不依赖同批分支。
+
+已完成扩展输入、候选比较与本地存取。源码离线测试 057 通过 8 项，050 通过 9 项。[验证报告](../reports/TASK-057/README.md) 和 [交接](../progress/handoffs/TASK-057.md) 已就绪，待总控验收并在合并后重建 EXE。

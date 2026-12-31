@@ -1,6 +1,6 @@
 # TASK-121 展示牌谱整体验收与 C# 回放对照
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 replay
 依赖 TASK-044 TASK-080 TASK-105 TASK-106 TASK-114

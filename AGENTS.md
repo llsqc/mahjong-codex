@@ -8,7 +8,7 @@
 
 ## 判断角色
 - main 只接收已验收里程碑。项目总控使用 .worktrees/control 的 integration/control，独占全局规则、共享契约、总表与主线合并。先读 progress/STATUS.md、docs/05-workflow.md、docs/14-governance.md、docs/15-integration.md，运行 python scripts/manage.py board --all。
-- integration/<路线> 由已登记子总控管理。按 management/scopes.json 和 permissions.json 自主拆卡、派单、创建开发树、组织会话、复验、退回、合并、写路线 DONE 和推进依赖。C# 迁移由 .worktrees/csharp 独立负责。下文总控按职责归属解释，旧提示中的 main 开发指令以新流程为准。实机与真实 Codex 联测继续暂停，不查额度，不推送或发布。
+- integration/<路线> 由已登记子总控管理。按 management/scopes.json 和 permissions.json 自主拆卡、派单、创建开发树、组织会话、复验、退回、合并、写路线 DONE 和推进依赖。C# 迁移由 .worktrees/csharp 独立负责。下文总控按职责归属解释，旧提示中的 main 开发指令以新流程为准。Steam 011–013 仅由一级协调，须用户确认当次四麻练习桌和目标窗口后再采集。网页及真实 Codex 联测继续暂停，不查额度，不推送或发布。
 - dev/task-NNN 是开发会话。分支对应唯一任务卡，优先读取该卡、对应 modules 文件、docs/04-contracts.md、docs/06-tests.md 和本任务已有交接。总表是建树时快照。卡上工作树与实际目录不符或发现别的会话正在执行同卡时停止并报告。
 - “继续开发”按当前分支恢复，不要自行切换分支。指定任务与分支不符时先报告。未分配的 READY 任务由总控认领。遇到未知修改先识别来源，不覆盖他人工作。
 

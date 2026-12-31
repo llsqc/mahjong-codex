@@ -1,10 +1,10 @@
 # TASK-096 Windows 应用组装
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 ui
 依赖 TASK-085 TASK-090 TASK-093 TASK-094 TASK-095
-工作树 -
+工作树 cs-host
 
 ## 目标
 C#。组合根接线、启动自检、模式切换、错误提示和退出；未验证入口默认关闭。

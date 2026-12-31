@@ -3,7 +3,7 @@
 状态 TODO
 优先级 P2
 模块 math
-依赖 TASK-031
+依赖 TASK-030 TASK-031
 工作树 -
 
 ## 目标

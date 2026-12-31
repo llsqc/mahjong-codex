@@ -1,6 +1,6 @@
 # TASK-076 网页日志断线恢复与时效控制
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 akagi
 依赖 TASK-008 TASK-023 TASK-060
@@ -17,3 +17,4 @@ src/web/guard/、tests/TASK-076/、reports/TASK-076/、本卡和 progress/handof
 
 ## 进度
 第十五批独立工作树 .worktrees/webguard，只用合成数据和模拟客户端，不读真实日志，不调用其他同批分支。
+已实现 Guard，17 项离线测试通过，待总控验收。见 [报告](../reports/TASK-076/README.md) 和 [交接](../progress/handoffs/TASK-076.md)。

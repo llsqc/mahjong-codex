@@ -1,6 +1,6 @@
 # TASK-100 网页特殊动作与复杂牌局回归
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 state
 依赖 TASK-018 TASK-046 TASK-056 TASK-074 TASK-075
@@ -17,3 +17,4 @@ src/web/scenarios/、tests/TASK-100/、reports/TASK-100/、本卡、progress/han
 
 ## 进度
 第十六批。只新增本卡子目录及配套测试、报告、交接，不修改已有 Python 基线文件、父包、共享契约或 C# 迁移内容。可独立离线验收，不代替 070、078 或 Steam 实测。
+完成双赛制特殊窗口与同牌重复摸切回归，10 项离线测试通过。特殊动作正例使用显式合成证据，网页缺证据时拒绝。见 [报告](../reports/TASK-100/README.md) 与 [交接](../progress/handoffs/TASK-100.md)。

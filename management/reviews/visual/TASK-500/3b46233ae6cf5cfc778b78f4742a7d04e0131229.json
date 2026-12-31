@@ -1,0 +1,9 @@
+{
+  "reviewer": "visual",
+  "report": "management/reviews/visual/TASK-500/3b46233ae6cf5cfc778b78f4742a7d04e0131229.md",
+  "untested": "125% 缩放、完整焦点与物理拖动、未保存终局截图、悬浮窗重拍、跨进程与正式交付包",
+  "result": "PASS",
+  "checks": "168 DPI 原退回项 1/1，空存档 3/3，三页 9/9，东风与半庄 2/2，WPF 88 项，20 场 1498 巡 21 次复盘请求，失败 0",
+  "sha": "3b46233ae6cf5cfc778b78f4742a7d04e0131229",
+  "task": "TASK-500"
+}

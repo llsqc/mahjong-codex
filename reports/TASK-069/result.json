@@ -1,0 +1,537 @@
+{
+  "051": 9,
+  "057": 8,
+  "064": {
+    "ok": true,
+    "quality": {
+      "groups": {
+        "all": {
+          "accurate": {
+            "count": 20,
+            "rate": 0.909091
+          },
+          "complete": {
+            "count": 22,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 16,
+            "rate": 0.727273
+          },
+          "legal": {
+            "count": 20,
+            "rate": 0.909091
+          },
+          "missing": {
+            "count": 2,
+            "rate": 0.090909
+          },
+          "total": 22
+        },
+        "attack": {
+          "accurate": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "complete": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "legal": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "missing": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 4
+        },
+        "comeback": {
+          "accurate": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "complete": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 2,
+            "rate": 0.5
+          },
+          "legal": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "missing": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 4
+        },
+        "control": {
+          "accurate": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "complete": {
+            "count": 2,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "legal": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "missing": {
+            "count": 2,
+            "rate": 1.0
+          },
+          "total": 2
+        },
+        "defense": {
+          "accurate": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "complete": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "legal": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "missing": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 4
+        },
+        "east_only": {
+          "accurate": {
+            "count": 10,
+            "rate": 0.909091
+          },
+          "complete": {
+            "count": 11,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 8,
+            "rate": 0.727273
+          },
+          "legal": {
+            "count": 10,
+            "rate": 0.909091
+          },
+          "missing": {
+            "count": 1,
+            "rate": 0.090909
+          },
+          "total": 11
+        },
+        "ending": {
+          "accurate": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "complete": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "legal": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "missing": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 4
+        },
+        "hanchan": {
+          "accurate": {
+            "count": 10,
+            "rate": 0.909091
+          },
+          "complete": {
+            "count": 11,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 8,
+            "rate": 0.727273
+          },
+          "legal": {
+            "count": 10,
+            "rate": 0.909091
+          },
+          "missing": {
+            "count": 1,
+            "rate": 0.090909
+          },
+          "total": 11
+        },
+        "hold": {
+          "accurate": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "complete": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "errors": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "goal": {
+            "count": 2,
+            "rate": 0.5
+          },
+          "legal": {
+            "count": 4,
+            "rate": 1.0
+          },
+          "missing": {
+            "count": 0,
+            "rate": 0.0
+          },
+          "total": 4
+        }
+      },
+      "ok": true
+    },
+    "review": {
+      "late_count": 4,
+      "missing_codex": 42,
+      "ok": true,
+      "rates": {
+        "cancelled": [
+          2,
+          42
+        ],
+        "disagree": [
+          0,
+          0
+        ],
+        "fallback": [
+          2,
+          42
+        ],
+        "player_changed": [
+          14,
+          40
+        ],
+        "timeout": [
+          2,
+          42
+        ]
+      },
+      "total": 42
+    },
+    "scope": "synthetic_mock_only",
+    "suites": {
+      "042": {
+        "ok": true,
+        "ran": 17
+      },
+      "046": {
+        "ok": true,
+        "ran": 9
+      },
+      "049": {
+        "ok": true,
+        "ran": 13
+      },
+      "053": {
+        "ok": true,
+        "ran": 9
+      },
+      "055": {
+        "ok": true,
+        "ran": 8
+      },
+      "056": {
+        "ok": true,
+        "ran": 8
+      },
+      "058": {
+        "ok": true,
+        "ran": 7
+      },
+      "059": {
+        "ok": true,
+        "ran": 14
+      },
+      "060.1": {
+        "ok": true,
+        "ran": 6
+      },
+      "061.2": {
+        "ok": true,
+        "ran": 7
+      },
+      "062.3": {
+        "ok": true,
+        "ran": 10
+      },
+      "063.4": {
+        "ok": true,
+        "ran": 8
+      }
+    }
+  },
+  "arch": "AMD64",
+  "commit": "200d4ce3b1e42066858b9b7959c0d92ecbdcfbd3",
+  "demo_process_ms": 132.634,
+  "files_sha256": {
+    "MahjongCodexPreview.exe": "38e6ad122ae1a66e5cf33c71efe555dcb083a1bdc4de8f42d6c7835570d937d5",
+    "_internal/VCRUNTIME140.dll": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+    "_internal/_bz2.pyd": "449058efc99fccb9e24d640084d845c78f3f86dd34c5c126cf69e523d6320d75",
+    "_internal/_ctypes.pyd": "5c0d5082fba1a2a3eb8d5e23073be25164c19f21304b09cecaab340dc7198815",
+    "_internal/_decimal.pyd": "4e27c06b84401039d10f800a0f06446b58508784ee366c7c8324d8fe9794e1a5",
+    "_internal/_hashlib.pyd": "52f29aebe9886e830dedc363cd64eb53b6830d84b26e14f1b6faa655a0900b5d",
+    "_internal/_lzma.pyd": "48f16b587c6faa44a9e073365b19599200b0f0a0ccb70121e76c2dac4ed53281",
+    "_internal/_multiprocessing.pyd": "82253e2d6ec717b317e26ed7dd141aadaea6cb55a9d0fee022a67d52b404fd06",
+    "_internal/_queue.pyd": "af8ac8ab8b39f53b5dc192fbf58ad704a709db34e69753b97b83d087202e3a36",
+    "_internal/_socket.pyd": "bced17d6f081d81ea7cd92f1e071e38f8840e61ee0fe1524221b776bcfa78650",
+    "_internal/_ssl.pyd": "3301ff340d26495c95108199b67fdf3402742d13070af8b6bf4eb2e0c5e13781",
+    "_internal/api-ms-win-core-console-l1-1-0.dll": "015bd08815c7b934a8952c3a7578e9ce59f21136e8a880d42bbd414bec2c6058",
+    "_internal/api-ms-win-core-datetime-l1-1-0.dll": "5534812cdbdae94ba45cb216e5eb9af686b853948df54365103555abbbaf9d9a",
+    "_internal/api-ms-win-core-debug-l1-1-0.dll": "837d2b1b2cd03e03fc6ccb050698b6b5763af17c201304872342a5eae9e0a2d2",
+    "_internal/api-ms-win-core-errorhandling-l1-1-0.dll": "de43b165f568c276c00e95acd454e3092f352a18e95874595f4f4658c06d2ec7",
+    "_internal/api-ms-win-core-fibers-l1-1-0.dll": "3cebc45bf479ad74cfabf2c6bfd4994d7ad639ed1221025981d19cedf9ce0416",
+    "_internal/api-ms-win-core-fibers-l1-1-1.dll": "5ef70308bcca628ce6b0e2856b15b1c7ae340c3f9bbbc4c1071d8c191a34a5c3",
+    "_internal/api-ms-win-core-file-l1-1-0.dll": "250ac829f2617bcac1c6e5b8c4f630462e20765863ba573526a3e11bbfb94a9a",
+    "_internal/api-ms-win-core-file-l1-2-0.dll": "ae14079a114733f60ce87b92cba42acd8083c2cd67594e53bc37dc0b97a4b465",
+    "_internal/api-ms-win-core-file-l2-1-0.dll": "914bf26a298713119477ea0a8e7bd43171b91344ebe24fb47ad77c49686e3d87",
+    "_internal/api-ms-win-core-handle-l1-1-0.dll": "ab5489955e371b15f77906c08ec3c7affe2c7a46a08c514ca628768b4478974b",
+    "_internal/api-ms-win-core-heap-l1-1-0.dll": "c70f9644d8377fa39c5b71f2e9734c1400d7598904fdeb772e8502099982dcb7",
+    "_internal/api-ms-win-core-interlocked-l1-1-0.dll": "f8129710188e407bb0e6f46d30aeba277d67b947ece5fe09e883fde2323f3ae6",
+    "_internal/api-ms-win-core-kernel32-legacy-l1-1-1.dll": "5200b16cb2ddc61cfc07373a9a84aa85a3ab50806ca96c879c883275832944c1",
+    "_internal/api-ms-win-core-libraryloader-l1-1-0.dll": "48786fb88b001dcd1f63acea903d3ca9cc0b3060d5a325e3f2f3cbc3bfd53166",
+    "_internal/api-ms-win-core-localization-l1-2-0.dll": "9ec3898f7eba91faa28b51616c211a2689e3a13aeef8de6e13cb674e49d689eb",
+    "_internal/api-ms-win-core-memory-l1-1-0.dll": "3a6cbc524c99e1cd80d5368f5601402a37ad602528b1ab628093573ef638eb3b",
+    "_internal/api-ms-win-core-namedpipe-l1-1-0.dll": "97145ef89c44949fcf0f04ac834a8bc7d687ef49ee73ae9fc32f3c11136b7201",
+    "_internal/api-ms-win-core-processenvironment-l1-1-0.dll": "8bc7c10b1851aea644e9c9f381cdb935e091fee6b0be3d3aedc6fffaac96adb7",
+    "_internal/api-ms-win-core-processthreads-l1-1-0.dll": "d8030b777617c71f0f94564607699dbf7561487d779db9756aed378c5675213f",
+    "_internal/api-ms-win-core-processthreads-l1-1-1.dll": "f5e676713340f73a03a3d41a6ec9883b431da7d16c7f07bd0a920fb80e6c0753",
+    "_internal/api-ms-win-core-profile-l1-1-0.dll": "f023d47e44d3eea6b0743580f57e8c6ba81e79d5ebfa7da26250076c647b980e",
+    "_internal/api-ms-win-core-rtlsupport-l1-1-0.dll": "9746d8930704153578a628c010638a5f818ffe5a927e25591b108e256dc6afca",
+    "_internal/api-ms-win-core-string-l1-1-0.dll": "7c53ae24c982d16ffd1bf7f918d115b11b7f30e57bc7feaa18cb9781e4abb926",
+    "_internal/api-ms-win-core-synch-l1-1-0.dll": "56d9d62ca5dba79a6581b8d574a7d8b2a64a5ecb71e47dcf06ed0285708b1859",
+    "_internal/api-ms-win-core-synch-l1-2-0.dll": "f6482bbec5612c39ecb4822787a333f2b7570f7a5f922a4059be41ba957bb372",
+    "_internal/api-ms-win-core-sysinfo-l1-1-0.dll": "272d02765fdd3582618236c2d309abba069642f9bc1062ede069d0c144e17007",
+    "_internal/api-ms-win-core-sysinfo-l1-2-0.dll": "8a0900788859d0eb51c2f48f50cc6ed376a120b518100fa20e11d7702ccde260",
+    "_internal/api-ms-win-core-timezone-l1-1-0.dll": "ff35de6c03812b332e140f17dade25c5dd4775156da9eeb1eaae3fddd27236ec",
+    "_internal/api-ms-win-core-util-l1-1-0.dll": "191ef3e98641a57296f19d572d8eb62489470ff1ef6030d136af170c2f835173",
+    "_internal/api-ms-win-crt-conio-l1-1-0.dll": "54ee5ec719a051496ff60aa00dbeaa94b9a7d2cdac27fe9b7317f1a666b6a2aa",
+    "_internal/api-ms-win-crt-convert-l1-1-0.dll": "8b94662429171019fcd63c70bbf2095a075170599704a5e7dcdbe3da13f3a429",
+    "_internal/api-ms-win-crt-environment-l1-1-0.dll": "39e5929593709e8af3bc9e0a75ec1155778d6f4a247f4cdfc58928ad6db88434",
+    "_internal/api-ms-win-crt-filesystem-l1-1-0.dll": "5a8ecebac32edf4e1f3c5c6c1c8ea1a1add6cda4f9c9cb26f752fb295bea6865",
+    "_internal/api-ms-win-crt-heap-l1-1-0.dll": "c71080cbcb43bf1f8f3e391deb12a582eb0abefc80946f340675a2c616e4feb4",
+    "_internal/api-ms-win-crt-locale-l1-1-0.dll": "6c68648e524187e03c4ad9aaa4a99113c6ee9f29fb39cc0ed93f951975138e63",
+    "_internal/api-ms-win-crt-math-l1-1-0.dll": "d4fbcccbe29371cbce431e43b2eb4f7ba9a6f04a3d740a071f02457a505e9dc8",
+    "_internal/api-ms-win-crt-process-l1-1-0.dll": "47c1935942e3ac0812e4dcf18c0e265e565f0194a3349111c299712f5565f7ac",
+    "_internal/api-ms-win-crt-runtime-l1-1-0.dll": "72adc1b3677e0814d9c4ebf0964000e84bb2acf67336c8963061665e44f78029",
+    "_internal/api-ms-win-crt-stdio-l1-1-0.dll": "900afc3989673c9bb1a687ed38c192f46db9e6ba6d11a668898a539e7fc23798",
+    "_internal/api-ms-win-crt-string-l1-1-0.dll": "fcf12466cc12fd3b73611fc0763a5a1f9d44e90349513c34a0c83b0f36421793",
+    "_internal/api-ms-win-crt-time-l1-1-0.dll": "886e57c4a6adb299b38f02945369f590a67da4e79a798359fc60aaa067212d7c",
+    "_internal/api-ms-win-crt-utility-l1-1-0.dll": "5f8f26b216ade615b67a41f6fbbb910972fc6153315a65bb8f09912be50215b1",
+    "_internal/base_library.zip": "b3e231f42c18ab961156b3a51fe1f6d41f5634ba46d0e657a755770c1cd4b1f3",
+    "_internal/libcrypto-3.dll": "ccfffddcd3defb8d899026298af9af43bc186130f8483d77e97c93233d5f27d7",
+    "_internal/libffi-8.dll": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+    "_internal/libssl-3.dll": "007142039f04d04e0ed607bda53de095e5bc6a8a10d26ecedde94ea7d2d7eefe",
+    "_internal/pyexpat.pyd": "554bbc65bfe8c19ba9bbd94f18977a8131109c6a4d64306778bd12250c2c5c56",
+    "_internal/python313.dll": "69fd86ea29370697c203f7e12830084f920f490766a8e3045af52c036a9ad529",
+    "_internal/select.pyd": "6393121130a3e85d0f6562948024d8614c4c144b84ab102af711c638344d1599",
+    "_internal/ucrtbase.dll": "3239227d27667ba20d10a880751924e5719de0078f9fce232d149d383f7681f6",
+    "_internal/unicodedata.pyd": "071494856fdad0042964769aa2fb1de4ea95c2cfcbe27cc7132293c68d13d710"
+  },
+  "historical_mock": {
+    "043": {
+      "equivalent": 20,
+      "local_budget_ms": 1000,
+      "measured": {
+        "cold": {
+          "failed": 0,
+          "n": 20,
+          "p50_ms": 687.9691,
+          "p95_ms": 844.9652,
+          "timeout": 0
+        },
+        "full": {
+          "failed": 0,
+          "n": 20,
+          "p50_ms": 18.6378,
+          "p95_ms": 53.5428,
+          "timeout": 0
+        },
+        "hit": {
+          "failed": 0,
+          "n": 20,
+          "p50_ms": 0.91535,
+          "p95_ms": 1.2117,
+          "timeout": 0
+        }
+      },
+      "samples": 20,
+      "simulated": {
+        "cloud_timeout": 4,
+        "cutoff_ms": 4500,
+        "end_ms": 5000,
+        "failed": 4,
+        "fallback": 4,
+        "inference": {
+          "median_ms": 4250.0,
+          "n": 20,
+          "p95_ms": 5000
+        },
+        "inference_timeout": 8,
+        "missed": 0,
+        "n": 20,
+        "timeout": 4
+      }
+    },
+    "054": {
+      "formats": {
+        "east_only": {
+          "cache_hits": 458,
+          "cancel": 2290,
+          "close": 458,
+          "closed": 458,
+          "expired_display": 0,
+          "failed": 0,
+          "late_replies": 4580,
+          "matches": 458,
+          "metric_cancelled": 4580,
+          "metric_success": 2290,
+          "normal": 2290,
+          "planned": 6870,
+          "populated_entries": 16946,
+          "records": 6870,
+          "remaining_threads": 0,
+          "retained_entries": 0,
+          "retained_jobs": 0,
+          "stale_outputs": 0,
+          "switch": 1832,
+          "threads_peak_sample": 4
+        },
+        "hanchan": {
+          "cache_hits": 458,
+          "cancel": 4122,
+          "close": 458,
+          "closed": 458,
+          "expired_display": 0,
+          "failed": 0,
+          "late_replies": 8244,
+          "matches": 458,
+          "metric_cancelled": 8244,
+          "metric_success": 4122,
+          "normal": 4122,
+          "planned": 12366,
+          "populated_entries": 16946,
+          "records": 12366,
+          "remaining_threads": 0,
+          "retained_entries": 0,
+          "retained_jobs": 0,
+          "stale_outputs": 0,
+          "switch": 3664,
+          "threads_peak_sample": 4
+        }
+      },
+      "max_gap_ms": 1.3178,
+      "pairs": 458,
+      "seconds": 1800.495168,
+      "trend_bytes": {
+        "delta": -122880,
+        "first": 20389888,
+        "high": 20389888,
+        "last": 20267008,
+        "low": 20267008
+      },
+      "warmup_bytes": 20389888,
+      "warmup_s": 3.4190654
+    },
+    "sha256_lf": {
+      "043/results.json": "9ba7a611eaf2998a386c16e91d65013329fc923c41c5ba647c7a8d39a53fd94f",
+      "054/long.jsonl": "9be1bfeb1ffcdaa97176e29591f832794c824037d92b067face484d421c36580",
+      "063/integrated.sha256": "8f1a6c2f3026459b74fb2bca16dde41f8804d8c08846950f275df0fdb8c95f0f",
+      "064/integrated.json": "92d6cffbe5d576e0e5c586d7e865f8e064ec008f1466d9ebd9e6c4f5a6f7dd63"
+    }
+  },
+  "inputs_sha256": "6b1c170ff25af4bc8c3dcda203cc7caf868fcbd3040cb4a9e84f41e522d17584",
+  "ok": true,
+  "os": "10.0.26100",
+  "python": "3.13.3",
+  "run": "releasecheck-51_k8bky",
+  "scope": "local_mock_preflight",
+  "seconds": 25.054,
+  "stage": "complete",
+  "untested": [
+    "clean_machine",
+    "license_review",
+    "login",
+    "network_isolation",
+    "real_inference",
+    "quota",
+    "game",
+    "visual_capture_overlay",
+    "M5"
+  ],
+  "versions": {
+    "pefile": "2024.8.26",
+    "pyinstaller": "6.22.3",
+    "pyinstaller-hooks-contrib": "2026.11"
+  }
+}

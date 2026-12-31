@@ -1,6 +1,6 @@
 # TASK-109 配置异常与降级验收矩阵
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P1
 模块 ui
 依赖 TASK-052 TASK-101 TASK-102 TASK-104

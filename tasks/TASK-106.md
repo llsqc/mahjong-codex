@@ -1,6 +1,6 @@
 # TASK-106 网页组合故障事件库
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 state
 依赖 TASK-075 TASK-076 TASK-100 TASK-103

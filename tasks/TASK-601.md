@@ -1,10 +1,10 @@
 # TASK-601 合成牌桌像素分析与拒识
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 vision
 依赖 -
-工作树 -
+工作树 vision601
 
 ## 归属与委托
 

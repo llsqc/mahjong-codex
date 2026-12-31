@@ -1,10 +1,10 @@
 # TASK-082 跨语言对照工具
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-081
-工作树 -
+工作树 cs-parity
 
 ## 目标
 C#。实现 xUnit 共享断言、固定时间、规范化 JSON 及差异报告，供各卡引用。

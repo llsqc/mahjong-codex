@@ -39,7 +39,11 @@ class SimulatedClient:
         req.validate_complete(legal.require_complete())
         self.calls.append((req.decision_id, deadline))
         mode = self.mode
-        peer = TurnPipe([sys.executable, "-I", "-B", str(HERE / "worker.py"), mode], HERE)
+        # A Windows venv redirector can retain a duplicate stdout handle
+        # while the worker is alive, masking EOF in the disconnect scenario.
+        # The isolated worker uses only the standard library.
+        python = getattr(sys, "_base_executable", None) if sys.platform == "win32" else None
+        peer = TurnPipe([python or sys.executable, "-I", "-B", str(HERE / "worker.py"), mode], HERE)
         self.peers.append(peer)
         peer.ack = self.ack if len(self.peers) == 1 else Event()
         # Wall time only bounds test failures. Scheduler time is virtual.

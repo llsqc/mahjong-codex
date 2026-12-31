@@ -1,6 +1,6 @@
 # TASK-208 桌面 V3.1 播放器
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-206
@@ -15,3 +15,6 @@
 dotnet/src/App/DemoPlayer/、dotnet/tests/App.Tests/Demo/Task208/、tests/TASK-208/、reports/TASK-208/、本卡和 progress/handoffs/TASK-208.md。工作树 cs-player，其他卡与公共工程只读。
 ## 验收
 从 dotnet 离线还原，dotnet test tests/App.Tests --no-restore -c Release --filter FullyQualifiedName~Task208。仅限定无窗口测试，禁开窗、截图、游戏、真实数据、联网、推理、额度、全局测试、推送、发布、提交产物。记录覆盖、重现与未验项。
+
+## 进度
+播放器、演示窗口与交接完成。Release 无窗口限定测试 8/8 通过，未开窗，207/209 联调待整合。见[报告](../reports/TASK-208/README.md)及[交接](../progress/handoffs/TASK-208.md)。

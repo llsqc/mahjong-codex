@@ -1,6 +1,6 @@
 # TASK-400 完整离线对局存档与复盘重开
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-228
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+已实现独立存档与重开，定向合成 10/10，待 features 独立复验。异常约定、命令、未测项见 reports/TASK-400/verification.md 与 progress/handoffs/TASK-400.md。

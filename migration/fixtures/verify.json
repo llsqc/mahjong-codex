@@ -1,0 +1,469 @@
+[
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": {
+      "action_id": "a",
+      "decision_id": "sample/1/8",
+      "fact_ids": [
+        "ukeire.a"
+      ],
+      "reason": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+    },
+    "id": "verify.accepted",
+    "input": {
+      "answer": {
+        "action_id": "a",
+        "decision_id": "sample/1/8",
+        "fact_ids": [
+          "ukeire.a"
+        ],
+        "reason": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+      },
+      "request": {
+        "actions": [
+          {
+            "id": "a",
+            "kind": "discard",
+            "tile": "9m",
+            "tsumogiri": true
+          },
+          {
+            "id": "b",
+            "kind": "discard",
+            "tile": "6s",
+            "tsumogiri": false
+          }
+        ],
+        "akagi": {
+          "action_id": "a",
+          "decision_id": "sample/1/8",
+          "ranked": [
+            "a",
+            "b"
+          ]
+        },
+        "decision_id": "sample/1/8",
+        "facts": {
+          "ukeire.a": {
+            "action_id": "a",
+            "actor": 0,
+            "precision": "exact",
+            "text": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+          }
+        },
+        "mode": "deep",
+        "play_style": "balanced",
+        "schema_version": 1,
+        "state": {
+          "dealer": 3,
+          "discards": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": "9m",
+          "hand": [
+            "1m",
+            "2m",
+            "3m",
+            "4m",
+            "5m",
+            "6m",
+            "3p",
+            "4p",
+            "5p",
+            "6s",
+            "7s",
+            "5z",
+            "5z",
+            "9m"
+          ],
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "remaining": null,
+          "round_number": 4,
+          "round_wind": "E",
+          "scores": [
+            25000,
+            25000,
+            25000,
+            25000
+          ],
+          "self": 0,
+          "sticks": 0
+        }
+      }
+    },
+    "module": "verify",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.verify.verify",
+    "tags": [
+      "verify",
+      "accepted"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": null,
+    "id": "verify.illegal",
+    "input": {
+      "answer": {
+        "action_id": "x",
+        "decision_id": "sample/1/8",
+        "fact_ids": [
+          "ukeire.a"
+        ],
+        "reason": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+      },
+      "request": {
+        "actions": [
+          {
+            "id": "a",
+            "kind": "discard",
+            "tile": "9m",
+            "tsumogiri": true
+          },
+          {
+            "id": "b",
+            "kind": "discard",
+            "tile": "6s",
+            "tsumogiri": false
+          }
+        ],
+        "akagi": {
+          "action_id": "a",
+          "decision_id": "sample/1/8",
+          "ranked": [
+            "a",
+            "b"
+          ]
+        },
+        "decision_id": "sample/1/8",
+        "facts": {
+          "ukeire.a": {
+            "action_id": "a",
+            "actor": 0,
+            "precision": "exact",
+            "text": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+          }
+        },
+        "mode": "deep",
+        "play_style": "balanced",
+        "schema_version": 1,
+        "state": {
+          "dealer": 3,
+          "discards": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": "9m",
+          "hand": [
+            "1m",
+            "2m",
+            "3m",
+            "4m",
+            "5m",
+            "6m",
+            "3p",
+            "4p",
+            "5p",
+            "6s",
+            "7s",
+            "5z",
+            "5z",
+            "9m"
+          ],
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "remaining": null,
+          "round_number": 4,
+          "round_wind": "E",
+          "scores": [
+            25000,
+            25000,
+            25000,
+            25000
+          ],
+          "self": 0,
+          "sticks": 0
+        }
+      }
+    },
+    "module": "verify",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.verify.verify",
+    "tags": [
+      "verify",
+      "illegal"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": null,
+    "id": "verify.stale",
+    "input": {
+      "answer": {
+        "action_id": "a",
+        "decision_id": "sample/1/7",
+        "fact_ids": [
+          "ukeire.a"
+        ],
+        "reason": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+      },
+      "request": {
+        "actions": [
+          {
+            "id": "a",
+            "kind": "discard",
+            "tile": "9m",
+            "tsumogiri": true
+          },
+          {
+            "id": "b",
+            "kind": "discard",
+            "tile": "6s",
+            "tsumogiri": false
+          }
+        ],
+        "akagi": {
+          "action_id": "a",
+          "decision_id": "sample/1/8",
+          "ranked": [
+            "a",
+            "b"
+          ]
+        },
+        "decision_id": "sample/1/8",
+        "facts": {
+          "ukeire.a": {
+            "action_id": "a",
+            "actor": 0,
+            "precision": "exact",
+            "text": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+          }
+        },
+        "mode": "deep",
+        "play_style": "balanced",
+        "schema_version": 1,
+        "state": {
+          "dealer": 3,
+          "discards": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": "9m",
+          "hand": [
+            "1m",
+            "2m",
+            "3m",
+            "4m",
+            "5m",
+            "6m",
+            "3p",
+            "4p",
+            "5p",
+            "6s",
+            "7s",
+            "5z",
+            "5z",
+            "9m"
+          ],
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "remaining": null,
+          "round_number": 4,
+          "round_wind": "E",
+          "scores": [
+            25000,
+            25000,
+            25000,
+            25000
+          ],
+          "self": 0,
+          "sticks": 0
+        }
+      }
+    },
+    "module": "verify",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.verify.verify",
+    "tags": [
+      "verify",
+      "stale"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": null,
+    "id": "verify.missing_fact",
+    "input": {
+      "answer": {
+        "action_id": "a",
+        "decision_id": "sample/1/8",
+        "fact_ids": [
+          "x"
+        ],
+        "reason": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+      },
+      "request": {
+        "actions": [
+          {
+            "id": "a",
+            "kind": "discard",
+            "tile": "9m",
+            "tsumogiri": true
+          },
+          {
+            "id": "b",
+            "kind": "discard",
+            "tile": "6s",
+            "tsumogiri": false
+          }
+        ],
+        "akagi": {
+          "action_id": "a",
+          "decision_id": "sample/1/8",
+          "ranked": [
+            "a",
+            "b"
+          ]
+        },
+        "decision_id": "sample/1/8",
+        "facts": {
+          "ukeire.a": {
+            "action_id": "a",
+            "actor": 0,
+            "precision": "exact",
+            "text": "舍牌后向听数为0，改善牌中未见8张（含他家暗手等）。"
+          }
+        },
+        "mode": "deep",
+        "play_style": "balanced",
+        "schema_version": 1,
+        "state": {
+          "dealer": 3,
+          "discards": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": "9m",
+          "hand": [
+            "1m",
+            "2m",
+            "3m",
+            "4m",
+            "5m",
+            "6m",
+            "3p",
+            "4p",
+            "5p",
+            "6s",
+            "7s",
+            "5z",
+            "5z",
+            "9m"
+          ],
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "remaining": null,
+          "round_number": 4,
+          "round_wind": "E",
+          "scores": [
+            25000,
+            25000,
+            25000,
+            25000
+          ],
+          "self": 0,
+          "sticks": 0
+        }
+      }
+    },
+    "module": "verify",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.decision.verify.verify",
+    "tags": [
+      "verify",
+      "missing_fact"
+    ]
+  }
+]

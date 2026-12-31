@@ -1,0 +1,1706 @@
+[
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": [
+      {
+        "decision_id": null,
+        "event": null,
+        "legal": null,
+        "source_seq": null,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": null,
+        "legal": null,
+        "source_seq": 1,
+        "state": null
+      },
+      {
+        "decision_id": "synthetic/1/2",
+        "event": {
+          "actor": 0,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "0p"
+          },
+          "seq": 0
+        },
+        "legal": {
+          "actions": [
+            {
+              "id": "a0",
+              "kind": "discard",
+              "tile": "0m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a1",
+              "kind": "discard",
+              "tile": "0p",
+              "tsumogiri": true
+            },
+            {
+              "id": "a2",
+              "kind": "discard",
+              "tile": "1m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a3",
+              "kind": "discard",
+              "tile": "2m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a4",
+              "kind": "discard",
+              "tile": "3p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a5",
+              "kind": "discard",
+              "tile": "4m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a6",
+              "kind": "discard",
+              "tile": "4p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a7",
+              "kind": "discard",
+              "tile": "5z",
+              "tsumogiri": false
+            },
+            {
+              "id": "a8",
+              "kind": "discard",
+              "tile": "6p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a9",
+              "kind": "discard",
+              "tile": "6s",
+              "tsumogiri": false
+            },
+            {
+              "id": "a10",
+              "kind": "discard",
+              "tile": "7s",
+              "tsumogiri": false
+            },
+            {
+              "id": "a11",
+              "kind": "discard",
+              "tile": "8m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a12",
+              "kind": "discard",
+              "tile": "9p",
+              "tsumogiri": false
+            }
+          ],
+          "complete": true,
+          "passed": "clear",
+          "reasons": [],
+          "river_furiten": null,
+          "waits": null
+        },
+        "source_seq": 2,
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": "0p",
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s",
+            "5z",
+            "5z",
+            "0p"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "east_only",
+          "melds": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "remaining": 69,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "E",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 0,
+          "sticks": 0
+        }
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 0,
+          "hand_id": "1",
+          "kind": "discard",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "seq": 1
+        },
+        "legal": null,
+        "source_seq": 3,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 1,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": null
+          },
+          "seq": 2
+        },
+        "legal": null,
+        "source_seq": 4,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 1,
+          "hand_id": "1",
+          "kind": "discard",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "3s",
+            "tsumogiri": true
+          },
+          "seq": 3
+        },
+        "legal": null,
+        "source_seq": 5,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 2,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": null
+          },
+          "seq": 4
+        },
+        "legal": null,
+        "source_seq": 6,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 2,
+          "hand_id": "1",
+          "kind": "discard",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "4s",
+            "tsumogiri": true
+          },
+          "seq": 5
+        },
+        "legal": null,
+        "source_seq": 7,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 3,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": null
+          },
+          "seq": 6
+        },
+        "legal": null,
+        "source_seq": 8,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 3,
+          "hand_id": "1",
+          "kind": "discard",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "7z",
+            "tsumogiri": true
+          },
+          "seq": 7
+        },
+        "legal": null,
+        "source_seq": 9,
+        "state": null
+      },
+      {
+        "decision_id": "synthetic/1/10",
+        "event": {
+          "actor": 0,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "0p"
+          },
+          "seq": 8
+        },
+        "legal": {
+          "actions": [
+            {
+              "id": "a0",
+              "kind": "discard",
+              "tile": "0m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a1",
+              "kind": "discard",
+              "tile": "0p",
+              "tsumogiri": true
+            },
+            {
+              "id": "a2",
+              "kind": "discard",
+              "tile": "1m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a3",
+              "kind": "discard",
+              "tile": "2m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a4",
+              "kind": "discard",
+              "tile": "3p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a5",
+              "kind": "discard",
+              "tile": "4m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a6",
+              "kind": "discard",
+              "tile": "4p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a7",
+              "kind": "discard",
+              "tile": "5z",
+              "tsumogiri": false
+            },
+            {
+              "id": "a8",
+              "kind": "discard",
+              "tile": "6p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a9",
+              "kind": "discard",
+              "tile": "6s",
+              "tsumogiri": false
+            },
+            {
+              "id": "a10",
+              "kind": "discard",
+              "tile": "7s",
+              "tsumogiri": false
+            },
+            {
+              "id": "a11",
+              "kind": "discard",
+              "tile": "8m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a12",
+              "kind": "discard",
+              "tile": "9p",
+              "tsumogiri": false
+            }
+          ],
+          "complete": true,
+          "passed": "clear",
+          "reasons": [],
+          "river_furiten": null,
+          "waits": null
+        },
+        "source_seq": 10,
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [
+              {
+                "tile": "0p",
+                "tsumogiri": true
+              }
+            ],
+            [
+              {
+                "tile": "3s",
+                "tsumogiri": true
+              }
+            ],
+            [
+              {
+                "tile": "4s",
+                "tsumogiri": true
+              }
+            ],
+            [
+              {
+                "tile": "7z",
+                "tsumogiri": true
+              }
+            ]
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": "0p",
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s",
+            "5z",
+            "5z",
+            "0p"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "east_only",
+          "melds": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "remaining": 65,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "E",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 0,
+          "sticks": 0
+        }
+      }
+    ],
+    "id": "state.east_only",
+    "input": {
+      "match_format": "east_only",
+      "match_id": "synthetic",
+      "now": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "E",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 1,
+              "pai": "?",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 500
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 5
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 1,
+              "pai": "3s",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 600
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 6
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 2,
+              "pai": "?",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 700
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 7
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 2,
+              "pai": "4s",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 800
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 8
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 3,
+              "pai": "?",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 900
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 9
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 3,
+              "pai": "C",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 1000
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 10
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 1100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 11
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "state",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.web.state.Tracker.feed",
+    "tags": [
+      "state",
+      "east_only"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": [
+      {
+        "decision_id": null,
+        "event": null,
+        "legal": null,
+        "source_seq": null,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": null,
+        "legal": null,
+        "source_seq": 1,
+        "state": null
+      },
+      {
+        "decision_id": "synthetic/1/2",
+        "event": {
+          "actor": 0,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "0p"
+          },
+          "seq": 0
+        },
+        "legal": {
+          "actions": [
+            {
+              "id": "a0",
+              "kind": "discard",
+              "tile": "0m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a1",
+              "kind": "discard",
+              "tile": "0p",
+              "tsumogiri": true
+            },
+            {
+              "id": "a2",
+              "kind": "discard",
+              "tile": "1m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a3",
+              "kind": "discard",
+              "tile": "2m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a4",
+              "kind": "discard",
+              "tile": "3p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a5",
+              "kind": "discard",
+              "tile": "4m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a6",
+              "kind": "discard",
+              "tile": "4p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a7",
+              "kind": "discard",
+              "tile": "5z",
+              "tsumogiri": false
+            },
+            {
+              "id": "a8",
+              "kind": "discard",
+              "tile": "6p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a9",
+              "kind": "discard",
+              "tile": "6s",
+              "tsumogiri": false
+            },
+            {
+              "id": "a10",
+              "kind": "discard",
+              "tile": "7s",
+              "tsumogiri": false
+            },
+            {
+              "id": "a11",
+              "kind": "discard",
+              "tile": "8m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a12",
+              "kind": "discard",
+              "tile": "9p",
+              "tsumogiri": false
+            }
+          ],
+          "complete": true,
+          "passed": "clear",
+          "reasons": [],
+          "river_furiten": null,
+          "waits": null
+        },
+        "source_seq": 2,
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": "0p",
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s",
+            "5z",
+            "5z",
+            "0p"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "remaining": 69,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "S",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 0,
+          "sticks": 0
+        }
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 0,
+          "hand_id": "1",
+          "kind": "discard",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "0p",
+            "tsumogiri": true
+          },
+          "seq": 1
+        },
+        "legal": null,
+        "source_seq": 3,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 1,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": null
+          },
+          "seq": 2
+        },
+        "legal": null,
+        "source_seq": 4,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 1,
+          "hand_id": "1",
+          "kind": "discard",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "3s",
+            "tsumogiri": true
+          },
+          "seq": 3
+        },
+        "legal": null,
+        "source_seq": 5,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 2,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": null
+          },
+          "seq": 4
+        },
+        "legal": null,
+        "source_seq": 6,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 2,
+          "hand_id": "1",
+          "kind": "discard",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "4s",
+            "tsumogiri": true
+          },
+          "seq": 5
+        },
+        "legal": null,
+        "source_seq": 7,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 3,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": null
+          },
+          "seq": 6
+        },
+        "legal": null,
+        "source_seq": 8,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": {
+          "actor": 3,
+          "hand_id": "1",
+          "kind": "discard",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "7z",
+            "tsumogiri": true
+          },
+          "seq": 7
+        },
+        "legal": null,
+        "source_seq": 9,
+        "state": null
+      },
+      {
+        "decision_id": "synthetic/1/10",
+        "event": {
+          "actor": 0,
+          "hand_id": "1",
+          "kind": "draw",
+          "match_id": "synthetic",
+          "payload": {
+            "tile": "0p"
+          },
+          "seq": 8
+        },
+        "legal": {
+          "actions": [
+            {
+              "id": "a0",
+              "kind": "discard",
+              "tile": "0m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a1",
+              "kind": "discard",
+              "tile": "0p",
+              "tsumogiri": true
+            },
+            {
+              "id": "a2",
+              "kind": "discard",
+              "tile": "1m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a3",
+              "kind": "discard",
+              "tile": "2m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a4",
+              "kind": "discard",
+              "tile": "3p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a5",
+              "kind": "discard",
+              "tile": "4m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a6",
+              "kind": "discard",
+              "tile": "4p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a7",
+              "kind": "discard",
+              "tile": "5z",
+              "tsumogiri": false
+            },
+            {
+              "id": "a8",
+              "kind": "discard",
+              "tile": "6p",
+              "tsumogiri": false
+            },
+            {
+              "id": "a9",
+              "kind": "discard",
+              "tile": "6s",
+              "tsumogiri": false
+            },
+            {
+              "id": "a10",
+              "kind": "discard",
+              "tile": "7s",
+              "tsumogiri": false
+            },
+            {
+              "id": "a11",
+              "kind": "discard",
+              "tile": "8m",
+              "tsumogiri": false
+            },
+            {
+              "id": "a12",
+              "kind": "discard",
+              "tile": "9p",
+              "tsumogiri": false
+            }
+          ],
+          "complete": true,
+          "passed": "clear",
+          "reasons": [],
+          "river_furiten": null,
+          "waits": null
+        },
+        "source_seq": 10,
+        "state": {
+          "dealer": 0,
+          "discards": [
+            [
+              {
+                "tile": "0p",
+                "tsumogiri": true
+              }
+            ],
+            [
+              {
+                "tile": "3s",
+                "tsumogiri": true
+              }
+            ],
+            [
+              {
+                "tile": "4s",
+                "tsumogiri": true
+              }
+            ],
+            [
+              {
+                "tile": "7z",
+                "tsumogiri": true
+              }
+            ]
+          ],
+          "dora_indicators": [
+            "2p"
+          ],
+          "draw": "0p",
+          "hand": [
+            "1m",
+            "2m",
+            "4m",
+            "0m",
+            "8m",
+            "3p",
+            "4p",
+            "6p",
+            "9p",
+            "6s",
+            "7s",
+            "5z",
+            "5z",
+            "0p"
+          ],
+          "history_complete": true,
+          "honba": 0,
+          "match_format": "hanchan",
+          "melds": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "remaining": 65,
+          "riichi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "round_number": 1,
+          "round_wind": "S",
+          "rule_profile": "web",
+          "scores": [
+            28000,
+            23000,
+            27000,
+            22000
+          ],
+          "self": 0,
+          "sticks": 0
+        }
+      }
+    ],
+    "id": "state.hanchan",
+    "input": {
+      "match_format": "hanchan",
+      "match_id": "synthetic",
+      "now": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "S",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 1,
+              "pai": "?",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 500
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 5
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 1,
+              "pai": "3s",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 600
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 6
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 2,
+              "pai": "?",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 700
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 7
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 2,
+              "pai": "4s",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 800
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 8
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 3,
+              "pai": "?",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 900
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 9
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 3,
+              "pai": "C",
+              "tsumogiri": true,
+              "type": "dahai"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 1000
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 10
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 1100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 11
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "state",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.web.state.Tracker.feed",
+    "tags": [
+      "state",
+      "hanchan"
+    ]
+  },
+  {
+    "baseline": "a505fbfccfe48917462103a1d20c98828f910412",
+    "expected": [
+      {
+        "decision_id": null,
+        "event": null,
+        "legal": null,
+        "source_seq": null,
+        "state": null
+      },
+      {
+        "decision_id": null,
+        "event": null,
+        "legal": null,
+        "source_seq": 1,
+        "state": null
+      },
+      {
+        "error": "web_state_invalid"
+      },
+      {
+        "error": "desynchronized"
+      }
+    ],
+    "id": "state.wrong_actor",
+    "input": {
+      "match_format": "east_only",
+      "match_id": "synthetic",
+      "now": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "rows": [
+        {
+          "data": {
+            "event": {
+              "id": 0,
+              "type": "start_game"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 100
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 1
+        },
+        {
+          "data": {
+            "event": {
+              "bakaze": "E",
+              "dora_marker": "2p",
+              "honba": 0,
+              "kyoku": 1,
+              "kyotaku": 0,
+              "oya": 0,
+              "scores": [
+                28000,
+                23000,
+                27000,
+                22000
+              ],
+              "tehais": [
+                [
+                  "1m",
+                  "2m",
+                  "4m",
+                  "5mr",
+                  "8m",
+                  "3p",
+                  "4p",
+                  "6p",
+                  "9p",
+                  "6s",
+                  "7s",
+                  "P",
+                  "P"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ],
+                [
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?",
+                  "?"
+                ]
+              ],
+              "type": "start_kyoku"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 200
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 2
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 2,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 300
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 3
+        },
+        {
+          "data": {
+            "event": {
+              "actor": 0,
+              "pai": "5pr",
+              "type": "tsumo"
+            },
+            "kind": "mjai_event",
+            "ts_ms": 400
+          },
+          "epoch": 1,
+          "kind": "mjai_event",
+          "live": true,
+          "seen": 10,
+          "seq": 4
+        }
+      ],
+      "ttl": 5
+    },
+    "module": "state",
+    "normalization": {
+      "arrays": "preserve order and duplicates",
+      "encoding": "UTF-8 LF",
+      "enums": "value",
+      "errors": "ValueError code",
+      "nulls": "preserve",
+      "numbers": "exact",
+      "objects": "sorted keys",
+      "sets": "sorted ascending"
+    },
+    "source": "src.web.state.Tracker.feed",
+    "tags": [
+      "state",
+      "wrong_actor"
+    ]
+  }
+]

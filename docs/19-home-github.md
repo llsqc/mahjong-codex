@@ -21,6 +21,12 @@ git fetch https://github.com/llsqc/mahjong-codex.git "refs/heads/*:refs/remotes/
 
 恢复会验证三棵管理树的看板和 20 份合成牌谱。已有不匹配的 scratch/demo-v1 会被保留并阻止恢复。不要复制 .git、.worktrees、缓存、真实配置、截图、账号、日志、模型或 070 账本。历史 097 旧基准仍可从 fca97b8 读取。
 
+## 三级路线换机
+
+交接前用总控树的 manage.py handover 核对每棵树的远端独有、本地独有提交数及未提交工作。该命令不联网，需先核对远端跟踪引用是否最新。按授权同步必要管理线、活跃任务分支及复核记录后再切换机器。仅在本机提交的制度不能由另一台电脑自动恢复。
+
+新版 restore_home.py 从 origin/integration/control 的登记表读取已启用路线，按各路线远端卡片补充在途开发树。缺少对应远端分支时预检停止，先由原机确认是否已同步派单。新路线与 main 都须先具备新版管理脚本。管理树恢复后分别核对看板和合成数据。命令不会启动聊天。旧机的本地代号不迁移，既有绑定必须先核实归属和在线状态。恢复后留在停派状态，按 [管理操作](../management/README.md) 检查，再向用户报告任何差异。
+
 ## 构建与验收
 
 Windows x64，Python 3.13，PowerShell 7.2 以上。由 dotnet/global.json 固定 SDK 10.0.405。便携构建需要与 migration/package/runtime-10.0.16.sha256 相同的 Microsoft.NETCore.App、Microsoft.WindowsDesktop.App、hostfxr 10.0.16 x64 及许可文件。保持锁文件和清单原样。

@@ -2,6 +2,10 @@
 
 开发提交沿 dev/task-NNN → integration/<路线> → integration/control → main 流动。项目总控直属任务直接进 integration/control。main 只接收已验证里程碑。每条集成分支有独立工作树，禁止在他人树中切换分支或强制重置。
 
+## 新委托的前置检查
+
+执行 [管理手册](../management/README.md) 中的委托、绑定、审计和复核检查。手工路线合并前必须执行 accept 并核对完整 SHA。候选复测失败即停止，不更新 DONE。审核记录单独提交至各自路线，一级集成时核对最终构建与审核对象一致。以下 079/081 仅为历史示例，不重派、不重跑。
+
 ## 路线操作示例
 
 在 .worktrees/csharp 运行下列命令。写操作默认采用当前集成分支的路线。已有工作树不要再 open。

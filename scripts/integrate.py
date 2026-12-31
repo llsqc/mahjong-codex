@@ -9,6 +9,7 @@ from pathlib import Path
 
 import manage as m
 import scopes
+import governance as gov
 
 
 def git(root, *args):
@@ -116,6 +117,10 @@ def main():
     branch=git(root,"branch","--show-current")
     name=branch.removeprefix("integration/")
     scopes.authorize(reg,roles,name,branch,args.action,key)
+    rules,orders=gov.policy(root,reg,tasks)
+    gov.gate(rules,orders,name,key,args.action)
+    if args.action in ("merge","archive"):
+        gov.current(m.git,name)
     task=tasks[key]
     parent=scopes.tree_dir(root,m.git)
     ensure(re.fullmatch("[a-z][a-z0-9-]*",task["lane"]), "Invalid lane")
@@ -138,7 +143,7 @@ def main():
     ensure(task["state"]=="REVIEW","Sync reviewed handoff first")
     require_tree(tree,ref,sha)
     clean(tree)
-    subprocess.run([sys.executable,"-B","scripts/manage.py","audit",key],cwd=root,check=True)
+    subprocess.run([sys.executable,"-B","scripts/manage.py","accept",key,"--sha",sha],cwd=root,check=True)
     card="tasks/"+key+".md"
     hand="progress/handoffs/"+key+".md"
     prefixes=("tests/"+key+"/","reports/"+key+"/")

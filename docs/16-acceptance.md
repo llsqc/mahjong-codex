@@ -1,5 +1,7 @@
 # 离线验收与恢复
 
+新增任务先按 [独立复核流程](../management/README.md) 锁定开发提交，执行 manage.py accept。integrate.py merge 同样检查冻结表、委托、审核分支上的证据和完整 SHA。其自动测试范围仍限登记套件，二级采用本线定向复测和人工合并。审核通过、路线 DONE、主线验收与发布授权分别记录。
+
 项目总控在 integration/control 执行。GitHub 已启用仓库规则 30956259 和 30956260。main 只接受 PR，须解决讨论，无强制第二人批准。main 与 integration/* 禁止删除和非快进更新。对远端发布时仍需用户授权，main 不直接 push。用 GitHub PR 完成后再同步本地主线。禁止把未验收派单当作发布版本。
 
 ## 第十七批

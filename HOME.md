@@ -25,6 +25,8 @@ pwsh -NoProfile -File scripts/build_home.ps1
 
 ## 3. 接管但不派单
 
+在 .worktrees/control 阅读 management/README.md 和 management/workflow.json。执行 python -B scripts/manage.py sessions 与 python -B scripts/manage.py handover。核对上级、分支、提交、路线上未合入的任务和冻结原因。默认八棵树，后续仅按已启用并已同步的路线和在途卡扩展。未启用路线不建树。缺少远端引用、旧制度或本地独有提交时保留现场，不自动补派。绝不复制 scratch/session-bindings.json，旧机确认停工后才可按用户授权重新绑定。
+
 在 .worktrees/control 担任总控，.worktrees/csharp 保留迁移子总控权限。独立开发树只按后续明确授权创建。依靠看板、交接和 Git 恢复上下文，不复制历史会话。核对 218–228 均 DONE，011–013、070、078 为 BLOCKED，099 即使 READY 仍冻结。不要改动家庭视觉专项。不得创建定时器或新开发会话、启动下一批、上传或发布。
 
 仅运行上述离线定向验证。禁止游戏或 Akagi 实机、捕获、真实日志、真实 Codex 通信及联合推理、账号额度检查、运行或重建 070 账本。默认不启窗。最后告知用户实际恢复版本、各分支和工作树状态、验证结果、未验项及 EXE 绝对路径，等待安排。

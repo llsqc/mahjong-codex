@@ -5,6 +5,11 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import re
+if __package__:
+    from . import scopes
+else:
+    import scopes
 
 ENTRY = Path(__file__).resolve().parents[1]
 ROOT = ENTRY.parent.parent if ENTRY.name == "control" and ENTRY.parent.name == ".worktrees" else ENTRY
@@ -54,6 +59,48 @@ def check_data(path, hashes):
                     f"Preserving unexpected file: {f}")
 
 
+def recovery_lanes(show, active):
+    """Plan enabled routes and already-published task branches. Never infer new orders."""
+    control = "origin/integration/control"
+    registry = json.loads(show(control, "management/scopes.json"))
+    roles = json.loads(show(control, "management/permissions.json"))
+    scopes.validate(registry, roles)
+    if "accept" in roles["controller"]:
+        for name, spec in registry.items():
+            if spec.get("enabled", True):
+                for path in ("management/scopes.json", "management/permissions.json", "management/workflow.json"):
+                    require(show("origin/integration/" + name, path) == show(control, path),
+                            "Unsynced governance: " + name + " " + path)
+    lanes = LANES.copy()
+    for name, spec in registry.items():
+        if not spec.get("enabled", True):
+            continue
+        branch = "integration/" + name
+        require(name not in OPTIONAL and lanes.get(name, branch) == branch, "Route collision: " + name)
+        lanes[name] = branch
+        ref = "origin/" + branch
+        for key in active(ref):
+            if scopes.owner(registry, key) != name:
+                continue  # the route may still have a stale copy of another route's card
+            card = show(ref, "tasks/" + key + ".md").splitlines()
+            lane = card[6].removeprefix("工作树 ")
+            require(card[6] == "工作树 " + lane and re.fullmatch("[a-z][a-z0-9-]*", lane)
+                    and lane not in registry and lane not in OPTIONAL, "Invalid lane: " + key)
+            dev = "dev/" + key.lower()
+            require(lanes.get(lane, dev) == dev and (dev not in lanes.values() or lanes.get(lane) == dev),
+                    "Duplicate lane: " + lane)
+            lanes[lane] = dev
+    return lanes
+
+
+def published_tasks(ref):
+    result = subprocess.run(["git", "grep", "-l", "-E", "^状态 (ASSIGNED|ACTIVE|BLOCKED|REVIEW)$",
+                             ref, "--", "tasks/TASK-*.md"], cwd=ROOT, text=True,
+                            encoding="utf8", capture_output=True)
+    require(result.returncode in (0, 1), "Cannot inspect " + ref)
+    return [Path(line.split(":", 1)[1]).stem for line in result.stdout.splitlines()]
+
+
 def restore():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--with-perf", action="store_true")
@@ -67,7 +114,7 @@ def restore():
     require(git(ROOT, "cat-file", "-t", main + ":reports/TASK-228/README.md") == "blob", "Missing 228")
     hashes = json.loads(git(ROOT, "show", main + ":reports/TASK-121/demo-v1-hashes.json"))
     require(set(hashes) == {f"demo-{i:02}.json" for i in range(1, 21)}, "Invalid demo inventory")
-    lanes = LANES.copy()
+    lanes = recovery_lanes(lambda ref, path: git(ROOT, "show", ref + ":" + path), published_tasks)
     for lane, requested in (("cs-perf", args.with_perf), ("steam-home", args.with_visual)):
         if requested or (TREES / lane).exists():
             lanes[lane] = OPTIONAL[lane]
@@ -83,7 +130,8 @@ def restore():
                     f"Local branch without expected worktree: {branch}")
             old = None
         plan.append((path, branch, old, tip))
-    data = [base / "scratch/demo-v1" for base in (ROOT, CONTROL, TREES / "csharp")]
+    managers = [ROOT] + [p for p, b, _, _ in plan if b.startswith("integration/")]
+    data = [base / "scratch/demo-v1" for base in managers]
     for dst in data:
         check_data(dst, hashes)
     for path, branch, old, tip in plan:
@@ -97,7 +145,7 @@ def restore():
             require(preflight(path, branch, tip) == old, f"Changed during restore: {path}")
             git(path, "merge", "--ff-only", tip)
         require(preflight(path, branch, tip) == tip, f"Unexpected HEAD: {path}")
-    for folder in (ROOT, CONTROL, TREES / "csharp"):
+    for folder in managers:
         script(folder, "manage.py", "verify")
     script(ROOT, "export_demo_v1.py")
     for dst in data:
@@ -109,6 +157,9 @@ def restore():
         check_data(dst, hashes)
         require(len(list(dst.iterdir())) == 20, f"Incomplete demo: {dst}")
     script(CONTROL, "manage.py", "board", "--all")
+    if (CONTROL / "management/workflow.json").is_file():
+        script(CONTROL, "manage.py", "sessions")
+        print("Reconcile local bindings manually. No sessions started.")
     for path, branch, _, tip in plan:
         require(preflight(path, branch, tip) == tip, f"Changed during restore: {path}")
     print(f"Verified {len(plan)} worktrees, 20 demo files per integration tree. No live tests.")

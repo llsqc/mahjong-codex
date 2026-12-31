@@ -2,9 +2,9 @@
 import re, sys, json, subprocess, argparse
 from pathlib import Path
 if __package__:
-    from . import scopes
+    from . import scopes, governance as gov
 else:
-    import scopes
+    import scopes, governance as gov
 R = Path(__file__).resolve().parents[1]
 def git(*args):
     return subprocess.check_output(["git","-C",str(R),*args],encoding="utf8").strip()
@@ -120,7 +120,10 @@ def index(tasks, registry, name):
     return R/"management/boards"/(name+".md"),body.replace("](TASK-","](../../tasks/TASK-")
 
 
-def board(tasks, registry, name, trees):
+def board(tasks, registry, name, trees, rules):
+    if not registry[name].get("enabled", True):
+        print(name, "未启用")
+        return
     root=trees/name
     if root.is_dir() and (root/".git").is_file():
         require(git("-C",str(root),"branch","--show-current")=="integration/"+name,"管理树分支不符")
@@ -141,7 +144,7 @@ def board(tasks, registry, name, trees):
             if v["state"]!="TODO":
                 flag="missing" if not (tree/".git").is_file() else (
                     "dirty" if git("-C",str(tree),"status","--porcelain") else "clean")
-            print(k,actual.get(k,v["display"]),v["lane"],flag,v["title"])
+            print(k,actual.get(k,v["display"]),v["lane"],flag,v["title"],rules["frozen"].get(k,""))
     print(name,len(part),"tasks",sum(v["state"]=="DONE" for v in part.values()),"done")
 
 
@@ -149,34 +152,53 @@ def main():
     sys.stdout.reconfigure(encoding="utf8")
     sys.stderr.reconfigure(encoding="utf8")
     p=argparse.ArgumentParser()
-    p.add_argument("command",choices="check board refresh verify open sync ready assign audit next".split())
+    p.add_argument("command",choices="check board refresh verify open sync ready assign audit next sessions bind unbind accept handover".split())
     p.add_argument("task",nargs="?")
     p.add_argument("--scope")
     p.add_argument("--all",action="store_true")
     p.add_argument("--lane")
+    p.add_argument("--session")
+    p.add_argument("--sha")
     a=p.parse_args()
     cmd,key=a.command,a.task
     registry,roles=scopes.policy(R)
     t=load()
     check_sample()
+    rules,orders=gov.policy(R,registry,t)
     branch=git("branch","--show-current")
     trees=scopes.tree_dir(R,git)
     current=branch.removeprefix("integration/") if branch.startswith("integration/") else None
     name=a.scope or current or "control"
     require(name in registry,"未知路线")
     require(not a.all or (cmd=="board" and not a.scope),"--all 仅用于全局看板")
-    require((cmd in ("assign","open","audit"))==(key is not None),"核对任务参数")
+    if cmd=="handover":
+        require(not key and not a.scope, "handover 核对全部树")
+        return gov.handover(git)
+    if cmd in ("sessions","bind","unbind"):
+        require((cmd=="sessions") == (key is None), "核对会话参数")
+        return gov.sessions(trees,registry,t,rules,git,load,cmd,key,a.session)
+    require((cmd in ("assign","open","audit","accept"))==(key is not None),"核对任务参数")
     require(not key or key in t,"未知任务")
     part=subset(t,registry,name)
     if cmd=="board":
+        print("可派单路线",", ".join(rules["dispatch"]) or "无")
         for route in (registry if a.all or not (current or a.scope) else [name]):
-            board(t,registry,route,trees)
+            board(t,registry,route,trees,rules)
         return
     if cmd not in ("check","verify","ready"):
         scopes.authorize(registry,roles,name,branch,cmd,key)
+        gov.gate(rules,orders,name,key,cmd)
+        if cmd in ("assign","open","accept","sync"):
+            gov.current(git, name)
+        if cmd in ("assign","open","accept"):
+            if cmd in ("assign","open"):
+                local=trees.parent/"scratch/session-bindings.json"
+                require(local.is_file() and name in gov.read(local),"请先绑定所属管理会话")
+            for reviewer in orders[key]["reviews"]:
+                require(registry[reviewer].get("enabled",True), "复核路线未启用 "+reviewer)
     if cmd=="ready":
         for k,v in part.items():
-            if v["display"]=="READY": print(k,v["title"])
+            if v["display"]=="READY" and not gov.block(rules,name,k): print(k,v["title"])
     if cmd=="next":
         for lo,hi in registry[name]["ranges"]:
             for n in range(lo,hi+1):
@@ -190,28 +212,45 @@ def main():
         require(t[key]["display"]=="READY","前置未完成或已经派单")
         require(re.fullmatch("[a-z][a-z0-9-]*",lane) and lane not in registry
                 and not (trees/lane).exists() and all(v["lane"]!=lane for v in t.values()),"无效或重复工作树")
+        require(not git("status","--porcelain"),"请先提交委托及任务卡")
+        require(lane not in {row[1] for row in gov.slots(trees,registry,t,git,load).values()},"跨路线工作树重复")
         path=R/"tasks"/(key+".md")
         lines=read(path).splitlines()
         lines[2]="状态 ASSIGNED"
         lines[6]="工作树 "+lane
         path.write_text("\n".join(lines)+"\n",encoding="utf8",newline="\n")
-    if cmd in ("open","audit"):
+    if cmd in ("open","audit","accept"):
         dest=trees/t[key]["lane"]
         ref="dev/"+key.lower()
         if cmd=="open":
             require(t[key]["state"]=="ASSIGNED" and not git("status","--porcelain"),"先提交派单")
             require(not dest.exists() and dest.name not in registry,"工作树被占用")
+            require(not git("for-each-ref","--format=%(refname)","refs/remotes/origin/"+ref),
+                    "已有远端任务分支，请核对恢复")
             git("worktree","add","-b",ref,str(dest),"HEAD")
             print(dest)
         else:
             require(t[key]["state"]=="REVIEW" and (dest/".git").is_file(),"缺 REVIEW 或开发树")
             require(not list(worktree_states({key:t[key]})) and not git("-C",str(dest),"status","--porcelain"),"开发树有变动")
-            paths=git("-c","core.quotePath=false","diff","--no-renames","--name-only","-z","HEAD..."+ref).strip("\0").split("\0")
-            for path in paths:
-                require(scopes.allowed(registry,name,key,path),"越界 "+path)
-            print(ref,git("rev-parse",ref),len(paths),"paths")
+            sha=git("rev-parse",ref)
+            paths=git("-c","core.quotePath=false","diff","--no-renames","--name-only","-z","HEAD..."+sha).strip("\0").split("\0")
+            for entry in git("--literal-pathspecs","ls-tree","-r",sha,"--",*paths).splitlines():
+                require(entry.startswith("100644 "), "拒绝链接或特殊文件")
+            require(git("-C",str(dest),"branch","--show-current")==ref and
+                    git("-C",str(dest),"rev-parse","HEAD")==sha,"开发树不符")
+            require(key in orders, "缺委托")
+            gov.check_paths(registry,name,key,orders[key],paths)
+            require(git("show",sha+":tasks/"+key+".md").splitlines()[3:7] ==
+                    read("tasks/"+key+".md").splitlines()[3:7], "任务元数据变更")
+            if cmd=="accept":
+                require(a.sha==sha and not git("status","--porcelain"),"需干净集成树与完整审核 SHA")
+                gov.evidence(git,key,sha,name,orders[key])
+            print(ref,sha,len(paths),"paths")
     if cmd=="sync":
-        sync_states(t,list(worktree_states(part)))
+        changes=list(worktree_states(part))
+        for changed,*_ in changes:
+            require(changed not in rules["frozen"],"冻结任务禁止同步 "+changed)
+        sync_states(t,changes)
     if cmd in ("sync","refresh","assign"):
         path,body=index(load(),registry,name)
         path.parent.mkdir(exist_ok=True)
@@ -228,5 +267,5 @@ def main():
 if __name__=="__main__":
     try:
         main()
-    except ValueError as error:
+    except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
         raise SystemExit(str(error))

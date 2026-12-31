@@ -8,7 +8,8 @@
     "next",
     "plan",
     "merge",
-    "archive"
+    "archive",
+    "accept"
   ],
   "subcontroller": [
     "assign",
@@ -17,7 +18,8 @@
     "sync",
     "audit",
     "next",
-    "archive"
+    "archive",
+    "accept"
   ],
   "developer": []
 }

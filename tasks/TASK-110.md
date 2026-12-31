@@ -1,6 +1,6 @@
 # TASK-110 桌面 UI 与交互设计
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 ui
 依赖 TASK-094 TASK-101 TASK-109

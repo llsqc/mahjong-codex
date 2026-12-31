@@ -1,10 +1,10 @@
 # TASK-229 合成对局逐巡游标
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 TASK-228
-工作树 -
+工作树 cs-cursor
 
 ## 归属与委托
 csharp 子总控在 integration/csharp 独立复验。按 management/orders/TASK-229.json、docs/batch23.md 执行。无 UI 和跨线审核，一级负责装配。共享接口冲突时停止并报告。

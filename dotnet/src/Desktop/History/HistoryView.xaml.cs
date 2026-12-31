@@ -87,11 +87,17 @@ public partial class HistoryView : UserControl, IDisplaySink
         panel.Tag = panel.DataContext;
         panel.Children.Clear();
         if (panel.DataContext is not SelectedReview review) return;
-        foreach (var tile in review.Row.Detail.Hand)
+        var detail = review.Row.Detail;
+        int draw = detail.Draw == null ? -1 : detail.Hand.LastIndexOf(detail.Draw);
+        var sorted = detail.Hand.Select((tile, index) => (tile, drawn: index == draw))
+            .OrderBy(x => x.drawn)
+            .ThenBy(x => x.tile == null ? 4 : "mpsz".IndexOf(x.tile.Code[1]))
+            .ThenBy(x => x.tile?.Base[0]);
+        foreach (var item in sorted)
             panel.Children.Add(new Viewbox
             {
-                Width = 34, Height = 50, Margin = new Thickness(0, 0, 3, 3),
-                Child = new TileFace { Tile = tile }
+                Width = 34, Height = 50, Margin = new Thickness(item.drawn ? 12 : 0, 0, 3, 3),
+                Child = new TileFace { Tile = item.tile }
             });
     }
 

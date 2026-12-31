@@ -54,7 +54,13 @@ internal sealed record DemoEvidence(HistoryEntry Entry, LegalActions? Legal,
             {
                 int actor = (state.Self + offset) % 4;
                 string id = $"{actor}.{action.Id}";
-                return new(seat, facts["risk.exact." + id].Text, state.Riichi?[actor],
+                var estimate = facts["risk.estimate." + id].Text;
+                var level = estimate.Split('（')[0] switch
+                {
+                    "放铳危险度现物" => "现物", "放铳危险度高" => "高危",
+                    "放铳危险度中" => "中危", "放铳危险度低" => "低危", _ => "未知"
+                };
+                return new(seat, level, state.Riichi?[actor],
                     facts["defense." + id].Text, facts["risk.estimate." + id].Text);
             }
             if (!shapes.TryGetValue(action.Id, out var shape)) return new(action);

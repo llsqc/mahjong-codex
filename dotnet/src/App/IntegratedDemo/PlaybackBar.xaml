@@ -77,10 +77,10 @@
             </Setter>
         </Style>
     </UserControl.Resources>
-    <Grid Margin="0,0,0,10">
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"><Grid MinWidth="710" Margin="0,6,0,0">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.5*" MaxWidth="340"/>
-            <ColumnDefinition Width="138"/>
+            <ColumnDefinition Width="1.5*" MaxWidth="330" MinWidth="135"/>
+            <ColumnDefinition Width="184"/>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*" MinWidth="70"/>
             <ColumnDefinition Width="Auto"/>
@@ -129,4 +129,5 @@
         <TextBlock x:Name="Count" Grid.Column="4" VerticalAlignment="Center" Foreground="#10634B"
             FontWeight="SemiBold" MinWidth="76" TextAlignment="Right"/>
     </Grid>
+</ScrollViewer>
 </UserControl>

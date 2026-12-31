@@ -18,6 +18,7 @@ public sealed record HistoryRow(HistoryKey Key, string Label, HistoryDetail Deta
 public sealed record HistoryDetail(string Heading, ImmutableArray<Tile?> Hand, string HandLabel,
     string Recommendation, string Origin, string Reason, string Played, string Difference)
 {
+    public Tile? Draw { get; init; }
     const string Missing = "未记录";
 
     internal static string Round(State? state)
@@ -72,7 +73,7 @@ public sealed record HistoryDetail(string Heading, ImmutableArray<Tile?> Hand, s
         if ((!demo && advised == null) || string.IsNullOrWhiteSpace(reason) || reason.IndexOfAny(['/', '\\', '@']) >= 0 ||
             reason.Any(char.IsControl)) reason = Missing;
         return new(heading, state?.Hand ?? [], handLabel, Describe(advised), origin, reason,
-            Describe(entry.Played), difference);
+            Describe(entry.Played), difference) { Draw = state?.Draw };
     }
 }
 

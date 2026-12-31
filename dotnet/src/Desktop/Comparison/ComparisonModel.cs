@@ -8,6 +8,7 @@ namespace MahjongCodex.Desktop.Comparison;
 
 public sealed record RiskRow(string Seat, bool? Declared, string Risk, string Evidence, string River)
 {
+    public string Brief { get; init; } = "依据未知";
     public string Level { get; init; } = "未知";
     public ImmutableArray<Tile> Tiles { get; init; } = [];
     public string Header => Seat + (Declared == true ? " ⚑" : Declared == null ? " ?" : "");
@@ -90,7 +91,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
 
     public static ComparisonModel? Create(DisplaySnapshot snapshot, TimeSpan now, DisplayCommands commands)
     {
-        var current = snapshot.At(now);
+        var current = snapshot.ForView(now);
         if (current.Turn is not { } turn || current.Position is not { } state) return null;
 
         var focus = current.Trial?.Action ?? turn.Primary?.Action;
@@ -113,7 +114,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
             $"{Describe(item.Action, state.Self)}　理由 {Text(item.Reason)}";
 
         var pair = turn.Codex != null && turn.Akagi != null;
-        var split = turn.HasDisagreement(now);
+        var split = current.Split(now);
         var selected = rows.FirstOrDefault(r => r.Selected);
         var triggers = current.Preferences?.Layout == BaseLayout.Detailed
             ? DetailTrigger.Preference : DetailTrigger.None;
@@ -134,11 +135,15 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
             ReferenceMove = rows.FirstOrDefault(r => r.Selection.Action.Id == turn.Akagi?.Action.Id),
             Subtitle = current.Trial != null ? "仅对比 · 首选仍为" + (rows.FirstOrDefault(r => r.Primary)?.ShortLabel ?? "未知") :
                 (turn.Primary?.Source switch { AdviceSource.Cloud => "Codex 判断", AdviceSource.Akagi => "Akagi 参考",
-                    AdviceSource.Offline => "本地判断", _ => "来源未知" }) + (current.Demo != null ? " · 模拟" : ""),
+                    AdviceSource.Offline => current.IsPlayback && turn.Codex != null ? "Codex 判断" : "本地判断", _ => "来源未知" }) + (current.Demo != null ? " · 模拟" : ""),
             Badge = split ? "Codex 与 Akagi 分歧" : pair ? "与 Akagi 一致" :
                 turn.Primary?.Source == AdviceSource.Akagi ? "仅 Akagi 参考" : "对照未知",
             Note = Text(selected?.Reason ?? (selected?.Primary == true ? turn.Primary?.Reason : null)),
-            Mode = string.Join(" · ", new[] { current.Preferences?.DecisionMode, current.Preferences?.PlayStyle }
+            Mode = string.Join(" · ", new[]
+            {
+                current.Preferences?.DecisionMode switch { "deep" => "深度模式", "smart" => "智能模式", "fast" => "快速模式", _ => null },
+                current.Preferences?.PlayStyle switch { "balanced" => "均衡", "safe" => "安全", "high_value" => "高打点", _ => null }
+            }
                 .Where(v => !string.IsNullOrWhiteSpace(v)))
         };
     }
@@ -168,7 +173,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
                 $"依据 {Text(risk?.RiverEvidence)}", river.IsEmpty ? "牌河为空" :
                 "牌河 " + string.Join(" ", river.Select(d => Name(d.Tile) + (d.CalledBy == null ? "" : "（被鸣）"))))
             {
-                Level = Text(risk?.Text),
+                Level = Text(risk?.Text), Brief = risk?.Brief ?? Text(risk?.RiverEvidence),
                 Tiles = river.Select(d => d.Tile).ToImmutableArray()
             });
         }

@@ -73,6 +73,7 @@ public sealed partial class PanelModel(ViewSlots slots, DisplayCommands commands
             return $"{format} · {wind}{"？一二三四"[p.RoundNumber ?? 0]}局 · {p.Honba?.ToString() ?? "？"} 本场 · {p.Scores[p.Self]?.ToString() ?? "？"} 点";
         }
     }
+    public IReadOnlyList<PanelTile> DisplayTiles { get; private set; } = [];
     public IReadOnlyList<PanelTile> Tiles { get; private set; } = [];
     public IReadOnlyList<PanelOption> Options { get; private set; } = [];
     public string Heading => Turn?.IsResponse == true ? "合法应答" : "再选试打";
@@ -98,8 +99,8 @@ public sealed partial class PanelModel(ViewSlots slots, DisplayCommands commands
     public void Present(DisplaySnapshot snapshot)
     {
         var previous = current;
-        current = !snapshot.Ready ? snapshot.Revoke() : snapshot;
-        if (Other || (Call && Turn?.IsResponse != true) || Turn is not { } turn || turn.Key.Session != current.Session || current.Position == null ||
+        current = !snapshot.Ready && !snapshot.IsPlayback ? snapshot.Revoke() : snapshot;
+        if (Other || (Call && Turn?.IsResponse != true) || Turn is not { } turn || (!current.IsPlayback && turn.Key.Session != current.Session) || current.Position == null ||
             current.Position.Hand.Contains(null) || !turn.Legal.Complete || turn.Legal.Actions.IsDefaultOrEmpty ||
             !(turn.IsResponse || turn.IsSelfTurn == true))
             current = current with { Turn = null, Trial = null };
@@ -113,7 +114,13 @@ public sealed partial class PanelModel(ViewSlots slots, DisplayCommands commands
 
         // Keep existing item containers and keyboard focus across status-only refreshes.
         var tiles = BuildTiles();
-        if (!Tiles.SequenceEqual(tiles)) Tiles = tiles;
+        if (!Tiles.SequenceEqual(tiles))
+        {
+            Tiles = tiles;
+            DisplayTiles = tiles.OrderBy(t => t.Draw)
+                .ThenBy(t => t.Tile == null ? 4 : "mpsz".IndexOf(t.Tile.Code[1]))
+                .ThenBy(t => t.Tile?.Base[0]).ToArray();
+        }
         PanelOption[] options = Turn is { } t ? t.Legal.Actions.Select(a =>
             new PanelOption(Describe(a), new(t.Key, a))).ToArray() : [];
         if (!Options.SequenceEqual(options)) Options = options;
@@ -159,8 +166,7 @@ public sealed partial class PanelModel(ViewSlots slots, DisplayCommands commands
     {
         if (current.Position is not { } p) return [];
         int draw = p.Draw == null ? -1 : p.Hand.LastIndexOf(p.Draw);
-        var tiles = p.Hand.Select((tile, index) => new PanelTile(tile, index == draw, TileMark.None))
-            .OrderBy(t => t.Draw).ToArray();
+        var tiles = p.Hand.Select((tile, index) => new PanelTile(tile, index == draw, TileMark.None)).ToArray();
         void Mark(GameAction? action, TileMark mark)
         {
             if (action?.Move is not { Tsumogiri: bool drawn, Tile: { } tile }) return;

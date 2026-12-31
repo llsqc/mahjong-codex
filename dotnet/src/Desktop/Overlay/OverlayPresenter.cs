@@ -76,7 +76,7 @@ public sealed class OverlayPresenter : IDisplaySink
         }
         else
         {
-            if (input.Sequence < sequence) return;
+            if (!input.IsPlayback && input.Sequence < sequence) return;
             // Revocations must win even if they carry a previously retired turn.
             if (input.Ready && input.Turn is { } next)
             {
@@ -94,7 +94,7 @@ public sealed class OverlayPresenter : IDisplaySink
             if (previous.Deadline < turn.Deadline) turn = turn with { Deadline = previous.Deadline };
             input = input with { Turn = turn };
         }
-        var current = (input with { Trial = null, History = null, SelectedHistory = null }).At(now);
+        var current = (input with { Trial = null, History = null, SelectedHistory = null }).ForView(now);
         if (Hidden || current.Turn is { } t && retired.Contains(t.Key)) current = current.Revoke();
         if (previous != null && previous.Key != current.Turn?.Key && previous.Key.Session == input.Session)
             retired.Add(previous.Key);
@@ -170,7 +170,7 @@ public sealed class OverlayPresenter : IDisplaySink
         Mode = Hidden ? DisplayMode.Hidden : snapshot.AutomaticMode(now);
         if (turn != null)
         {
-            var active = turn.HasDisagreement(now) ? 16 : 0;
+            var active = snapshot.Split(now) ? 16 : 0;
             if (snapshot.Position is { Riichi: { } flags } p)
                 for (int seat = 0; seat < flags.Length; seat++)
                     if (seat != p.Self && flags[seat] == true) active |= 1 << seat;

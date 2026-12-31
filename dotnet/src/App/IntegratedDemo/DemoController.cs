@@ -19,6 +19,7 @@ public sealed class DemoController : IDisposable
     private bool selecting;
     private bool disposed;
     private string mode = "self";
+    private string exercise = "chi";
     private long revision;
     internal DemoPlayer Player { get; }
     public DisplaySnapshot Current { get; private set; } = new() { Preferences = PreferenceRules.Defaults };
@@ -35,7 +36,7 @@ public sealed class DemoController : IDisposable
         Commands = new(
             SelectTrial: new Command(p =>
             {
-                if (!disposed && p is TrialSelection t && Current.Turn is { } turn &&
+                if (!disposed && p is TrialSelection t && Preview.ForPanel(Current, clock.Now).Turn is { } turn &&
                     t.Key == turn.Key && turn.Allows(t.Action)) Publish(Current with { Trial = t });
             }),
             ResetTrial: new Command(_ => Publish(Current with { Trial = null })),
@@ -62,6 +63,10 @@ public sealed class DemoController : IDisposable
             case "next":
                 if (Player.CanForward) Player.Seek(Player.TurnIndex + 1);
                 else Player.SelectHand((Player.HandIndex + 1) % Player.Match.Hands.Length);
+                break;
+            case "chi" or "pon" or "daiminkan" when mode == "call":
+                exercise = (string)parameter;
+                Render();
                 break;
             case "self" or "other" or "call":
                 selecting = true;
@@ -121,7 +126,7 @@ public sealed class DemoController : IDisposable
             Player.TurnIndex + 1, frame.Settlement, frame.Final, Player.Playing, mode,
             self ? DemoEvidence.Label(evidence.Akagi) : null,
             self ? DemoEvidence.Label(evidence.Codex) : null,
-            self ? frame.Played : null, self ? evidence.Entry.Reason : null);
+            self ? frame.Played : null, self ? evidence.Entry.Reason : null) { Exercise = mode == "call" ? exercise : null };
         Publish(new()
         {
             Demo = demo, Sequence = Player.Turn.Seq, Position = evidence.Entry.Position,

@@ -31,18 +31,7 @@ public partial class App : Application
                 return;
             }
             var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, CancellationToken.None));
-            var demo = new Demo.DemoWindow(matches);
-            MainWindow = demo;
-            var busy = false;
-            demo.OpenAssistantRequested += async (_, _) =>
-            {
-                if (busy) return;
-                busy = true;
-                try { await ShowAssistantAsync(demo); }
-                catch (Exception) { MessageBox.Show("助手未能打开，仍可继续离线复盘。", "对局助手"); }
-                finally { busy = false; }
-            };
-            demo.ShowDialog();
+            ShowPlayback(matches);
         }
         catch (Exception)
         {
@@ -50,6 +39,92 @@ public partial class App : Application
             MessageBox.Show("启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
         }
         finally { Shutdown(code); }
+    }
+
+    private void ShowPlayback(System.Collections.Immutable.ImmutableArray<Demo.DemoMatch> matches)
+    {
+        var clock = new MonotonicClock(TimeProvider.System);
+        using var demo = new IntegratedDemo.DemoController(matches, clock);
+        var comparison = new ComparisonView(demo.Commands);
+        var preferences = new PreferencesView(demo.Commands);
+        var history = new HistoryView(demo.Commands);
+        var panel = new MainPanelWindow(new(comparison, preferences, history,
+            new IntegratedDemo.PlaybackBar(demo)), demo.Commands);
+        MainWindow = panel;
+        var window = new OverlayWindow(clock) { Title = "Mahjong Codex · 离线悬浮窗" };
+        var overlay = new Desktop.Overlay.OverlayPresenter(demo.Commands, clock);
+        overlay.Attach(window);
+        overlay.Hide();
+        void Paint()
+        {
+            var current = IntegratedDemo.Preview.ForPanel(demo.Current, clock.Now);
+            panel.Present(current);
+            comparison.Present(current);
+            preferences.Present(current);
+            history.Present(demo.Current);
+            if (!overlay.Hidden) overlay.Present(current);
+        }
+        void Toggle()
+        {
+            overlay.ToggleVisibility();
+            if (!overlay.Hidden) overlay.Present(IntegratedDemo.Preview.ForPanel(demo.Current, clock.Now));
+        }
+        demo.HomeRequested += (_, _) => panel.ShowAssistant();
+        demo.OverlayRequested += (_, _) => Toggle();
+        demo.Changed += (_, _) => Paint();
+        panel.PreviewKeyDown += (_, e) =>
+        {
+            if (e.IsRepeat || System.Windows.Input.Keyboard.Modifiers != System.Windows.Input.ModifierKeys.None ||
+                e.OriginalSource is System.Windows.Controls.TextBox or System.Windows.Controls.ComboBox) return;
+            var key = e.Key == System.Windows.Input.Key.Escape ? "Esc" : e.Key.ToString();
+            var prefs = demo.Current.Preferences;
+            if (key == prefs?.ToggleLayoutKey)
+            {
+                if (overlay.Hidden) Toggle();
+                else overlay.ToggleLayout();
+            }
+            else if (key == prefs?.ToggleVisibilityKey) Toggle();
+            else if (key == prefs?.HideKey) overlay.Hide();
+            else return;
+            e.Handled = true;
+        };
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        timer.Tick += (_, _) => demo.Tick();
+        panel.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        panel.SourceInitialized += (_, _) =>
+        {
+            window.Owner = panel;
+        };
+        panel.Loaded += (_, _) => FitWorkArea(panel);
+        Paint();
+        timer.Start();
+        try { panel.ShowDialog(); }
+        finally { timer.Stop(); if (window.IsVisible) window.Close(); }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Bounds { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MonitorData { public int Size; public Bounds Monitor, Work; public int Flags; }
+    [DllImport("user32.dll")] private static extern nint MonitorFromWindow(nint hwnd, uint flags);
+    [DllImport("user32.dll")] private static extern bool GetMonitorInfoW(nint monitor, ref MonitorData data);
+
+    private static void FitWorkArea(Window panel)
+    {
+        var info = new MonitorData { Size = Marshal.SizeOf<MonitorData>() };
+        var hwnd = new System.Windows.Interop.WindowInteropHelper(panel).Handle;
+        var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(panel);
+        var work = SystemParameters.WorkArea;
+        if (GetMonitorInfoW(MonitorFromWindow(hwnd, 2), ref info))
+            work = new Rect(info.Work.Left / dpi.DpiScaleX, info.Work.Top / dpi.DpiScaleY,
+                (info.Work.Right - info.Work.Left) / dpi.DpiScaleX, (info.Work.Bottom - info.Work.Top) / dpi.DpiScaleY);
+        var client = (FrameworkElement)panel.Content;
+        var width = Math.Min(work.Width, 1440 + panel.ActualWidth - client.ActualWidth);
+        var height = Math.Min(work.Height, 900 + panel.ActualHeight - client.ActualHeight);
+        panel.Width = width;
+        panel.Height = height;
+        panel.Left = work.Left + (work.Width - width) / 2;
+        panel.Top = work.Top + (work.Height - height) / 2;
     }
 
     private async Task ShowAssistantAsync(Window? owner)

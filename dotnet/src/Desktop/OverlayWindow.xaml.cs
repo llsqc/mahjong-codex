@@ -26,7 +26,7 @@ public partial class OverlayWindow : Window
 
     internal void Countdown(TimeSpan remaining)
     {
-        var text = remaining > TimeSpan.Zero ? $"{Math.Ceiling(remaining.TotalSeconds * 10) / 10:F1} s" : "";
+        var text = presenter?.IsDemo != true && remaining > TimeSpan.Zero ? $"{Math.Ceiling(remaining.TotalSeconds * 10) / 10:F1} s" : "";
         if (text != ClockLabel.Text) ClockLabel.Text = text;
     }
 
@@ -35,10 +35,29 @@ public partial class OverlayWindow : Window
         Dispatcher.VerifyAccess();
         Opacity = owner.Opacity;
         Countdown(owner.Remaining);
-        Extra.Content = owner.Mode == DisplayMode.Detailed ? owner.ComparisonContent : null;
-        Rows.Visibility = Extra.Content == null ? Visibility.Visible : Visibility.Collapsed;
-        Display(owner.Panel, owner.Mode == DisplayMode.Detailed);
+        if (through == owner.IsDemo) SetThrough(!owner.IsDemo);
+        Display(owner.Expired ? null : owner.Panel, owner.Mode == DisplayMode.Detailed);
     }
+
+    private void LoadFace(object sender, RoutedEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.ContentControl { Content: null } host) return;
+        var tile = new Theme.TileFace();
+        tile.SetBinding(Theme.TileFace.TileProperty, nameof(OverlayPanel.Tile));
+        host.Content = tile;
+    }
+
+    private void LayoutClick(object sender, RoutedEventArgs e) => presenter?.ToggleLayout();
+
+    private void CloseClick(object sender, RoutedEventArgs e)
+    {
+        if (presenter?.IsDemo == true && presenter.Commands.DemoCommand is { } command &&
+            command.CanExecute("overlay")) command.Execute("overlay");
+        else if (presenter != null) presenter.Hide();
+        else Model.Clear();
+    }
+
+    private static Visibility VisibleIf(bool show) => show ? Visibility.Visible : Visibility.Collapsed;
 
     private void Display(OverlayPanel? panel, bool detailed)
     {
@@ -46,19 +65,35 @@ public partial class OverlayWindow : Window
         try
         {
             Card.DataContext = panel;
-            ((Theme.TileFace)Face.Content).Tile = panel?.Tile;
             timer.IsEnabled = Model.HasTurn || presenter?.Remaining > TimeSpan.Zero;
             if (panel == null)
             {
                 if (IsVisible) Hide();
                 return;
             }
-            Width = Card.Width = detailed ? 540 : 390;
-            Body.Visibility = panel.Primary == null ? Visibility.Collapsed : Visibility.Visible;
-            Face.Visibility = panel.Tile == null ? Visibility.Collapsed : Visibility.Visible;
-            Options.Visibility = panel.Options == null ? Visibility.Collapsed : Visibility.Visible;
-            Risks.Visibility = panel.Risks == null ? Visibility.Collapsed : Visibility.Visible;
-            Comparison.Visibility = string.IsNullOrWhiteSpace(panel.Comparison) ? Visibility.Collapsed : Visibility.Visible;
+            bool mini = panel.Primary == null;
+            Width = Card.Width = mini ? (panel.Caption.Length <= 11 ? 187 : 275) : detailed ? 400 : 315;
+            Card.Padding = mini ? new Thickness(13, 9, 13, 9) : new Thickness(17, 13, 17, 13);
+            Card.CornerRadius = new CornerRadius(mini ? 40 : 16);
+            Grip.BorderThickness = new Thickness(0, 0, 0, mini ? 0 : 1);
+            Grip.Padding = new Thickness(0, 0, 0, mini ? 0 : 8);
+            Switch.Visibility = VisibleIf(!mini && !panel.Response && presenter != null);
+            Switch.Content = detailed ? "紧凑 ↙" : "详细 ↗";
+            Body.Visibility = VisibleIf(!mini);
+            Face.Visibility = VisibleIf(panel.Tile != null);
+            Face.Width = detailed ? 48 : 35;
+            Face.Height = detailed ? 68 : 50;
+            Origin.Visibility = VisibleIf(!string.IsNullOrEmpty(panel.Attribution) &&
+                (!panel.Response || presenter?.IsDemo != true));
+            Headline.FontSize = panel.Response ? 14 : 19;
+            CallReason.Visibility = VisibleIf(panel.Response || presenter == null);
+            Options.Visibility = VisibleIf(panel.Response && (presenter?.IsDemo != true || panel.Attribution == null));
+            Discard.Visibility = VisibleIf(!panel.Response);
+            Warning.Visibility = VisibleIf(!string.IsNullOrEmpty(panel.Alert));
+            Seats.Visibility = VisibleIf(panel.Three.Length == 3);
+            Details.Visibility = VisibleIf(detailed && !panel.Response);
+            Tray.Visibility = VisibleIf(panel.Outs.Length > 0);
+            Labels.Visibility = VisibleIf(panel.Alternatives.Length > 0);
             if (!IsVisible) Show();
             Reposition();
         }
@@ -73,7 +108,6 @@ public partial class OverlayWindow : Window
     public OverlayWindow(IClock clock)
     {
         InitializeComponent();
-        Face.Content = new Theme.TileFace { Mark = Theme.TileMark.Primary };
         Model = new(clock, callback => Dispatcher.InvokeAsync(callback));
         DataContext = Model;
         Model.PropertyChanged += Refresh;
@@ -98,7 +132,7 @@ public partial class OverlayWindow : Window
         }
         var p = Model.Panel;
         Display(p == null ? null : new(p.Context, p.Action, Summary: p.Reason,
-            Risks: p.Details, Comparison: p.Attribution), false);
+            Risks: p.Details, Comparison: p.Attribution) { Attribution = p.Attribution, Metrics = p.Details }, false);
     }
 
     private void VisibilityChanged(object sender, DependencyPropertyChangedEventArgs e)
@@ -162,6 +196,17 @@ public partial class OverlayWindow : Window
         var work = info.Work;
         MaxWidth = (work.Right - work.Left) * 96.0 / p.Dpi;
         MaxHeight = (work.Bottom - work.Top) * 96.0 / p.Dpi;
+        // Free windows use the monitor work area, never the main window's client coordinates.
+        if (anchor == null && !dragged)
+        {
+            var main = Application.Current?.MainWindow;
+            var mainHandle = main is { IsVisible: true } && main != this ? new WindowInteropHelper(main).Handle : 0;
+            var bounds = default(RectPixels);
+            if (mainHandle != 0) GetWindowRect(mainHandle, out bounds);
+            p.X = OverlayBounds.Side(work.Left, work.Right, rect.Right - rect.Left,
+                bounds.Left, bounds.Right, p.Dpi);
+            p.Y = work.Bottom - (work.Bottom - work.Top) / 20 - (rect.Bottom - rect.Top);
+        }
         var delta = anchor == null ? default : offset;
         int x = OverlayBounds.Coordinate(p.X, delta.X, p.Dpi, rect.Right - rect.Left, work.Left, work.Right);
         int y = OverlayBounds.Coordinate(p.Y, delta.Y, p.Dpi, rect.Bottom - rect.Top, work.Top, work.Bottom);
@@ -173,10 +218,11 @@ public partial class OverlayWindow : Window
         }
     }
 
-    protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
+    private bool dragged;
+    private void DragGrip(object sender, MouseButtonEventArgs e)
     {
-        base.OnMouseLeftButtonDown(e);
         if (through || e.ButtonState != MouseButtonState.Pressed) return;
+        dragged = true;
         DragMove();
         if (handle != 0 && anchor is { } p && GetWindowRect(handle, out var rect))
             offset = new Vector(rect.Left - p.X, rect.Top - p.Y) * (96.0 / p.Dpi);

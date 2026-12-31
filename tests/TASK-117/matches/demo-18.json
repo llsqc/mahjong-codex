@@ -1,0 +1,5704 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "match_id": "demo-18",
+  "format": "hanchan",
+  "title": "进攻路线分歧",
+  "theme": "disagreement",
+  "events": [
+    {
+      "type": "start_game",
+      "id": 0
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "E",
+      "kyoku": 1,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 0,
+      "scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "dora_marker": "1p",
+      "tehais": [
+        [
+          "W",
+          "S",
+          "4m",
+          "8s",
+          "N",
+          "7p",
+          "8p",
+          "2p",
+          "3m",
+          "3s",
+          "5sr",
+          "4p",
+          "4m"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "6m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "N"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "P",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "S"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "4m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "4p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "P",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "3s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "C",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "N"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "6p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "E"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "5p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "P",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "6m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "hora",
+      "actor": 3,
+      "target": 3,
+      "pai": "3s",
+      "deltas": [
+        -700,
+        -400,
+        -400,
+        1500
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "E",
+      "kyoku": 2,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 1,
+      "scores": [
+        24300,
+        24600,
+        24600,
+        26500
+      ],
+      "dora_marker": "E",
+      "tehais": [
+        [
+          "P",
+          "P",
+          "7s",
+          "7m",
+          "5s",
+          "6p",
+          "1s",
+          "8m",
+          "4s",
+          "1s",
+          "4p",
+          "2p",
+          "6s"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "W"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "P"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "6p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "C",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "3m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "4p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "W"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "6m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "5m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "2p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5sr"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "4p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "6s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "C"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "C",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "hora",
+      "actor": 1,
+      "target": 1,
+      "pai": "6p",
+      "deltas": [
+        -500,
+        1500,
+        -500,
+        -500
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "E",
+      "kyoku": 2,
+      "honba": 1,
+      "kyotaku": 0,
+      "oya": 1,
+      "scores": [
+        23800,
+        26100,
+        24100,
+        26000
+      ],
+      "dora_marker": "2s",
+      "tehais": [
+        [
+          "3p",
+          "7p",
+          "6p",
+          "6s",
+          "7m",
+          "6p",
+          "4p",
+          "7s",
+          "6s",
+          "8s",
+          "W",
+          "6m",
+          "2p"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "7p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "W",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "6p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "6m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5mr"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "4m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "4s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "F"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "5m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "hora",
+      "actor": 3,
+      "target": 3,
+      "pai": "4p",
+      "deltas": [
+        -600,
+        -1100,
+        -600,
+        2300
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "E",
+      "kyoku": 3,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 2,
+      "scores": [
+        23200,
+        25000,
+        23500,
+        28300
+      ],
+      "dora_marker": "8m",
+      "tehais": [
+        [
+          "3m",
+          "1m",
+          "4p",
+          "6s",
+          "5s",
+          "P",
+          "P",
+          "6p",
+          "9s",
+          "C",
+          "6m",
+          "F",
+          "3p"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "4m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "7m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "7m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "6p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "4p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "P",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "6p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "P",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "S"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "5s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5pr"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "6s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "5s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "4p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "6m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "5p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "4p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "hora",
+      "actor": 1,
+      "target": 1,
+      "pai": "6m",
+      "deltas": [
+        -300,
+        1100,
+        -500,
+        -300
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "E",
+      "kyoku": 4,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 3,
+      "scores": [
+        22900,
+        26100,
+        23000,
+        28000
+      ],
+      "dora_marker": "6s",
+      "tehais": [
+        [
+          "2s",
+          "2s",
+          "7s",
+          "F",
+          "5pr",
+          "7p",
+          "3m",
+          "1p",
+          "6m",
+          "C",
+          "8s",
+          "E",
+          "1p"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "6m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "7m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "W",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "3m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "6m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "2m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "S"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "N"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "4m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "7p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "6s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "6m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "hora",
+      "actor": 2,
+      "target": 2,
+      "pai": "2p",
+      "deltas": [
+        -2000,
+        -2000,
+        7900,
+        -3900
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "S",
+      "kyoku": 1,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 0,
+      "scores": [
+        20900,
+        24100,
+        30900,
+        24100
+      ],
+      "dora_marker": "2p",
+      "tehais": [
+        [
+          "4p",
+          "5p",
+          "5m",
+          "5m",
+          "C",
+          "4s",
+          "3s",
+          "N",
+          "9p",
+          "S",
+          "4m",
+          "3p",
+          "2m"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "W",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "W"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "4m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "6s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "6p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "4m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "7p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "7s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "P"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "W"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "5m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "4m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "3p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "5s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "hora",
+      "actor": 2,
+      "target": 2,
+      "pai": "3s",
+      "deltas": [
+        -2600,
+        -1300,
+        5200,
+        -1300
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "S",
+      "kyoku": 2,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 1,
+      "scores": [
+        18300,
+        22800,
+        36100,
+        22800
+      ],
+      "dora_marker": "6p",
+      "tehais": [
+        [
+          "5s",
+          "W",
+          "8m",
+          "F",
+          "4s",
+          "9m",
+          "5p",
+          "3p",
+          "7s",
+          "6s",
+          "6s",
+          "4s",
+          "8p"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "P",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "7s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "5m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5sr"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "5sr",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "3p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "hora",
+      "actor": 0,
+      "target": 0,
+      "pai": "1m",
+      "deltas": [
+        2000,
+        -1000,
+        -500,
+        -500
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "S",
+      "kyoku": 3,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 2,
+      "scores": [
+        20300,
+        21800,
+        35600,
+        22300
+      ],
+      "dora_marker": "E",
+      "tehais": [
+        [
+          "3s",
+          "4p",
+          "3s",
+          "1m",
+          "7p",
+          "4p",
+          "5m",
+          "8p",
+          "N",
+          "F",
+          "4m",
+          "2m",
+          "5s"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "8m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "P",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "2m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "N",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "P"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "6s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "5m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "6s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5sr"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "4m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "5s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5pr"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "2s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "C"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "C",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "8p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "2s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "6m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "4m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "C",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "2s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "hora",
+      "actor": 1,
+      "target": 1,
+      "pai": "8s",
+      "deltas": [
+        -400,
+        1500,
+        -700,
+        -400
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "start_kyoku",
+      "bakaze": "S",
+      "kyoku": 4,
+      "honba": 0,
+      "kyotaku": 0,
+      "oya": 3,
+      "scores": [
+        19900,
+        23300,
+        34900,
+        21900
+      ],
+      "dora_marker": "7p",
+      "tehais": [
+        [
+          "P",
+          "8s",
+          "5m",
+          "8m",
+          "1p",
+          "F",
+          "4p",
+          "8p",
+          "8s",
+          "3m",
+          "9s",
+          "S",
+          "1p"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ],
+        [
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?",
+          "?"
+        ]
+      ]
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "C",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "W",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "1p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "F",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "E",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "3s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "P",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "7m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "C",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "P"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "P",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "6s"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "4p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "6m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "8s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "W"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "5p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "5s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "F"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "3p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "7p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "E"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "E",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9s",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "N",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "W",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9m",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "1m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "S"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "S",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "9p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "3m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "5m"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "1s",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "2m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "6p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "9p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "9p",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 1,
+      "pai": "4m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 2,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 2,
+      "pai": "3m",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 3,
+      "pai": "?"
+    },
+    {
+      "type": "dahai",
+      "actor": 3,
+      "pai": "F",
+      "tsumogiri": true
+    },
+    {
+      "type": "tsumo",
+      "actor": 0,
+      "pai": "6p"
+    },
+    {
+      "type": "dahai",
+      "actor": 0,
+      "pai": "8p",
+      "tsumogiri": false
+    },
+    {
+      "type": "tsumo",
+      "actor": 1,
+      "pai": "?"
+    },
+    {
+      "type": "hora",
+      "actor": 1,
+      "target": 1,
+      "pai": "1s",
+      "deltas": [
+        -2000,
+        7900,
+        -2000,
+        -3900
+      ]
+    },
+    {
+      "type": "end_kyoku"
+    },
+    {
+      "type": "end_game"
+    }
+  ],
+  "final_scores": [
+    17900,
+    31200,
+    32900,
+    18000
+  ],
+  "annotations": []
+}

@@ -1,6 +1,6 @@
 # TASK-117 20 场精选完整展示牌局
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-044 TASK-046 TASK-105 TASK-106 TASK-107
@@ -17,3 +17,6 @@
 
 ## 验收
 python -B -m unittest discover -s tests/TASK-117 -v 全部通过且无跳过。记录正反例、复现命令、来源、限制和接入方法。报告及交接不得包含私人数据。
+
+## 进度
+已交 20 场 140 局，6 项离线测试通过无跳过。8c8abb0 的 C# Simulation 逐场回放通过，13826 条事件、1498 个完整决策窗口。详见 reports/TASK-117/README.md 与 progress/handoffs/TASK-117.md。注释由 120 旁路生成，121 独立复验。

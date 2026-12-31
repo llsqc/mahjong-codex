@@ -1,6 +1,6 @@
 # TASK-091 决策与校验
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 TASK-088 TASK-089

@@ -1,6 +1,6 @@
 # TASK-090 回放与诊断
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-089

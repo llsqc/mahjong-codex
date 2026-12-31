@@ -1,6 +1,6 @@
 # TASK-058 两巡搜索与牌形评估
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P1
 模块 math
 依赖 TASK-016 TASK-017 TASK-018 TASK-031 TASK-043
@@ -17,3 +17,4 @@ src/mahjong/lookahead/ 及 tests/TASK-058/、reports/TASK-058/、本卡和 progr
 
 ## 进度
 第十批独立工作树 .worktrees/lookahead，基于第九批已验收接口，不依赖同批分支。
+两巡搜索与离线验证完成，7 项通过。详见 [报告](../reports/TASK-058/README.md) 和 [交接](../progress/handoffs/TASK-058.md)。后台调度和打点留给 TASK-037。

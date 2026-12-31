@@ -10,7 +10,10 @@ import numpy as np
 
 from src.capture import Frame
 from src.vision.hand import HandReader, Templates
-from src.vision.hand.capture import collect, detect_hand, review, stable_region, KEYS
+from src.vision.hand.capture import collect, detect_hand, review, stable_region
+from src.vision.hand.review import Review, ReviewCancelled, rectangle, STEPS
+import tkinter as tk
+from types import SimpleNamespace
 from src.vision.hand.evaluate import evaluate
 from src.vision.hand.package import publish, read_batch
 from src.vision.regions import Anchor, SteamRegions
@@ -101,17 +104,84 @@ class LocalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             detect_hand(self.frames)
 
+    def make_review(self):
+        root = tk.Tk()
+        root.withdraw()
+        root.winfo_screenwidth = lambda: 1600
+        root.winfo_screenheight = lambda: 1000
+        self.addCleanup(root.destroy)
+        return Review(root, self.frames, stable_region)
+
+    def select(self, ui, name, rect):
+        ui.step(list(STEPS).index(name))
+        x, y, w, h = rect
+        ui.begin(SimpleNamespace(x=x, y=y))
+        ui.finish(SimpleNamespace(x=x+w, y=y+h))
+        ui.save()
+
     def test_local_review(self):
-        self.assertEqual(len(KEYS), 18)
-        with patch.object(cv2, "imshow"), patch.object(cv2, "destroyWindow"), patch.object(
-                cv2, "destroyAllWindows"), patch.object(cv2, "selectROI", side_effect=[
-                    LAYOUT["hand"], (500,210,100,80), (480,310,100,80)]), patch.object(
-                cv2, "waitKey", side_effect=map(ord, "hc0\ry")):
-            regions = review(self.frames)
-        self.assertEqual(set(regions), {"hand", "center", "river_0"})
-        publish(self.root, self.frames, regions)
+        self.assertEqual(len(STEPS), 18)
+        ui = self.make_review()
+        for name, rect in [("hand", LAYOUT["hand"]), ("center", (500,210,100,80)),
+                           ("river_0", (480,310,100,80))]:
+            self.select(ui, name, rect)
+        ui.show_mask()
+        self.assertEqual(ui.photo.get(10, 10), (0, 0, 0))
+        with patch("tkinter.messagebox.askyesno", side_effect=[False, True]):
+            ui.approve()
+            self.assertIsNone(ui.result)
+            ui.approve()
+        self.assertEqual(set(ui.result), {"hand", "center", "river_0"})
+        publish(self.root, self.frames, ui.result)
         _, images = read_batch(self.root)
         self.assertFalse(images[0][:,720:].any())
+
+    def test_undo_replacement_and_delete(self):
+        ui = self.make_review()
+        self.select(ui, "hand", LAYOUT["hand"])
+        self.select(ui, "hand", [50,460,400,72])
+        ui.undo()
+        self.assertEqual(ui.regions["hand"], LAYOUT["hand"])
+        ui.remove()
+        self.assertFalse(ui.regions)
+        ui.undo()
+        self.assertEqual(ui.regions["hand"], LAYOUT["hand"])
+
+    def test_escape_and_close(self):
+        ui = self.make_review()
+        self.select(ui, "hand", LAYOUT["hand"])
+        ui.begin(SimpleNamespace(x=10, y=10))
+        ui.finish(SimpleNamespace(x=30, y=30))
+        with patch("tkinter.messagebox.askyesno", side_effect=[False, False, True]) as ask:
+            ui.show_mask()
+            self.assertFalse(ui.preview)
+            ui.escape(None)
+            self.assertIsNone(ui.pending)
+            ui.show_mask()
+            ui.escape(None)
+            self.assertFalse(ui.preview)
+            ui.approve()
+            ask.assert_not_called()
+            ui.escape(None)
+            ui.close("close")
+            self.assertEqual(ui.regions["hand"], LAYOUT["hand"])
+            ui.close("confirmed")
+            self.assertIn("confirmed", ui.reason)
+            self.assertIsNone(ui.result)
+            self.assertTrue(all(c.kwargs["default"] == "no" for c in ask.call_args_list))
+
+    def test_cancel_never_publishes(self):
+        (self.root / "CAPTURE_READY").touch()
+        with patch("src.vision.hand.capture.select_window", return_value=1), patch(
+                "src.capture.windows.WindowSource") as source, patch(
+                "src.vision.hand.capture.run", side_effect=ReviewCancelled("cancelled")):
+            source.return_value.read.side_effect = self.frames
+            with self.assertRaisesRegex(ReviewCancelled, "cancelled"):
+                collect(self.root, review)
+        self.assertFalse(list(self.root.iterdir()))
+
+    def test_reverse_drag(self):
+        self.assertEqual(rectangle((51, 25), (-4, 2), (50, 30), (100, 60)), [0,4,100,46])
 
     def test_reject_unstable_empty_and_outside(self):
         self.frames[1].pixels[460,50] = 0
@@ -123,6 +193,16 @@ class LocalTests(unittest.TestCase):
             f.pixels[:10,:10] = 0
         with self.assertRaises(ValueError):
             publish(self.root, self.frames, {"draw": LAYOUT["draw"], "center": [0,0,10,10]})
+
+    def test_preflight_preserves_marker(self):
+        marker = self.root / "CAPTURE_READY"
+        marker.touch()
+        with patch("tkinter.Tk", side_effect=tk.TclError()), patch(
+                "src.vision.hand.capture.select_window") as select:
+            with self.assertRaises(ReviewCancelled):
+                collect(self.root)
+            select.assert_not_called()
+            self.assertTrue(marker.exists())
 
     def test_no_marker(self):
         with patch("src.vision.hand.capture.select_window") as select:

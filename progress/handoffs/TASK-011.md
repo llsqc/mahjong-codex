@@ -13,3 +13,9 @@
 - 已消费总控标记，唯一 Steam 客户区 1864×1048，144 DPI，采集 3 帧。未能确认手牌、牌河和中央，终端审核输入 EOF。未发布，无 calibration_id、无有效区域。不得以本次捕获作为校准或准确率证据。012、013 不另采集。
 - 现默认 OpenCV 本机菜单审核。14 项任务测试通过，合成 36/37 正确，1/37 拒识。新菜单实机未验。操作、命令与限制见 reports/TASK-011/README.md 第十四批。
 - 在原工作树先检查 Get-ChildItem ../../scratch/calibration/steam-v1 -Force。仅在总控另行确认实际牌桌显示完整且允许新的一组、审核人员就位、有新标记后，011 执行 ../env/.venv/Scripts/python.exe -B -m src.vision.hand.capture --review。此前不重抓。
+
+## 第十四批离线改进（当前）
+
+BLOCKED，dev/task-011 从 f9575d7 继续。上次审核在手牌界面之后退出，旧日志无法区分 Esc 和窗口关闭，未发布。本轮未采集。新增 src/vision/hand/review.py，调整 capture.py、任务测试、报告、卡和交接。中文 Tk 单窗口替代旧键盘菜单，预检失败保留标记，撤销可恢复旧框，退出与发布均默认否。只在明确批准后发布。
+
+原 hand 工作树第一条命令 git status -sb。按 reports/TASK-011/README.md 文末复现，交互环境隐藏 Tk 合成测试 19 项通过，沙箱无法加载 init.tcl。仍缺人工实机审核和独立留出，未获新授权及标记前不再抓窗。无公共接口变更，未合并、未推送。

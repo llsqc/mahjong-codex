@@ -6,7 +6,8 @@ from time import sleep
 import cv2
 import numpy as np
 
-from .package import ROOT, check, publish, redact, validate
+from .package import ROOT, check, publish, validate
+from .review import ReviewCancelled, preflight, run
 
 
 def select_window():
@@ -72,53 +73,12 @@ def stable_region(frames, name, rect):
     return crops[0].any() and all(np.array_equal(crops[0], c) for c in crops[1:])
 
 
-KEYS = dict(zip("hdc0123mnbvsqrtauf",
-                "hand draw center river_0 river_1 river_2 river_3 meld_0 meld_1 meld_2 "
-                "meld_3 score_0 score_1 score_2 score_3 dora buttons timer".split()))
-
-
 def review(frames):
-    """Local keyboard-only menu, with mouse selection on a frozen client."""
-    regions = {}
-    title = "Local Steam review"
-    status = "Choose a key, drag a safe rectangle, press Enter. C cancels the drag."
-    try:
-        while True:
-            menu = np.zeros((340, 840, 3), np.uint8)
-            for i, (key, name) in enumerate(KEYS.items()):
-                color = (80, 230, 80) if name in regions else (230, 230, 230)
-                cv2.putText(menu, f"{key}  {name}", (20 + 265*(i//6), 30+36*(i%6)),
-                            cv2.FONT_HERSHEY_SIMPLEX, .65, color, 1, cv2.LINE_AA)
-            for i, line in enumerate((status, "Repeat key to replace. Backspace undoes last selection.",
-                                      "Enter previews mask. ESC aborts. No private pixels allowed.")):
-                cv2.putText(menu, line, (15, 245+35*i), cv2.FONT_HERSHEY_SIMPLEX,
-                            .56, (255, 255, 255), 1, cv2.LINE_AA)
-            cv2.imshow(title, menu)
-            key = cv2.waitKey(0)
-            check(key >= 0 and key != 27)
-            if key == 8 and regions:
-                regions.popitem()
-            elif key in (10, 13) and regions:
-                preview = "Check every crop - lowercase y publishes, any other key edits"
-                cv2.imshow(preview, redact(frames[0].pixels, regions))
-                approve = cv2.waitKey(0)
-                cv2.destroyWindow(preview)
-                if approve == ord("y"):
-                    return regions
-            elif chr(key & 255) in KEYS:
-                name = KEYS[chr(key & 255)]
-                window = "Select " + name
-                rect = list(map(int, cv2.selectROI(window, frames[0].pixels, False, False)))
-                cv2.destroyWindow(window)
-                if min(rect[2:]) > 0:
-                    if stable_region(frames, name, rect):
-                        regions.pop(name, None)
-                        regions[name] = rect
-                        status = name + " selected"
-                    else:
-                        status = name + " changed or empty. Select a smaller stable area."
-    finally:
-        cv2.destroyAllWindows()
+    return run(frames, stable_region)
+
+
+def review_hand(frames):
+    return run(frames, stable_region, detect_hand(frames))
 
 
 def collect(root=ROOT, choose=review):
@@ -127,6 +87,8 @@ def collect(root=ROOT, choose=review):
     marker = root / "CAPTURE_READY"
     if not marker.is_file() or marker.is_symlink():
         raise RuntimeError("not_ready")
+    if choose in (review, review_hand):
+        preflight()
     target = select_window()
     source = WindowSource(target)
     frames = []
@@ -156,4 +118,7 @@ if __name__ == "__main__":
     parser.add_argument("--review", action="store_true", help="local human selection and approval")
     parser.add_argument("--hand-only", action="store_true", help="explicit single-region mode")
     args = parser.parse_args()
-    print(json.dumps(collect(choose=detect_hand if args.hand_only and not args.review else review)))
+    try:
+        print(json.dumps(collect(choose=review_hand if args.hand_only and not args.review else review)))
+    except ReviewCancelled as exc:
+        raise SystemExit(str(exc)) from None

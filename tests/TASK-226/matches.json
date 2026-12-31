@@ -1,0 +1,18 @@
+[
+  {"file": "TASK-122/matches/complex-122-01.json", "format": "east_only", "events": 359, "firstDraw": [2, 51, 158, 229, 270], "silent": [270]},
+  {"file": "TASK-122/matches/complex-122-02.json", "format": "east_only", "events": 433, "firstDraw": [2, 109, 206, 281, 350], "silent": []},
+  {"file": "TASK-122/matches/complex-122-03.json", "format": "hanchan", "events": 765, "firstDraw": [2, 111, 156, 261, 328, 405, 520, 605, 686], "silent": []},
+  {"file": "TASK-122/matches/complex-122-04.json", "format": "hanchan", "events": 755, "firstDraw": [2, 105, 202, 263, 362, 439, 512, 597, 650], "silent": []},
+  {"file": "TASK-123/matches/complex-123-01.json", "format": "east_only", "events": 208, "firstDraw": [2, 102, 145, 186], "silent": []},
+  {"file": "TASK-123/matches/complex-123-02.json", "format": "east_only", "events": 164, "firstDraw": [2, 70, 92, 133], "silent": []},
+  {"file": "TASK-123/matches/complex-123-03.json", "format": "hanchan", "events": 486, "firstDraw": [2, 46, 98, 190, 300, 362, 409, 439], "silent": [409]},
+  {"file": "TASK-123/matches/complex-123-04.json", "format": "hanchan", "events": 538, "firstDraw": [2, 118, 186, 254, 372, 426, 469, 491], "silent": []},
+  {"file": "TASK-124/matches/complex-124-01.json", "format": "east_only", "events": 839, "firstDraw": [2, 147, 298, 441, 584, 729], "silent": []},
+  {"file": "TASK-124/matches/complex-124-02.json", "format": "east_only", "events": 638, "firstDraw": [2, 151, 296, 439, 582], "silent": []},
+  {"file": "TASK-124/matches/complex-124-03.json", "format": "hanchan", "events": 1347, "firstDraw": [2, 153, 298, 441, 584, 727, 878, 1021, 1164, 1309], "silent": []},
+  {"file": "TASK-124/matches/complex-124-04.json", "format": "hanchan", "events": 1349, "firstDraw": [2, 147, 298, 441, 584, 727, 878, 1023, 1166, 1309], "silent": []},
+  {"file": "TASK-125/matches/complex-125-01.json", "format": "east_only", "events": 546, "firstDraw": [2, 130, 242, 362, 480], "silent": [362]},
+  {"file": "TASK-125/matches/complex-125-02.json", "format": "east_only", "events": 538, "firstDraw": [2, 126, 222, 314, 418, 502], "silent": []},
+  {"file": "TASK-125/matches/complex-125-03.json", "format": "hanchan", "events": 852, "firstDraw": [2, 122, 218, 330, 432, 548, 626, 718, 798], "silent": []},
+  {"file": "TASK-125/matches/complex-125-04.json", "format": "hanchan", "events": 968, "firstDraw": [2, 110, 222, 308, 410, 528, 624, 708, 796, 884], "silent": []}
+]

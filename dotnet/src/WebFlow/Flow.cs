@@ -17,6 +17,11 @@ public sealed class Flow : IAsyncDisposable
     private Scheduler? scheduler;
     private readonly string format;
     private Tracker? tracker;
+    private readonly bool budgeted;
+    private ResponseBudget? budget;
+    public bool Unconfirmed => budget != null && reference == null;
+    public ResponseBudget? Budget => budget;
+
     private Opportunity? opportunity;
     private BoundReference? reference;
     private Task<(Advice? Advice, bool Failed)>? pending;
@@ -29,10 +34,20 @@ public sealed class Flow : IAsyncDisposable
     public SyncStatus Sync { get; private set; } = SyncStatus.Waiting;
     public bool IsPending => pending != null;
     public DecisionKey? ActiveKey => opportunity != null && Snapshot?.Key is { } key &&
-        clock.Now >= last && Snapshot.IsCurrent(key, clock, default) ? key : null;
+        clock.Now >= last && Snapshot.IsCurrent(key, clock, default) &&
+        (budget == null || budget.CanPresent(key, clock, default)) ? key : null;
 
     public Flow(string path, TableSession session, string matchFormat, IClock clock,
         TimeProvider timers, ICodexClient client, Func<Exception, AdapterFailure>? classify = null)
+        : this(null, path, session, matchFormat, clock, timers, client, classify) { }
+
+    public Flow(Tail reader, TableSession session, string matchFormat, IClock clock,
+        TimeProvider timers, ICodexClient client, Func<Exception, AdapterFailure>? classify = null)
+        : this(reader ?? throw new ArgumentNullException(nameof(reader)), null, session, matchFormat,
+            clock, timers, client, classify) { }
+
+    private Flow(Tail? reader, string? path, TableSession session, string matchFormat, IClock clock,
+        TimeProvider timers, ICodexClient client, Func<Exception, AdapterFailure>? classify)
     {
         if (session.Source != TableSourceKind.AkagiLog || matchFormat is not ("east_only" or "hanchan"))
             throw new ArgumentException("web_session");
@@ -43,7 +58,8 @@ public sealed class Flow : IAsyncDisposable
         format = matchFormat;
         this.clock = clock;
         createScheduler = () => new(session, clock, timers, client, classify: classify);
-        tail = new(path);
+        budgeted = reader != null;
+        tail = reader ?? new(path!);
     }
 
     private TimeSpan Now()
@@ -55,6 +71,7 @@ public sealed class Flow : IAsyncDisposable
 
     private void Revoke()
     {
+        budget = null;
         opportunity = null;
         reference = null;
         submitted = false;
@@ -109,13 +126,16 @@ public sealed class Flow : IAsyncDisposable
             }
             if (turn.Key is { } key && turn.IsCurrent(key, clock, default) &&
                 turn.Legal!.Actions.Length >= 2 && tracker.Context is { } context)
+            {
                 opportunity = new(context.Window, row.Seen, turn.Deadline, Context: context);
+                if (budgeted) budget = new(turn, opportunity);
+            }
         }
 
         var now = Now();
         // Reserve the final 1.5 seconds for fallback and presentation, as in web/flow.
-        var window = opportunity != null && now < Snapshot!.Deadline - TimeSpan.FromMilliseconds(1500)
-            ? Snapshot : null;
+        var window = opportunity != null &&
+            now < (budget?.Cutoff ?? Snapshot!.Deadline - TimeSpan.FromMilliseconds(1500)) ? Snapshot : null;
         var bound = matcher.Feed(row, window, now);
         if (row.Kind == RowKind.BotReaction && (!row.Live || opportunity != null && window == null))
             matcher.Cancel();
@@ -124,9 +144,19 @@ public sealed class Flow : IAsyncDisposable
     }
 
     // Observe exceptions even if a later event detaches this task before the next poll.
-    private async Task<(Advice?, bool)> DecideAsync(TableSnapshot turn, BoundReference bound, Opportunity start)
+    private async Task<(Advice?, bool)> DecideAsync(TableSnapshot turn, BoundReference? bound,
+        Opportunity start, CancellationToken token)
     {
-        try { return (await scheduler!.DecideAsync(turn, bound, start).ConfigureAwait(false), false); }
+        try
+        {
+            if (budget != null)
+            {
+                var result = await scheduler!.DecideBudgetedAsync(budget, bound == null ? [] : [bound], token)
+                    .ConfigureAwait(false);
+                return (result.Advice, false);
+            }
+            return (await scheduler!.DecideAsync(turn, bound!, start).ConfigureAwait(false), false);
+        }
         catch (Exception) { return (null, true); }
     }
 
@@ -138,6 +168,7 @@ public sealed class Flow : IAsyncDisposable
         {
             foreach (var row in await tail.PollAsync(Now(), cancellationToken).ConfigureAwait(false))
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 try { Feed(row); }
                 catch (ContractException) { Fail(); }
             }
@@ -150,10 +181,10 @@ public sealed class Flow : IAsyncDisposable
                 matcher.Cancel();
                 return null;
             }
-            if (!submitted && reference != null)
+            if (!submitted && (reference != null || budget?.Remaining(clock) == TimeSpan.Zero))
             {
                 submitted = true;
-                pending = DecideAsync(Snapshot!, reference, opportunity);
+                pending = DecideAsync(Snapshot!, reference, opportunity, cancellationToken);
             }
             if (pending is not { IsCompleted: true } done) return null;
             pending = null;

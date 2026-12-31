@@ -19,9 +19,11 @@ public sealed class Tail : IWebTail
     private int? seat;
     private bool skip, lost, initialFailure, closed;
 
-    public Tail(string path)
+    public Tail(string path) : this(new SessionFile(path)) { }
+
+    internal Tail(SessionFile source)
     {
-        source = new SessionFile(path);
+        this.source = source;
         try
         {
             using var file = source.Open(out var id);
@@ -31,6 +33,7 @@ public sealed class Tail : IWebTail
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
+            if (source.Selected) throw new IOException("stale");
             initialFailure = true;
         }
     }
@@ -122,6 +125,7 @@ public sealed class Tail : IWebTail
                     : end < size || !Anchor(file, size).AsSpan().SequenceEqual(digest) ? "truncated" : null;
                 if (reason != null)
                 {
+                    if (source.Selected) throw new IOException();
                     Clear();
                     rows.Add(Reset(now, reason));
                 }
@@ -154,8 +158,14 @@ public sealed class Tail : IWebTail
             epoch = originalEpoch;
             if (e is OperationCanceledException)
             {
+                if (source.Selected) source.Retire();
                 initialFailure = !lost;
                 throw;
+            }
+            if (source.Selected)
+            {
+                source.Retire();
+                closed = true;
             }
             if (lost) return new(ImmutableArray<WebRow>.Empty);
             lost = true;

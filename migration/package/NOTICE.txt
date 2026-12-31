@@ -1,0 +1,9 @@
+﻿Mahjong Codex V3.1 · 内部候选组件清单
+
+MahjongCodex.App.exe 为 .NET x64 apphost。MahjongCodex.*.dll 为本项目 15 个程序集。
+Akagi 和 Codex 程序集为项目适配代码。未打包第三方客户端、模型、权重、外部 worker、Python 或测试工具。
+demo-v1 含 20 份项目合成数据。牌面和主题由项目 WPF 代码生成。字体依赖系统，不分发字体文件。
+私有 .NET 10.0.16 x64 二进制来自本机 Microsoft 安装目录。包含 host/fxr/10.0.16、
+shared/Microsoft.NETCore.App/10.0.16 和 shared/Microsoft.WindowsDesktop.App/10.0.16。
+相关许可原文见 runtime/LICENSE.txt，第三方声明原文见 runtime/ThirdPartyNotices.txt。
+逐文件清单及 SHA-256 见 SHA256SUMS.txt。仅用于内部开发测试，未授权对外分发。

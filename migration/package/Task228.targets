@@ -1,0 +1,8 @@
+<Project>
+  <Import Project="Portable.targets" />
+  <Target Name="CreatePortableHost228" AfterTargets="Build" Condition="'$(MSBuildProjectName)'=='App'">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)" AppHostDestinationPath="$(TargetDir)$(AssemblyName).exe"
+      AppBinaryName="$(AssemblyName)$(TargetExt)" IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+      WindowsGraphicalUserInterface="true" DotNetSearchLocations="$(AppHostDotNetSearch)" AppRelativeDotNet="$(AppHostRelativeDotNet)" />
+  </Target>
+</Project>

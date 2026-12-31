@@ -50,7 +50,14 @@ public sealed class DemoController : IDisposable
     public void SelectHand(int index) => Player.SelectHand(index);
     public void Seek(int index) => Player.Seek(index);
     public void Tick() => pulse.Step();
-    public void SetPreferences(DisplayPreferences value) => Publish(Current with { Preferences = value });
+    internal Action<DisplayPreferences>? PersistPreferences { get; set; }
+
+    public void SetPreferences(DisplayPreferences value)
+    {
+        if (disposed) return;
+        PersistPreferences?.Invoke(value);
+        Publish(Current with { Preferences = value });
+    }
 
     private void Execute(object? parameter)
     {

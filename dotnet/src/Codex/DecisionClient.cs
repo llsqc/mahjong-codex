@@ -62,7 +62,16 @@ public sealed class DecisionClient(Func<ISimulatedTransport> connect, IClock clo
         latest[hand] = number;
     }
 
-    public async ValueTask<Answer> AskAsync(Request request, CancellationToken cancellationToken)
+    // Uses the same monotonic clock as AskAsync. Rechecking a warm peer never opens a thread.
+    public async ValueTask WarmupAsync(TimeSpan absoluteDeadline, CancellationToken cancellationToken = default)
+    {
+        await RunAsync(null, absoluteDeadline, cancellationToken);
+    }
+
+    public async ValueTask<Answer> AskAsync(Request request, CancellationToken cancellationToken) =>
+        (await RunAsync(request, null, cancellationToken))!;
+
+    private async ValueTask<Answer?> RunAsync(Request? request, TimeSpan? warmDeadline, CancellationToken cancellationToken)
     {
         lock (gate)
         {
@@ -76,9 +85,12 @@ public sealed class DecisionClient(Func<ISimulatedTransport> connect, IClock clo
         bool active = false;
         try
         {
-            if (request is null || request.State.Hand.Contains(null)) throw new CodexFailure(Invalid, "invalid_request");
-            Reserve(request.DecisionId);
-            var end = deadline(request);
+            if (warmDeadline is not TimeSpan end)
+            {
+                if (request is null || request.State.Hand.Contains(null)) throw new CodexFailure(Invalid, "invalid_request");
+                Reserve(request.DecisionId);
+                end = deadline(request);
+            }
             using var cancel = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, lifetime.Token);
             cancel.Token.ThrowIfCancellationRequested();
             var now = clock.Now;
@@ -100,11 +112,15 @@ public sealed class DecisionClient(Func<ISimulatedTransport> connect, IClock clo
             var rpc = new Protocol(peer, linked.Token, Guard, () => ++sequence, clock);
             if (cold) await rpc.Initialize();
             await rpc.CheckAccess(cold);
-            previous = await rpc.OpenThread(previous, threads);
-            var parameters = Protocol.Parameters(request, previous, compact);
-            var sentAt = clock.Now;
-            var answer = await rpc.Infer(request, previous, parameters, () => TurnSent = true,
-                at => FirstMessage ??= at - sentAt);
+            Answer? answer = null;
+            if (request != null)
+            {
+                previous = await rpc.OpenThread(previous, threads);
+                var parameters = Protocol.Parameters(request, previous, compact);
+                var sentAt = clock.Now;
+                answer = await rpc.Infer(request, previous, parameters, () => TurnSent = true,
+                    at => FirstMessage ??= at - sentAt);
+            }
             Guard();
             active = false;
             return answer;

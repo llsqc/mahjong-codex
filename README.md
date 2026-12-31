@@ -1,6 +1,6 @@
 # MahjongCodex
 
-main 已整合 V3.1 RC3 Windows 桌面离线演示。新电脑从 [HOME.md](HOME.md) 接棒，按[环境恢复与构建说明](docs/19-home-github.md)生成 20 场演示数据后再测试、打包。实机和真实推理暂停。
+main 已整合 V3.1 Windows x64 便携版 228，支持 20 场演示和 --synthetic-log 合成日志联调。新电脑从 [HOME.md](HOME.md) 接棒，按[环境恢复与构建说明](docs/19-home-github.md)生成 20 场演示数据后再测试、打包。实机和真实推理暂停。
 
 | 入口 | 用途 |
 |---|---|
@@ -19,4 +19,4 @@ main 已整合 V3.1 RC3 Windows 桌面离线演示。新电脑从 [HOME.md](HOME
 - python scripts/manage.py refresh 在 integration/control 从卡片重建 tasks/INDEX.md，main 只核对已验收快照。
 - python scripts/manage.py verify 核对总表，在 main 运行。
 - python -m unittest discover -s tests/management -v 执行管理测试。
-- python scripts/manage.py open TASK-NNN 按新派单建树。换机请使用 scripts/restore_home_rc3.py。
+- python scripts/manage.py open TASK-NNN 按新派单建树。换机请使用 scripts/restore_home.py。

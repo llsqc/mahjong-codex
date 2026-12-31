@@ -3,8 +3,8 @@ using Microsoft.Win32.SafeHandles;
 
 namespace MahjongCodex.WebStream;
 
-/// <summary>Windows session file checks. No discovery or fallback to other sessions.</summary>
-internal sealed class SessionFile
+/// <summary>Windows session file checks. The legacy path constructor never selects a fallback.</summary>
+internal sealed partial class SessionFile
 {
     private readonly string path;
     private static readonly HashSet<string> Denied = new(StringComparer.OrdinalIgnoreCase)
@@ -48,6 +48,7 @@ internal sealed class SessionFile
 
     internal FileStream Open(out Identity id)
     {
+        if (selection != null) return OpenSelected(out id);
         if (new DriveInfo(path[..3]).DriveType == DriveType.Network) throw new ArgumentException("path");
         for (int end = 3; ; )
         {

@@ -25,7 +25,8 @@ public sealed partial class PanelModel
 
     private DemoStatus? Demo => current.Demo;
     public bool IsDemo => Demo != null;
-    public bool ShowConnection => !IsDemo;
+    private bool Synthetic => !IsDemo && Slots.Playback != null && Commands.ConfirmTarget == null && Commands.DemoCommand == null;
+    public bool ShowConnection => !IsDemo && !Synthetic;
     public bool Other => Demo?.Mode == "other";
     public bool Call => Demo?.Mode == "call";
     public bool Self => Demo?.Mode == "self";
@@ -51,11 +52,11 @@ public sealed partial class PanelModel
     public bool HasOffer => OfferedTile != null;
     public bool ReadOnlyCall => ShowCallOptions && !CanSelect;
 
-    public string Badge => IsDemo ? "离线演示" : Sync;
+    public string Badge => IsDemo ? "离线演示" : Synthetic ? "合成联调" : Sync;
     public string OverlayLabel => $"▣  悬浮窗 · {current.Preferences?.ToggleLayoutKey ?? "V"}";
     public string PlayLabel => Demo?.Playing == true ? "Ⅱ  暂停" : "▶ 自动轮转";
     public string PlaybackState => IsDemo ? Demo?.Playing == true ? "自动轮转中" : "已暂停" : "";
-    public string Footer => IsDemo ? "合成牌例 · 仅供界面预览，未连接游戏或模型" : Status;
+    public string Footer => IsDemo ? "合成牌例 · 仅供界面预览，未连接游戏或模型" : Synthetic ? $"合成日志 · 模拟建议 · {Status}" : Status;
     public string Timing => IsDemo ? "模拟耗时未知" : "耗时未知";
     public string Process => IsDemo ? Demo?.Explanation ?? Reason ?? "暂无模拟说明" : Turn?.ChoiceReason ?? Reason ?? "暂无说明";
     public string CallAdvice => Exercise && Primary?.Action.Kind == "pass" ? "建议过" : ShowCallOptions ? Recommendation : "暂无已核验的鸣牌机会";

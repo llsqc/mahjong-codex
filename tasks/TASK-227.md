@@ -1,6 +1,6 @@
 # TASK-227 离线整体装配与验收
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-221 TASK-224 TASK-225 TASK-226 TASK-121
@@ -23,3 +23,6 @@
 
 ## 装配补充
 按 3980c50 的 prototypes/desktop/index.html 与 217，参考 ../control/scratch/visual-v31/html-*-150.png，合成库只读 ../csharp/scratch/demo-v1 复制到本树，禁止运行时跨树引用。可参考 ../cs-render/scratch/window.ps1 进程限定 PrintWindow。仅本应用与离线原型窗口，不截桌面或其他应用，按 docs/05-workflow.md 保留证据、未验项和目标进程退出记录。验收人为迁移子总控。按 225、223 交接实现 ConfigureSynthetic 和内置联调，不接受用户文件或自选程序。仅应用自建隔离日志，防止重选及写入时误触其他文件，取消回收。可用进程内确定性模拟传输打包，220 受控模拟子进程另做端到端定向复验，不随包分发测试工具。示例能持续观察、多次选择、切换两种赛制，浮窗快捷键、断开清除可验。验收实际 exe，复用本地 migration/package 构建。仅真实目标窗口对比。必要界面修正另报。
+
+## 开发交接
+已接内置合成会话和模拟传输，双赛制、回放、故障、预热子进程与退出定向通过。Task227 5/5，226 27/27，220/221 限定 7/7。150% 候选实窗已核对，125% 和最终包待验。见[报告](../reports/TASK-227/README.md)及[交接](../progress/handoffs/TASK-227.md)。交迁移子总控复核，未恢复实机或真实推理。

@@ -47,4 +47,4 @@
 | [TASK-041 离线训练与错题集](TASK-041.md) | P3 | WAIT | - | TASK-040 |
 | [TASK-042 离线决策整合](TASK-042.md) | P0 | DONE | offline | TASK-023 TASK-027 TASK-031 TASK-032 TASK-033 TASK-034 |
 | [TASK-043 本地性能压测](TASK-043.md) | P0 | DONE | latency | TASK-023 TASK-027 TASK-031 |
-| [TASK-044 双赛制模拟整局回放](TASK-044.md) | P0 | ASSIGNED | simulation | TASK-008 TASK-015 TASK-018 TASK-023 TASK-027 TASK-032 |
+| [TASK-044 双赛制模拟整局回放](TASK-044.md) | P0 | DONE | simulation | TASK-008 TASK-015 TASK-018 TASK-023 TASK-027 TASK-032 |

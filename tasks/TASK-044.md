@@ -1,6 +1,6 @@
 # TASK-044 双赛制模拟整局回放
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-008 TASK-015 TASK-018 TASK-023 TASK-027 TASK-032
@@ -17,3 +17,6 @@ src/replay/simulation/ 及 tests/TASK-044/、reports/TASK-044/、本卡和 progr
 
 ## 进度
 第七批离线开发，独立工作树 .worktrees/simulation。
+已完成双赛制合成回放，8 项测试通过，14 局 42 次模拟决策。见 [报告](../reports/TASK-044/README.md) 和 [交接](../progress/handoffs/TASK-044.md)。待总控验收。
+
+总控离线验收通过。8 项通过，双赛制 14 局 42 次模拟决策，固定自摸窗口和合成结算。

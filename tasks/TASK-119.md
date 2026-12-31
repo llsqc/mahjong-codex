@@ -1,6 +1,6 @@
 # TASK-119 合成牌谱导入导出与去重
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P1
 模块 replay
 依赖 TASK-080 TASK-102 TASK-106
@@ -17,3 +17,6 @@
 
 ## 验收
 python -B -m unittest discover -s tests/TASK-119 -v 全部通过且无跳过。记录正反例、复现命令、来源、限制和接入方法。报告及交接不得包含私人数据。
+
+## 进度
+ACTIVE 提交 fb0de20。完成合成导入导出、指纹和去重，单卡 13 项通过，无跳过。044 双赛制共 20 场临时样本往返通过。正式 117 库及 090 实际回放留待 121 集成。见 [报告](../reports/TASK-119/README.md) 和 [交接](../progress/handoffs/TASK-119.md)。

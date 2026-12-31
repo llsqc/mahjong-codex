@@ -1,6 +1,6 @@
 # TASK-085 本地引擎适配
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 akagi
 依赖 TASK-081 TASK-082
@@ -17,3 +17,6 @@ dotnet/src/Akagi/、dotnet/tests/Akagi.Tests/、tests/TASK-085/、reports/TASK-0
 
 ## 验收
 只用假进程验证超时、错序、异常退出和新局隔离，记录协议版本。按迁移方案执行本卡限定验证，记录命令、基线、通过数、差异与未验项。仅正式分配后执行，未经单独放行不得实测、调用外部服务或发布。
+
+## 进度
+已交付 ILocalWorker 常驻协议适配、完整前缀重放与假进程测试。仅本卡 Release 两遍 27/27，未运行实际 worker。开局及标记提供方式见[报告](../reports/TASK-085/README.md)和[交接](../progress/handoffs/TASK-085.md)。

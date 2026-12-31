@@ -22,6 +22,13 @@
 | [TASK-094 设置与桌面外壳](../../tasks/TASK-094.md) | P0 | DONE | cs-shell | TASK-081 TASK-082 |
 | [TASK-095 捕获和视觉边界](../../tasks/TASK-095.md) | P0 | DONE | cs-vision | TASK-081 TASK-082 |
 | [TASK-096 Windows 应用组装](../../tasks/TASK-096.md) | P0 | DONE | cs-host | TASK-085 TASK-090 TASK-093 TASK-094 TASK-095 |
-| [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | ASSIGNED | cs-perf | TASK-096 |
+| [TASK-097 性能与回归验收](../../tasks/TASK-097.md) | P0 | WAIT | - | TASK-096 TASK-206 |
 | [TASK-098 打包与回退演练](../../tasks/TASK-098.md) | P0 | WAIT | - | TASK-097 |
 | [TASK-099 实机与切换评审](../../tasks/TASK-099.md) | P0 | WAIT | - | TASK-098 |
+| [TASK-200 V3.1 主题、麻将牌组件与展示数据契约](../../tasks/TASK-200.md) | P0 | READY | - | TASK-096 |
+| [TASK-201 V3.1 主面板与对局助手](../../tasks/TASK-201.md) | P0 | WAIT | - | TASK-200 |
+| [TASK-202 V3.1 悬浮窗与自动切换](../../tasks/TASK-202.md) | P0 | WAIT | - | TASK-200 |
+| [TASK-203 V3.1 三家危险度、候选与 AI 分歧](../../tasks/TASK-203.md) | P0 | WAIT | - | TASK-200 |
+| [TASK-204 V3.1 设置、透明度与快捷键](../../tasks/TASK-204.md) | P0 | WAIT | - | TASK-200 |
+| [TASK-205 V3.1 逐巡复盘](../../tasks/TASK-205.md) | P0 | WAIT | - | TASK-200 |
+| [TASK-206 V3.1 数据接线与整体离线验收](../../tasks/TASK-206.md) | P0 | WAIT | - | TASK-201 TASK-202 TASK-203 TASK-204 TASK-205 |

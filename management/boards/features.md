@@ -5,4 +5,4 @@
 | 任务 | 优先级 | 状态 | 分工 | 依赖 |
 |---|---|---|---|---|
 | [TASK-400 完整离线对局存档与复盘重开](../../tasks/TASK-400.md) | P0 | DONE | feat-journal | TASK-228 |
-| [TASK-401 验证中心合成会话记录与重放](../../tasks/TASK-401.md) | P0 | READY | - | TASK-400 |
+| [TASK-401 验证中心合成会话记录与重放](../../tasks/TASK-401.md) | P0 | ASSIGNED | feat-validation | TASK-400 |

@@ -1,10 +1,10 @@
 # TASK-401 验证中心合成会话记录与重放
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-400
-工作树 -
+工作树 feat-validation
 
 ## 归属与委托
 

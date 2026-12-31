@@ -1,6 +1,6 @@
 # TASK-081 领域模型和接口
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 control
 依赖 TASK-079 TASK-080

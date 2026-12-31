@@ -122,6 +122,6 @@
 | [TASK-116 确定性牌山及合成比赛生成](TASK-116.md) | P0 | DONE | matchgen | TASK-044 TASK-046 TASK-105 |
 | [TASK-117 20 场精选完整展示牌局](TASK-117.md) | P0 | DONE | showcase | TASK-044 TASK-046 TASK-105 TASK-106 TASK-107 |
 | [TASK-118 特殊牌型与攻守主题补充库](TASK-118.md) | P1 | DONE | situations | TASK-046 TASK-100 TASK-105 |
-| [TASK-119 合成牌谱导入导出与去重](TASK-119.md) | P1 | REVIEW | recordio | TASK-080 TASK-102 TASK-106 |
+| [TASK-119 合成牌谱导入导出与去重](TASK-119.md) | P1 | DONE | recordio | TASK-080 TASK-102 TASK-106 |
 | [TASK-120 决策对比与复盘注释生成](TASK-120.md) | P0 | REVIEW | reviewnotes | TASK-064 TASK-107 TASK-110 TASK-111 TASK-114 |
 | [TASK-121 展示牌谱整体验收与 C# 回放对照](TASK-121.md) | P0 | REVIEW | recordgate | TASK-044 TASK-080 TASK-105 TASK-106 TASK-114 |

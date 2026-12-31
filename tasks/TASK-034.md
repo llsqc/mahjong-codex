@@ -1,6 +1,6 @@
 # TASK-034 分家风险与打点区间
 
-状态 ASSIGNED
+状态 DONE
 优先级 P1
 模块 math
 依赖 TASK-007 TASK-019 TASK-020
@@ -17,3 +17,7 @@ src/mahjong/risk/ 及 tests/TASK-034/、reports/TASK-034/、本卡和 progress/h
 
 ## 进度
 第六批，独立工作树 .worktrees/risk。按对手分别估计危险度、打点区间和安全储备，分开输出事实与估计，禁用虚构概率。
+
+已完成 assess 与 risk_facts，TASK-034 离线合成测试 10 项通过。见 [报告](../reports/TASK-034/README.md) 和 [交接](../progress/handoffs/TASK-034.md)。待总控验收。
+
+总控离线验收通过。10 项通过，分家事实与启发式估计分开，未校准实战表现。

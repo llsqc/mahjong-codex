@@ -37,7 +37,7 @@
 | [TASK-031 后台摸牌预计算](TASK-031.md) | P1 | DONE | precompute | TASK-007 TASK-016 TASK-017 TASK-018 TASK-020 |
 | [TASK-032 战略记忆与压缩](TASK-032.md) | P1 | DONE | memory | TASK-007 TASK-008 TASK-015 TASK-016 TASK-019 TASK-020 |
 | [TASK-033 顺位收益计算](TASK-033.md) | P1 | DONE | rank | TASK-007 TASK-015 TASK-019 |
-| [TASK-034 分家风险与打点区间](TASK-034.md) | P1 | ASSIGNED | risk | TASK-007 TASK-019 TASK-020 |
+| [TASK-034 分家风险与打点区间](TASK-034.md) | P1 | DONE | risk | TASK-007 TASK-019 TASK-020 |
 | [TASK-035 推荐牌高亮](TASK-035.md) | P1 | WAIT | - | TASK-030 |
 | [TASK-036 对手画像](TASK-036.md) | P2 | WAIT | - | TASK-030 TASK-032 TASK-034 |
 | [TASK-037 两巡搜索](TASK-037.md) | P2 | WAIT | - | TASK-030 TASK-031 |

@@ -1,0 +1,43 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="V31.Canvas" Color="#F3F0E7"/>
+    <SolidColorBrush x:Key="V31.Card" Color="#FFFDF8"/>
+    <SolidColorBrush x:Key="V31.Ink" Color="#193D34"/>
+    <SolidColorBrush x:Key="V31.Felt" Color="#155441"/>
+    <SolidColorBrush x:Key="V31.Muted" Color="#52675E"/>
+    <SolidColorBrush x:Key="V31.Line" Color="#BBCBC2"/>
+    <SolidColorBrush x:Key="V31.Gold" Color="#E7AD39"/>
+    <SolidColorBrush x:Key="V31.Blue" Color="#2063A1"/>
+    <SolidColorBrush x:Key="V31.Red" Color="#A73224"/>
+    <FontFamily x:Key="V31.Font">Microsoft YaHei UI, Segoe UI</FontFamily>
+    <Style x:Key="V31.Body" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource V31.Font}"/>
+        <Setter Property="Foreground" Value="{StaticResource V31.Ink}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="V31.Title" TargetType="TextBlock" BasedOn="{StaticResource V31.Body}">
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style x:Key="V31.Heading" TargetType="TextBlock" BasedOn="{StaticResource V31.Title}">
+        <Setter Property="FontSize" Value="18"/>
+    </Style>
+    <Style x:Key="V31.Caption" TargetType="TextBlock" BasedOn="{StaticResource V31.Body}">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource V31.Muted}"/>
+    </Style>
+    <Style x:Key="V31.Panel" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource V31.Card}"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="CornerRadius" Value="12"/>
+    </Style>
+    <Style x:Key="V31.Button" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource V31.Font}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="MinHeight" Value="44"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="Background" Value="{StaticResource V31.Felt}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+</ResourceDictionary>

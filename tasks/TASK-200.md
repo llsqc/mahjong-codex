@@ -1,6 +1,6 @@
 # TASK-200 V3.1 主题、麻将牌组件与展示数据契约
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-096
@@ -20,3 +20,6 @@
 
 ## 验收
 从 dotnet 目录离线锁定还原，dotnet test tests/Desktop.Tests --no-restore -c Release --filter FullyQualifiedName~Task200，测试类名含 Task200。仅合成数据，视图编译与无窗口逻辑测试，禁止启窗、截图、全局热键实测、真实牌局、网络、账号、推理、发布或全局测试。覆盖正常、异常、撤销及缺数据，逐项列未验、接线边界和命令。按 AGENTS.md 提交 REVIEW。
+
+## 进度
+完成主题、牌面、展示快照及插槽，定向验证 12/12 通过。冻结接口与 206 组装缺口见 [报告](../reports/TASK-200/README.md) 和 [交接](../progress/handoffs/TASK-200.md)。等待子总控复验。

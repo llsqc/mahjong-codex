@@ -1,0 +1,47 @@
+<UserControl x:Class="MahjongCodex.Desktop.Theme.TileFace"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Name="Root" Focusable="False" IsTabStop="False" UseLayoutRounding="True"
+    Width="44" Height="72">
+    <UserControl.Resources>
+        <ResourceDictionary Source="V31.xaml"/>
+    </UserControl.Resources>
+    <Border CornerRadius="6" BorderThickness="2" Background="{StaticResource V31.Card}">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="{StaticResource V31.Line}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Mark, ElementName=Root}" Value="Primary">
+                        <Setter Property="BorderBrush" Value="{StaticResource V31.Gold}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Mark, ElementName=Root}" Value="Candidate">
+                        <Setter Property="BorderBrush" Value="{StaticResource V31.Blue}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <Viewbox Stretch="Uniform">
+            <StackPanel Width="40" TextElement.FontFamily="{StaticResource V31.Font}"
+                        TextElement.FontWeight="Bold" TextBlock.TextAlignment="Center">
+                <TextBlock x:Name="Rank" FontSize="22" Height="29"/>
+                <TextBlock x:Name="Suit" FontSize="16" Height="22"/>
+                <TextBlock x:Name="Badge" FontSize="12" Height="17">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{StaticResource V31.Ink}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Mark, ElementName=Root}" Value="Primary">
+                                    <Setter Property="Background" Value="{StaticResource V31.Gold}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Mark, ElementName=Root}" Value="Candidate">
+                                    <Setter Property="Background" Value="{StaticResource V31.Blue}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </Viewbox>
+    </Border>
+</UserControl>

@@ -1,6 +1,6 @@
 # TASK-047 可核验的战略理由
 
-状态 ASSIGNED
+状态 DONE
 优先级 P0
 模块 decision
 依赖 TASK-023 TASK-024 TASK-042
@@ -17,3 +17,7 @@ src/decision/verify/ 及 tests/TASK-047/、reports/TASK-047/、本卡和 progres
 
 ## 进度
 第八批独立工作树 .worktrees/reasons，以第七批已验收接口为准。
+
+完成同动作牌效与分家防守理由核验及离线联测。047、024、042 共 37 项通过，待总控验收。见[报告](../reports/TASK-047/README.md)和[交接](../progress/handoffs/TASK-047.md)。
+
+总控离线验收通过。9 项通过，组合牌效与分家防守证据，保留短句回退。

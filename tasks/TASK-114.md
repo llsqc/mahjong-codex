@@ -1,6 +1,6 @@
 # TASK-114 决策质量验收标准
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P1
 模块 decision
 依赖 TASK-064 TASK-107 TASK-108

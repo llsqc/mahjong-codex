@@ -19,3 +19,7 @@ annotations 每项必填 seq (1 起整数)、kind (highlight / decision / fault)
 ## 依赖与交付
 
 115–120 按既有 DONE 依赖并行独立测试。121 同时编写验收器，最终验收额外依赖 115–120 全部 DONE、20 场通过门禁、C# 逐条重放、错序和破损负对照。缺项不能计为通过。由总控按提交逐卡复核，121 最后集成。各卡测试文件名避免同名模块，跨卡可用 importlib 按绝对路径加载。使用 tests/TASK-NNN/ 作为测试工程目录，报告入口 reports/TASK-NNN/README.md。禁止依赖未提交的兄弟工作树。
+
+## 桌面演示包复现
+
+在总控仓库根目录运行 python -B scripts/export_demo_v1.py。固定 20 场由 117 提供，120 生成离线注释，115 校验，119 编码。导出到 scratch/demo-v1 前按 reports/TASK-121/demo-v1-hashes.json 核对，已变更副本不覆盖。只把导出目录复制到演示 EXE 旁，保持目录名。122–125 不进入此目录。

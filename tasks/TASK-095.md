@@ -1,6 +1,6 @@
 # TASK-095 捕获和视觉边界
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 vision
 依赖 TASK-081 TASK-082
@@ -17,3 +17,6 @@ dotnet/src/Vision/、dotnet/tests/Vision.Tests/、tests/TASK-095/、reports/TASK
 
 ## 验收
 仅以尺寸元数据和假帧句柄测坐标、跳帧、取消释放，真实识别不计完成。按迁移方案执行本卡限定验证，记录命令、基线、通过数、差异与未验项。仅正式分配后执行，未经单独放行不得实测、调用外部服务或发布。
+
+## 进度
+已完成尺寸映射、窗口元数据校验、最新帧适配、区域稳定跟踪、取消释放及识别接口。仅合成尺寸和假句柄，Vision.Tests Release 两次 30/30。真实窗口、采集、图像处理和识别未验收。见[报告](../reports/TASK-095/README.md)及[交接](../progress/handoffs/TASK-095.md)。

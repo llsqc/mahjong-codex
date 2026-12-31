@@ -93,6 +93,17 @@ def annotate(r):
 
 
 class Gate121(unittest.TestCase):
+    def test_partial_seat_context_is_not_a_complete_game(self):
+        events = [dict(type="start_game", id=0), dict(type="start_kyoku"),
+                  dict(type="tsumo", actor=0, pai="2m")]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            samples = [events, events, events[:2], events + [events[0]],
+                       events + [dict(type="end_game")], events + [dict(type="end_kyoku")]]
+            (root / "clips.json").write_text(json.dumps([
+                dict(partial=True, format="east_only", events=s) for s in samples]))
+            self.assertEqual(gate.fragments(root), dict(east_only=1, hanchan=0))
+
     def setUp(self):
         (ROOT/"scratch").mkdir(exist_ok=True)
         tmp = tempfile.TemporaryDirectory(dir=ROOT/"scratch")

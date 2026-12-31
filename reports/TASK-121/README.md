@@ -24,3 +24,5 @@ python -B tests/TASK-121/gate.py --root .
 仅对已审查的本地仓库使用 --root，入口会导入该树代码。依赖卡均须 DONE 且有对应报告。115 schema.validate 校验原记录和附加旁路注释的内存副本。116 generate 用种子 121 在两赛制各生成两次检查复现。117 matches 只接收精确的 demo-01 至 demo-20.json 名单。119 record_io.fingerprint 与忽略分数、起手及鸣牌消耗顺序的主体对照并用。120 notes.annotate 不回写原件，检查 highlight、模拟分歧和 fault。118 未冻结索引接口，暂识别 tests/TASK-118 下 JSON 对象或嵌套数组中的 partial=true 或 kind=partial、format、非空 events，按赛制与事件去重，各需至少 8 个。若交付结构不同须核对适配，缺证保持失败。
 
 仅退出 0 且 passed=true 可作为自动门禁通过证据。full 为通过本场检查数，replayed 为回放及逐局窗口通过数，partial 与 random 单列，不能折算整场。逐场查看 matches 的 errors、snapshots、decisions，回放异常看 failed_seq。全局 errors、两项 negative 也须复核。独立核算可见牌与供托、分数衔接、庄次，流局听牌不可见时允许连庄或轮庄。多家立直与副露有事件检查，是否真实体现末局顺位、特殊牌型、故障恢复及策略理由，隐藏手牌与番符依据、近似换皮仍须结合 117/118/120 的证据人工逐场确认。未运行实机、抓窗、真实日志、账号额度、推理、网络、全局测试、推送或发布。
+
+总控整合修订：118 片段允许以座位和局信息开头，拒绝中途重开、局末及场末，按内容去重。首次整库验收发现片段漏计和特殊局恢复注释缺失，修复后预检 20 场、18 个片段通过。

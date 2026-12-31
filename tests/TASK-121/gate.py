@@ -35,8 +35,13 @@ def fragments(folder):
         elif isinstance(obj, dict):
             if (obj.get("partial") is True or obj.get("kind") == "partial") and obj.get("format") in counts:
                 events = obj.get("events")
-                if isinstance(events, list) and events and not any(
-                        e.get("type") in ("start_game", "end_game") for e in events):
+                # TASK-118 prefixes a clip with the seat and round context.
+                if (isinstance(events, list) and events
+                        and (events[0].get("type") != "start_game" or (
+                            events[0] == {"type": "start_game", "id": 0}
+                            and len(events) > 2 and events[1].get("type") == "start_kyoku"))
+                        and not any(e.get("type") in ("end_game", "end_kyoku") for e in events)
+                        and not any(e.get("type") == "start_game" for e in events[1:])):
                     key = (obj["format"], json.dumps(events, sort_keys=True))
                     if key not in seen:
                         counts[obj["format"]] += 1

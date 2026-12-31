@@ -166,14 +166,14 @@ class Flow:
             rows = self._tail.poll(now=self._now())
         except (OSError, ValueError):
             self._retire()
-            self._guard.reset()
+            self._guard.desync()
             return []
         for row in rows:
             try:
                 self._feed(row)
             except ValueError:
                 self._retire()
-                self._guard.reset()
+                self._guard.desync()
         # Drain the entire batch before authorizing a request or delivery.
         if self._run is None:
             return []
@@ -181,7 +181,7 @@ class Flow:
             self._now()
         except ValueError:
             self._retire()
-            self._guard.reset()
+            self._guard.desync()
             return []
         result = self._session.poll(self._run)
         if self._run.ticket.result is not None:

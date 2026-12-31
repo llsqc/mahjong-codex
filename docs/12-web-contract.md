@@ -4,6 +4,8 @@
 
 ## 输入输出约定
 
+同一输入流发生下游异常时，Flow 撤销在途窗口并调用 Guard.desync()，等待可信开局，保留已读序号、时间与去重摘要。Guard.reset() 仅用于全新输入流或关闭。
+
 - 073 src.web.tail.Tail(path)，poll(*, now) 返回按文件顺序排列的 list[dict]，close() 释放。普通会话 inspector.jsonl，打开时已有完整行仅供重建，跨初始末尾的旧半行也属历史。忽略非目标种类。仅合成目录测试。
 - 所有行统一为 dict(kind, epoch, seq, seen, live, data)。epoch 从 1 开始，seq 在同代从 1 连续递增，seen 为本机单调读入秒数，live 为是否新增。kind 为 mjai_event、bot_reaction、reset。data 为按字段白名单清洗的原格式字典，含 kind、ts_ms 和 event，或 kind、ts_ms、actor_id、trigger、action、可选 reaction_ms。trigger 和 action 均为 MJAI 字典。四人 start_game.id 只保留座位 0–3，移除 names 等标识。reset 的 data 仅有 reason 短码，失读、损坏或换源时新代首条发 reset，严禁跨代拼行。禁止输出他家暗牌。
 - 076 src.web.guard.Guard()，feed(row, *, now) 返回 dict(op, allow, reason)。op 为 reset 清空全部在途状态、drop 忽略、apply 有序推进。allow 为布尔，仅实时、同步且可用于建议时为真。reset 后等可信 start_game 重建。历史仅恢复状态，时间戳不替代单调截止。Guard.reset() 清空。合法性与建议绑定归 074/075。

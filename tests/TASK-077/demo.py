@@ -44,6 +44,10 @@ class Guard:
     def reset(self):
         self.last = None
 
+    def desync(self):
+        # This stub only tracks the stream cursor, which must survive desync.
+        pass
+
     def feed(self, row, *, now):
         key = row["epoch"], row["seq"]
         if key == self.last:

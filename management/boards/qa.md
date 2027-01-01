@@ -7,3 +7,4 @@
 | [TASK-700 离线整场验收工具与故障回归](../../tasks/TASK-700.md) | P0 | DONE | qa-700 | - |
 | [TASK-701 验证中心合成会话独立验收工具](../../tasks/TASK-701.md) | P0 | DONE | qa-701 | - |
 | [TASK-702 跨进程复盘与存档可靠性自动化](../../tasks/TASK-702.md) | P0 | DONE | qa-702 | TASK-700 |
+| [TASK-703 双赛制练习桌操作样本与离线回归](../../tasks/TASK-703.md) | P0 | READY | - | - |

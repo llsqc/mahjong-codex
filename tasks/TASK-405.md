@@ -1,10 +1,10 @@
 # TASK-405 练习复盘缺失原因与纯文本牌图
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-404
-工作树 -
+工作树 feat-tiles
 
 ## 归属与委托
 

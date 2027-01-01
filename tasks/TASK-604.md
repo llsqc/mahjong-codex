@@ -1,10 +1,10 @@
 # TASK-604 练习桌当巡未匹配原因
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 TASK-603
-工作树 -
+工作树 miss604
 
 ## 归属与委托
 

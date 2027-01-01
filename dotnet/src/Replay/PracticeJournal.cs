@@ -41,11 +41,12 @@ public static partial class PracticeJournal
         if (!condition) throw new InvalidDataException("invalid_practice_journal");
     }
 
-    private static void Check(PracticeGame game)
+    private static void Check(PracticeGame game, bool checkpoint = false)
     {
         if (game is not { Format: "east_only" or "hanchan", Hands: > 0 and <= 256, Plays.Length: <= 4096 })
             throw new InvalidDataException("invalid_practice_game");
-        Require(game.Plays.Length > 0 || game.Operations is { Length: > 0 });
+        Require(game.Plays.Length > 0 || game.Operations is { Length: > 0 } ||
+            checkpoint && game.Details is { Length: 0 } && game.Rounds != null && game.Operations == null);
         CheckOperations(game);
         long seq = 0;
         int hand = 1;
@@ -158,12 +159,12 @@ public static partial class PracticeJournal
     {
         private readonly List<SafeFileHandle> handles = [];
 
-        public string? Open(string root, bool create)
+        public string? Open(string root, bool create, string folder = Folder)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(root);
             if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException();
             Require(!root.Split('/', '\\').Contains("..") && !root.Replace('/', '\\').StartsWith(@"\\", StringComparison.Ordinal));
-            var directory = new DirectoryInfo(Path.Combine(Path.GetFullPath(root), Folder));
+            var directory = new DirectoryInfo(Path.Combine(Path.GetFullPath(root), folder));
             Require(directory.FullName[1] == ':' && !directory.FullName.AsSpan(2).Contains(':') &&
                 new DriveInfo(directory.Root.FullName).DriveType is DriveType.Fixed or DriveType.Removable or DriveType.Ram);
             var chain = new Stack<DirectoryInfo>();
@@ -187,11 +188,12 @@ public static partial class PracticeJournal
         }
     }
 
-    private static SafeFileHandle CheckedHandle(string path, bool directory)
+    private static SafeFileHandle CheckedHandle(string path, bool directory, bool allowReplace = false)
     {
         const uint OpenReparsePoint = 0x00200000, BackupSemantics = 0x02000000, GenericRead = 0x80000000;
         var handle = CreateFileW(path, directory ? 0 : GenericRead,
-            directory ? FileShare.ReadWrite : FileShare.Read, IntPtr.Zero, 3,
+            directory ? FileShare.ReadWrite : allowReplace ? FileShare.Read | FileShare.Delete : FileShare.Read,
+            IntPtr.Zero, 3,
             OpenReparsePoint | (directory ? BackupSemantics : 0), IntPtr.Zero);
         try
         {

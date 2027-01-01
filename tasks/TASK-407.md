@@ -1,6 +1,6 @@
 # TASK-407 练习桌未完成对局独立检查点
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-405
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+完成独立检查点、正式历史隔离和失败保留，锁定还原与合成定向 25/25 通过。见 reports/TASK-407/verification.md 和 progress/handoffs/TASK-407.md，features 独立和合并候选均 25/25，跨进程中断后旧记录完整，三版正式档字节未变。见 [复验报告](../management/reviews/features/TASK-407/8aebddb007e9031382c35f3e18fecaaeaf0af897.md)。跨线装配待一级复验。

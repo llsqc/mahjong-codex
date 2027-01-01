@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第30批 · 悬浮条圆角修订
+
+本机 scratch/Batch30-Overlay-1/MahjongCodex.exe。沿用 Chrome 普通窗口版。仅将悬浮窗收起态圆角从 40 改为 14，未增加实时首页入口。175% 缩放下用新旧交付程序集分别离线显示 187、275、315、400 四种逻辑宽度，展开态圆角仍为 16。对照图保存在 control 的 scratch/round30。未启动雀魂或推理。
+
 ## 第30批 · Chrome 普通窗口修订
 
 主仓 scratch/Batch30-Chrome-1/MahjongCodex.exe。普通 Chrome 独立持久配置，停止仅请求关闭游戏标签。tests/Direct 用隔离本地页面两次启动验证 localStorage 保留，真实本地 CPU 与模拟 Codex 通过。未验证真实登录有效期或实机联动。下文为历史。

@@ -287,6 +287,7 @@ public sealed partial class PracticePane : UserControl
             await using var s=reader!=null ? new Session(reader,executable!,format,clock) :
                 source==null ? new Session(path,format,home,clock) : new Session(source,format,home,clock);
             string? previousStatus = null;
+            string? previousFailure=null;
             bool previousPending = false;
             Current = s;
             needsPaint = true;
@@ -304,6 +305,8 @@ public sealed partial class PracticePane : UserControl
                 needsPaint |= s.RememberAnswers(joint?.CurrentAnswer, joint?.PreviousResult);
                 needsPaint |= previousPending != (joint?.PreviousThinking == true);
                 previousPending = joint?.PreviousThinking == true;
+                needsPaint |= previousFailure != joint?.PreviousFailure;
+                previousFailure = joint?.PreviousFailure;
                 string? status=s.ModelStatus.Length>0 ? s.ModelStatus : joint?.Status;
                 if(reader?.Waiting==true) status="正在等待页面提供可读动作记录。若进入练习桌后仍在等待，请停止分析。";
                 if (previousStatus != status) needsPaint = true;
@@ -333,7 +336,7 @@ public sealed partial class PracticePane : UserControl
 #if UNIFIED
                     if(desk!=null)
                     {
-                        ShowAnalysis(s,status,joint!=null,core,previousPending);
+                        ShowAnalysis(s,status,joint!=null,core,previousPending,previousFailure);
                         if(s.CheckpointFailed) info.Text="检查点写入失败 · " + info.Text;
                     }
 #endif

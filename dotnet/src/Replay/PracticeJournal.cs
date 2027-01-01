@@ -10,16 +10,22 @@ namespace MahjongCodex.Replay;
 
 public sealed record PracticeDiscard(int Hand, long Seq, string Played, bool Drawn,
     string? Suggested, bool? SuggestedDrawn);
-public sealed record PracticeGame(string Format, int Hands, PracticeDiscard[] Plays);
+public sealed record PracticeGame(string Format, int Hands, PracticeDiscard[] Plays)
+{
+    public PracticeDetail[]? Details { get; init; }
+    public PracticeRound[]? Rounds { get; init; }
+    public int Self { get; init; }
+    public int Recoveries { get; init; }
+}
 public sealed record PracticeIndex(long Slot, string Format, int Hands, int Count);
 
 /// <summary>Only the caller can establish that end_game was received. No events or raw logs are persisted.</summary>
-public static class PracticeJournal
+public static partial class PracticeJournal
 {
     private const string Folder = "practice-journal-v1";
     private const int MaxBytes = 1024 * 1024;
     private const long MaxSlot = 9999999999999999;
-    private sealed record Entry(int Version, long Slot, PracticeGame Game);
+    private sealed record Entry<T>(int Version, long Slot, T Game);
     private static readonly JsonSerializerOptions Options = new()
     {
         AllowDuplicateProperties = false,
@@ -73,7 +79,7 @@ public static class PracticeJournal
     {
         ArgumentNullException.ThrowIfNull(game);
         if (game.Plays is not { Length: > 0 and <= 4096 }) throw new InvalidDataException("invalid_plays");
-        game = game with { Plays = [.. game.Plays] };
+        game = Snapshot(game);
         Check(game);
         using var pins = new DirectoryPins();
         string folder = pins.Open(root, create: true)!;
@@ -83,8 +89,8 @@ public static class PracticeJournal
             Require(slot <= MaxSlot);
             string path = Path.Combine(folder, Name(slot));
             string temp = Path.Combine(folder, $"{Guid.NewGuid():N}.tmp");
-            byte[] body = JsonSerializer.SerializeToUtf8Bytes(new Entry(1, slot, game), Options);
-            Require(body.Length + SHA256.HashSizeInBytes <= MaxBytes);
+            byte[] body = Encode(game, slot);
+            Require(body.Length + SHA256.HashSizeInBytes <= (game.Details == null ? MaxBytes : MaxV2Bytes));
             var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None);
             try
             {
@@ -128,16 +134,15 @@ public static class PracticeJournal
         {
             using var file = CheckedHandle(Path.Combine(folder, Name(slot)), directory: false);
             long length = RandomAccess.GetLength(file);
-            Require(length > SHA256.HashSizeInBytes && length <= MaxBytes);
+            Require(length > SHA256.HashSizeInBytes && length <= MaxV2Bytes);
             using var stream = new FileStream(file, FileAccess.Read);
             var bytes = new byte[length];
             stream.ReadExactly(bytes);
             var body = bytes.AsSpan(0, bytes.Length - SHA256.HashSizeInBytes);
             Require(SHA256.HashData(body).AsSpan().SequenceEqual(bytes.AsSpan(body.Length)));
-            var entry = JsonSerializer.Deserialize<Entry>(body, Options);
-            if (entry is not { Version: 1 } || entry.Slot != slot) return null;
-            Check(entry.Game);
-            return entry.Game;
+            var game = Decode(body, slot);
+            Check(game);
+            return game;
         }
         catch (Exception ex) when (ex is JsonException or InvalidDataException or IOException or UnauthorizedAccessException)
         {

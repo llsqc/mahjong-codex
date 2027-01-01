@@ -10,3 +10,4 @@
 | [TASK-603 练习桌同巡参考证据与首显回执](../../tasks/TASK-603.md) | P0 | DONE | evidence603 | TASK-602 |
 | [TASK-604 练习桌当巡未匹配原因](../../tasks/TASK-604.md) | P0 | DONE | miss604 | TASK-603 |
 | [TASK-605 练习桌 MJAI 操作匹配与投影](../../tasks/TASK-605.md) | P0 | DONE | ops605 | TASK-604 |
+| [TASK-606 练习桌完整前缀恢复与响应隔离](../../tasks/TASK-606.md) | P0 | DONE | reconnect606 | TASK-605 |

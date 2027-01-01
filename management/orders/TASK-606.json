@@ -1,0 +1,7 @@
+{
+  "route": "integration-game",
+  "goal": "按 docs/batch25.md 严格校验练习桌整场和当前局重发前缀，隔离历史响应，保护重复触发窗口。",
+  "paths": ["dotnet/src/WebFlow/PracticeBoundary.cs","dotnet/src/WebMatch/Matcher.cs","dotnet/tests/WebMatch.Tests/Task606/","dotnet/tests/WebFlow.Tests/Task606/"],
+  "ui": false,
+  "reviews": []
+}

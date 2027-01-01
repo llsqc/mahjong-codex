@@ -7,12 +7,14 @@ namespace MahjongCodex.WebFlow;
 public sealed class PracticeBoundary
 {
     private readonly List<JsonElement> prefix = [];
-    private int hand = -1, fullCursor = -1, handCursor = -1;
+    private int hand = -1, closedHand = -1, fullCursor = -1, handCursor = -1;
     private bool priorOrphans, partial, needTrigger, failed;
     private long supplied, forwarded, epoch;
     private TimeSpan seen;
     private long? replyFloor;
     public int Recoveries { get; private set; }
+    /// <summary>True only on the Forward call releasing a direct next hand after a reconnect.</summary>
+    public bool BetweenHandsResume { get; private set; }
     private bool Replaying => fullCursor >= 0 || handCursor >= 0;
     public bool Muted => failed || Replaying || partial || needTrigger;
 
@@ -24,6 +26,7 @@ public sealed class PracticeBoundary
 
     public bool Forward(WebRow input, out WebRow row)
     {
+        BetweenHandsResume = false;
         row = input;
         if (failed || input.Kind is not (RowKind.MjaiEvent or RowKind.BotReaction) ||
             !input.Live || input.Seq != ++supplied || supplied > 100000 ||
@@ -33,7 +36,7 @@ public sealed class PracticeBoundary
         seen = input.Seen;
         if (input.Kind == RowKind.BotReaction)
         {
-            if (prefix.Count == 0 || Muted || replyFloor is long floor &&
+            if (prefix.Count == 0 || closedHand >= 0 || Muted || replyFloor is long floor &&
                 input.Data.GetProperty("ts_ms").GetInt64() < floor) return false;
         }
         else
@@ -62,7 +65,16 @@ public sealed class PracticeBoundary
                     Recoveries++;
                 }
             }
-            if (Replaying)
+            // Give an exact whole-game replay priority. Only its first event can
+            // instead be a proved transition from the last accepted settlement.
+            if (fullCursor == 1 && closedHand >= 0 && !partial &&
+                kind is "start_kyoku" or "end_game" && !JsonElement.DeepEquals(prefix[1], e))
+            {
+                if (!BetweenHands.Continues(prefix, closedHand, e)) throw Reject("invalid_transition");
+                Recovered();
+                BetweenHandsResume = kind == "start_kyoku";
+            }
+            else if (Replaying)
             {
                 fullCursor = Advance(fullCursor, e);
                 handCursor = Advance(handCursor, e);
@@ -106,8 +118,9 @@ public sealed class PracticeBoundary
         if (failed || Replaying) throw Reject("source_reset");
         switch (e.GetProperty("type").GetString())
         {
-            case "start_kyoku": hand = prefix.Count; break;
-            case "end_kyoku" or "end_game": hand = -1; break;
+            case "start_kyoku": hand = prefix.Count; closedHand = -1; break;
+            case "end_kyoku": closedHand = hand; hand = -1; break;
+            case "end_game": closedHand = hand = -1; break;
         }
         prefix.Add(e.Clone());
     }

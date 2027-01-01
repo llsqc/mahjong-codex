@@ -1,6 +1,6 @@
 # TASK-607 练习桌局间恢复与结算连续性
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 state
 依赖 TASK-606
@@ -28,4 +28,4 @@ C# / net10.0，复用 WebFlow 的 PracticeBoundary 及 WebStream 投影事件，
 
 ## 进度
 
-待分配。
+局间恢复实现完成。WebFlow 定向 94 项通过，另测合成双赛制 2 项通过。见 reports/TASK-607/README.md，已通过 audit、[路线独立复验](../management/reviews/integration-game/TASK-607/433de9e138a0a66136f769b7e2e2e3491988ca82.md)及 accept。合并候选 WebFlow 94 项通过，零失败零跳过。一级补配及整包待验。

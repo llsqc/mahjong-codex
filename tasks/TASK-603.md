@@ -1,6 +1,6 @@
 # TASK-603 练习桌同巡参考证据与首显回执
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-602

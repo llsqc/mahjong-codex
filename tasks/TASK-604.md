@@ -1,6 +1,6 @@
 # TASK-604 练习桌当巡未匹配原因
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-603

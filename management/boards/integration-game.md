@@ -8,4 +8,4 @@
 | [TASK-601 合成牌桌像素分析与拒识](../../tasks/TASK-601.md) | P0 | DONE | vision601 | - |
 | [TASK-602 练习桌事件处理与本人舍牌记录](../../tasks/TASK-602.md) | P0 | DONE | practice602 | - |
 | [TASK-603 练习桌同巡参考证据与首显回执](../../tasks/TASK-603.md) | P0 | DONE | evidence603 | TASK-602 |
-| [TASK-604 练习桌当巡未匹配原因](../../tasks/TASK-604.md) | P0 | ASSIGNED | miss604 | TASK-603 |
+| [TASK-604 练习桌当巡未匹配原因](../../tasks/TASK-604.md) | P0 | REVIEW | miss604 | TASK-603 |

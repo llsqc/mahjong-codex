@@ -43,6 +43,20 @@ public sealed class PracticeFlow
     public TableSnapshot? Snapshot { get; private set; }
     public DecisionContext? CurrentDecision => Suggestion == null ? null : tracker?.Context;
     public BoundReference? CurrentReference => Suggestion == null ? null : reference;
+    public bool Direct { get; init; }
+    public DecisionContext? ModelWindow => Direct && Snapshot?.Key != null && tracker?.Context?.Key == Snapshot.Key
+        && Snapshot.Legal is { Actions.Length: >= 2 } ? tracker.Context : null;
+
+    public bool BindModel(TableSnapshot captured, BoundReference value)
+    {
+        if (!Direct || reference != null || !ReferenceEquals(Snapshot,captured) ||
+            ModelWindow == null || !captured.Accepts(value,clock,default) ||
+            value.Source != ReferenceSource.LocalWorker) return false;
+        reference=value;
+        if (turn != null && Suggestion is { } choice) turn.Bind(choice.Move,clock.Now);
+        return true;
+    }
+
     public bool PracticeOperations { get; init; }
     public bool Active => tracker != null;
     public bool Completed { get; private set; }
@@ -161,7 +175,7 @@ public sealed class PracticeFlow
                         return;
                     }
                     Close(false);
-                    tracker = new(new(TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true, PracticeOperations = PracticeOperations, ConfirmKanDraw = PracticeOperations };
+                    tracker = new(new(Direct ? TableSourceKind.AkagiDirect : TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true, PracticeOperations = PracticeOperations, ConfirmKanDraw = PracticeOperations };
                 }
                 if (tracker == null) return;
                 var prior = kind == "dahai" && gate.Allow ? Suggestion?.Move : null;
@@ -192,7 +206,7 @@ public sealed class PracticeFlow
                 }
                 else if (kind is not ("reach" or "dora")) turn = null;
             }
-            if (tracker == null) return;
+            if (tracker == null || Direct) return;
             // A new hand resets Matcher's trigger history. Reject late replies from prior hands.
             bool usable = gate.Allow && (row.Kind != RowKind.BotReaction ||
                 row.Data.GetProperty("ts_ms").GetInt64() >= handStamp);

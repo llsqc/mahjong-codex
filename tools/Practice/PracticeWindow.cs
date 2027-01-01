@@ -108,7 +108,7 @@ public sealed partial class PracticeWindow : Window
         Reset("四人 AI 练习", "准备练习", "确认练习桌与文件后连接    ·    开局前请等待提示");
         board.Present(new(false, "牌面示例", "未连接", "只读模式",
             ["2m","3m","4m","5p","6p","7p","2s","3s","4s","5s","6s","7s","1z","3z"],
-            13,-1,-1,"准备练习","选择本次会话并确认连接，看到等待开局后再发牌",["4p"]));
+            13,-1,-1,"准备练习",PracticeBrowser.Enabled ? "独立引擎无需选择日志，等待连接后再发牌" : "选择本次会话并确认连接，看到等待开局后再发牌",["4p"]));
         var format = Choice(108);
         format.Items.Add("四人东风"); format.Items.Add("四人半庄"); format.SelectedIndex = 0;
         var source = Choice(236);
@@ -140,6 +140,13 @@ public sealed partial class PracticeWindow : Window
                 _ = RunAsync(selected,path,mode,choice == MessageBoxResult.Yes ? JointAnalysis.Connect : null);
         }
         controls.Children.Add(format);
+        if (PracticeBrowser.Enabled) controls.Children.Add(Button("独立引擎开桌",() => {
+            var mode=format.SelectedIndex==0?"east_only":"hanchan";
+            var choice=MessageBox.Show(this,$"{Mode(mode)} · 仅限本人四人 AI 练习桌。将打开专用雀魂网页，临时观察牌局展示动作，使用本地 Akagi 模型。不代打，不读旧日志。停止时关闭专用窗口。\n\n是：本场启用 Codex，发送本人手牌、公开局面、合法动作、计算事实与模型参考，消耗订阅额度。\n否：仅使用本地模型。取消：不开桌。",
+                "独立引擎 · 本场是否启用 Codex？",MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
+            if(choice is MessageBoxResult.Yes or MessageBoxResult.No)
+                _=RunAsync(null,"",mode,choice==MessageBoxResult.Yes ? JointAnalysis.Connect : null);
+        },true));
         controls.Children.Add(source);
         controls.Children.Add(Button("刷新",Refresh));
         controls.Children.Add(Button("连接练习桌",() => {
@@ -153,7 +160,9 @@ public sealed partial class PracticeWindow : Window
         }));
         controls.Children.Add(Button("我的复盘",() => History()));
         controls.Children.Add(Button("文字菜单",() => { ConsoleRequested = true; Close(); }));
-        Refresh();
+        if (PracticeBrowser.Enabled)
+            info.Text="选赛制后点独立引擎开桌。使用完整 Akagi 备用时再点刷新。";
+        else Refresh();
     }
 
     static bool Expected(Exception e) => e is IOException or UnauthorizedAccessException or ArgumentException
@@ -204,7 +213,8 @@ public sealed partial class PracticeWindow : Window
         var clock = new MonotonicClock(TimeProvider.System);
         try
         {
-            await using var s = source == null ? new Session(path,format,home,clock) : new Session(source,format,home,clock);
+            bool core=path.Length==0;
+            string? executable=core ? PracticeBrowser.Worker(home) : null;
             using var joint = analyze?.Invoke(clock);
             if (joint != null)
             {
@@ -212,6 +222,13 @@ public sealed partial class PracticeWindow : Window
                 await joint.WarmAsync(cancel.Token);
                 caption.Text = $"MahjongCodex     /     {Mode(format)} · Codex 联合分析";
             }
+            if(core)
+            {
+                info.Text="请在专用网页登录，等待连接成功后再开始四人 AI 练习。";
+                caption.Text=$"MahjongCodex     /     {Mode(format)} · 独立引擎"+(joint==null?"":" + Codex");
+            }
+            await using var s=core ? new Session(await PracticeBrowser.Open(home,cancel.Token),executable!,format,clock) :
+                source==null ? new Session(path,format,home,clock) : new Session(source,format,home,clock);
             string? previousStatus = null;
             Current = s;
             needsPaint = true;
@@ -223,8 +240,9 @@ public sealed partial class PracticeWindow : Window
                 Responses = s.Responses;
                 if (s.Finished) break;
                 joint?.Tick(s);
-                if (previousStatus != joint?.Status) needsPaint = true;
-                previousStatus = joint?.Status;
+                string? status=s.ModelStatus.Length>0 ? s.ModelStatus : joint?.Status;
+                if (previousStatus != status) needsPaint = true;
+                previousStatus = status;
                 if (WindowState == WindowState.Minimized) needsPaint = true;
                 else if (s.TakeUpdate() || needsPaint)
                 {
@@ -234,7 +252,8 @@ public sealed partial class PracticeWindow : Window
                     board.Present(frame);
                     double prepare = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                     info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + $"已读 {s.Rows} 条   ·   响应 {s.Responses} 条   ·   本批读取 {s.ReadMs:F1} ms   ·   处理 {s.ProcessMs:F1} ms   ·   准备牌面 {prepare:F1} ms";
-                    if (joint != null) info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + joint.Status;
+                    if (status != null) info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + status;
+                    else if (core) info.Text="独立引擎 · 本地 Akagi · 不调用 Codex";
                     if (s.Flow.Suggestion != null && joint?.Thinking != true)
                     {
                         await Dispatcher.Yield(DispatcherPriority.Loaded);
@@ -247,7 +266,17 @@ public sealed partial class PracticeWindow : Window
                 var remaining = s.PollDelayMs - (clock.Now - cycle).TotalMilliseconds;
                 await Task.Delay(Math.Max(1,(int)Math.Ceiling(remaining)),cancel.Token);
             }
+            if(core) outcome="独立引擎本场已结束";
             saved = SavedSlot = s.Slot;
+        }
+        catch (IOException e) when (e.Message=="core_missing")
+        {
+            outcome="本地引擎缺失或校验失败";
+        }
+        catch (Exception e) when (path.Length==0 && (Expected(e) || e is System.Net.WebSockets.WebSocketException
+            or System.Net.Http.HttpRequestException or KeyNotFoundException or System.Security.Cryptography.CryptographicException))
+        {
+            outcome=cancel.IsCancellationRequested ? "独立引擎已停止" : "专用网页未就绪或动作失同步，已停止";
         }
         catch (IOException e) when (e.Message=="codex_missing")
         {

@@ -83,7 +83,7 @@ public sealed class LocalWorker : ILocalWorker
     {
         if (closed.IsCancellationRequested) throw new ObjectDisposedException(nameof(LocalWorker));
         cancellationToken.ThrowIfCancellationRequested();
-        if (turn.Session.Source != TableSourceKind.SteamVision || !turn.PrefixComplete ||
+        if (turn.Session.Source is not (TableSourceKind.SteamVision or TableSourceKind.AkagiDirect) || !turn.PrefixComplete ||
             turn.Prefix.IsEmpty || turn.Key == null || !turn.IsCurrent(turn.Key, clock, cancellationToken))
             return null;
 

@@ -64,12 +64,12 @@ public sealed partial class Session : IAsyncDisposable
     public Session(PracticeSource source, string format, string home, IClock clock)
         : this(source.Open, format, home, clock) { }
 
-    private Session(Func<Tail>? open, string format, string home, IClock clock)
+    private Session(Func<Tail>? open, string format, string home, IClock clock, bool directMode=false)
     {
         this.format = format;
         this.home = home;
         this.clock = clock;
-        Flow = new(format, clock) { PracticeOperations = true };
+        Flow = new(format, clock) { PracticeOperations = true, Direct=directMode };
         operations = new(clock);
         tail = open?.Invoke();
 
@@ -95,6 +95,7 @@ public sealed partial class Session : IAsyncDisposable
 
     private async Task Consume(CancellationToken token)
     {
+        if (direct != null) { await PollDirect(token); return; }
         var readStart = clock.Now;
         var batch = await tail!.PollAsync(readStart, token);
         var read = clock.Now;
@@ -186,6 +187,7 @@ public sealed partial class Session : IAsyncDisposable
     {
         try
         {
+            if (direct != null) await CloseDirect();
             if (tail != null) await tail.DisposeAsync();
             if (writer != null) await writer.Drain();
         }

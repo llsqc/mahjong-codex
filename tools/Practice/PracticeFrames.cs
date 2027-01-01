@@ -48,7 +48,7 @@ public static class PracticeFrames
             result.Reference == flow.CurrentReference ? result : null;
         bool waiting = joint?.Thinking == true && reference != null;
         var advice = waiting ? null : decision?.Action ?? reference;
-        string source = joint == null || reference == null ? "实时练习" :
+        string source = reference == null ? "实时练习" : joint == null ? (flow.Direct ? "本地 Akagi" : "实时练习") :
             waiting ? "联合分析" : decision != null ? "Codex 建议" : "Akagi 兜底";
         var move = advice?.Move;
         var score = state.Scores[state.Self];

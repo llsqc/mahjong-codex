@@ -32,7 +32,7 @@ public sealed partial class Tracker : ITracker
 
     public Tracker(TableSession session, string matchId, string matchFormat)
     {
-        Require(session.Source == TableSourceKind.AkagiLog && !string.IsNullOrWhiteSpace(matchId)
+        Require(session.Source is TableSourceKind.AkagiLog or TableSourceKind.AkagiDirect && !string.IsNullOrWhiteSpace(matchId)
             && !matchId.Contains('/') && matchFormat is "east_only" or "hanchan");
         (this.session, this.matchId, format) = (session, matchId, matchFormat);
     }

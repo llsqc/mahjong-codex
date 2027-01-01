@@ -41,6 +41,8 @@ static class WindowCheck
     {
         var path=Path.Combine(Directory.CreateDirectory(Path.Combine(root,"logs","window")).FullName,"inspector.jsonl");
         File.WriteAllText(path,"");
+        if(typeof(MahjongCodex.App.App).GetProperty("LogClient",BindingFlags.Static|BindingFlags.NonPublic)?.GetValue(null) is not true)
+            throw new Exception("wrong startup mode");
         var app=new MahjongCodex.App.Unified.ClientPages(root);
         var window=app.Window;
         window.ShowActivated=false;
@@ -51,10 +53,25 @@ static class WindowCheck
         window.Show();
         try
         {
+            new AkagiSetup(Logs:Path.Combine(root,"logs")).Save(root);
+            await Task.Delay(120);
+            var buttons=Descendants(pane).OfType<System.Windows.Controls.Button>().ToArray();
+            void Click(string title)=>buttons.Single(b=>Equals(b.Content,title))
+                .RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            Click("开始分析   →");
+            if(pane.Busy || !pane.Status.Contains("请先刷新")) throw new Exception("missing selection");
+            Click("刷新会话");
+            await Task.Delay(120);
+            var picker=Descendants(pane).OfType<System.Windows.Controls.ComboBox>()
+                .Single(c=>c.SelectedItem is System.Windows.Controls.ComboBoxItem);
+            if(((System.Windows.Controls.ComboBoxItem)picker.SelectedItem).ToolTip as string!=path || pane.Busy)
+                throw new Exception("log discovery "+pane.Status);
+            Capture("selected");
+            var source=AkagiSetup.Load(root).Sessions(root).Single(s=>s.Path==path);
             var fake=new Probe();
             Func<IClock,JointAnalysis> factory=c=>new(fake,c);
             var method=typeof(PracticePane).GetMethod("RunAsync",BindingFlags.Instance|BindingFlags.NonPublic)!;
-            var monitor=(Task)method.Invoke(pane,[null,path,"hanchan",factory])!;
+            var monitor=(Task)method.Invoke(pane,[source,path,"hanchan",factory])!;
             File.AppendAllLines(path,rows.Take(4));
             for(int i=0;i<180 && !pane.Status.Contains("Akagi 参考 ·");i++) await Task.Delay(20);
             if(fake.Count!=1 || !pane.Status.Contains("Akagi 参考 ·")) throw new Exception(pane.Status);
@@ -116,6 +133,17 @@ static class WindowCheck
                     }
                 }
             }
+            var local=(Task)method.Invoke(pane,[null,path,"east_only",null])!;
+            await Task.Delay(200);
+            if(panel.HasTurn || panel.HasPosition) throw new Exception("old rows replayed");
+            File.AppendAllLines(path,rows.Take(4));
+            for(int i=0;i<120 && !panel.HasTurn;i++) await Task.Delay(20);
+            if(!panel.HasTurn || !panel.Origin.Contains("Akagi") || fake.Count!=1)
+                throw new Exception("local "+panel.Origin+" "+pane.Status);
+            Capture("local");
+            ((CancellationTokenSource)typeof(PracticePane).GetField("stop",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(pane)!).Cancel();
+            await local.WaitAsync(TimeSpan.FromSeconds(4));
+            if(panel.HasPosition || pane.Busy) throw new Exception("local stop");
             window.Close();
         }
         finally { if(window.IsVisible) window.Close(); }

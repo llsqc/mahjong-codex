@@ -161,7 +161,7 @@ public sealed partial class ClientPages
         });
         string? Value(TextBox box)=>string.IsNullOrWhiteSpace(box.Text)?null:box.Text.Trim();
         AkagiSetup Read()=>new(Value(exe),Value(logs),discover.IsChecked==true);
-        return Card("Akagi 路径",Label("独立引擎由主程序自动管理。以下设置仅用于完整 Akagi 备用模式，留空时使用默认位置。"),
+        return Card("Akagi 路径",Label("选择原版 Akagi 的程序位置或 logs 目录。留空时使用默认位置。"),
             Label("程序位置"),Row(exe,Button("选择程序",()=>{
                 var d=new Microsoft.Win32.OpenFileDialog{Filter="Akagi|akagi.exe"};
                 if(d.ShowDialog(window)==true)exe.Text=d.FileName;
@@ -169,13 +169,13 @@ public sealed partial class ClientPages
                 var d=new Microsoft.Win32.OpenFolderDialog{Title="选择 logs 目录"};
                 if(d.ShowDialog(window)==true)logs.Text=d.FolderName;
             })),discover,
-            Row(Button("保存设置",()=>Try(status,()=>{Read().Save(home);status.Text="已保存，返回对局助手后在备用连接中刷新会话。";}),true),
+            Row(Button("保存设置",()=>Try(status,()=>{Read().Save(home);status.Text="已保存，返回对局助手后刷新会话。";}),true),
                 Button("启动完整 Akagi",()=>Try(status,()=>{
                     var setup=Read();
                     var path=setup.Resolve(home);
-                    if(MessageBox.Show(window,path,"确认启动备用程序",MessageBoxButton.OKCancel,MessageBoxImage.Question,
+                    if(MessageBox.Show(window,path,"确认启动原版 Akagi",MessageBoxButton.OKCancel,MessageBoxImage.Question,
                         MessageBoxResult.Cancel)==MessageBoxResult.OK)
-                        status.Text=setup.Launch(home)?"已启动备用程序。":"备用程序已在运行。";
+                        status.Text=setup.Launch(home)?"已启动原版 Akagi。":"原版 Akagi已在运行。";
                 }))),status);
     }
 }

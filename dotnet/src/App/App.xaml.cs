@@ -13,6 +13,13 @@ namespace MahjongCodex.App;
 
 public partial class App : Application
 {
+    // The packaged entry point must not depend on a local worker or a Chrome extension.
+#if AKAGI_LOG_CLIENT
+    internal static bool LogClient => true;
+#else
+    internal static bool LogClient => false;
+#endif
+
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -25,7 +32,7 @@ public partial class App : Application
                 code = 1;
                 return;
             }
-            if (e.Args.Length == 0 && MahjongCodex.Practice.PracticeBrowser.Enabled)
+            if (e.Args.Length == 0 && LogClient)
             {
                 var client = new Unified.ClientPages(AppContext.BaseDirectory);
                 MainWindow = client.Window;
@@ -62,7 +69,7 @@ public partial class App : Application
             code = 1;
             MessageBox.Show(e.Args is ["--synthetic-log"]
                 ? "合成联调启动失败，请检查独立配置和合成库。"
-                : MahjongCodex.Practice.PracticeBrowser.Enabled
+                : LogClient
                     ? "启动失败，请检查本机应用目录、运行时与文件权限。"
                     : "启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
         }

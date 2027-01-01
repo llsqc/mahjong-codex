@@ -1,10 +1,10 @@
 # TASK-704 双赛制长局重连样本与负例自检
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 -
-工作树 -
+工作树 qa-704
 
 ## 归属
 qa，integration/qa，QA 子总控独立复验。一级负责生产 Session 跨线验收。

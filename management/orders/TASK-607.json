@@ -1,0 +1,7 @@
+{
+  "route": "integration-game",
+  "goal": "按 docs/batch26.md 验证局间重连后的直接下一局或终局，保持严格前缀和响应隔离。",
+  "paths": ["dotnet/src/WebFlow/PracticeBoundary.cs","dotnet/src/WebFlow/BetweenHands.cs","dotnet/tests/WebFlow.Tests/Task607/"],
+  "ui": false,
+  "reviews": []
+}

@@ -1,0 +1,9 @@
+{
+  "task": "TASK-602",
+  "sha": "eb238b69247c67f63472e2be54444fe59140516b",
+  "reviewer": "integration-game",
+  "result": "PASS",
+  "checks": "32 项定向及回归，4 项独立补充，20 场 140 局 1654 次本人舍牌",
+  "untested": "实机、真实日志、真实推理、跨线装配、归档与整包",
+  "report": "management/reviews/integration-game/TASK-602/eb238b69247c67f63472e2be54444fe59140516b.md"
+}

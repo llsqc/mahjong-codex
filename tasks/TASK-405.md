@@ -1,6 +1,6 @@
 # TASK-405 练习复盘缺失原因与纯文本牌图
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-404

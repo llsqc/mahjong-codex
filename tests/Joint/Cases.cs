@@ -1,9 +1,67 @@
 using System.Text.Json;
 using MahjongCodex.Domain;
+using MahjongCodex.Codex;
 using MahjongCodex.Practice;
 
 static class Cases
 {
+    sealed class WarmPeer(bool reject) : ISimulatedTransport
+    {
+        public readonly TaskCompletionSource Started=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public readonly TaskCompletionSource Release=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        string? response;
+
+        public Task WriteAsync(string line,CancellationToken token)
+        {
+            var message=JsonElement.Parse(line);
+            if(!message.TryGetProperty("id",out var number)) return Task.CompletedTask;
+            object result=message.GetProperty("method").GetString() switch
+            {
+                "initialize"=>new {},
+                "config/read"=>new {config=new {}},
+                "account/read"=>new {account=new {type="chatgpt",planType="pro"}},
+                "account/rateLimits/read"=>new {rateLimits=new {primary=new {usedPercent=0}}},
+                "model/list"=>new {data=new[]{new {model="gpt-6-luna",hidden=reject}}},
+                _=>throw new Exception("unexpected call")
+            };
+            response=JsonSerializer.Serialize(new {id=number.GetInt32(),result});
+            return Task.CompletedTask;
+        }
+
+        public async Task<string?> ReadAsync(CancellationToken token)
+        {
+            Started.TrySetResult();
+            await Release.Task.WaitAsync(token);
+            return response;
+        }
+        public void Dispose() {}
+    }
+
+    static async Task Warm(bool reject)
+    {
+        var clock=new MonotonicClock(TimeProvider.System);
+        var a=new WarmPeer(false);
+        var b=new WarmPeer(reject);
+        using var first=new DecisionClient(()=>a,clock,TimeProvider.System,MahjongCodex.Decision.Scheduler.DeadlineFor,true);
+        using var second=new DecisionClient(()=>b,clock,TimeProvider.System,MahjongCodex.Decision.Scheduler.DeadlineFor,true);
+        using var joint=new JointAnalysis(first,second,clock);
+        var warm=joint.WarmAsync(default);
+        await Task.WhenAll(a.Started.Task,b.Started.Task).WaitAsync(TimeSpan.FromSeconds(4));
+        a.Release.SetResult();
+        await Task.Delay(80);
+        if(warm.IsCompleted || joint.Status.Contains("已就绪")) throw new Exception("premature warmup");
+        b.Release.SetResult();
+        try
+        {
+            await warm.WaitAsync(TimeSpan.FromSeconds(4));
+            if(reject || !joint.Status.Contains("已就绪")) throw new Exception("missing warmup rejection");
+            await Task.WhenAll(first.WarmupAsync(clock.Now+TimeSpan.FromSeconds(4)).AsTask(),
+                second.WarmupAsync(clock.Now+TimeSpan.FromSeconds(4)).AsTask());
+        }
+        catch(CodexFailure e) when(reject && e.Code=="model_unavailable" && !joint.Status.Contains("已就绪")) {}
+        Console.WriteLine("PASS warm "+(reject?"rejected":"ready"));
+    }
+
     sealed class Controlled(string mode) : ICodexClient
     {
         public int Count;
@@ -14,7 +72,9 @@ static class Cases
             Count++;
             Ready.TrySetResult();
             if (mode=="cancel") await Resume.Task;
-            if (mode=="fail") throw new IOException();
+            if (mode=="fail") throw new IOException("PRIVATE");
+            if (mode is "redact" or "quota") throw new MahjongCodex.Codex.CodexFailure(
+                AdapterFailure.Unavailable, mode=="redact" ? "PRIVATE" : "usageLimitExceeded");
             var id=mode=="illegal" ? "outside" : request.Akagi.ActionId;
             return Answer.FromJson(JsonSerializer.Serialize(new {
                 decision_id=request.DecisionId,action_id=id,fact_ids=Array.Empty<string>(),reason="参考"
@@ -84,7 +144,10 @@ static class Cases
                 Event("tsumo",3,"?"),Event("dahai",3,other),Event("tsumo",0,tile),
                 rows[3].Replace("5m",tile).Replace("1135",(ts+=50).ToString()));
         }
-        await Push(rows[..4]);
+        await Push(rows[..3]);
+        bool actionBound=s.Flow.Snapshot!.Deadline==TimeSpan.MaxValue;
+        if(actionBound) clock.Now+=TimeSpan.FromSeconds(7);
+        await Push(rows[3]);
         var first=await a.Started.Task.WaitAsync(TimeSpan.FromSeconds(4));
         clock.Now+=TimeSpan.FromSeconds(6);
         joint.Tick(s);
@@ -93,7 +156,8 @@ static class Cases
         {
             a.Release.SetResult();
             await Until(()=>joint.CurrentAnswer?.Key.DecisionId==first);
-            if(joint.Result!=null) throw new Exception("late returned live");
+            if(actionBound != (joint.Result!=null))
+                throw new Exception("inconsistent operation lifetime");
         }
         await Push(rows[4]);
         if(joint.Result!=null || joint.CurrentAnswer!=null ||
@@ -104,7 +168,8 @@ static class Cases
         if(first==second || joint.Requests!=2 || !joint.Thinking) throw new Exception("not parallel");
         b.Release.SetResult();
         await Until(()=>joint.Result?.Key.DecisionId==second);
-        clock.Now=s.Flow.Snapshot!.Deadline-TimeSpan.FromMilliseconds(250);
+        clock.Now=s.Flow.Snapshot!.Deadline==TimeSpan.MaxValue ? clock.Now+TimeSpan.FromSeconds(8) :
+            s.Flow.Snapshot.Deadline-TimeSpan.FromMilliseconds(250);
         joint.Tick(s);
         if(joint.Result?.Key.DecisionId!=second) throw new Exception("revoked before live deadline");
         if(mode=="reverse")
@@ -128,13 +193,15 @@ static class Cases
             if(joint.Result!=third || joint.PreviousResult?.Key.DecisionId!=second ||
                 a.Count!=2 || b.Count!=1 || joint.Requests!=3) throw new Exception("stale leaked or retry");
         }
-        Console.WriteLine("PASS "+mode);
+        Console.WriteLine("PASS "+mode+(actionBound ? " (7s reference, 6s answer, action bound)" : " (legacy deadline)"));
     }
 
     public static async Task Run(string root,string[] rows)
     {
+        await Warm(false);
+        await Warm(true);
         foreach(string mode in new[]{"expired","reverse","retire"}) await Overlap(root,rows,mode);
-        foreach (string mode in new[]{"fail","illegal","cancel","chi"})
+        foreach (string mode in new[]{"fail","illegal","cancel","chi","redact","quota"})
         {
             var clock=new MonotonicClock(TimeProvider.System);
             var client=new Controlled(mode);
@@ -182,7 +249,17 @@ static class Cases
                 else
                 {
                     await Wait();
+                    string expected=mode switch { "redact"=>"adapter_failure", "quota"=>"usageLimitExceeded",
+                        "illegal"=>"invalid", _=>"transport_error" };
+                    if(joint.Failure!=expected || joint.Paused!=(mode=="quota") ||
+                        !joint.Status.Contains(expected) || joint.Status.Contains("PRIVATE"))
+                        throw new Exception("diagnostic "+mode+" "+joint.Failure);
                     if(PracticeFrames.Live(s,joint) is not {Status:"Akagi 兜底",SuggestedIndex:13}) throw new Exception("fallback");
+                    if(mode!="quota")
+                    {
+                        await Push([rows[4]]);
+                        if(joint.PreviousFailure!=expected) throw new Exception("lost previous failure");
+                    }
                 }
                 if(joint.Result!=null || client.Count!=1) throw new Exception(mode);
             }

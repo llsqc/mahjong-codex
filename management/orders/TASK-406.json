@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "仅实现练习桌 GameState 和 Scoring 操作窗口与状态，不改接入和界面",
+  "paths": ["dotnet/src/GameState/", "dotnet/src/Scoring/", "dotnet/tests/GameState.Tests/PracticeOperationsTests.cs", "dotnet/tests/Scoring.Tests/PracticeOperationsTests.cs"],
+  "ui": false,
+  "reviews": []
+}

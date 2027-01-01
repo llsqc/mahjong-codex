@@ -41,7 +41,7 @@ internal sealed class RoundLedger
                     ? before.Hand.Select(t => t!.Code).ToArray() : [];
                 details.Add(new(evidence.Kind, evidence.MatchMs, evidence.Expired, evidence.DisplayMs,
                     evidence.ThinkMs, tiles, before?.Draw?.Code,
-                    before?.DoraIndicators.OfType<Tile>().Select(t => t.Code).ToArray() ?? []));
+                    before?.DoraIndicators.OfType<Tile>().Select(t => t.Code).ToArray() ?? []) { MissReason = evidence.MissReason });
                 break;
             case "hora":
             case "ryukyoku":

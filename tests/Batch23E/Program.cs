@@ -76,6 +76,8 @@ for (int i = 1; i <= 20; i++)
     Need(game.Details?.Length == expected.Count && game.Rounds?.Length == hand &&
         game.Details.All(d => d.Tiles.Length is >= 2 and <= 14 && d.Dora.Length > 0 && d.DisplayMs == null) &&
         game.Rounds.All(r => r.EndScores != null && r.Result != "unknown"), "detailed archive");
+    Need(game.Plays.Zip(game.Details!).All(pair =>
+        (pair.First.Suggested == null) == (pair.Second.MissReason != null)), "reason coverage");
     if (i == 1) Need(game.Plays[0] is { Played: "5z", Drawn: false, Suggested: "1p", SuggestedDrawn: true },
         "different recommendation");
     Need(game.Plays.Skip(i == 1 ? 1 : 0).All(p => p.Suggested == null || p.Suggested == p.Played && p.SuggestedDrawn == p.Drawn), "mismatch");

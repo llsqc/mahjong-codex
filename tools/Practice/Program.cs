@@ -9,10 +9,10 @@ string home = AppContext.BaseDirectory;
 var menu = new SetupMenu(home);
 bool interactive = args.Length == 0 && !Console.IsInputRedirected && !Console.IsOutputRedirected;
 
-void Review(long slot, bool diff)
+void Review(long slot, bool diff, bool issues = false)
 {
     var game = PracticeJournal.Open(home, slot) ?? throw new InvalidDataException("slot");
-    PracticeReview.Write(slot, game, diff, Console.Out);
+    PracticeReview.Write(slot, game, diff, Console.Out, issues);
 }
 
 async Task Connect()
@@ -34,7 +34,6 @@ async Task Connect()
     {
         await using var session = source == null ? new Session(path, format, home, clock)
             : new Session(source, format, home, clock);
-        string last = "";
         while (!session.Finished)
         {
             if (Console.KeyAvailable && Console.ReadKey(true).Key == ConsoleKey.Q)
@@ -45,15 +44,13 @@ async Task Connect()
             }
             await session.Poll(stop.Token);
             if (session.Finished) break;
-            string screen = Screen(session, format);
-            if (screen != last)
+            if (session.NextScreen() is string screen)
             {
                 Console.Clear();
                 Console.WriteLine(screen);
                 session.MarkDisplayed();
-                last = screen;
             }
-            await Task.Delay(100, stop.Token);
+            await Task.Delay(session.PollDelayMs, stop.Token);
         }
         Console.Clear();
         if (session.Slot is long slot)
@@ -73,7 +70,7 @@ do
         if (interactive)
         {
             menu.Status();
-            Console.WriteLine("\nAkagi 练习复盘   ·   无联合推理\n1  连接练习桌    2  启动 Akagi    3  路径设置    4  刷新会话\nlist  历史    show 编号  复盘    diff 编号  分歧    q  退出");
+            Console.WriteLine("\nAkagi 练习复盘   ·   无联合推理\n1  连接练习桌    2  启动 Akagi    3  路径设置    4  刷新会话\nlist  历史    show 编号  复盘    diff 编号  分歧    issues 编号  提示异常    q  退出");
             args = (Console.ReadLine() ?? "q").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         }
         switch (args)
@@ -88,8 +85,8 @@ do
                 if (items.Count == 0) Console.WriteLine("暂无有效的练习记录。");
                 foreach (var i in items) Console.WriteLine($"#{i.Slot}    {Mode(i.Format)}    {i.Hands} 局    {i.Count} 次本人舍牌");
                 break;
-            case ["show" or "diff", var number] when long.TryParse(number, out var slot) && slot > 0:
-                Review(slot, args[0] == "diff"); break;
+            case ["show" or "diff" or "issues", var number] when long.TryParse(number, out var slot) && slot > 0:
+                Review(slot, args[0] == "diff", args[0] == "issues"); break;
             default: throw new ArgumentException();
         }
     }

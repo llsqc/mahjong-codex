@@ -14,6 +14,20 @@ public sealed class Session : IAsyncDisposable
     readonly RoundLedger ledger = new();
     public bool Recovering => boundary.Muted;
     public int Recoveries => boundary.Recoveries;
+    // Check expiry on every tick, but skip formatting an unchanged table.
+    public int PollDelayMs => Flow.Active && !Recovering ? 20 : 100;
+    long renderedRows = -1;
+    bool renderedAdvice;
+    public string? NextScreen()
+    {
+        if (Finished) return null;
+        bool advice = Flow.Suggestion != null;
+        if (Rows == renderedRows && advice == renderedAdvice) return null;
+        renderedRows = Rows;
+        renderedAdvice = advice;
+        return PracticeText.Screen(this, format);
+    }
+
     public void MarkDisplayed()
     {
         if (!Recovering && !Finished) Flow.MarkDisplayed();

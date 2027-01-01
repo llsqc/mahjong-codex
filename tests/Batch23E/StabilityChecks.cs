@@ -44,10 +44,10 @@ static class StabilityChecks
             Reply(demo[2],"1p",true);
             await s.Poll(default);
             At(210);
-            Need(PracticeText.Screen(s,"east_only").Contains("摸切 1筒"), "display");
+            Need(s.NextScreen()!.Contains("摸切 1筒"), "display");
             s.MarkDisplayed();
             At(5000);
-            Need(s.Flow.Suggestion == null, "five second limit");
+            Need(s.Flow.Suggestion == null && !s.NextScreen()!.Contains("摸切 1筒"), "five second limit");
             At(8700);
             Event(demo[3]); Event(draw); End();
             await s.Poll(default);
@@ -151,7 +151,89 @@ static class StabilityChecks
             var game=PracticeJournal.Open(home,s.Slot!.Value)!;
             Need(game.Recoveries==1 && game.Plays is [{Suggested:null},{Suggested:"1p"}],"quarantine");
         }
-        Need(PracticeJournal.History(home).Count==6,"unexpected writes");
+        // Active polling should expose a 100 ms window, but never flash a stale
+        // suggestion when both the response and the discard arrive in one read.
+        foreach (bool together in new[] {false, true})
+        {
+            At(0);
+            await using var s = New();
+            Need(s.PollDelayMs == 100 && s.NextScreen()!.Contains("等待新一场") &&
+                s.NextScreen() == null, "idle screen");
+            Start();
+            await s.Poll(default);
+            Need(s.PollDelayMs == 20, "active cadence");
+            Reply(demo[2],"1p",true);
+            if (!together)
+            {
+                At(s.PollDelayMs);
+                await s.Poll(default);
+                var text = s.NextScreen()!;
+                Need(text.Contains("摸切 1筒") && text.IndexOf("摸切 1筒") < text.IndexOf("手牌") &&
+                    s.NextScreen() == null, "prompt priority");
+                s.MarkDisplayed();
+            }
+            At(100);
+            Event(demo[3]);
+            await s.Poll(default);
+            Need(!s.NextScreen()!.Contains("摸切 1筒"), "stale suggestion");
+            Event(draw); End();
+            await s.Poll(default);
+            var game = PracticeJournal.Open(home,s.Slot!.Value)!;
+            var d = game.Details!.Single();
+            Need(d.MissReason == null && d.DisplayMs == (together ? (int?)null : 20) &&
+                d.MatchMs != null && s.NextScreen() == null, "display acknowledgement");
+            var writer = new StringWriter();
+            PracticeReview.Write(1,game,false,writer,true);
+            Need(writer.ToString().Contains(together ? "未记录显示" : "首显至出牌 80 ms"), "issue list");
+        }
+        await using (var s = New())
+        {
+            Start();
+            await s.Poll(default);
+            At(500);
+            Event(demo[3]); Event(draw); End();
+            await s.Poll(default);
+            var game = PracticeJournal.Open(home,s.Slot!.Value)!;
+            Need(game.Details!.Single().MissReason == "no_match", "missing reason roundtrip");
+            var writer = new StringWriter();
+            PracticeReview.Write(1,game,false,writer,true);
+            Need(writer.ToString().Contains("未收到可核对"), "missing label");
+        }
+        await using (var s = New())
+        {
+            At(0);
+            Event(demo[0]); Event(demo[1]);
+            var south = new {type="tsumo",actor=0,pai="S"};
+            var discard = new {type="dahai",actor=0,pai="S",tsumogiri=true};
+            Event(south); Reply(south,"S",true);
+            await s.Poll(default);
+            Need(s.NextScreen()!.Contains("摸切 南"), "first south");
+            s.MarkDisplayed();
+            At(250);
+            Event(discard);
+            foreach (int seat in new[]{1,2,3})
+            {
+                Event(new {type="tsumo", actor=seat,pai="?"});
+                Event(new {type="dahai", actor=seat,pai="8s",tsumogiri=true});
+            }
+            Reply(south,"S",true);
+            stamp++;
+            Event(south);
+            await s.Poll(default);
+            Need(s.Flow.Suggestion == null, "ambiguous reply leaked");
+            At(345);
+            Event(discard); Event(draw); End();
+            await s.Poll(default);
+            var game = PracticeJournal.Open(home,s.Slot!.Value)!;
+            Need(game.Details is [{MissReason:null, DisplayMs:0},{MissReason:"repeated_early"}] &&
+                game.Plays[1].Suggested == null, "early duplicate across layers");
+            var writer = new StringWriter();
+            PracticeReview.Write(1,game,false,writer,true);
+            Need(writer.ToString().Contains("同牌重复") && !writer.ToString().Contains("· 舍牌 1 "),
+                "250 ms threshold");
+        }
+        Need(PracticeJournal.History(home).Count==10,"unexpected writes");
+        Console.WriteLine("PASS active cadence, fast turns, stale suppression, missing reason roundtrip");
         Console.WriteLine("PASS expiry, first display, replay recovery, divergent rejection, kuikae, double ron");
     }
 }

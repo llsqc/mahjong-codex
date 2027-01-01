@@ -27,17 +27,28 @@ public static class PracticeReview
             timing += d.DisplayMs is int ms ? $" · 首显 {ms} ms" : " · 未记录显示";
             if (d.Expired) timing += " · 出牌时已过期";
         }
+        else timing += d.MissReason switch
+        {
+            "repeated_early" => " · 同牌重复，响应早于触发，已隔离",
+            "no_window" => " · 无合法决策窗口",
+            "no_match" => " · 未收到可核对的当巡参考",
+            _ => " · 未记录原因"
+        };
+        if (d.DisplayMs is int shown)
+            timing += $" · 首显至出牌 {d.ThinkMs - shown} ms";
         return timing;
     }
 
-    public static void Write(long slot, PracticeGame game, bool diff, TextWriter writer)
+    public static void Write(long slot, PracticeGame game, bool diff, TextWriter writer, bool issues = false)
     {
+        if (issues) writer.WriteLine("提示异常 · 无匹配、无首显、过期或首显距出牌不足 250 ms    统计按全场计算");
         writer.WriteLine($"练习记录 #{slot}   {Mode(game.Format)}  ·  {game.Hands} 局");
         int changed = 0, missing = 0, index = 0, normal = 0, matched = 0, declared = 0, locked = 0;
         for (int h = 1; h <= game.Hands; h++)
         {
-            if (game.Rounds is { } rounds)
-                writer.WriteLine($"\n第 {h} 局   {Round(rounds[h-1], game.Self)}");
+            bool heading = !diff && !issues;
+            if (heading && game.Rounds is { } allRounds)
+                writer.WriteLine($"\n第 {h} 局   {Round(allRounds[h-1], game.Self)}");
             int turn = 0;
             while (index < game.Plays.Length && game.Plays[index].Hand == h)
             {
@@ -52,10 +63,19 @@ public static class PracticeReview
                 if (d?.Kind == "locked") locked++;
                 if (d?.Kind == "riichi") declared++;
                 if (diff && !different) continue;
+                if (issues && p.Suggested != null && (d == null ||
+                    (!d.Expired && d.DisplayMs is int shown && d.ThinkMs - shown >= 250))) continue;
+                if (!heading && game.Rounds is { } rounds)
+                    writer.WriteLine($"\n第 {h} 局   {Round(rounds[h-1], game.Self)}");
+                heading = true;
                 writer.WriteLine($"第 {h} 局 · 舍牌 {turn}   实际 {Discard(p.Played,p.Drawn)}   Akagi {Discard(p.Suggested,p.SuggestedDrawn)}{(different ? "   有分歧" : "")}");
                 if (d == null) continue;
                 writer.WriteLine($"  {Timing(d)}");
-                writer.WriteLine($"  手牌 {Tiles(d.Tiles)}    摸入 {(d.Draw == null ? "无" : TileName(d.Draw))}    宝牌指示 {Tiles(d.Dora)}");
+                if (different && p.Played == p.Suggested)
+                    writer.WriteLine("  牌面相同，摸切与手切不同。");
+                if (d.Tiles.Length > 0)
+                    writer.WriteLine(PracticeTiles.RenderChinese(d.Tiles, p.Played, p.Suggested));
+                writer.WriteLine($"  手牌 {(d.Tiles.Length == 0 ? "未记录" : "如上")}    摸入 {(d.Draw == null ? "无" : TileName(d.Draw))}    宝牌指示 {Tiles(d.Dora)}");
             }
         }
         writer.WriteLine($"\n本人舍牌 {index} 次，分歧 {changed} 次，无匹配 {missing} 次。分歧仅比较舍牌和摸切，不代表失误。");
@@ -66,6 +86,14 @@ public static class PracticeReview
         }
         string rate = normal == 0 ? "无普通舍牌" : $"{matched}/{normal}（{100.0*matched/normal:F1}%）";
         writer.WriteLine($"普通舍牌匹配 {rate}    立直宣言 {declared}    立直后摸切 {locked}    历史恢复 {game.Recoveries}");
+        int quick = details.Count(d => d.DisplayMs is int ms && d.ThinkMs - ms < 250);
+        int valid = details.Count(d => d.DisplayMs != null && !d.Expired);
+        writer.WriteLine($"有首显且出牌时未过期 {valid}/{index}    首显至出牌不足 250 ms {quick}    已匹配未记录显示 {details.Count(d => d.MatchMs != null && d.DisplayMs == null)}");
+        int early = details.Count(d => d.MissReason == "repeated_early");
+        int absent = details.Count(d => d.MissReason == "no_window");
+        int other = details.Count(d => d.MissReason == "no_match");
+        if (missing > 0)
+            writer.WriteLine($"未匹配明细    重复同牌早到 {early}    无合法窗口 {absent}    其他未匹配 {other}    未记录原因 {missing - early - absent - other}");
         int[] delays = details.Where(d => d.DisplayMs != null).Select(d => d.DisplayMs!.Value).Order().ToArray();
         string latency = delays.Length == 0 ? "无首显样本" :
             $"首显 P95 {delays[(int)Math.Ceiling(delays.Length * .95) - 1]} ms";

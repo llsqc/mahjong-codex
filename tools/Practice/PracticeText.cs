@@ -32,6 +32,8 @@ public static class PracticeText
             $"座位 {state.Self}    点数 {string.Join(" / ", state.Scores)}\n" +
             $"手牌  {string.Join(" ", state.Hand.Select(t => t == null ? "?" : TileName(t.Code)))}\n" +
             $"宝牌指示  {string.Join(" ", state.DoraIndicators.Select(t => t == null ? "?" : TileName(t.Code)))}";
-        return $"{title}\n\n第 {flow.Hands} 局    已舍牌 {flow.Plays.Count} 次    事件 {session.Rows}    响应 {session.Responses}    恢复 {session.Recoveries}\n{info}\n\nAkagi 参考    {Advice(flow.Suggestion)}";
+        var action = flow.Suggestion;
+        var banner = action == null ? "等待当前动作" : $"▶  {Advice(action)}";
+        return $"{title}\n\n  Akagi 参考   │  {banner}\n\n第 {flow.Hands} 局    已舍牌 {flow.Plays.Count} 次    事件 {session.Rows}    响应 {session.Responses}    恢复 {session.Recoveries}\n{info}";
     }
 }

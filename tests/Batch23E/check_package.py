@@ -38,6 +38,10 @@ review = run("diff", "1")
 assert "实际 手切 白   Akagi 摸切 1筒   有分歧" in review
 assert "普通舍牌匹配" in review and "宝牌指示" in review and "无首显样本" in review
 assert sum(run("show", str(i)).count("实际 ") for i in range(1, 21)) == 1654
+assert "实=实际舍牌" in review and "荐=建议舍牌" in review
+issues = run("issues", "1")
+assert "已匹配未记录显示" in issues and "未记录显示" in issues and "有首显且出牌时未过期" in issues
+run("issues", "0", success=False)
 run("show", "21", success=False)
 assert before == {p: p.read_bytes() for p in folder.iterdir()}
 assert not (copy / "match-journal-v1").exists()

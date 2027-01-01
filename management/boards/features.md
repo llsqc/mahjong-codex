@@ -14,4 +14,4 @@
 | [TASK-407 练习桌未完成对局独立检查点](../../tasks/TASK-407.md) | P0 | DONE | feat-checkpoint | TASK-405 |
 | [TASK-408 检查点核对与整场复盘合档](../../tasks/TASK-408.md) | P0 | DONE | feat-recovery | TASK-407 |
 | [TASK-409 Codex 双通道异步推理与过期控制](../../tasks/TASK-409.md) | P0 | ASSIGNED | feat-409 | - |
-| [TASK-410 当前与上一巡建议并存](../../tasks/TASK-410.md) | P0 | READY | - | - |
+| [TASK-410 当前与上一巡建议并存](../../tasks/TASK-410.md) | P0 | ASSIGNED | feat-410 | - |

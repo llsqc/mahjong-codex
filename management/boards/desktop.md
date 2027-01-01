@@ -6,3 +6,4 @@
 |---|---|---|---|---|
 | [TASK-500 离线整场播放与复盘](../../tasks/TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
 | [TASK-501 独立中文验证中心与合成宿主](../../tasks/TASK-501.md) | P0 | DONE | desktop501 | - |
+| [TASK-502 图形练习牌面与复盘标记](../../tasks/TASK-502.md) | P0 | DONE | desktop502 | - |

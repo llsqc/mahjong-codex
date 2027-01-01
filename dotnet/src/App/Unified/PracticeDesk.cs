@@ -167,14 +167,14 @@ public sealed partial class PracticePane
             string consent=cloud ?
                 "本场将通过现有订阅向 Codex 发送本人手牌、公开局面、合法动作、计算事实和 Akagi 参考，消耗订阅额度。" :
                 "本场只使用本地 Akagi，不调用 Codex。";
-            if(MessageBox.Show(owner,$"{PracticeText.Mode(mode)} · 仅限本人 AI 练习桌。\n将打开专用雀魂网页，只读展示动作，停止时关闭专用窗口。\n\n{consent}",
+            if(MessageBox.Show(owner,$"{PracticeText.Mode(mode)} · 仅限本人 AI 练习桌。\n将打开普通 Chrome 窗口，使用独立配置保留登录状态。只读牌局展示动作，停止时关闭游戏标签页。\n\n{consent}",
                 "确认开始分析",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)
                 _=RunAsync(null,"",mode,cloud ? JointAnalysis.Connect : null);
         },true);
         start.MinWidth=145;
         start.MinHeight=42;
         area.Children.Add(Panel(Text("网页练习","Heading"),Inputs(format,analysis,start),
-            Text("确认后会打开专用雀魂网页。看到「等待开局」后再发牌，全程由你操作。"),
+            Text("确认后将用 Chrome 打开雀魂网页版，首次需登录。看到「等待开局」后再发牌，全程由你操作。"),
             Text("独立引擎自动启动和关闭，仅实时分析，不保存复盘。","Caption")));
         var row=new WrapPanel();
         row.Children.Add(source);

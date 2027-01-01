@@ -264,7 +264,7 @@ public sealed partial class PracticePane : UserControl
                 info.Text="请在专用网页登录，等待连接成功后再开始四人 AI 练习。";
                 caption.Text=$"MahjongCodex     /     {Mode(format)} · 独立引擎"+(joint==null?"":" + Codex");
             }
-            await using var s=core ? new Session(await PracticeBrowser.Open(home,cancel.Token),executable!,format,clock) :
+            await using var s=core ? new Session(await PracticeBrowser.Open(cancel.Token),executable!,format,clock) :
                 source==null ? new Session(path,format,home,clock) : new Session(source,format,home,clock);
             string? previousStatus = null;
             Current = s;
@@ -326,6 +326,14 @@ public sealed partial class PracticePane : UserControl
             }
             if(core) outcome="独立引擎本场已结束";
             saved = SavedSlot = s.Slot;
+        }
+        catch (IOException e) when (e.Message=="browser_missing")
+        {
+            outcome="未找到 Google Chrome，请先安装 Chrome";
+        }
+        catch (IOException e) when (e.Message=="browser_closed")
+        {
+            outcome="请关闭上次练习的专用 Chrome 窗口后重试";
         }
         catch (IOException e) when (e.Message=="core_missing")
         {

@@ -49,17 +49,20 @@ internal sealed class PracticeBrowser : IWebTail
     {
         string exe=new[]{
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Google","Chrome","Application","chrome.exe"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),"Microsoft","Edge","Application","msedge.exe")
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),"Google","Chrome","Application","chrome.exe"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Google","Chrome","Application","chrome.exe")
         }.FirstOrDefault(File.Exists) ?? throw new IOException("browser_missing");
         return new(exe) { UseShellExecute=false, ArgumentList={
             "--user-data-dir="+profile,"--no-first-run","--no-default-browser-check","--disable-extensions",
-            "--disable-sync","--disable-background-networking","--remote-debugging-port=0","--incognito","--app="+Start
+            "--disable-sync","--disable-background-networking","--remote-debugging-port=0","--disable-background-mode","--new-window",Start
         }};
     }
 
-    public static async Task<PracticeBrowser> Open(string home,CancellationToken token)
+    public static async Task<PracticeBrowser> Open(CancellationToken token)
     {
-        string profile=Path.GetFullPath(Path.Combine(EngineFolder(home),"direct-browser"));
+        // Keep site storage across package upgrades, separate from personal Chrome and portable files.
+        string profile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "MahjongCodex","PracticeChrome");
         if(Directory.Exists(profile) && (File.GetAttributes(profile)&FileAttributes.ReparsePoint)!=0)
             throw new IOException("profile");
         Directory.CreateDirectory(profile);
@@ -131,7 +134,7 @@ internal sealed class PracticeBrowser : IWebTail
             if(!msg.TryGetProperty("id",out var response)) continue;
             if(response.GetInt32()!=id || !msg.TryGetProperty("result",out var body) ||
                body.TryGetProperty("exceptionDetails",out _)) throw new IOException("page_lost");
-            return body.GetProperty("result");
+            return method=="Page.close" ? body : body.GetProperty("result");
         }
     }
 
@@ -156,21 +159,24 @@ internal sealed class PracticeBrowser : IWebTail
         using var stop=new CancellationTokenSource(750);
         try
         {
-            if(observer!=null && socket.State==WebSocketState.Open)
-                await Call("Runtime.callFunctionOn",new {objectId=observer,functionDeclaration="function(){this.stop()}"},stop.Token);
+            if(socket.State==WebSocketState.Open)
+            {
+                if(observer!=null) await Call("Runtime.callFunctionOn",new {objectId=observer,functionDeclaration="function(){this.stop()}"},stop.Token);
+                // A normal window can contain other tabs. Close only the attached game page.
+                await Call("Page.close",new {},stop.Token);
+            }
         }
         catch(Exception e) when(e is IOException or WebSocketException or OperationCanceledException or InvalidOperationException) { }
         finally
         {
             socket.Dispose();
-            if(!browser.HasExited)
+            if(observer!=null && !browser.HasExited)
             {
                 try
                 {
-                    browser.CloseMainWindow();
-                    using var timeout=new CancellationTokenSource(1500);
+                    using var timeout=new CancellationTokenSource(3000);
                     try { await browser.WaitForExitAsync(timeout.Token); }
-                    catch(OperationCanceledException) { if(!browser.HasExited) browser.Kill(true); }
+                    catch(OperationCanceledException) { /* Never force-close Chrome or interrupt profile writes. */ }
                 }
                 catch(Exception e) when(e is InvalidOperationException or System.ComponentModel.Win32Exception) { }
             }

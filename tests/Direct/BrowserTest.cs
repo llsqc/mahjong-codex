@@ -11,12 +11,18 @@ static class BrowserTest
         var root=Path.GetFullPath("scratch/browser28-"+Guid.NewGuid().ToString("N"));
         var type=typeof(Session).Assembly.GetType("MahjongCodex.Practice.PracticeBrowser")!;
         var start=(ProcessStartInfo)type.GetMethod("LaunchInfo",BindingFlags.NonPublic|BindingFlags.Static)!.Invoke(null,[root])!;
+        if(!start.FileName.EndsWith("chrome.exe",StringComparison.OrdinalIgnoreCase) ||
+            !start.ArgumentList.Contains("--new-window") || start.ArgumentList.Last()!="https://game.maj-soul.com/1/" ||
+            start.ArgumentList.Any(x=>x.StartsWith("--app") || x=="--incognito"))
+            throw new Exception("normal Chrome launch");
         start.ArgumentList.RemoveAt(start.ArgumentList.Count-1);
-        start.ArgumentList.Add("--headless=new");
+        // Use a visible, isolated Chrome window with a synthetic local file only.
         start.ArgumentList.Add("--host-resolver-rules=MAP * ~NOTFOUND");
         string file=root+".html";
         File.WriteAllText(file,"""
             <!doctype html><script>
+                document.title=localStorage.getItem("practice-test")==="saved"?"PracticeRestored":"PracticeFirst";
+                localStorage.setItem("practice-test","saved");
                 window.view={DesktopMgr:{Inst:{seat:0}}};
                 for(const k of ['NewRound','DealTile','DiscardTile','ChiPengGang','AnGangAddGang','Hule','NoTile','LiuJu','GameEndResult'])
                     view['Action'+k]={play(data){return this===view['Action'+k] && !!data;}};
@@ -43,6 +49,8 @@ static class BrowserTest
             var attach=(Task)type.GetMethod("Attach",BindingFlags.NonPublic|BindingFlags.Instance)!
                 .Invoke(page,[endpoint,token,fixture])!;
             await attach;
+            child.Refresh();
+            if(!child.MainWindowTitle.Contains("PracticeFirst")) throw new Exception("missing Chrome window");
             var clock=new MonotonicClock(TimeProvider.System);
             var fake=new Mock();
             using var joint=new JointAnalysis(fake,clock);
@@ -61,6 +69,25 @@ static class BrowserTest
             if(joint.Result!=null || s.Flow.Suggestion!=null)throw new Exception("stale");
             Console.WriteLine("PASS Chromium offline fixture -> visible action -> real CPU -> mock Codex -> clear");
         }
-        finally { if(!child.HasExited) child.Kill(true); }
+        finally { if(!child.HasExited && !child.WaitForExit(5000)) child.Kill(true); }
+        using var again=Process.Start(start)!;
+        try
+        {
+            for(int i=0;i<100;i++)
+            {
+                await Task.Delay(100);
+                again.Refresh();
+                if(again.MainWindowTitle.Contains("PracticeRestored"))
+                {
+                    Console.WriteLine("PASS normal Chrome restart retained synthetic localStorage");
+                    return;
+                }
+            }
+            throw new Exception("profile restart");
+        }
+        finally
+        {
+            if(!again.HasExited) { again.CloseMainWindow(); if(!again.WaitForExit(5000)) again.Kill(true); }
+        }
     }
 }

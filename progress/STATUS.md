@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第30批 · Chrome 普通窗口修订
+
+主仓 scratch/Batch30-Chrome-1/MahjongCodex.exe。普通 Chrome 独立持久配置，停止仅请求关闭游戏标签。tests/Direct 用隔离本地页面两次启动验证 localStorage 保留，真实本地 CPU 与模拟 Codex 通过。未验证真实登录有效期或实机联动。下文为历史。
+
 ## 第30批 · 正式首页与实时分析
 
 本机主仓 scratch/Batch30-0081bf14/MahjongCodex.exe。三页统一样式，正式首页直接进入网页练习。离线核心验证通过，两个链接样本受权限限制，真实网页与真实 Codex 待用户确认后实测。[验收记录](../reports/batch30/README.md)。以下为历史。

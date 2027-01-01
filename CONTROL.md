@@ -4,10 +4,10 @@
 
 ## 当前交接快照
 
-- 2027-01-02 02:18（本机 UTC+8），一级，integration/control 第30批。复核前任交接及全文。TASK-411、412 均 DONE，features e6e1eb4 整合至 3f542e8。两张卡解绑，停派，六卡冻结不变。不得继承授权。
-- 本地 main 和缓存 origin/main 为 c02840e（PR #7）。本轮未刷新远端、未推送，control、features、visual 有本地提交。原机 47 棵工作树，保留原开发树。handover 提示本地领先及多棵历史开发树无远端跟踪，换机前另核对。原机 scratch/Batch30-Action-1 不随 Git 迁移。勿热替换旧进程，换机须先核对源码版本和[恢复入口](HOME.md)。
-- 日志练习按操作保留建议，等待双通道预热。旧版获准核对一次指定检查点和对应会话、一次合成真实诊断。首个合成决策在发送前失败，未重试。没有旧场逐次请求证据。新版仅离线验收。参见[进度](progress/STATUS.md)和[架构](docs/architecture.md)。
-- 合并与候选生产、测试、打包源码一致。统一包构建、CheckJoint、离屏 WPF、一级 16 秒等待等模拟和清单校验通过。管理 check、verify、差异检查已复核。[下一步](progress/NEXT.md)等授权验证真实预热、实时返回与一巡回看。未验完整实局及全量视觉，旧 TASK-219 链接测试未复测。
+- 2027-01-02 02:34（本机 UTC+8），一级，integration/control 第30批。复核 dc68c64 交接与全文。TASK-411、412 均 DONE，features e6e1eb4、visual 865e0e3 已整合，业务提交 3f542e8。用户反馈本机试用暂未发现问题，未提供逐巡指标。停派、六卡冻结不变，授权不继承。
+- 本轮仅推送已验收的三条集成线并提交 control 到 main 的 PR，未授权合并。同步前刷新 origin/main 为 c02840e（PR #7）。下次接任先刷新并查 PR 状态，核对 git merge-base --is-ancestor 3f542e8 origin/main。未合入前 main 暂不含本次修复。历史任务树有缺少同名远端的情况，提交是否已备份以可达性为准。
+- 原机 47 棵树。仅盘点清理候选，未删除。原机 scratch/Batch30-Action-1 便携包不随 Git 迁移。换机先核对源码版本和[恢复入口](HOME.md)。不热替换旧进程。
+- 原版日志练习按实际操作保留建议，双通道均完成预热才就绪。隔离候选和整合版源码一致，331 项定向、CheckJoint、离屏 WPF、一级 16 秒模拟及清单校验通过。本轮复核管理 check、verify、差异和提交范围，未重新读取实局或实发。详见[进度](progress/STATUS.md)及[待办](progress/NEXT.md)。未验整局指标、全量视觉，旧 TASK-219 链接测试未复测。
 
 ## 新会话先做什么
 

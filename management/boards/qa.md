@@ -9,3 +9,4 @@
 | [TASK-702 跨进程复盘与存档可靠性自动化](../../tasks/TASK-702.md) | P0 | DONE | qa-702 | TASK-700 |
 | [TASK-703 双赛制练习桌操作样本与离线回归](../../tasks/TASK-703.md) | P0 | DONE | qa-703 | - |
 | [TASK-704 双赛制长局重连样本与负例自检](../../tasks/TASK-704.md) | P0 | DONE | qa-704 | - |
+| [TASK-705 双赛制局间恢复与提前建议样本](../../tasks/TASK-705.md) | P0 | READY | - | - |

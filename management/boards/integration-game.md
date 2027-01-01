@@ -9,3 +9,4 @@
 | [TASK-602 练习桌事件处理与本人舍牌记录](../../tasks/TASK-602.md) | P0 | DONE | practice602 | - |
 | [TASK-603 练习桌同巡参考证据与首显回执](../../tasks/TASK-603.md) | P0 | DONE | evidence603 | TASK-602 |
 | [TASK-604 练习桌当巡未匹配原因](../../tasks/TASK-604.md) | P0 | DONE | miss604 | TASK-603 |
+| [TASK-605 练习桌 MJAI 操作匹配与投影](../../tasks/TASK-605.md) | P0 | DONE | ops605 | TASK-604 |

@@ -30,6 +30,7 @@ public static partial class PracticeJournal
 
         using var pins = new DirectoryPins();
         var folder = pins.Open(root, create: true, CheckpointFolder)!;
+        using var lease = LockCheckpoint(folder, id);
         var target = Path.Combine(folder, CheckpointName(id));
         var temp = Path.Combine(folder, $"{Guid.NewGuid():N}.tmp");
         var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None);
@@ -61,6 +62,12 @@ public static partial class PracticeJournal
         using var pins = new DirectoryPins();
         var folder = pins.Open(root, create: false, CheckpointFolder);
         if (folder == null) return;
+        using var lease = LockCheckpoint(folder, id);
+        ClearFile(folder, id);
+    }
+
+    private static void ClearFile(string folder, Guid id)
+    {
         var path = Path.Combine(folder, CheckpointName(id));
         CheckExisting(path);
         File.Delete(path);

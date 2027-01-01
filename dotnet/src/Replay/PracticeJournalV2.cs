@@ -24,7 +24,13 @@ public static partial class PracticeJournal
     }
     private const int MaxV2Bytes = 2 * MaxBytes;
 
+    private sealed record Recovered(Detailed Data, int LivePlays, int LiveOperations);
+
     private static byte[] Encode(PracticeGame game, long slot) =>
+        game.LivePlays is int plays && game.LiveOperations is int operations
+            ? JsonSerializer.SerializeToUtf8Bytes(new Entry<Recovered>(4, slot,
+                new(new(game.Format, game.Hands, game.Plays, game.Details!, game.Rounds!, game.Self, game.Recoveries)
+                    { Operations = game.Operations }, plays, operations)), Options) :
         game.Details == null
             ? JsonSerializer.SerializeToUtf8Bytes(new Entry<Legacy>(1, slot,
                 new(game.Format, game.Hands, game.Plays)), Options)
@@ -41,19 +47,25 @@ public static partial class PracticeJournal
             var old = entry.Game.Deserialize<Legacy>(Options) ?? throw new InvalidDataException("missing_game");
             return new(old.Format, old.Hands, old.Plays);
         }
-        Require(entry.Version is 2 or 3);
-        var data = entry.Game.Deserialize<Detailed>(Options) ?? throw new InvalidDataException("missing_game");
-        Require((entry.Version == 3) == (data.Operations != null));
+        Require(entry.Version is 2 or 3 or 4);
+        var recovered = entry.Version == 4
+            ? entry.Game.Deserialize<Recovered>(Options) ?? throw new InvalidDataException("missing_recovery") : null;
+        if (recovered != null) Require(slot > 0 && recovered.Data != null);
+        var data = recovered?.Data ?? entry.Game.Deserialize<Detailed>(Options) ?? throw new InvalidDataException("missing_game");
+        if (entry.Version != 4) Require((entry.Version == 3) == (data.Operations != null));
         var game = new PracticeGame(data.Format, data.Hands, data.Plays)
         {
+            LivePlays = recovered?.LivePlays, LiveOperations = recovered?.LiveOperations,
             Details = data.Details, Rounds = data.Rounds, Self = data.Self, Recoveries = data.Recoveries, Operations = data.Operations
         };
         CheckEvidence(game);
+        if (recovered != null) CheckSources(game);
         return game;
     }
 
     private static PracticeGame Snapshot(PracticeGame game)
     {
+        Require(game.LivePlays == null && game.LiveOperations == null);
         Require(game.Operations == null || game.Operations.Length is > 0 and <= 16384);
         game = game with {
             Plays = [.. game.Plays],

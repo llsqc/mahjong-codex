@@ -15,3 +15,5 @@
 | [TASK-408 检查点核对与整场复盘合档](../../tasks/TASK-408.md) | P0 | DONE | feat-recovery | TASK-407 |
 | [TASK-409 Codex 双通道异步推理与过期控制](../../tasks/TASK-409.md) | P0 | DONE | feat-409 | - |
 | [TASK-410 当前与上一巡建议并存](../../tasks/TASK-410.md) | P0 | DONE | feat-410 | - |
+| [TASK-411 联合推理失败排查与持续接收](../../tasks/TASK-411.md) | P0 | READY | - | - |
+| [TASK-412 练习按实际操作结束决策](../../tasks/TASK-412.md) | P0 | READY | - | - |

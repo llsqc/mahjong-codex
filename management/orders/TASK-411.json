@@ -1,0 +1,17 @@
+{
+  "route": "features",
+  "goal": "检查协议、模型配置、失败原因，练习已匹配决策取消固定推理时限，双通道保留实际操作边界，安全合法性校验不变。",
+  "paths": [
+    "tools/Practice/JointAnalysis.cs",
+    "dotnet/src/Decision/Scheduler.cs",
+    "tests/Joint/Program.cs",
+    "tests/Joint/Cases.cs",
+    "dotnet/src/Codex/Protocol.cs",
+    "dotnet/src/Codex/DecisionClient.cs",
+    "dotnet/src/Codex/Transport/Subscription.cs"
+  ],
+  "ui": false,
+  "reviews": [
+    "control"
+  ]
+}

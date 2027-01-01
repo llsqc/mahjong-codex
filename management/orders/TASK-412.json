@@ -1,0 +1,22 @@
+{
+  "route": "features",
+  "goal": "本人未操作前持续显示有效建议，取消练习的固定匹配与高亮时限，保留重连、过期防护及历史兼容，实际舍牌轮换。",
+  "paths": [
+    "tools/Practice/Session.cs",
+    "tools/Practice/PracticeWindow.cs",
+    "tools/Practice/PracticeFrames.cs",
+    "tools/Practice/OperationLedger.cs",
+    "dotnet/src/App/Unified/",
+    "dotnet/src/GameState/",
+    "dotnet/src/Replay/",
+    "tests/Joint/WindowCheck.cs",
+    "dotnet/src/WebFlow/PracticeFlow.cs",
+    "dotnet/src/WebMatch/Matcher.cs",
+    "dotnet/src/WebStream/Guard.cs",
+    "dotnet/src/Domain/Table.cs"
+  ],
+  "ui": true,
+  "reviews": [
+    "visual"
+  ]
+}

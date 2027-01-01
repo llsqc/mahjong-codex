@@ -1,10 +1,10 @@
 # TASK-607 练习桌局间恢复与结算连续性
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 TASK-606
-工作树 -
+工作树 between607
 
 ## 归属与委托
 

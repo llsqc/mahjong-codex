@@ -9,6 +9,8 @@ public sealed record PracticeDetail(string Kind, int? MatchMs, bool Expired, int
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? MissReason { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UntilAction { get; init; }
 }
 public sealed record PracticeRound(string Wind, int Number, int Honba, int[] Scores, int[]? EndScores, string Result);
 
@@ -110,14 +112,14 @@ public static partial class PracticeJournal
                 throw new InvalidDataException("invalid_detail");
             var play = game.Plays[i] ?? throw new InvalidDataException("missing_discard");
             if (play.Suggested == null)
-                Require(d.MatchMs == null && d.DisplayMs == null && !d.Expired &&
+                Require(!d.UntilAction && d.MatchMs == null && d.DisplayMs == null && !d.Expired &&
                     d.MissReason is null or "repeated_early" or "no_window" or "no_match");
             else
             {
-                Require(d.MissReason == null && d.MatchMs is >= 0 and < 5000 && d.MatchMs <= d.ThinkMs);
-                Require(d.Expired == (d.ThinkMs >= 5000));
+                Require(d.MissReason == null && d.MatchMs is >= 0 && d.MatchMs <= d.ThinkMs && (d.UntilAction || d.MatchMs < 5000));
+                Require(d.Expired == (!d.UntilAction && d.ThinkMs >= 5000));
                 if (d.DisplayMs is int displayed)
-                    Require(displayed >= d.MatchMs && displayed < 5000 && displayed <= d.ThinkMs);
+                    Require(displayed >= d.MatchMs && (d.UntilAction || displayed < 5000) && displayed <= d.ThinkMs);
             }
             try
             {

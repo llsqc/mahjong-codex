@@ -8,6 +8,9 @@ public sealed record PracticeOperation(int Hand, long Seq, long EndSeq, string T
     string? Tile, string Scope, string[] Choices, string? Suggested, string? Actual, string Outcome,
     int? MatchMs, int? DisplayMs, int ElapsedMs)
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool UntilAction { get; init; }
+
     public static string Code(Move move, string? winningTile = null) => move.Kind switch
     {
         "pass" => "pass",
@@ -63,10 +66,10 @@ public static partial class PracticeJournal
             Require(op.Actual == null || MoveCode.IsMatch(op.Actual));
             Require((op.Outcome == "observed") == (op.Actual != null));
             Require(op.Outcome != "unclaimed" || op.Choices.Contains("pass"));
-            Require(op.Suggested == null ? op.MatchMs == null && op.DisplayMs == null :
+            Require(op.Suggested == null ? !op.UntilAction && op.MatchMs == null && op.DisplayMs == null :
                 op.Scope == "choice" && op.Choices.Contains(op.Suggested) &&
-                op.MatchMs is >= 0 and < 5000 && op.MatchMs <= op.ElapsedMs &&
-                (op.DisplayMs == null || op.DisplayMs >= op.MatchMs && op.DisplayMs < 5000 &&
+                op.MatchMs is >= 0 && (op.UntilAction || op.MatchMs < 5000) && op.MatchMs <= op.ElapsedMs &&
+                (op.DisplayMs == null || op.DisplayMs >= op.MatchMs && (op.UntilAction || op.DisplayMs < 5000) &&
                     op.DisplayMs <= op.ElapsedMs));
             seq = op.Seq;
             hand = op.Hand;

@@ -69,7 +69,7 @@ public sealed partial class Session : IAsyncDisposable
         this.format = format;
         this.home = home;
         this.clock = clock;
-        Flow = new(format, clock) { PracticeOperations = true, Direct=directMode };
+        Flow = new(format, clock) { PracticeOperations = true, Direct=directMode, UntilAction=!directMode };
         operations = new(clock);
         tail = open?.Invoke();
 
@@ -217,7 +217,15 @@ public sealed partial class Session : IAsyncDisposable
     bool existing;
     public Guid CheckpointId => writer?.Id ?? Guid.Empty;
     public bool CheckpointFailed => writer?.Failed == true;
-    PracticeGame Snapshot() => ledger.Snapshot(format, Flow, Recoveries) with { Operations = operations.Snapshot(Rows) };
+    PracticeGame Snapshot()
+    {
+        var game = ledger.Snapshot(format, Flow, Recoveries) with { Operations = operations.Snapshot(Rows) };
+        if (Flow.UntilAction && game.Details is {} details)
+            for (int i=0;i<details.Length;i++)
+                if (details[i] is { ThinkMs: >= 5000, MatchMs: not null })
+                    details[i]=details[i] with { UntilAction=true };
+        return game;
+    }
 
     void Checkpoint()
     {

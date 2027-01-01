@@ -25,6 +25,9 @@ public sealed class Matcher : IMatcher
     // A diagnostic never participates in Resolve or authorizes a reply.
     private Window? repeatedDraw;
     private readonly Dictionary<(Trigger, int), (TimeSpan Seen, long Stamp)> blocked = [];
+    // Unbounded decision windows are opt-in for the authorized practice reader only.
+    public bool UntilAction { get; init; }
+    private bool ActionBound(TableSnapshot turn) => UntilAction && turn.Deadline == TimeSpan.MaxValue;
     public bool RepeatedEarly { get; private set; }
     private long epoch, sequence;
     private TimeSpan last;
@@ -113,8 +116,8 @@ public sealed class Matcher : IMatcher
                     }
                     if (kind == "dora" && draw is { } d && turn != null)
                     {
-                        if (conflict || !row.Live || last - d.Seen >= Limit ||
-                            turn.Deadline != d.Seen + Limit || stamp < d.Data.GetProperty("ts_ms").GetInt64())
+                        if (conflict || !row.Live || !ActionBound(turn) &&
+                            (last - d.Seen >= Limit || turn.Deadline != d.Seen + Limit) || stamp < d.Data.GetProperty("ts_ms").GetInt64())
                             return null;
                         // Open only on the tracker's complete snapshot. Reuse the draw coordinates,
                         // never a fresh five-second budget or a different decision.
@@ -162,7 +165,7 @@ public sealed class Matcher : IMatcher
         var key = Trigger.Parse(raw);
         bool repeated = !seen.Add(key);
         if (!row.Live || turn?.Key == null || turn.Sequence != row.Seq ||
-            !turn.IsCurrent(turn.Key, new Clock(last), default) || turn.Deadline - row.Seen > Limit ||
+            !turn.IsCurrent(turn.Key, new Clock(last), default) || !ActionBound(turn) && turn.Deadline - row.Seen > Limit ||
             !turn.PrefixComplete || turn.Prefix.IsEmpty || !turn.Legal!.Reasons.IsDefaultOrEmpty ||
             Trigger.From(turn.Prefix[^1]) != key || !ids.Add(turn.Key)) return null;
 

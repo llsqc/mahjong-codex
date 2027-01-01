@@ -1,6 +1,6 @@
 # TASK-412 练习按实际操作结束决策
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 -
@@ -20,4 +20,4 @@
 
 ## 进度
 
-等待分派。
+完成按实际操作结束决策及长记录兼容。联合 TASK-411 离线验证通过，见 reports/TASK-412/check.md。交 features 与 visual 复核。

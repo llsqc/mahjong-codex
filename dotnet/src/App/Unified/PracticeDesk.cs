@@ -183,7 +183,7 @@ public sealed partial class PracticePane
         expiry.Stop();
         unmarked=value.Turn==null ? null : value with { Turn=null, Trial=null };
         Publish?.Invoke(value);
-        if(value.Turn is not {} turn) return;
+        if(value.Turn is not {} turn || turn.Deadline==TimeSpan.MaxValue) return;
         var remaining=turn.Deadline-clock.Now;
         if(remaining<=TimeSpan.Zero) ClearExpired();
         else { expiry.Interval=remaining; expiry.Start(); }
@@ -198,7 +198,7 @@ public sealed partial class PracticePane
         else { caption.Text="等待下一次决策"; info.Text=""; }
     }
 
-    void ShowAnalysis(Session session,string? status,bool joint,bool core,bool previousPending=false,bool expired=false)
+    void ShowAnalysis(Session session,string? status,bool joint,bool core,bool previousPending=false,string? previousFailure=null,bool expired=false)
     {
         if(session.Note is {} note)
         {
@@ -215,7 +215,8 @@ public sealed partial class PracticePane
         {
             if(previousPending && session.Note==null && !expired) info.Text="等待本巡 Akagi 参考";
             info.Text+="\n上一巡 · 仅供回看    "+previous.Text +
-                (previousPending && previous.Codex==null ? "    Codex 分析中" : "");
+                (previous.Codex!=null ? "" : previousPending ? "    Codex 分析中" :
+                    previousFailure!=null ? $"    Codex 未返回（{previousFailure}）" : "");
         }
     }
 

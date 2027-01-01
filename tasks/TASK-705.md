@@ -1,6 +1,6 @@
 # TASK-705 双赛制局间恢复与提前建议样本
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 -

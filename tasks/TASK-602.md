@@ -1,6 +1,6 @@
 # TASK-602 练习桌事件处理与本人舍牌记录
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 state
 依赖 -
@@ -28,4 +28,4 @@
 
 ## 进度
 
-待分配。
+合成练习流与可复用夹具完成，12 项定向测试通过，见 reports/TASK-602/README.md。已通过 audit、[路线复验](../management/reviews/integration-game/TASK-602/eb238b69247c67f63472e2be54444fe59140516b.md)及 accept。合并候选按复验报告同一过滤器重跑 32 项，零失败零跳过。整包待一级。

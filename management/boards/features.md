@@ -11,3 +11,4 @@
 | [TASK-404 练习复盘逐巡证据与局况存档](../../tasks/TASK-404.md) | P0 | DONE | feat-evidence | TASK-403 |
 | [TASK-405 练习复盘缺失原因与纯文本牌图](../../tasks/TASK-405.md) | P0 | DONE | feat-tiles | TASK-404 |
 | [TASK-406 练习桌完整操作窗口与规则状态](../../tasks/TASK-406.md) | P0 | DONE | feat-operations | - |
+| [TASK-407 练习桌未完成对局独立检查点](../../tasks/TASK-407.md) | P0 | READY | - | TASK-405 |

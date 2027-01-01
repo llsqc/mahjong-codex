@@ -1,0 +1,9 @@
+{
+  "report": "management/reviews/features/TASK-407/8aebddb007e9031382c35f3e18fecaaeaf0af897.md",
+  "untested": "跨线装配、整包、实机、文件符号链接、掉电、恶意并发",
+  "result": "PASS",
+  "sha": "8aebddb007e9031382c35f3e18fecaaeaf0af897",
+  "checks": "audit 6 files, 25/25 tests, 4 sessions, interruption exit 42 recovered old record, v1-3 formal bytes unchanged",
+  "reviewer": "features",
+  "task": "TASK-407"
+}

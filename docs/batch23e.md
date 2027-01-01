@@ -1,5 +1,7 @@
 # 第 23 批第五阶段 · Akagi 只读练习桌
 
+两条路线已停派，见[整合报告](../reports/batch23e/README.md)。以下记录原始授权与约定。
+
 用户授权仅 integration-game 与 features 两条二级各自主拆一张卡、创建一名三级并组织验收。沿用 23d 派单流程，在本线 scratch/l3.json 登记。仅合成，不打开真实日志、实机、Steam、真实推理、账户或联网，不动 070/078/099、不发布。两卡均为非 UI，一级另行做独立交叉复验和便携装配。
 
 ## integration-game 602

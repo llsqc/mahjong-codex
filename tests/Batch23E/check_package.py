@@ -1,0 +1,40 @@
+"""Smoke-test a trusted local build and the synthetic directory produced by CheckPractice."""
+from pathlib import Path
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+if not __debug__:
+    raise SystemExit("Assertions required")
+package, fixture = (Path(s).resolve(strict=True) for s in sys.argv[1:])
+copy = Path(tempfile.mkdtemp(prefix="practice-check-", dir="scratch")).resolve()
+shutil.copytree(package, copy, dirs_exist_ok=True)
+env = {k: v for k, v in os.environ.items() if not k.upper().startswith("DOTNET_ROOT")}
+env["PATH"] = str(Path(os.environ["SystemRoot"]) / "System32")
+
+
+def run(*args, success=True):
+    result = subprocess.run([copy / "MahjongCodex.Practice.exe", *args], cwd=copy, env=env,
+                            input="", capture_output=True, encoding="utf8", timeout=20)
+    assert result.returncode == (0 if success else 1), result.stderr
+    return result.stdout
+
+
+folder = copy / "practice-journal-v1"
+assert "暂无有效" in run("list") and not folder.exists()
+run("1", success=False)
+shutil.copytree(fixture / folder.name, folder)
+before = {p: p.read_bytes() for p in folder.iterdir()}
+assert len(before) == 20
+items = run("list").splitlines()
+assert len(items) == 20 and items[0].startswith("#20 ") and items[-1].startswith("#1 ")
+assert sum("四人东风" in item for item in items) == 10
+assert sum("四人半庄" in item for item in items) == 10
+assert "实际 手切 白   Akagi 摸切 1筒   有分歧" in run("diff", "1")
+assert sum(run("show", str(i)).count("实际 ") for i in range(1, 21)) == 1654
+run("show", "21", success=False)
+assert before == {p: p.read_bytes() for p in folder.iterdir()}
+assert not (copy / "match-journal-v1").exists()
+print("PASS private runtime, offline-only CLI, 20 cold opens, 1654 rows, diff, no writes")

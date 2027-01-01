@@ -1,5 +1,11 @@
 # 项目进度
 
+## 第 23 批第五阶段 · Akagi 网页练习桌
+
+仅 integration-game 和 features 各组织一个三级，602、403 均已验收并停派。170 项中 152 DONE、5 BLOCKED、1 READY、12 WAIT。一级已复验独立 Practice 工具，见[整合报告](../reports/batch23e/README.md)和[使用说明](../docs/practice.md)。本地 integration/control 未推送。仅离线合成通过，未读取真实日志。
+
+下一步须用户确认当次 Akagi 四人 AI 练习桌、赛制及 inspector.jsonl 完整路径。先连接再开新局，一次一场，先东风再另约半庄。TASK-078 仍需实机证据。Steam、真实 Codex 推理与切换继续暂停。
+
 ## 第 23 批第四阶段 · 离线复盘与可靠性
 
 仅 features、qa 各派一名三级，402 与 702 验收完成。168 项中 150 DONE、5 BLOCKED、1 READY、12 WAIT。本轮停派，未解冻实机及真实推理。一级完成便携历史工具及两线交叉复验，见[第四阶段报告](../reports/batch23d/README.md)和[使用说明](../docs/history.md)。只在本地 integration/control，未推送，main 仍为 228 基线。

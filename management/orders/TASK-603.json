@@ -1,0 +1,7 @@
+{
+  "route": "integration-game",
+  "goal": "按 docs/batch23g.md 在 PracticeFlow 增加同巡参考证据和首显回执，保持旧接口与实时过期保护。",
+  "paths": ["dotnet/src/WebFlow/PracticeFlow.cs","dotnet/tests/WebFlow.Tests/Task603/"],
+  "ui": false,
+  "reviews": []
+}

@@ -1,10 +1,10 @@
 # TASK-705 双赛制局间恢复与提前建议样本
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 -
-工作树 -
+工作树 qa-705
 
 ## 归属
 qa，integration/qa，QA 子总控独立复验。跨线 Session 由一级联测。

@@ -38,7 +38,7 @@ Windows x64，Python 3.13，PowerShell 7.2 以上。由 dotnet/global.json 固�
 
 先核对 [一级总控交接](../CONTROL.md) 与实际构建分支。下列步骤仅适用于 Build.ps1 使用 AkagiLogClient 的日志版。若 main 仍为 PR #5 的 ChromeReader 版本，按该版本的手册核对，并报告差异，切勿混用两版产物。
 
-在已恢复日志版的主仓根目录使用本机可信包源，按实际环境调整路径。
+先完成 restore_home.py 的 20 场演示导出。在已恢复日志版的主仓根目录使用本机可信包源，按实际环境调整路径。脚本默认使用 Program Files 下的 dotnet。若 SDK 10 装在其他位置，给下方构建命令追加 -DotNetHome 参数，指定含 dotnet.exe 的 SDK 根目录。
 
 ~~~powershell
 $name = 'Home30-' + [guid]::NewGuid().ToString('N').Substring(0,8)

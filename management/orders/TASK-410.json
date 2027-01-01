@@ -1,0 +1,16 @@
+{
+  "route": "features",
+  "goal": "Akagi 即显，已过操作期仅文字，Codex 迟到结果只匹配原决策，下一巡本人舍牌前保留上一巡。新局、断线、停止清空。屏幕外合成窗口验证，不影响前台。",
+  "paths": [
+    "tools/Practice/Session.cs",
+    "tools/Practice/PracticeWindow.cs",
+    "tools/Practice/PracticeFrames.cs",
+    "dotnet/src/App/Unified/PracticeDesk.cs",
+    "dotnet/src/App/Unified/LivePanel.cs",
+    "tests/Joint/WindowCheck.cs"
+  ],
+  "ui": true,
+  "reviews": [
+    "visual"
+  ]
+}

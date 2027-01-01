@@ -77,7 +77,10 @@
       "dotnet/src/Tiles/",
       "dotnet/tests/Tiles.Tests/",
       "dotnet/src/GameState/",
-      "dotnet/tests/GameState.Tests/"
+      "dotnet/tests/GameState.Tests/",
+      "tools/Practice/",
+      "dotnet/src/App/Unified/",
+      "tests/Joint/"
     ],
     "enabled": true
   },

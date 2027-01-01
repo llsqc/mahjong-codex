@@ -1,0 +1,9 @@
+{
+  "task": "TASK-409",
+  "sha": "909681d0af966b63804b3b635ce747dec7480934",
+  "reviewer": "features",
+  "result": "PASS",
+  "checks": "屏幕外 WPF 联合回归与模拟推理用例检查双通道、延迟、过期及合法性。",
+  "untested": "只验合成练习，不连接真实牌桌，不调用真实 Codex 或检查账号、额度。真实时延及游戏行为待实机。",
+  "report": "management/reviews/features/TASK-409/909681d0af966b63804b3b635ce747dec7480934.md"
+}

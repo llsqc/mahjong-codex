@@ -4,11 +4,11 @@
 
 ## 当前交接快照
 
-- 2027-01-02 01:38（本机 UTC+8），一级，integration/control，第30批。接续 e975189 的文档整理，本次仅修订 CONTROL.md、AGENTS.md 和三级管理规范。业务无变化，未分发，停派等待安排。
-- 本机跟踪记录显示 main b9a22c0（PR #5）与总控和六条二级线 a76cbf5 同树，仍用 ChromeReader。未联网刷新。
-- 本地业务 961a87a 切回原版 Akagi 日志，865d007 先展示 Akagi 再异步补充 Codex。两项业务和后续治理提交未同步。
-- 接续时已核实前一批文档提交，总控树干净。本机登记 43 棵树，全新恢复默认 13 棵。七岗已绑定，在线未知。dispatch 为空，011–013、070、078、099 冻结。
-- 本次复核全文、看板与关联决策，目标、技术路线和冻结范围无变化。已补齐历任传承责任。管理 check、verify、差异空白与本页链接核验通过。未构建或复验业务。主仓 scratch/Batch30-Advice-2/MahjongCodex.exe 与源码对应关系未核实。旧 TASK-219 链接测试曾受权限限制。日志版整局、延迟与真实联合推理待验。建议先核对候选版本，再离线复验，实机与同步各自等待授权。
+- 2027-01-02 01:55（本机 UTC+8），一级，integration/control 第30批。已复核前任 43ac02f 交接。两卡 TASK-409、410 均 DONE，features 00a5a9a 已整合至 6e12cd2，停派，六卡冻结不变。等待用户安排。接任不继承分发、同步或实机授权。
+- [PR #6](https://github.com/llsqc/mahjong-codex/pull/6) 已合入 2005647。本次后续 PR 同步两巡建议及停派记录。换机时在刷新远端后运行 git merge-base --is-ancestor 43ac02f origin/main，退出码 0 代表已含本批交接。用 git log -1 --oneline origin/main 查实际合并点。核对七条集成线同树，勿用旧派单窗口。
+- 原机 45 棵工作树，接续时总控树干净。两张卡已解绑，新机默认 13 棵，保留已有开发树。原机 scratch/Batch30-TwoTurns-1 及本地设置不随 Git 迁移，按 [HOME.md](HOME.md) 恢复、[重建统一入口](docs/19-home-github.md#第30批本机复建)。不热替换运行中的程序。
+- 原版 Akagi 先提示，Codex 最多保留上一巡推理至本人下次舍牌。旧结果仅回看，不恢复高亮。同巡新决策替换旧决策。已核对[进度](progress/STATUS.md)、[架构](docs/architecture.md)及本页传承要求。隔离副本与整合版生产、测试和打包源码一致。管理 check、verify、差异检查、20 场演示导出、.NET 10 统一构建、30 个合成场景、CheckJoint 模拟和 CheckUnified 复盘通过。
+- [下一步](progress/NEXT.md)待当次授权。真实并发、延迟和整局效果未验。未查日志和额度，未实发，未做全量视觉回归或发布。旧 TASK-219 链接测试曾受权限限制，未复测。
 
 ## 新会话先做什么
 

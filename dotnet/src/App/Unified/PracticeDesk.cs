@@ -194,21 +194,29 @@ public sealed partial class PracticePane
         expiry.Stop();
         Publish?.Invoke(unmarked ?? new());
         unmarked=null;
-        if(Current is {} session) ShowPrevious(session);
+        if(Current is {} session) ShowAnalysis(session,null,false,false,expired:true);
         else { caption.Text="等待下一次决策"; info.Text=""; }
     }
 
-    void ShowPrevious(Session session)
+    void ShowAnalysis(Session session,string? status,bool joint,bool core,bool previousPending=false,bool expired=false)
     {
-        if(session.Note is not {} note)
+        if(session.Note is {} note)
         {
-            caption.Text="等待下一次决策";
-            info.Text="";
-            return;
+            bool review=expired || session.Flow.Suggestion==null;
+            if(review) caption.Text="本巡分析 · 仅供回看";
+            info.Text=note.Text + (note.Codex==null && joint && !review ? "    " + status : "");
         }
-        caption.Text=session.Flow.Snapshot?.Key == note.Key
-            ? "本巡分析已过期 · 仅供回看" : "上一巡分析 · 仅供回看";
-        info.Text=note.Text;
+        else
+        {
+            if(expired) caption.Text="等待下一次决策";
+            info.Text=status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志");
+        }
+        if(session.PreviousNote is {} previous)
+        {
+            if(previousPending && session.Note==null && !expired) info.Text="等待本巡 Akagi 参考";
+            info.Text+="\n上一巡 · 仅供回看    "+previous.Text +
+                (previousPending && previous.Codex==null ? "    Codex 分析中" : "");
+        }
     }
 
     void LiveDesk(BoardFrame frame)

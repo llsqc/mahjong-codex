@@ -1,0 +1,7 @@
+{
+  "route": "integration-game",
+  "goal": "按 docs/batch23e.md 实现合成练习桌纯事件处理与本人舍牌记录，不接文件、UI 或推理。",
+  "paths": ["dotnet/src/WebFlow/PracticeFlow.cs","dotnet/tests/WebFlow.Tests/Task602/"],
+  "ui": false,
+  "reviews": []
+}

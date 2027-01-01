@@ -1,6 +1,6 @@
 # TASK-404 练习复盘逐巡证据与局况存档
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-403
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+已完成 v1 兼容、v2 逐巡与局况记录，锁定还原和合成定向测试 11/11 通过。见 reports/TASK-404/verification.md 和 progress/handoffs/TASK-404.md，待 features 独立复验。

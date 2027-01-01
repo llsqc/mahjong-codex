@@ -58,6 +58,18 @@ static class WindowCheck
         {
             new AkagiSetup(Logs:Path.Combine(root,"logs")).Save(root);
             await Task.Delay(120);
+            async Task Resize(int width,int height)
+            {
+                var content=(FrameworkElement)window.Content;
+                window.Width+=width-content.ActualWidth;
+                window.Height+=height-content.ActualHeight;
+                await Task.Delay(120);
+                content.UpdateLayout();
+                if(Math.Round(content.ActualWidth)!=width || Math.Round(content.ActualHeight)!=height)
+                    throw new Exception("unexpected viewport "+content.RenderSize);
+                Console.WriteLine($"viewport {content.RenderSize} DPI {VisualTreeHelper.GetDpi(content).PixelsPerInchX}");
+            }
+            await Resize(1440,900);
             var buttons=Descendants(pane).OfType<System.Windows.Controls.Button>().ToArray();
             void Click(string title)=>buttons.Single(b=>Equals(b.Content,title))
                 .RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
@@ -96,7 +108,7 @@ static class WindowCheck
             {
                 var content=(FrameworkElement)window.Content;
                 content.UpdateLayout();
-                var image=new RenderTargetBitmap((int)Math.Ceiling(content.ActualWidth),(int)Math.Ceiling(content.ActualHeight),96,96,PixelFormats.Pbgra32);
+                var image=new RenderTargetBitmap((int)Math.Round(content.ActualWidth),(int)Math.Round(content.ActualHeight),96,96,PixelFormats.Pbgra32);
                 var canvas=new DrawingVisual();
                 using(var dc=canvas.RenderOpen()) dc.DrawRectangle(window.Background,null,new Rect(content.RenderSize));
                 image.Render(canvas);
@@ -107,28 +119,39 @@ static class WindowCheck
                 encoder.Save(file);
             }
             Capture("joint");
-            window.Width=1120;
-            window.Height=760;
-            await Task.Delay(120);
+            await Resize(1120,760);
             Capture("compact");
-            window.Width=1440;
-            window.Height=900;
+            await Resize(1440,900);
             File.AppendAllLines(path,[rows[4]]);
             await Task.Delay(230);
-            if(panel.HasTurn || Highlighted() || pane.Status!=both) throw new Exception("history "+pane.Status);
+            if(panel.HasTurn || Highlighted() || !pane.Status.Contains("上一巡 · 仅供回看    "+both)) throw new Exception("history "+pane.Status);
             Capture("previous");
             string Event(int ts,string kind,int actor,string tile)=>System.Text.Json.JsonSerializer.Serialize(new {
                 kind="mjai_event",ts_ms=ts,@event=new {type=kind,actor,pai=tile,tsumogiri=kind=="dahai"}
             });
             File.AppendAllLines(path,[Event(1300,"tsumo",1,"?"),Event(1400,"dahai",1,"9s")]);
             await Task.Delay(250);
-            if(Highlighted() || pane.Status!=both) throw new Exception("opponent "+pane.Status);
+            if(Highlighted() || !pane.Status.Contains("上一巡 · 仅供回看    "+both)) throw new Exception("opponent "+pane.Status);
             File.AppendAllLines(path,[Event(1500,"tsumo",2,"?"),Event(1600,"dahai",2,"9s"),
                 Event(1700,"tsumo",3,"?"),Event(1800,"dahai",3,"9s"),Event(1900,"tsumo",0,"4p")]);
             await Task.Delay(350);
-            if(!panel.HasTurn || Highlighted() || pane.Status.Contains("Akagi 参考 ·"))
-                throw new Exception("replacement "+pane.Status);
-            Console.WriteLine("PASS immediate Akagi, both, discard, opponents, next decision");
+            if(!panel.HasTurn || Highlighted() || !pane.Status.Contains("上一巡 · 仅供回看    "+both))
+                throw new Exception("previous missing before next recommendation "+pane.Status);
+            var second=rows[3].Replace("5m","4p").Replace("1135","1950");
+            File.AppendAllLines(path,[second]);
+            for(int i=0;i<150 && panel.Origin!="建议来自 Codex";i++) await Task.Delay(20);
+            if(panel.Origin!="建议来自 Codex" || !Highlighted() ||
+                !pane.Status.StartsWith("Akagi 参考 · 摸切 4筒") || !pane.Status.Contains("上一巡 · 仅供回看    "+both))
+                throw new Exception("two turns "+pane.Status);
+            Capture("two-turns");
+            await Resize(1120,760);
+            Capture("two-turns-compact");
+            await Resize(1440,900);
+            File.AppendAllLines(path,[Event(2000,"dahai",0,"4p")]);
+            await Task.Delay(240);
+            if(panel.HasTurn || Highlighted() || pane.Status.Contains("摸切 5万") || !pane.Status.Contains("上一巡 · 仅供回看    Akagi 参考 · 摸切 4筒"))
+                throw new Exception("second discard "+pane.Status);
+            Console.WriteLine("PASS immediate Akagi, both, opponents, two simultaneous results, discard rotation");
             var run=(CancellationTokenSource)typeof(PracticePane).GetField("stop",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(pane)!;
             run.Cancel();
             await monitor.WaitAsync(TimeSpan.FromSeconds(4));
@@ -158,12 +181,43 @@ static class WindowCheck
                     }
                 }
             }
+            // Let the second decision finish first. Arrival of the older answer must
+            // repaint only the previous text, even when no further log rows arrive.
+            var lateGate=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var slow=new Probe { Gate=lateGate.Task };
+            var quick=new Probe();
+            Func<IClock,JointAnalysis> parallel=c=>new(slow,quick,c);
+            var latePath=Path.Combine(Directory.CreateDirectory(Path.Combine(root,"logs","late")).FullName,"inspector.jsonl");
+            File.WriteAllText(latePath,"");
+            var late=(Task)method.Invoke(pane,[null,latePath,"hanchan",parallel])!;
+            File.AppendAllLines(latePath,rows.Take(4));
+            for(int i=0;i<120 && slow.Count==0;i++) await Task.Delay(20);
+            if(slow.Count!=1) throw new Exception("late first request");
+            File.AppendAllLines(latePath,[rows[4],Event(1300,"tsumo",1,"?"),Event(1400,"dahai",1,"9s"),
+                Event(1500,"tsumo",2,"?"),Event(1600,"dahai",2,"9s"),Event(1700,"tsumo",3,"?"),
+                Event(1800,"dahai",3,"9s"),Event(1900,"tsumo",0,"4p"),second]);
+            for(int i=0;i<140 && panel.Origin!="建议来自 Codex";i++) await Task.Delay(20);
+            if(quick.Count!=1 || panel.Origin!="建议来自 Codex" || !pane.Status.Contains("上一巡 · 仅供回看    Akagi 参考 · 摸切 5万"))
+                throw new Exception("late second request "+pane.Status);
+            string current=pane.Status.Split('\n')[0];
+            var choice=panel.Recommendation;
+            Capture("previous-pending");
+            lateGate.SetResult();
+            for(int i=0;i<140 && !pane.Status.Contains("上一巡 · 仅供回看    "+both);i++) await Task.Delay(20);
+            if(!pane.Status.Contains("上一巡 · 仅供回看    "+both) || pane.Status.Split('\n')[0]!=current ||
+                panel.Recommendation!=choice || panel.Origin!="建议来自 Codex" || !Highlighted())
+                throw new Exception("cross-turn overwrite "+pane.Status);
+            Capture("late-answer");
+            Console.WriteLine("PASS late previous text repaints without changing current suggestion");
+            ((CancellationTokenSource)typeof(PracticePane).GetField("stop",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(pane)!).Cancel();
+            await late.WaitAsync(TimeSpan.FromSeconds(4));
+            pane.Lobby();
             var local=(Task)method.Invoke(pane,[null,path,"east_only",null])!;
             await Task.Delay(200);
             if(panel.HasTurn || panel.HasPosition) throw new Exception("old rows replayed");
             File.AppendAllLines(path,rows.Take(4));
             for(int i=0;i<120 && !panel.HasTurn;i++) await Task.Delay(20);
-            if(!panel.HasTurn || !panel.Origin.Contains("Akagi") || fake.Count!=1)
+            if(!panel.HasTurn || !panel.Origin.Contains("Akagi") || fake.Count!=2)
                 throw new Exception("local "+panel.Origin+" "+pane.Status);
             Capture("local");
             for(int i=0;i<330 && panel.HasTurn;i++) await Task.Delay(20);

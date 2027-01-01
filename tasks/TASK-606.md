@@ -1,10 +1,10 @@
 # TASK-606 练习桌完整前缀恢复与响应隔离
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 TASK-605
-工作树 -
+工作树 reconnect606
 
 ## 归属与委托
 

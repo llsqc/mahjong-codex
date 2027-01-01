@@ -1,6 +1,6 @@
 # TASK-607 练习桌局间恢复与结算连续性
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-606

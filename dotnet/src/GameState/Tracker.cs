@@ -96,7 +96,7 @@ public sealed partial class Tracker : ITracker
                 ? Decision(state, before == "kan") : null;
             return new(session, sequence, SyncStatus.Synchronized, row.Live, state, Prefix.Events,
                 true, legal == null ? null : Prefix.DecisionId, legal,
-                legal == null ? default : origin + TimeSpan.FromSeconds(5));
+                legal == null ? default : UntilAction && PracticeOperations ? TimeSpan.MaxValue : origin + TimeSpan.FromSeconds(5));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException or KeyNotFoundException
             or ArgumentException or OverflowException or IndexOutOfRangeException or JsonException)
@@ -171,6 +171,7 @@ public sealed partial class Tracker : ITracker
 
     // Practice matches against the enumerated legal subset, including kuikae restrictions.
     // Other consumers still require a fully selectable hand after a call.
+    public bool UntilAction { get; init; }
     public bool PracticeCalls { get; init; }
 
     private LegalActions? Decision(State s, bool replacement)

@@ -57,6 +57,7 @@ public sealed class PracticeFlow
         return true;
     }
 
+    public bool UntilAction { get => matcher.UntilAction; init => matcher = new() { UntilAction = value }; }
     public bool PracticeOperations { get; init; }
     public bool Active => tracker != null;
     public bool Completed { get; private set; }
@@ -76,7 +77,7 @@ public sealed class PracticeFlow
 
     // The live reference is revoked on every event. A successful discard match may
     // survive a reach marker or the live deadline, but only for this turn's evidence.
-    private sealed class Turn(TimeSpan seen, bool hasWindow)
+    private sealed class Turn(TimeSpan seen, bool hasWindow, bool untilAction)
     {
         public bool RepeatedEarly { get; set; }
         private Move? matched;
@@ -88,7 +89,7 @@ public sealed class PracticeFlow
         public void Bind(Move move, TimeSpan now)
         {
             int ms = Elapsed(now);
-            if (matched != null || move.Tsumogiri == null || now < seen || ms >= 5000) return;
+            if (matched != null || move.Tsumogiri == null || now < seen || !untilAction && ms >= 5000) return;
             matched = move;
             matchMs = ms;
         }
@@ -96,14 +97,14 @@ public sealed class PracticeFlow
         public void Display(TimeSpan now)
         {
             int ms = Elapsed(now);
-            if (matchMs <= ms && ms < 5000) displayMs ??= ms;
+            if (matchMs <= ms && (untilAction || ms < 5000)) displayMs ??= ms;
         }
 
         public PracticeEvidence Finish(string kind, TimeSpan now)
         {
             int ms = Elapsed(now);
             return new(kind, matched?.Tile?.Code, matched?.Tsumogiri, matchMs,
-                matched != null && ms >= 5000, displayMs, ms)
+                matched != null && !untilAction && ms >= 5000, displayMs, ms)
             {
                 MissReason = matched != null ? null : !hasWindow ? "no_window" :
                     RepeatedEarly ? "repeated_early" : "no_match"
@@ -175,7 +176,7 @@ public sealed class PracticeFlow
                         return;
                     }
                     Close(false);
-                    tracker = new(new(Direct ? TableSourceKind.AkagiDirect : TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true, PracticeOperations = PracticeOperations, ConfirmKanDraw = PracticeOperations };
+                    tracker = new(new(Direct ? TableSourceKind.AkagiDirect : TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true, PracticeOperations = PracticeOperations, UntilAction = UntilAction, ConfirmKanDraw = PracticeOperations };
                 }
                 if (tracker == null) return;
                 var prior = kind == "dahai" && gate.Allow ? Suggestion?.Move : null;
@@ -192,7 +193,7 @@ public sealed class PracticeFlow
                     handStamp = row.Data.GetProperty("ts_ms").GetInt64();
                 }
                 if (kind is "tsumo" or "chi" or "pon" && Snapshot.Prefix[^1].Actor == Snapshot.State!.Self)
-                    turn = new(row.Seen, Snapshot.Key != null);
+                    turn = new(row.Seen, Snapshot.Key != null, Snapshot.Deadline == TimeSpan.MaxValue);
                 else if (kind == "dahai" && Snapshot.Prefix[^1].Actor == Snapshot.State!.Self)
                 {
                     var actual = Snapshot.Prefix[^1].Move!;

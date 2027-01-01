@@ -1,0 +1,9 @@
+{
+  "task": "TASK-606",
+  "sha": "db7031496720b0d38c341ba63fbfe4de8fdb5d9f",
+  "reviewer": "integration-game",
+  "result": "PASS",
+  "checks": "WebMatch 69、WebFlow 70、独立补充 6 项全通过，20 场 300 次合成恢复",
+  "untested": "正式 Session 切换、存档、跨线装配、实机、界面、推理及便携包",
+  "report": "management/reviews/integration-game/TASK-606/db7031496720b0d38c341ba63fbfe4de8fdb5d9f.md"
+}

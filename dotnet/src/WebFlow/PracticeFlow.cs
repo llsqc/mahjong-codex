@@ -10,7 +10,10 @@ public sealed record PracticePlay(int Hand, long Seq, string Played, bool Drawn,
     string? Suggested, bool? SuggestedDrawn);
 
 public sealed record PracticeEvidence(string Kind, string? Suggested, bool? SuggestedDrawn,
-    int? MatchMs, bool Expired, int? DisplayMs, int ThinkMs);
+    int? MatchMs, bool Expired, int? DisplayMs, int ThinkMs)
+{
+    public string? MissReason { get; init; }
+}
 
 /// <summary>One ordered, sanitized stream. Consume completed plays before the next game.</summary>
 public sealed class PracticeFlow
@@ -55,8 +58,9 @@ public sealed class PracticeFlow
 
     // The live reference is revoked on every event. A successful discard match may
     // survive a reach marker or the live deadline, but only for this turn's evidence.
-    private sealed class Turn(TimeSpan seen)
+    private sealed class Turn(TimeSpan seen, bool hasWindow)
     {
+        public bool RepeatedEarly { get; set; }
         private Move? matched;
         private int? matchMs, displayMs;
 
@@ -81,7 +85,11 @@ public sealed class PracticeFlow
         {
             int ms = Elapsed(now);
             return new(kind, matched?.Tile?.Code, matched?.Tsumogiri, matchMs,
-                matched != null && ms >= 5000, displayMs, ms);
+                matched != null && ms >= 5000, displayMs, ms)
+            {
+                MissReason = matched != null ? null : !hasWindow ? "no_window" :
+                    RepeatedEarly ? "repeated_early" : "no_match"
+            };
         }
     }
 
@@ -164,7 +172,7 @@ public sealed class PracticeFlow
                     handStamp = row.Data.GetProperty("ts_ms").GetInt64();
                 }
                 if (kind is "tsumo" or "chi" or "pon" && Snapshot.Prefix[^1].Actor == Snapshot.State!.Self)
-                    turn = new(row.Seen);
+                    turn = new(row.Seen, Snapshot.Key != null);
                 else if (kind == "dahai" && Snapshot.Prefix[^1].Actor == Snapshot.State!.Self)
                 {
                     var actual = Snapshot.Prefix[^1].Move!;
@@ -172,7 +180,8 @@ public sealed class PracticeFlow
                         prior?.Tsumogiri != null ? prior.Tile?.Code : null, prior?.Tsumogiri));
                     var category = actual.Kind == "riichi" ? "riichi" :
                         Snapshot.State.Riichi?[Snapshot.State.Self] == true ? "locked" : "normal";
-                    evidence.Add(turn?.Finish(category, now) ?? new(category, null, null, null, false, null, 0));
+                    evidence.Add(turn?.Finish(category, now) ?? new(category, null, null, null, false, null, 0)
+                        { MissReason = "no_window" });
                     turn = null;
                 }
                 else if (kind is not ("reach" or "dora")) turn = null;
@@ -182,6 +191,7 @@ public sealed class PracticeFlow
             bool usable = gate.Allow && (row.Kind != RowKind.BotReaction ||
                 row.Data.GetProperty("ts_ms").GetInt64() >= handStamp);
             var bound = matcher.Feed(row with { Live = usable }, Snapshot, now);
+            if (turn != null && matcher.RepeatedEarly) turn.RepeatedEarly = true;
             if (bound != null && Snapshot!.Accepts(bound, clock, default))
             {
                 reference = bound;

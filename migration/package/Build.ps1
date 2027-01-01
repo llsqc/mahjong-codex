@@ -4,6 +4,7 @@ param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Name,
       [Parameter(Mandatory)][string]$Feed,
       [switch]$Task228,
       [switch]$History,
+      [switch]$Practice,
       [string]$DotNetHome = "$env:ProgramFiles\dotnet")
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
@@ -22,6 +23,7 @@ $dotnet = Join-Path $source 'dotnet.exe'
 # Never reuse the normal build/test obj, including SDK apphost intermediate files.
 $artifacts = Join-Path $scratch ('build098-' + [guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
+if ($Practice) { $History = $true }
 if ($History -and !$Task228) { throw "History needs Task228" }
 if ($Task228) {
     # Restore the test graph once. Keep generated files separate even after local tests.
@@ -81,17 +83,21 @@ foreach ($i in 1..20) {
 }
 foreach ($doc in 'README.txt','NOTICE.txt','Rollback.ps1','RC3.sha256','runtime-10.0.16.sha256') { Copy-Item -LiteralPath "$PSScriptRoot/$doc" -Destination $out }
 [IO.File]::WriteAllText("$out/portable.flag","offline-demo-v1")
-if ($History) {
-    $project = "$root/tools/History/History.csproj"
+function Add-OfflineTool([string]$Tool) {
+    $project = "$root/tools/$Tool/$Tool.csproj"
     & $dotnet restore $project --artifacts-path $artifacts --source $Feed --locked-mode -p:NuGetAudit=false -v:q
-    if ($LASTEXITCODE) { throw 'History restore failed' }
-    & $dotnet publish $project --artifacts-path $artifacts --no-restore -c Release --no-self-contained "-p:CandidateDir=$out" -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -o "$artifacts/console" -v:q
-    if ($LASTEXITCODE) { throw 'History publish failed' }
+    if ($LASTEXITCODE) { throw "$Tool restore failed" }
+    & $dotnet publish $project --artifacts-path $artifacts --no-restore -c Release --no-self-contained "-p:CandidateDir=$out" -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -o "$artifacts/$Tool" -v:q
+    if ($LASTEXITCODE) { throw "$Tool publish failed" }
     foreach ($suffix in 'exe','dll','deps.json','runtimeconfig.json') {
-        Copy-Item -LiteralPath "$artifacts/console/MahjongCodex.History.$suffix" -Destination $out
+        Copy-Item -LiteralPath "$artifacts/$Tool/MahjongCodex.$Tool.$suffix" -Destination $out
     }
-    Assert-PortableBinaries $out $root -WithHistory
-    Copy-Item -LiteralPath "$root/docs/history.md" -Destination $out
+    Copy-Item -LiteralPath "$root/docs/$($Tool.ToLowerInvariant()).md" -Destination $out
+}
+if ($History) {
+    Add-OfflineTool History
+    if ($Practice) { Add-OfflineTool Practice }
+    Assert-PortableBinaries $out $root -WithHistory -WithPractice:$Practice
 }
 $files = Get-ChildItem -LiteralPath $out -Force -File -Recurse | Sort-Object FullName
 $files | ForEach-Object {

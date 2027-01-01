@@ -21,7 +21,10 @@ public sealed class Tail : IWebTail
 
     public Tail(string path) : this(new SessionFile(path)) { }
 
-    internal Tail(SessionFile source)
+    /// <summary>One explicitly selected practice file. Ignore prior events and any unfinished old line.</summary>
+    public static Tail BindPractice(string path) => new(SessionFile.SelectPractice(path), true);
+
+    internal Tail(SessionFile source, bool appendOnly = false)
     {
         this.source = source;
         try
@@ -30,6 +33,12 @@ public sealed class Tail : IWebTail
             size = history = file.Length;
             digest = Anchor(file, size);
             identity = id;
+            if (appendOnly && size > 0)
+            {
+                offset = size;
+                file.Position = size - 1;
+                skip = file.ReadByte() != '\n';
+            }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

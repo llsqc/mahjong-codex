@@ -98,6 +98,20 @@ internal sealed partial class SessionFile
         }
     }
 
+    // Explicit selection never enumerates sibling sessions. Reuse pinned parents on every poll.
+    internal static SessionFile SelectPractice(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path) ||
+            !char.IsAsciiLetter(path[0]) || path[1] != ':' || !path[3..].Split('/', '\\').All(Safe))
+            throw new ArgumentException("path");
+        var selected = new SessionFile(path);
+        using var parents = new Parents();
+        parents.Pin(Path.GetDirectoryName(selected.path)!, null, default);
+        using var leaf = Inspect(selected.path, false, false, out var file);
+        selected.selection = [.. parents.Stamps, file];
+        return selected;
+    }
+
     internal static List<SessionFile> Scan(string root, CancellationToken token)
     {
         if (string.IsNullOrWhiteSpace(root) || !Path.IsPathFullyQualified(root) ||

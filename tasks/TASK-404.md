@@ -1,10 +1,10 @@
 # TASK-404 练习复盘逐巡证据与局况存档
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-403
-工作树 -
+工作树 feat-evidence
 
 ## 归属与委托
 

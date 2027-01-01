@@ -1,0 +1,9 @@
+{
+  "task": "TASK-411",
+  "sha": "a7d1bb2f0276804f511ebf85637adc9483f36cc3",
+  "reviewer": "control",
+  "result": "PASS",
+  "checks": "交付版 dotnet CheckJoint.dll 合成首巡与 11 组模拟分支、一级独立 5 组模拟通过，失败 0。",
+  "untested": "新版真实预检、实发推理、整局表现",
+  "report": "management/reviews/control/TASK-411/a7d1bb2f0276804f511ebf85637adc9483f36cc3.md"
+}

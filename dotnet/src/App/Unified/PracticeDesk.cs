@@ -167,15 +167,22 @@ public sealed partial class PracticePane
             string consent=cloud ?
                 "本场将通过现有订阅向 Codex 发送本人手牌、公开局面、合法动作、计算事实和 Akagi 参考，消耗订阅额度。" :
                 "本场只使用本地 Akagi，不调用 Codex。";
-            if(MessageBox.Show(owner,$"{PracticeText.Mode(mode)} · 仅限本人 AI 练习桌。\n将打开普通 Chrome 窗口，使用独立配置保留登录状态。只读牌局展示动作，停止时关闭游戏标签页。\n\n{consent}",
+            if(MessageBox.Show(owner,$"{PracticeText.Mode(mode)} · 仅限本人 AI 练习桌。\n请在目标雀魂页点击只读扩展。助手只接收当前牌局数据，停止不会关闭网页。\n\n{consent}",
                 "确认开始分析",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)
                 _=RunAsync(null,"",mode,cloud ? JointAnalysis.Connect : null);
         },true);
         start.MinWidth=145;
         start.MinHeight=42;
-        area.Children.Add(Panel(Text("网页练习","Heading"),Inputs(format,analysis,start),
-            Text("确认后将用 Chrome 打开雀魂网页版，首次需登录。看到「等待开局」后再发牌，全程由你操作。"),
-            Text("独立引擎自动启动和关闭，仅实时分析，不保存复盘。","Caption")));
+        var launch=Button("打开雀魂",()=>{
+            try { PracticeBrowser.Launch(); }
+            catch(Exception e) when(Expected(e)) { info.Text="请自行用 Chrome 打开雀魂网页版。"; }
+        });
+        var actions=new WrapPanel();
+        actions.Children.Add(start);
+        actions.Children.Add(launch);
+        area.Children.Add(Panel(Text("网页练习","Heading"),Inputs(format,analysis,actions),
+            Text("在普通 Chrome 中打开雀魂，开始分析后点击该标签页的 MahjongCodex 只读扩展。"),
+            Text("首次请从程序目录加载 ChromeReader 扩展。停止分析不会关闭网页。本模式不保存复盘。","Caption")));
         var row=new WrapPanel();
         row.Children.Add(source);
         row.Children.Add(Button("刷新",refresh));

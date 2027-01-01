@@ -8,7 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../../tools/Practice/*.cs" Exclude="../../../tools/Practice/Program.cs;../../../tools/Practice/PracticeShell.cs;../../../tools/Practice/SetupMenu.cs;../../../tools/Practice/ArchiveMenu.cs" Link="Practice/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="../../../tools/Practice/VisibleActions.js" LogicalName="VisibleActions.js" />
     <AssemblyMetadata Include="AkagiCoreHash" Value="$(MahjongAkagiCoreHash)" />
     <ProjectReference Include="../Domain/Domain.csproj" />
     <ProjectReference Include="../Desktop/Desktop.csproj" />

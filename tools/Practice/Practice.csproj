@@ -12,7 +12,6 @@
   </PropertyGroup>
   <ItemGroup>
     <AssemblyMetadata Include="AkagiCoreHash" Value="$(MahjongAkagiCoreHash)" />
-    <EmbeddedResource Include="VisibleActions.js" LogicalName="VisibleActions.js" />
     <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
     <Reference Include="$(CandidateDir)/MahjongCodex.*.dll" Exclude="$(CandidateDir)/MahjongCodex.App.dll;$(CandidateDir)/MahjongCodex.History.dll;$(CandidateDir)/MahjongCodex.Practice.dll" />
   </ItemGroup>

@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第30批 · Chrome 只读连接候选
+
+主仓 scratch/Batch30-Reader-2，首次手动加载同目录 ChromeReader。只读兼容性待实机，不自动启动、安装或实发。[验收说明](../reports/batch30/reader.md)。下文为历史。
+
 ## 第30批 · 悬浮条圆角修订
 
 本机 scratch/Batch30-Overlay-1/MahjongCodex.exe。沿用 Chrome 普通窗口版。仅将悬浮窗收起态圆角从 40 改为 14，未增加实时首页入口。175% 缩放下用新旧交付程序集分别离线显示 187、275、315、400 四种逻辑宽度，展开态圆角仍为 16。对照图保存在 control 的 scratch/round30。未启动雀魂或推理。

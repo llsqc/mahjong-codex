@@ -107,6 +107,7 @@ if ($History) {
     Assert-PortableBinaries $out $root -WithHistory -WithPractice:$Practice
 }
 if ($Unified) {
+    Copy-Item -LiteralPath "$root/tools/ChromeReader" -Destination "$out/ChromeReader" -Recurse
     Rename-Item -LiteralPath "$out/MahjongCodex.App.exe" -NewName 'MahjongCodex.exe'
     Copy-Item -LiteralPath "$PSScriptRoot/Unified.txt" -Destination "$out/README.txt" -Force
     if (@(Get-ChildItem -LiteralPath $out -File -Filter '*.exe').Count -ne 1) { throw 'Expected one user entry' }

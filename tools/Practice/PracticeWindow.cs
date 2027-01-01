@@ -189,7 +189,7 @@ public sealed partial class PracticePane : UserControl
         controls.Children.Add(format);
         if (PracticeBrowser.Enabled) controls.Children.Add(Button("独立引擎开桌",() => {
             var mode=format.SelectedIndex==0?"east_only":"hanchan";
-            var choice=MessageBox.Show(owner,$"{Mode(mode)} · 仅限本人四人 AI 练习桌。将打开专用雀魂网页，临时观察牌局展示动作，使用本地 Akagi 模型。不代打，不读旧日志。停止时关闭专用窗口。\n\n是：本场启用 Codex，发送本人手牌、公开局面、合法动作、计算事实与模型参考，消耗订阅额度。\n否：仅使用本地模型。取消：不开桌。",
+            var choice=MessageBox.Show(owner,$"{Mode(mode)} · 仅限本人四人 AI 练习桌。请在已打开的雀魂网页点击只读扩展。停止仅断开分析。\n\n是：本场启用 Codex，发送本人手牌、公开局面、合法动作、计算事实与模型参考，消耗订阅额度。\n否：仅使用本地模型。取消：不开桌。",
                 "独立引擎 · 本场是否启用 Codex？",MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
             if(choice is MessageBoxResult.Yes or MessageBoxResult.No)
                 _=RunAsync(null,"",mode,choice==MessageBoxResult.Yes ? JointAnalysis.Connect : null);
@@ -261,10 +261,14 @@ public sealed partial class PracticePane : UserControl
             }
             if(core)
             {
-                info.Text="请在专用网页登录，等待连接成功后再开始四人 AI 练习。";
+                info.Text="等待授权，请在雀魂标签页点击 MahjongCodex 只读扩展。";
                 caption.Text=$"MahjongCodex     /     {Mode(format)} · 独立引擎"+(joint==null?"":" + Codex");
             }
-            await using var s=core ? new Session(await PracticeBrowser.Open(cancel.Token),executable!,format,clock) :
+#if UNIFIED
+            if(core && desk!=null) caption.Text="等待 Chrome 扩展授权";
+#endif
+            var reader=core ? await PracticeBrowser.Open(cancel.Token) : null;
+            await using var s=reader!=null ? new Session(reader,executable!,format,clock) :
                 source==null ? new Session(path,format,home,clock) : new Session(source,format,home,clock);
             string? previousStatus = null;
             Current = s;
@@ -281,6 +285,7 @@ public sealed partial class PracticePane : UserControl
                 if (s.Finished) break;
                 joint?.Tick(s);
                 string? status=s.ModelStatus.Length>0 ? s.ModelStatus : joint?.Status;
+                if(reader?.Waiting==true) status="正在等待页面提供可读动作记录。若进入练习桌后仍在等待，请停止分析。";
                 if (previousStatus != status) needsPaint = true;
                 previousStatus = status;
 #if UNIFIED
@@ -295,7 +300,7 @@ public sealed partial class PracticePane : UserControl
                 {
                     needsPaint = false;
                     long start = Stopwatch.GetTimestamp();
-                    var frame = PracticeFrames.Live(s,joint);
+                    var frame = reader?.Waiting==true ? PracticeFrames.Idle("已授权","等待数据源","尚未读取牌局") : PracticeFrames.Live(s,joint);
 #if UNIFIED
                     if(desk!=null) LiveDesk(frame);
                     else
@@ -327,22 +332,22 @@ public sealed partial class PracticePane : UserControl
             if(core) outcome="独立引擎本场已结束";
             saved = SavedSlot = s.Slot;
         }
-        catch (IOException e) when (e.Message=="browser_missing")
+        catch (System.Net.HttpListenerException)
         {
-            outcome="未找到 Google Chrome，请先安装 Chrome";
+            outcome="本机接收端口不可用，请检查是否已启动另一场分析";
         }
-        catch (IOException e) when (e.Message=="browser_closed")
+        catch (IOException e) when (e.Message=="read_unavailable")
         {
-            outcome="请关闭上次练习的专用 Chrome 窗口后重试";
+            outcome="未找到连续可读的牌局记录，已停止分析，游戏不受影响";
         }
         catch (IOException e) when (e.Message=="core_missing")
         {
             outcome="本地引擎缺失或校验失败";
         }
-        catch (Exception e) when (path.Length==0 && e.Message!="codex_missing" && (Expected(e) || e is System.Net.WebSockets.WebSocketException
+        catch (Exception e) when (path.Length==0 && e.Message!="codex_missing" && (Expected(e) || e is System.Net.WebSockets.WebSocketException or System.Net.ProtocolViolationException or IndexOutOfRangeException
             or System.Net.Http.HttpRequestException or KeyNotFoundException or System.Security.Cryptography.CryptographicException))
         {
-            outcome=cancel.IsCancellationRequested ? "独立引擎已停止" : "专用网页未就绪或动作失同步，已停止";
+            outcome=cancel.IsCancellationRequested ? "独立引擎已停止" : "只读连接中断或动作失同步，已停止分析";
         }
         catch (IOException e) when (e.Message=="codex_missing")
         {

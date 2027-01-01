@@ -1,0 +1,122 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using MahjongCodex.Replay;
+using static MahjongCodex.Practice.PracticeText;
+
+namespace MahjongCodex.Practice;
+
+public sealed partial class PracticeWindow
+{
+    PracticeGame? game;
+    int[] indices = [];
+    int position;
+    ComboBox hands = null!, filter = null!;
+    Button previous = null!, next = null!;
+    bool updating;
+    string summary = "";
+
+    public void History(long? slot = null)
+    {
+        if (stop != null) return;
+        Reset("练习复盘","我的复盘","在本机选择一场练习");
+        controls.Children.Add(Button("首页",Lobby));
+        var games = Choice(144);
+        controls.Children.Add(games);
+        try
+        {
+            var entries = PracticeJournal.History(home).ToArray();
+            if (entries.Length == 0) { info.Text = "本目录还没有完整对局。"; return; }
+            foreach (var item in entries)
+                games.Items.Add($"#{item.Slot}   {Mode(item.Format)} · {item.Hands} 局");
+            hands = Choice(106);
+            filter = Choice(96);
+            foreach (var label in new[] {"全部舍牌","仅看分歧","提示异常"}) filter.Items.Add(label);
+            filter.SelectedIndex = 0;
+            previous = Button("上一巡",() => Step(-1));
+            next = Button("下一巡",() => Step(1),true);
+            controls.Children.Add(hands); controls.Children.Add(filter);
+            controls.Children.Add(previous); controls.Children.Add(next);
+            hands.SelectionChanged += (_,_) => Rebuild();
+            filter.SelectionChanged += (_,_) => Rebuild();
+            games.SelectionChanged += (_,_) => {
+                if (games.SelectedIndex >= 0) LoadGame(entries[games.SelectedIndex].Slot);
+            };
+            games.SelectedIndex = slot == null ? 0 : Array.FindIndex(entries,x => x.Slot == slot);
+            if (games.SelectedIndex < 0) info.Text = "未找到指定记录，请检查存档。";
+        }
+        catch (Exception e) when (Expected(e)) { info.Text = "读取失败，请检查本机存档目录。"; }
+    }
+
+    void LoadGame(long slot)
+    {
+        updating = true;
+        game = null;
+        try
+        {
+            hands.Items.Clear();
+            game = PracticeJournal.Open(home,slot) ?? throw new InvalidDataException();
+            hands.Items.Add("全部局次");
+            for (int h = 1; h <= game.Hands; h++)
+            {
+                var r = game.Rounds?[h-1];
+                hands.Items.Add(r == null ? $"第 {h} 局" : PracticeReview.RoundLabel(r));
+            }
+            hands.SelectedIndex = 0; filter.SelectedIndex = 0;
+            int count = game.Plays.Length;
+            summary = $"#{slot}   ·   匹配 {game.Plays.Count(p => p.Suggested != null)}/{count}   ·   分歧 {game.Plays.Count(PracticeFrames.Different)}";
+        }
+        catch (Exception e) when (Expected(e)) { game = null; }
+        finally { updating = false; }
+        Rebuild();
+    }
+
+    void Rebuild()
+    {
+        if (updating) return;
+        var selected = game;
+        indices = selected == null ? [] : Enumerable.Range(0,selected.Plays.Length).Where(i => {
+            var p = selected.Plays[i];
+            return (hands.SelectedIndex == 0 || hands.SelectedIndex == p.Hand) &&
+                (filter.SelectedIndex switch {
+                    1 => PracticeFrames.Different(p),
+                    2 => PracticeFrames.Issue(p,selected.Details?[i]),
+                    _ => true
+                });
+        }).ToArray();
+        position = 0;
+        Step(0);
+    }
+
+    void Step(int offset)
+    {
+        position = Math.Clamp(position + offset,0,Math.Max(0,indices.Length - 1));
+        previous.IsEnabled = position > 0;
+        next.IsEnabled = position + 1 < indices.Length;
+        progress.Maximum = Math.Max(1,indices.Length);
+        progress.Value = indices.Length == 0 ? 0 : position+1;
+        caption.Text = $"练习复盘     /     {(game == null ? "无法打开" : summary)}";
+        if (game == null || indices.Length == 0)
+        {
+            board.Present(PracticeFrames.Idle("复盘","没有可显示的舍牌","请切换筛选或对局"));
+            info.Text = game == null ? "存档不可用" : "本次筛选没有结果";
+            return;
+        }
+        int i = indices[position];
+        var p = game.Plays[i];
+        int turn = i - Array.FindIndex(game.Plays,x => x.Hand == p.Hand) + 1;
+        var r = game.Rounds?[p.Hand-1];
+        board.Present(PracticeFrames.Review(game,i));
+        string result = r == null ? $"第 {p.Hand} 局" : PracticeReview.Round(r,game.Self);
+        string timing = game.Details == null ? "旧档无计时" : PracticeReview.Timing(game.Details[i]);
+        info.Text = $"{position+1} / {indices.Length}    ·    本局第 {turn} 次舍牌     {result}\n{timing}";
+    }
+
+    void OnKey(object sender, KeyEventArgs e)
+    {
+        if (game == null || Keyboard.FocusedElement is ComboBox ||
+            e.Key is not (Key.Left or Key.Right)) return;
+        Step(e.Key == Key.Left ? -1 : 1);
+        e.Handled = true;
+    }
+}

@@ -5,19 +5,24 @@ namespace MahjongCodex.Practice;
 
 public static class PracticeReview
 {
-    static string Round(PracticeRound r, int self)
+    internal static string RoundLabel(PracticeRound r)
     {
         var wind = r.Wind switch { "E" => "东", "S" => "南", "W" => "西", _ => "北" };
+        return $"{wind}{r.Number}局 {r.Honba}本场";
+    }
+
+    internal static string Round(PracticeRound r, int self)
+    {
         var outcome = r.Result switch {
             "win" => "本人和牌", "deal_in" => "本人放铳", "draw" => "流局", "other" => "他家和牌", _ => "结果不明"
         };
         string change = r.EndScores == null ? "局末未知" :
             $"{r.EndScores[self]}（{r.EndScores[self]-r.Scores[self]:+0;-0;0}）";
-        return $"{wind}{r.Number}局 {r.Honba}本场  {outcome}  本人 {r.Scores[self]} → {change}";
+        return $"{RoundLabel(r)}  {outcome}  本人 {r.Scores[self]} → {change}";
     }
 
     static string Tiles(string[] codes) => codes.Length == 0 ? "未记录" : string.Join(" ", codes.Select(TileName));
-    static string Timing(PracticeDetail d)
+    internal static string Timing(PracticeDetail d)
     {
         string kind = d.Kind switch { "riichi" => "立直宣言", "locked" => "立直后摸切", _ => "普通" };
         var timing = $"{kind} · 用时 {d.ThinkMs} ms";
@@ -56,15 +61,14 @@ public static class PracticeReview
                 var d = game.Details?[index];
                 index++;
                 turn++;
-                bool different = p.Suggested != null && (p.Played != p.Suggested || p.Drawn != p.SuggestedDrawn);
+                bool different = PracticeFrames.Different(p);
                 if (p.Suggested == null) missing++;
                 if (different) changed++;
                 if (d?.Kind == "normal") { normal++; if (p.Suggested != null) matched++; }
                 if (d?.Kind == "locked") locked++;
                 if (d?.Kind == "riichi") declared++;
                 if (diff && !different) continue;
-                if (issues && p.Suggested != null && (d == null ||
-                    (!d.Expired && d.DisplayMs is int shown && d.ThinkMs - shown >= 250))) continue;
+                if (issues && !PracticeFrames.Issue(p,d)) continue;
                 if (!heading && game.Rounds is { } rounds)
                     writer.WriteLine($"\n第 {h} 局   {Round(rounds[h-1], game.Self)}");
                 heading = true;

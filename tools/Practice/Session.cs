@@ -18,14 +18,18 @@ public sealed class Session : IAsyncDisposable
     public int PollDelayMs => Flow.Active && !Recovering ? 20 : 100;
     long renderedRows = -1;
     bool renderedAdvice;
-    public string? NextScreen()
+    public string? NextScreen() => TakeUpdate() ? PracticeText.Screen(this,format) : null;
+    public double ReadMs { get; private set; }
+    public double ProcessMs { get; private set; }
+
+    internal bool TakeUpdate()
     {
-        if (Finished) return null;
+        if (Finished) return false;
         bool advice = Flow.Suggestion != null;
-        if (Rows == renderedRows && advice == renderedAdvice) return null;
+        if (Rows == renderedRows && advice == renderedAdvice) return false;
         renderedRows = Rows;
         renderedAdvice = advice;
-        return PracticeText.Screen(this, format);
+        return true;
     }
 
     public void MarkDisplayed()
@@ -69,7 +73,10 @@ public sealed class Session : IAsyncDisposable
 
     private async Task Consume(CancellationToken token)
     {
-        var batch = await tail.PollAsync(clock.Now, token);
+        var readStart = clock.Now;
+        var batch = await tail.PollAsync(readStart, token);
+        var read = clock.Now;
+        ReadMs = (read - readStart).TotalMilliseconds;
         foreach (var input in batch)
         {
             Rows++;
@@ -104,6 +111,7 @@ public sealed class Session : IAsyncDisposable
             }
             if ((started || start) && !Flow.Active) throw new InvalidDataException("sync_lost");
         }
+        ProcessMs = (clock.Now - read).TotalMilliseconds;
     }
 
     public ValueTask DisposeAsync() => tail.DisposeAsync();

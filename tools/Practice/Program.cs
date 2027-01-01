@@ -9,6 +9,8 @@ string home = AppContext.BaseDirectory;
 var menu = new SetupMenu(home);
 bool interactive = args.Length == 0 && !Console.IsInputRedirected && !Console.IsOutputRedirected;
 
+if (interactive && !PracticeWindow.Open(home)) return 0;
+
 void Review(long slot, bool diff, bool issues = false)
 {
     var game = PracticeJournal.Open(home, slot) ?? throw new InvalidDataException("slot");
@@ -70,12 +72,13 @@ do
         if (interactive)
         {
             menu.Status();
-            Console.WriteLine("\nAkagi 练习复盘   ·   无联合推理\n1  连接练习桌    2  启动 Akagi    3  路径设置    4  刷新会话\nlist  历史    show 编号  复盘    diff 编号  分歧    issues 编号  提示异常    q  退出");
+            Console.WriteLine("\nAkagi 练习复盘   ·   无联合推理\n0  图形界面    1  连接练习桌    2  启动 Akagi    3  路径设置    4  刷新会话\nlist  历史    show 编号  复盘    diff 编号  分歧    issues 编号  提示异常    q  退出");
             args = (Console.ReadLine() ?? "q").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         }
         switch (args)
         {
             case ["q"]: return 0;
+            case ["0"] when interactive: if (!PracticeWindow.Open(home)) return 0; break;
             case ["1"] when interactive: await Connect(); break;
             case ["2"] when interactive: menu.Launch(); break;
             case ["3"] when interactive: menu.Configure(); break;

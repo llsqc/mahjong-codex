@@ -170,6 +170,7 @@
 | [TASK-405 练习复盘缺失原因与纯文本牌图](TASK-405.md) | P0 | DONE | feat-tiles | TASK-404 |
 | [TASK-500 离线整场播放与复盘](TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
 | [TASK-501 独立中文验证中心与合成宿主](TASK-501.md) | P0 | DONE | desktop501 | - |
+| [TASK-502 图形练习牌面与复盘标记](TASK-502.md) | P0 | DONE | desktop502 | - |
 | [TASK-600 冻结合成对局事件源](TASK-600.md) | P0 | DONE | frozen600 | - |
 | [TASK-601 合成牌桌像素分析与拒识](TASK-601.md) | P0 | DONE | vision601 | - |
 | [TASK-602 练习桌事件处理与本人舍牌记录](TASK-602.md) | P0 | DONE | practice602 | - |

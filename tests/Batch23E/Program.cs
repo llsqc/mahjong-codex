@@ -139,5 +139,7 @@ foreach (var bad in new[] { "inspector.jsonl", path + ".bak", Path.Combine(home,
 Need(PracticeJournal.History(home).Select(i => i.Slot).SequenceEqual(Enumerable.Range(1,20).Reverse().Select(i => (long)i)), "history");
 await StabilityChecks.Run(home, first);
 await SetupChecks.Run(home, begin);
+if (Environment.GetEnvironmentVariable("PRACTICE_BOARD_TEST") == "1")
+    BoardChecks.Run(home,first);
 Console.WriteLine("PASS practice");
 sealed class Clock : IClock { public TimeSpan Now { get; set; } }

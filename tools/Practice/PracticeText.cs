@@ -13,6 +13,7 @@ public static class PracticeText
         if (action == null) return "等待匹配";
         var m = action.Move;
         if (m.Kind == "discard" && m.Tile != null) return Discard(m.Tile.Code, m.Tsumogiri);
+        if (m.Kind == "riichi" && m.Tile != null) return "立直 · " + Discard(m.Tile.Code, m.Tsumogiri);
         var name = m.Kind switch {
             "riichi" => "立直", "chi" => "吃", "pon" => "碰", "ron" => "荣和", "tsumo" => "自摸",
             "daiminkan" => "大明杠", "ankan" => "暗杠", "kakan" => "加杠", "pass" => "过", _ => "未确认"

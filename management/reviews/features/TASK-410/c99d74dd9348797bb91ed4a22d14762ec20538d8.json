@@ -1,0 +1,9 @@
+{
+  "task": "TASK-410",
+  "sha": "c99d74dd9348797bb91ed4a22d14762ec20538d8",
+  "reviewer": "features",
+  "result": "PASS",
+  "checks": "屏幕外 WPF 主界面覆盖两巡同时展示、延迟补充、快速舍牌及过期高亮撤销。",
+  "untested": "只验合成练习，不连接真实牌桌，不调用真实 Codex 或检查账号、额度。真实时延及游戏行为待实机。",
+  "report": "management/reviews/features/TASK-410/c99d74dd9348797bb91ed4a22d14762ec20538d8.md"
+}

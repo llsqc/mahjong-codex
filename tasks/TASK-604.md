@@ -1,6 +1,6 @@
 # TASK-604 练习桌当巡未匹配原因
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 state
 依赖 TASK-603
@@ -28,4 +28,4 @@ PracticeEvidence 新增 public string? MissReason { get; init; }。已匹配含�
 
 ## 进度
 
-待分配。
+合成定向复测 WebFlow 36 项、WebMatch 48 项通过，详见 reports/TASK-604/README.md。已通过 audit、[路线独立复验](../management/reviews/integration-game/TASK-604/044a79e91c2b14b9d5242e787312379b77aa87dd.md)及 accept。合并候选按本卡命令重跑 WebMatch 48 项、WebFlow 36 项，零失败零跳过。跨线整包待一级。

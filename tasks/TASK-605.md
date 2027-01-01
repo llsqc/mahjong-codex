@@ -1,10 +1,10 @@
 # TASK-605 练习桌 MJAI 操作匹配与投影
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 TASK-604
-工作树 -
+工作树 ops605
 
 ## 归属与委托
 

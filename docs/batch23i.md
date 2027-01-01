@@ -1,5 +1,7 @@
 # 第 23 批第八阶段 · 图形化练习
 
+已停派。见[验收结果](../reports/batch23i/README.md)。以下为开发约定。
+
 用户已授权第八阶段开发和离线验收。只启用 desktop（二级自主拆一张 UI 卡，派一名三级，scratch/l3i.json 写 {"TASK-502":"唯一代号"} 供一级绑定）、visual（只做仓库要求的独立界面复核，不启动 Steam 视觉，不开发新卡）。沿用 batch23b 的 UI 验收及管理流程，先同步派单再创建开发树，visual 只对开发 SHA 复核，二级自行组织验收合并。仅合成数据、自有 WPF 窗口或离屏渲染，禁止读实机数据、外部窗口、游戏、Akagi、Steam、推理、网络、发布。用 ../../scratch/activate.ps1 和本机 scratch/feed。
 
 ## desktop 共享图形牌面

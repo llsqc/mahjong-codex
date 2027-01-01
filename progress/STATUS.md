@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第 23 批第八阶段 · 图形练习与复盘
+
+第三轮已结束。桌面 502 DONE，独立界面复核通过。三级已解绑，已停派。175 项中 157 DONE、5 BLOCKED、1 READY、12 WAIT。[验收和第四轮流程](../reports/batch23i/README.md)仅在本地 integration/control，未推送。等用户确认第四轮 Akagi 四人 AI 练习桌和会话。Steam 视觉、真实联合推理与真实切换继续暂停。下方为历史快照。
+
 ## 第 23 批第七阶段 · 练习提示与复盘
 
 第二轮已结束。网页接入 604、复盘存档 405 均 DONE，已停派。174 项中 156 DONE、5 BLOCKED、1 READY、12 WAIT。[离线验收和第三轮流程](../reports/batch23h/README.md)仅在本地 integration/control，未推送。等待第三轮练习桌确认，Steam 视觉、真实联合推理与真实切换继续暂停。下方为历次快照。

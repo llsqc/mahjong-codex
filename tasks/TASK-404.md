@@ -1,6 +1,6 @@
 # TASK-404 练习复盘逐巡证据与局况存档
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-403

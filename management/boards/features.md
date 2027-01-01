@@ -8,4 +8,4 @@
 | [TASK-401 验证中心合成会话记录与重放](../../tasks/TASK-401.md) | P0 | DONE | feat-validation | TASK-400 |
 | [TASK-402 离线对局历史、指定重开与单条交换](../../tasks/TASK-402.md) | P0 | DONE | feat-history | TASK-400 |
 | [TASK-403 练习桌本人舍牌与参考复盘](../../tasks/TASK-403.md) | P0 | DONE | feat-practice | TASK-402 |
-| [TASK-404 练习复盘逐巡证据与局况存档](../../tasks/TASK-404.md) | P0 | ASSIGNED | feat-evidence | TASK-403 |
+| [TASK-404 练习复盘逐巡证据与局况存档](../../tasks/TASK-404.md) | P0 | REVIEW | feat-evidence | TASK-403 |

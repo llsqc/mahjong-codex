@@ -9,3 +9,4 @@
 | [TASK-402 离线对局历史、指定重开与单条交换](../../tasks/TASK-402.md) | P0 | DONE | feat-history | TASK-400 |
 | [TASK-403 练习桌本人舍牌与参考复盘](../../tasks/TASK-403.md) | P0 | DONE | feat-practice | TASK-402 |
 | [TASK-404 练习复盘逐巡证据与局况存档](../../tasks/TASK-404.md) | P0 | DONE | feat-evidence | TASK-403 |
+| [TASK-405 练习复盘缺失原因与纯文本牌图](../../tasks/TASK-405.md) | P0 | DONE | feat-tiles | TASK-404 |

@@ -1,0 +1,9 @@
+{
+  "checks": "audit 6 files, tests 19/19, v1/v2, cross-process reasons, 11 rejected cases, 37 faces x 2, Chinese width 71",
+  "sha": "423bb266d3e462a24a83c78ea34f080c2e07fe4c",
+  "report": "management/reviews/features/TASK-405/423bb266d3e462a24a83c78ea34f080c2e07fe4c.md",
+  "task": "TASK-405",
+  "untested": "实际终端字体、跨线、整包、界面、实机",
+  "result": "PASS",
+  "reviewer": "features"
+}

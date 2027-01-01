@@ -1,10 +1,10 @@
 # TASK-409 Codex 双通道异步推理与过期控制
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 decision
 依赖 -
-工作树 -
+工作树 feat-409
 
 ## 归属与委托
 

@@ -1,0 +1,9 @@
+{
+  "task": "TASK-603",
+  "sha": "9fb385e889bb76e70c993e89827162653a0af3e8",
+  "reviewer": "integration-game",
+  "result": "PASS",
+  "checks": "24 项新旧测试与 11 项独立补充全通过，20 场 1654 次舍牌",
+  "untested": "立直及吃碰带建议组合、真实源、推理、UI 与跨线整包",
+  "report": "management/reviews/integration-game/TASK-603/9fb385e889bb76e70c993e89827162653a0af3e8.md"
+}

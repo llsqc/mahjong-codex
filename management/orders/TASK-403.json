@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "合成练习桌本人舍牌与可空参考独立复盘，不涉及读取日志、推理或界面",
+  "paths": ["dotnet/src/Replay/PracticeJournal.cs", "dotnet/tests/Replay.Tests/PracticeJournalTests.cs"],
+  "ui": false,
+  "reviews": []
+}

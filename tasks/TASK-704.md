@@ -1,6 +1,6 @@
 # TASK-704 双赛制长局重连样本与负例自检
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 -
@@ -24,4 +24,5 @@ management/orders/TASK-704.json，单模块无 UI，无外线复核。遵守 doc
 ## 验收
 校验来源及格式、原事件和重放边界、历史建议不计新增、负例注入位置和判定、重复生成一致性。记录入口命令、输出统计、未验项。只验证样本与预期，不加载生产 Session。
 ## 进度
-等待指派。
+完成独立双赛制生成、回归及预期清单。12 例、10306 行、30 内置反例通过。入口与边界见 reports/TASK-704/README.md。生产 Session 待一级整合复验。
+QA 独立验收 edcce13f871f0ece9b7a9b2be7b35171a2e71865 通过，见 management/reviews/qa/TASK-704/edcce13f871f0ece9b7a9b2be7b35171a2e71865.md。暂合后生成 scratch/qa704，13 份文件与审计版本逐字节一致。12 例、30 内置反例、20 独立反例及 4 次文件续接复测通过。仅合成工具 DONE，生产链路待一级复验。

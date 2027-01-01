@@ -47,8 +47,11 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
     {
         if (!token.CanBeCanceled || client == null || !turn.Accepts(reference, clock, token))
             return ValueTask.FromResult<Advice?>(null);
-        var opportunity = new Opportunity(context.Window, Later(TimeSpan.Zero, turn.Deadline - TimeSpan.FromSeconds(5)),
-            Context: context);
+        // An action-bound practice snapshot has no wall-clock origin. Start its resource
+        // budget when the reference is submitted, never by subtracting from MaxValue.
+        var seen = turn.Deadline == TimeSpan.MaxValue ? clock.Now :
+            Later(TimeSpan.Zero, turn.Deadline - TimeSpan.FromSeconds(5));
+        var opportunity = new Opportunity(context.Window, seen, Context: context);
         return DecideCoreAsync(turn, reference, opportunity, token, null, review: true);
     }
 
@@ -82,9 +85,12 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
             return null;
         var game = opportunity.GameDeadline ?? TimeSpan.MaxValue;
         if (game < TimeSpan.Zero) return null;
-        var end = budget?.PresentationDeadline ?? Earlier(game, Earlier(turn.Deadline, start + TimeSpan.FromSeconds(5)));
+        bool actionBound = review && turn.Deadline == TimeSpan.MaxValue;
+        if (review && start > TimeSpan.MaxValue - TimeSpan.FromHours(2)) return null;
+        var end = actionBound ? start + TimeSpan.FromHours(2) :
+            budget?.PresentationDeadline ?? Earlier(game, Earlier(turn.Deadline, start + TimeSpan.FromSeconds(5)));
         bool shortTime = budget?.ShortTime ?? game - start < TimeSpan.FromSeconds(3);
-        var cutoff = budget?.Cutoff ?? (shortTime ? end : Earlier(end, Earlier(start + TimeSpan.FromMilliseconds(4500),
+        var cutoff = actionBound ? end : budget?.Cutoff ?? (shortTime ? end : Earlier(end, Earlier(start + TimeSpan.FromMilliseconds(4500),
             game - TimeSpan.FromMilliseconds(1500))));
         CancellationTokenSource? old;
         CancellationTokenSource run;
@@ -181,7 +187,7 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
                 lock (gate)
                     if (active != run || !turn.Accepts(reference, clock, token)) return null;
                 if (clock.Now >= cutoff) return Fallback("timeout");
-                // Keep the original live submission gate. Only the response may outlive it.
+                // The caller rotates practice requests on actual discards, not elapsed seconds.
                 // The practice host's two-hour session limit also bounds transport resources.
                 var receiveUntil = review ? start + TimeSpan.FromHours(2) : cutoff;
                 Limits.Add(request, new(receiveUntil));

@@ -58,6 +58,10 @@
     "enabled": true
   },
   "features": {
+    "exceptions": {
+      "TASK-411": ["dotnet/src/Codex/Protocol.cs", "dotnet/src/Codex/DecisionClient.cs", "dotnet/src/Codex/Transport/Subscription.cs"],
+      "TASK-412": ["dotnet/src/WebFlow/PracticeFlow.cs", "dotnet/src/WebMatch/Matcher.cs", "dotnet/src/WebStream/Guard.cs", "dotnet/src/Domain/Table.cs"]
+    },
     "role": "subcontroller",
     "ranges": [
       [

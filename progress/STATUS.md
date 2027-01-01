@@ -14,9 +14,12 @@
 | 961a87a | 正式入口切回原版 Akagi 追加日志与模型参考 | 需按日志版核验构建与连接 |
 | 865d007 | 先显示 Akagi，异步补充 Codex，保留上一巡文字 | 已离线复现第一次本人出牌即取消 |
 | 6e12cd2 | [409 推理](../reports/TASK-409/verification.md)与[410 展示](../reports/TASK-410/check.md)支持两巡并行 | 91 项决策测试、CheckJoint 基础及 7 个分支、4 组离屏 WPF 和一级独立延迟乱序探针通过 |
+| 3f542e8 | TASK-411、412 原版日志练习按操作保留建议，双通道预热完成才就绪 | [推理独验](../management/reviews/control/TASK-411/a7d1bb2f0276804f511ebf85637adc9483f36cc3.md)与[视觉独验](../management/reviews/visual/TASK-412/7f4d6e66acce2e899f43c70e516dfbc776d570e2.md)通过，总控未对新版追加实发 |
 
-第30批本地包 Batch30-TwoTurns-1 用 Build.ps1 -Task228 -Unified 构建，归档 SHA256 为 79E848A50BE64F31B42EA6C9ED2E6B7F437C1290F73DDAFE04AF21110C258D5B。总控复核见[推理](../management/reviews/control/TASK-409/909681d0af966b63804b3b635ce747dec7480934.md)和[视觉](../management/reviews/visual/TASK-410/c99d74dd9348797bb91ed4a22d14762ec20538d8.md)。未覆盖 125% 全量视觉回归。
+本机 Batch30-Action-1 归档 SHA256 为 EB9999342F44703434829BAB54D7300E0834734C56F72BDB93BBCF1FA9E0FF23。523 项文件校验通过。旧包一次授权合成诊断在发送前失败，未重试。
+
+前版本 Batch30-TwoTurns-1 用 Build.ps1 -Task228 -Unified 构建，归档 SHA256 为 79E848A50BE64F31B42EA6C9ED2E6B7F437C1290F73DDAFE04AF21110C258D5B。总控复核见[推理](../management/reviews/control/TASK-409/909681d0af966b63804b3b635ce747dec7480934.md)和[视觉](../management/reviews/visual/TASK-410/c99d74dd9348797bb91ed4a22d14762ec20538d8.md)。未覆盖 125% 全量视觉回归。
 
 ## 仍未确认
 
-当前日志版尚缺本次可核实的完整对局与联合分析验收证据。旧版测试、离线模拟、源码存在均不能证明当前实机通过。任务状态按总控树的 python -B scripts/manage.py board --all 查询，冻结按 [workflow.json](../management/workflow.json) 核对。不要从历史 DONE 数量推算产品完成率。
+用户反馈 Action-1 本机试用暂未发现问题。当前日志版尚缺本次可核实的完整对局与联合分析验收证据。旧版测试、离线模拟、源码存在均不能证明当前实机通过。任务状态按总控树的 python -B scripts/manage.py board --all 查询，冻结按 [workflow.json](../management/workflow.json) 核对。不要从历史 DONE 数量推算产品完成率。

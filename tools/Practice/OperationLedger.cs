@@ -31,9 +31,9 @@ internal sealed class OperationLedger(IClock clock)
             flow.Suggestion is not { } action) return;
         string code = PracticeOperation.Code(action.Move,op.Tile);
         int ms = Elapsed;
-        if (ms >= 5000 || !op.Choices.Contains(code)) return;
+        if (!flow.UntilAction && ms >= 5000 || !op.Choices.Contains(code)) return;
         if (op.Suggested == null)
-            op = op with { Suggested = code, MatchMs = ms };
+            op = op with { Suggested = code, MatchMs = ms, UntilAction = flow.UntilAction };
         if (displayed && op.Suggested == code && op.DisplayMs == null)
             op = op with { DisplayMs = ms };
         current = op;

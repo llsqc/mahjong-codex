@@ -116,6 +116,7 @@ public sealed class JointAnalysis : IDisposable
     public Advice? CurrentAnswer => current?.Answer;
     public Advice? PreviousResult => previous?.Answer;
     public bool PreviousThinking => previous?.Pending!=null;
+    public string? PreviousFailure => PreviousThinking ? null : previous?.Error;
     public string Status { get; private set; }="等待本巡 Akagi 参考";
     public bool Thinking => current?.Pending!=null;
     public bool Paused { get; private set; }
@@ -125,23 +126,46 @@ public sealed class JointAnalysis : IDisposable
 
     public async Task WarmAsync(CancellationToken token)
     {
-        if(lanes[0].Real==null) return;
+        var clients=lanes.Select(l=>l.Client).OfType<DecisionClient>().Distinct().ToArray();
+        if(clients.Length==0) return;
         Status="Codex 正在检查订阅和工具隔离";
         var deadline=clock.Now+TimeSpan.FromSeconds(45);
-        await Task.WhenAll(lanes.Select(l=>Task.Run(()=>l.Real!.WarmupAsync(deadline,token),token)));
+        // Task.Run would wrap ValueTask in Task<ValueTask> and report ready while still busy.
+        await Task.WhenAll(clients.Select(c=>Task.Run(async ()=>await c.WarmupAsync(deadline,token),token)));
         Status="Codex 已就绪 · 等待本巡 Akagi 参考";
     }
 
-    async Task<Advice?> Analyze(TableSnapshot turn,BoundReference reference,DecisionContext context,
-        ICodexClient client,CancellationToken token)
+    static string FailureTag(string code) => code switch
+    {
+        "quota_exhausted" or "unknown_quota" or "requires_chatgpt_pro" or "account_changed"
+        or "unsafe_thread" or "model_unavailable" or "mcp_enabled" or "server_request_denied"
+        or "unexpected_item" or "usageLimitExceeded" or "serverOverloaded" or "httpConnectionFailed"
+        or "responseStreamConnectionFailed" or "internalServerError" or "unauthorized" or "badRequest"
+        or "sandboxError" or "responseStreamDisconnected" or "responseTooManyFailedAttempts"
+        or "disconnected" or "invalid_rpc" or "rpc_rejected" or "turn_failed" or "missing_answer"
+        or "invalid_answer" or "busy" or "cancelled" or "duplicate_or_stale" or "invalid_request"
+        or "timeout" or "transport_error" or "launch_denied" => code,
+        _ => "adapter_failure"
+    };
+
+    async Task<Advice?> Analyze(Job job,DecisionContext context,ICodexClient client,CancellationToken token)
     {
         try
         {
-            using var scheduler=new Scheduler(turn.Session,clock,TimeProvider.System,client,
-                rules:new PracticeRules(context),classify:e=>e is CodexFailure f ? f.Kind : AdapterFailure.Unavailable);
-            return await scheduler.AnalyzePracticeAsync(turn,reference,context,token);
+            using var scheduler=new Scheduler(job.Turn.Session,clock,TimeProvider.System,client,
+                rules:new PracticeRules(context),classify:e=>
+                {
+                    if(e is CodexFailure failure)
+                    {
+                        job.Error=FailureTag(failure.Code);
+                        return failure.Kind;
+                    }
+                    job.Error=e is IOException ? "transport_error" : "adapter_failure";
+                    return AdapterFailure.Unavailable;
+                });
+            return await scheduler.AnalyzePracticeAsync(job.Turn,job.Reference,context,token);
         }
-        catch(Exception) { return null; }
+        catch(Exception) { job.Error="analysis_failed"; return null; }
     }
 
     void Complete(Job? job)
@@ -154,11 +178,11 @@ public sealed class JointAnalysis : IDisposable
             job.Answer=answer;
             return;
         }
-        var code=job.Lane.Real?.FailureCode ?? done.Result?.FallbackReason;
+        var code=job.Error ?? done.Result?.FallbackReason ?? "decision_rejected";
         job.Error=code;
         if(code is "quota_exhausted" or "unknown_quota" or "requires_chatgpt_pro" or "account_changed"
             or "unsafe_thread" or "model_unavailable" or "mcp_enabled" or "server_request_denied"
-            or "unexpected_item" or "usageLimitExceeded")
+            or "unexpected_item" or "usageLimitExceeded" or "unauthorized")
         {
             Failure=code;
             Paused=true;
@@ -213,20 +237,20 @@ public sealed class JointAnalysis : IDisposable
                 context.Key==key && turn.Accepts(reference,clock,default) && submitted.Add(key))
             {
                 var lane=lanes[count%2];
-                current=new(turn,reference,lane,count);
+                var job=current=new(turn,reference,lane,count);
                 var client=lane.Client;
-                var token=current.Stop.Token;
-                current.Pending=Task.Run(()=>Analyze(turn,reference,context,client,token));
+                var token=job.Stop.Token;
+                job.Pending=Task.Run(()=>Analyze(job,context,client,token));
             }
         }
-        Failure=current?.Error;
+        Failure=Thinking ? null : current?.Error;
         if(current?.Answer is {} valid && current.Turn==turn && flow.CurrentReference==current.Reference &&
             turn.Accepts(current.Reference,clock,default))
             Result=valid;
         Status=Result!=null ? $"Codex · {Result.Reason}    Akagi 参考 · {PracticeText.Advice(flow.Suggestion)}" :
             Thinking ? "Codex 分析中" :
             current?.Answer!=null ? "本巡分析已返回 · 仅供回看" :
-            current!=null ? (Failure=="timeout" ? "Codex 超时 · 仅显示 Akagi" : "Codex 未返回有效建议 · 仅显示 Akagi") :
+            current!=null ? $"Codex 未返回有效建议（{Failure}）· 仅显示 Akagi" :
             PreviousThinking ? "上一巡 Codex 分析中" : "等待本巡 Akagi 参考";
     }
 

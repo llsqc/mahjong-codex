@@ -1,0 +1,9 @@
+{
+  "task": "TASK-412",
+  "sha": "7f4d6e66acce2e899f43c70e516dfbc776d570e2",
+  "reviewer": "features",
+  "result": "PASS",
+  "checks": "复核练习按实际操作结束决策、长时高亮、两巡轮换及旧档兼容。",
+  "untested": "只验合成练习，不连接真实牌桌，不调用真实 Codex 或检查账号、额度。真实时延及游戏行为待实机。",
+  "report": "management/reviews/features/TASK-412/7f4d6e66acce2e899f43c70e516dfbc776d570e2.md"
+}

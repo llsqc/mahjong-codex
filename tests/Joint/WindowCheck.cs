@@ -94,6 +94,10 @@ static class WindowCheck
             if(fake.Count!=1 || !pane.Status.Contains("Codex 分析中") || !pane.Status.Contains("Akagi 参考 ·")
                 || panel.Origin!="建议来自 Akagi" || !Highlighted()) throw new Exception("pending "+pane.Status);
             Capture("pending");
+            await Task.Delay(6100);
+            if(!panel.HasTurn || !Highlighted() || panel.Origin!="建议来自 Akagi")
+                throw new Exception("Akagi disappeared without an action");
+            Capture("six-seconds");
             gate.SetResult();
             for(int i=0;i<150 && panel.Origin!="建议来自 Codex";i++) await Task.Delay(20);
             var both=pane.Status;
@@ -215,16 +219,29 @@ static class WindowCheck
             var local=(Task)method.Invoke(pane,[null,path,"east_only",null])!;
             await Task.Delay(200);
             if(panel.HasTurn || panel.HasPosition) throw new Exception("old rows replayed");
-            File.AppendAllLines(path,rows.Take(4));
+            File.AppendAllLines(path,rows.Take(3));
             for(int i=0;i<120 && !panel.HasTurn;i++) await Task.Delay(20);
+            await Task.Delay(6150);
+            if(!panel.HasTurn || Highlighted()) throw new Exception("waiting for delayed reference");
+            File.AppendAllLines(path,[rows[3]]);
+            for(int i=0;i<120 && !Highlighted();i++) await Task.Delay(20);
             if(!panel.HasTurn || !panel.Origin.Contains("Akagi") || fake.Count!=2)
                 throw new Exception("local "+panel.Origin+" "+pane.Status);
             Capture("local");
-            for(int i=0;i<330 && panel.HasTurn;i++) await Task.Delay(20);
+            await Task.Delay(250);
+            File.AppendAllLines(path,[rows[4]]);
+            await Task.Delay(350);
             if(!panel.HasPosition || panel.HasTurn || Highlighted() || !pane.Status.Contains("摸切 5万"))
-                throw new Exception("expired "+pane.Status);
-            Capture("expired");
-            Console.WriteLine("PASS expired advice is text only");
+                throw new Exception("discard "+pane.Status);
+            Capture("after-discard");
+            var saved=(MahjongCodex.Replay.PracticeGame)typeof(Session).GetMethod("Snapshot",BindingFlags.Instance|BindingFlags.NonPublic)!
+                .Invoke(pane.Current,null)!;
+            var slot=MahjongCodex.Replay.PracticeJournal.Save(root,saved);
+            var loaded=MahjongCodex.Replay.PracticeJournal.Open(root,slot)!;
+            if(loaded.Details![0] is not {UntilAction:true,Expired:false,MatchMs:>=6000,DisplayMs:>=6000} ||
+               !loaded.Operations!.Any(o=>o is {UntilAction:true,MatchMs:>=6000,DisplayMs:>=6000}))
+                throw new Exception("long decision archive");
+            Console.WriteLine("PASS delayed Akagi and Codex before action, discard revoked highlight, journal roundtrip");
             ((CancellationTokenSource)typeof(PracticePane).GetField("stop",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(pane)!).Cancel();
             await local.WaitAsync(TimeSpan.FromSeconds(4));
             if(panel.HasPosition || pane.Busy) throw new Exception("local stop");

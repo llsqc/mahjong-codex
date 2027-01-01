@@ -1,6 +1,6 @@
 # TASK-405 练习复盘缺失原因与纯文本牌图
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-404
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+一级经 features 补充授权本卡增加同参 RenderChinese，保留 Render。已完成原因读写与两种牌图，定向合成 19/19。报告见 reports/TASK-405/verification.md，features 独立及候选各 19/19，跨进程原因读写、11 次拒绝、双语 37 种牌面与简中 71 列复验通过。见 [复验报告](../management/reviews/features/TASK-405/423bb266d3e462a24a83c78ea34f080c2e07fe4c.md)。集成由一级复核。

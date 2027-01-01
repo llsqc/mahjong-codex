@@ -1,10 +1,10 @@
 # TASK-703 双赛制练习桌操作样本与离线回归
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 -
-工作树 -
+工作树 qa-703
 
 ## 归属
 qa，integration/qa，QA 子总控独立验收。一级整合后另喂生产 Session。

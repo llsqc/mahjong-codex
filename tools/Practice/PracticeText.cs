@@ -25,12 +25,13 @@ public static class PracticeText
     {
         var flow = session.Flow;
         string title = $"{Mode(format)}  ·  只读练习桌    按 Q 停止";
+        if (session.Recovering) return $"{title}\n\n正在核对历史事件，实时参考暂停。\n已接收 {session.Rows} 条事件";
         if (!flow.Active) return $"{title}\n\n已连接，等待新一场开局。请现在开始练习。\n已接收 {session.Rows} 条事件";
         var state = flow.Snapshot?.State;
         string info = state == null ? "等待局面更新" :
             $"座位 {state.Self}    点数 {string.Join(" / ", state.Scores)}\n" +
             $"手牌  {string.Join(" ", state.Hand.Select(t => t == null ? "?" : TileName(t.Code)))}\n" +
             $"宝牌指示  {string.Join(" ", state.DoraIndicators.Select(t => t == null ? "?" : TileName(t.Code)))}";
-        return $"{title}\n\n第 {flow.Hands} 局    已舍牌 {flow.Plays.Count} 次    事件 {session.Rows}    响应 {session.Responses}\n{info}\n\nAkagi 参考    {Advice(flow.Suggestion)}";
+        return $"{title}\n\n第 {flow.Hands} 局    已舍牌 {flow.Plays.Count} 次    事件 {session.Rows}    响应 {session.Responses}    恢复 {session.Recoveries}\n{info}\n\nAkagi 参考    {Advice(flow.Suggestion)}";
     }
 }

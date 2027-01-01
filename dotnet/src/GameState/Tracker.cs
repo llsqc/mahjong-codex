@@ -160,6 +160,10 @@ public sealed partial class Tracker : ITracker
         static int[][] EmptyRows() => [[], [], [], []];
     }
 
+    // Practice matches against the enumerated legal subset, including kuikae restrictions.
+    // Other consumers still require a fully selectable hand after a call.
+    public bool PracticeCalls { get; init; }
+
     private LegalActions? Decision(State s, bool replacement)
     {
         if (passed == PassedWin.Unknown || Locked(self) || s.Scores.Any(v => v < 0)
@@ -169,7 +173,7 @@ public sealed partial class Tracker : ITracker
             .Distinct().Count() >= 9) return null;
         var w = new ActionWindow(phase == "draw" ? "draw" : "after_call", null, null, []);
         var legal = Web.Inspect(s, w, passed, null).Legal;
-        if (!legal.Complete || phase == "call" && !legal.Actions.Select(a => a.Move.Tile).ToHashSet().SetEquals(s.Hand)
+        if (!legal.Complete || legal.Actions.IsEmpty || phase == "call" && !PracticeCalls && !legal.Actions.Select(a => a.Move.Tile).ToHashSet().SetEquals(s.Hand)
             || phase == "draw" && (s.Remaining < 4 || s.Scores[self] < 1000)
             && !Loose.Inspect(s, w, passed, null).Legal.Complete) return null;
         var scoring = new WinEvents(FirstDraw: first, Last: s.Remaining == 0, KanWin: replacement);

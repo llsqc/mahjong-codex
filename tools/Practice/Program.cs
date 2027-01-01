@@ -12,19 +12,7 @@ bool interactive = args.Length == 0 && !Console.IsInputRedirected && !Console.Is
 void Review(long slot, bool diff)
 {
     var game = PracticeJournal.Open(home, slot) ?? throw new InvalidDataException("slot");
-    int count = 0, missing = 0, hand = 0, turn = 0;
-    Console.WriteLine($"练习记录 #{slot}   {Mode(game.Format)}  ·  {game.Hands} 局");
-    foreach (var p in game.Plays)
-    {
-        if (hand != p.Hand) { hand = p.Hand; turn = 0; }
-        turn++;
-        bool changed = p.Suggested != null && (p.Played != p.Suggested || p.Drawn != p.SuggestedDrawn);
-        if (p.Suggested == null) missing++;
-        if (changed) count++;
-        if (!diff || changed)
-            Console.WriteLine($"第 {hand} 局 · 舍牌 {turn}   实际 {Discard(p.Played,p.Drawn)}   Akagi {Discard(p.Suggested,p.SuggestedDrawn)}{(changed ? "   有分歧" : "")}");
-    }
-    Console.WriteLine($"本人舍牌 {game.Plays.Length} 次，分歧 {count} 次，无匹配 {missing} 次。分歧不代表失误。");
+    PracticeReview.Write(slot, game, diff, Console.Out);
 }
 
 async Task Connect()
@@ -35,7 +23,7 @@ async Task Connect()
     var (source, path) = menu.Pick();
     if (string.IsNullOrEmpty(path)) return;
     Console.WriteLine($"本场文件  {path}");
-    Console.WriteLine($"{Mode(format)} · 只读该文件，终局仅保存本人舍牌与已匹配参考。输入 YES 确认本场授权。");
+    Console.WriteLine($"{Mode(format)} · 只读该文件，终局本地保存本人手牌与舍牌、宝牌指示、参考时延及四家点数。输入 YES 确认本场授权。");
     if (Console.ReadLine() != "YES") return;
     Console.Clear();
     var clock = new MonotonicClock(TimeProvider.System);
@@ -62,6 +50,7 @@ async Task Connect()
             {
                 Console.Clear();
                 Console.WriteLine(screen);
+                session.MarkDisplayed();
                 last = screen;
             }
             await Task.Delay(100, stop.Token);
@@ -104,7 +93,7 @@ do
             default: throw new ArgumentException();
         }
     }
-    catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or FormatException
+    catch (Exception ex) when (ex is IOException or OverflowException or InvalidDataException or ArgumentException or FormatException
         or System.ComponentModel.Win32Exception or InvalidOperationException or UnauthorizedAccessException or OperationCanceledException or System.Text.Json.JsonException)
     {
         if (interactive) Console.Clear();

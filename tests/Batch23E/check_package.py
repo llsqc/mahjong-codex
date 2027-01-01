@@ -34,7 +34,9 @@ items = run("list").splitlines()
 assert len(items) == 20 and items[0].startswith("#20 ") and items[-1].startswith("#1 ")
 assert sum("四人东风" in item for item in items) == 10
 assert sum("四人半庄" in item for item in items) == 10
-assert "实际 手切 白   Akagi 摸切 1筒   有分歧" in run("diff", "1")
+review = run("diff", "1")
+assert "实际 手切 白   Akagi 摸切 1筒   有分歧" in review
+assert "普通舍牌匹配" in review and "宝牌指示" in review and "无首显样本" in review
 assert sum(run("show", str(i)).count("实际 ") for i in range(1, 21)) == 1654
 run("show", "21", success=False)
 assert before == {p: p.read_bytes() for p in folder.iterdir()}

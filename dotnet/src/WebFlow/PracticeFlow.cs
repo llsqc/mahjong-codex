@@ -85,6 +85,13 @@ public sealed class PracticeFlow
         }
     }
 
+    // Suppress stale live replies during prefix replay, retaining already bound archival evidence.
+    public void SuspendReference()
+    {
+        reference = null;
+        matcher.Cancel();
+    }
+
     public void MarkDisplayed()
     {
         if (turn != null && Suggestion?.Move.Tsumogiri != null) turn.Display(clock.Now);
@@ -140,7 +147,7 @@ public sealed class PracticeFlow
                         return;
                     }
                     Close(false);
-                    tracker = new(new(TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format);
+                    tracker = new(new(TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true };
                 }
                 if (tracker == null) return;
                 var prior = kind == "dahai" && gate.Allow ? Suggestion?.Move : null;

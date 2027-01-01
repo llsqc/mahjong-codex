@@ -10,6 +10,14 @@ namespace MahjongCodex.Practice;
 public sealed class Session : IAsyncDisposable
 {
     readonly Tail tail;
+    readonly ReplayBoundary boundary = new();
+    readonly RoundLedger ledger = new();
+    public bool Recovering => boundary.Muted;
+    public int Recoveries => boundary.Recoveries;
+    public void MarkDisplayed()
+    {
+        if (!Recovering && !Finished) Flow.MarkDisplayed();
+    }
     readonly string format, home;
     readonly IClock clock;
 
@@ -36,23 +44,45 @@ public sealed class Session : IAsyncDisposable
     public async Task Poll(CancellationToken token)
     {
         if (Finished) return;
+        try { await Consume(token); }
+        catch
+        {
+            Finished = true;
+            Flow.SuspendReference();
+            throw;
+        }
+    }
+
+    private async Task Consume(CancellationToken token)
+    {
         var batch = await tail.PollAsync(clock.Now, token);
-        foreach (var row in batch)
+        foreach (var input in batch)
         {
             Rows++;
-            if (row.Kind == RowKind.BotReaction) Responses++;
-            if (row.Kind == RowKind.Reset) throw new InvalidDataException("source_reset");
+            if (input.Kind == RowKind.BotReaction) Responses++;
+            if (!boundary.Forward(input, out var row))
+            {
+                if (Recovering) Flow.SuspendReference();
+                continue;
+            }
             bool started = Flow.Active;
+            var previous = Flow.Snapshot;
             bool start = row.Kind == RowKind.MjaiEvent &&
                 row.Data.GetProperty("event").GetProperty("type").GetString() == "start_game";
             Flow.Feed(row);
+            if (row.Kind == RowKind.MjaiEvent && (Flow.Completed ||
+                Flow.Active && !ReferenceEquals(previous, Flow.Snapshot)))
+            {
+                var e = row.Data.GetProperty("event");
+                boundary.Remember(e);
+                ledger.Accepted(e, input.Seq, Flow, previous?.State);
+            }
             if (Flow.Completed)
             {
                 Finished = true;
                 if (Flow.Plays.Count > 0)
                 {
-                    var game = new PracticeGame(format, Flow.Hands, Flow.Plays.Select(p =>
-                        new PracticeDiscard(p.Hand, p.Seq, p.Played, p.Drawn, p.Suggested, p.SuggestedDrawn)).ToArray());
+                    var game = ledger.Finish(format, Flow, Recoveries);
                     token.ThrowIfCancellationRequested();
                     Slot = PracticeJournal.Save(home, game);
                 }

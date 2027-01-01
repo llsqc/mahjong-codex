@@ -104,6 +104,9 @@ static class Cases
         if(first==second || joint.Requests!=2 || !joint.Thinking) throw new Exception("not parallel");
         b.Release.SetResult();
         await Until(()=>joint.Result?.Key.DecisionId==second);
+        clock.Now=s.Flow.Snapshot!.Deadline-TimeSpan.FromMilliseconds(250);
+        joint.Tick(s);
+        if(joint.Result?.Key.DecisionId!=second) throw new Exception("revoked before live deadline");
         if(mode=="reverse")
         {
             a.Release.SetResult();

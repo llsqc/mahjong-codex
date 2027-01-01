@@ -221,7 +221,7 @@ public sealed class JointAnalysis : IDisposable
         }
         Failure=current?.Error;
         if(current?.Answer is {} valid && current.Turn==turn && flow.CurrentReference==current.Reference &&
-            clock.Now < turn.Deadline-TimeSpan.FromMilliseconds(500) && turn.Accepts(current.Reference,clock,default))
+            turn.Accepts(current.Reference,clock,default))
             Result=valid;
         Status=Result!=null ? $"Codex · {Result.Reason}    Akagi 参考 · {PracticeText.Advice(flow.Suggestion)}" :
             Thinking ? "Codex 分析中" :

@@ -15,6 +15,9 @@ public sealed record PracticeGame(string Format, int Hands, PracticeDiscard[] Pl
     public PracticeDetail[]? Details { get; init; }
     public PracticeRound[]? Rounds { get; init; }
     public PracticeOperation[]? Operations { get; init; }
+    // Counts of the retained live prefixes. Both are null on ordinary archives.
+    public int? LivePlays { get; init; }
+    public int? LiveOperations { get; init; }
     public int Self { get; init; }
     public int Recoveries { get; init; }
 }

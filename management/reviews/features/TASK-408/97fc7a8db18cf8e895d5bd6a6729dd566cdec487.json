@@ -1,0 +1,9 @@
+{
+  "checks": "audit 9 files, 34/34, 12+2 conflicts rejected, 4 processes one slot, blocked clear retry, live prefix counts 1/2",
+  "result": "PASS",
+  "task": "TASK-408",
+  "report": "management/reviews/features/TASK-408/97fc7a8db18cf8e895d5bd6a6729dd566cdec487.md",
+  "reviewer": "features",
+  "sha": "97fc7a8db18cf8e895d5bd6a6729dd566cdec487",
+  "untested": "跨线装配、整包、实机、掉电、恶意并发"
+}

@@ -1,6 +1,6 @@
 # TASK-603 练习桌同巡参考证据与首显回执
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 state
 依赖 TASK-602
@@ -28,4 +28,4 @@
 
 ## 进度
 
-待分配。
+同巡证据与首显回执已实现。合成测试 24 项通过，详见 reports/TASK-603/README.md。已通过 audit、[路线复验](../management/reviews/integration-game/TASK-603/9fb385e889bb76e70c993e89827162653a0af3e8.md)及 accept。合并候选按本卡命令重跑 24 项，零失败零跳过。带建议的立直与吃碰组合及跨线整包待验。

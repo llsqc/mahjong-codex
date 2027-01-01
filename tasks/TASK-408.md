@@ -1,10 +1,10 @@
 # TASK-408 检查点核对与整场复盘合档
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-407
-工作树 -
+工作树 feat-recovery
 
 ## 归属与委托
 

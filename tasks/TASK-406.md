@@ -1,10 +1,10 @@
 # TASK-406 练习桌完整操作窗口与规则状态
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 -
-工作树 -
+工作树 feat-operations
 
 ## 归属与委托
 

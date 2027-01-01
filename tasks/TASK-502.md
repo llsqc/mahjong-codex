@@ -1,6 +1,6 @@
 # TASK-502 图形练习牌面与复盘标记
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 -
@@ -26,3 +26,8 @@ desktop 子总控在 integration/desktop 负责验收。委托 management/orders
 ## 进度
 
 已完成控件、合成预览、126 项检查与两次 STA 自建窗重开。见 reports/TASK-502/README.md。待 desktop 和 visual 独立复验与一级装配。
+
+## 路线验收
+
+desktop b6e6b5d 和 visual accd92f 已对 18be6f828ba4a0f9da6669f98e1770f68bc07565 独立 PASS，accept 通过。复核合并候选生产及测试与开发 SHA 一致，按 reports/TASK-502/README.md 离线锁定还原和 Release 构建，零警告零错误。--check 126 项、--reopen 两次新 STA 自建窗各 10 帧通过。独立程序载入合并版 Desktop 和 Domain DLL 复跑 77 项通过，含前一 STA 退出后重开和并行渲染，见 scratch/a502/merged.txt。visual 168 DPI 已显示控件三档共 30 帧、独立新旧控件 60 组对照通过。
+仅组件合成验收 DONE。每个新 STA 新建控件，撤销建议传 SuggestedIndex=-1，复盘实际牌独立传 PlayedIndex。系统 100% 与 125%、预览键盘切换、顶层导航与计时、正式包及实机未验。本轮停止派单。

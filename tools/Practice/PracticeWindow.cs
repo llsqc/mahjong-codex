@@ -106,6 +106,7 @@ public sealed partial class PracticePane : UserControl
             needsPaint = true;
 #if UNIFIED
             expiry.Stop();
+            unmarked=null;
             Publish?.Invoke(new());
             if(desk!=null) { caption.Text="同步中"; info.Text=""; }
             restored=true;
@@ -174,16 +175,28 @@ public sealed partial class PracticePane : UserControl
                 _ = RunAsync(selected,path,mode,choice == MessageBoxResult.Yes ? JointAnalysis.Connect : null);
         }
 #if UNIFIED
-        if(desk!=null) { StartDesk(format); return; }
-        void StartDesk(ComboBox modePicker)
+        if(desk!=null)
         {
-            LobbyDesk(modePicker,source,Refresh,()=> {
-                if(source.SelectedIndex<0) { info.Text="请先刷新并选择本次会话。"; return; }
-                var c=candidates[source.SelectedIndex]; Confirm(c,c.Path);
+            var analysis=Picker(defaultAnalysis,"Codex + Akagi","仅本地 Akagi");
+            void ConfirmLog(PracticeSource? selected,string path)
+            {
+                var mode=format.SelectedIndex==0?"east_only":"hanchan";
+                bool cloud=analysis.SelectedIndex==0;
+                string consent=cloud ?
+                    "将本人手牌、公开局面、合法动作、计算事实和 Akagi 参考发送给 Codex，消耗订阅额度。每个有效决策最多一次。" :
+                    "只显示原版 Akagi 建议，不调用 Codex。";
+                if(MessageBox.Show(owner,$"{Mode(mode)} AI 练习桌 · {analysis.SelectedItem}\n{path}\n\n只读新追加的一场，在本机记录手牌、参考、时延与点数。\n{consent}",
+                    "确认开始分析",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)
+                    _=RunAsync(selected,path,mode,cloud ? JointAnalysis.Connect : null);
+            }
+            LobbyDesk(format,analysis,source,Refresh,()=> {
+                if(source.SelectedIndex<0) { info.Text="请先刷新并选择本次会话，或直接选文件。"; return; }
+                var c=candidates[source.SelectedIndex]; ConfirmLog(c,c.Path);
             },()=> {
                 var dialog=new Microsoft.Win32.OpenFileDialog{Filter="Akagi|inspector.jsonl",CheckFileExists=true};
-                if(dialog.ShowDialog(owner)==true) Confirm(null,dialog.FileName);
+                if(dialog.ShowDialog(owner)==true) ConfirmLog(null,dialog.FileName);
             });
+            return;
         }
 #endif
         controls.Children.Add(format);
@@ -233,7 +246,7 @@ public sealed partial class PracticePane : UserControl
         controls.Children.Add(Button("停止本场",()=>
         {
 #if UNIFIED
-            if(desk!=null) { ClearExpired(); caption.Text="正在停止"; }
+            if(desk!=null) { unmarked=null; ClearExpired(); caption.Text="正在停止"; info.Text=""; }
 #endif
             cancel.Cancel();
         }));
@@ -251,6 +264,9 @@ public sealed partial class PracticePane : UserControl
         try
         {
             bool core=path.Length==0;
+#if UNIFIED
+            if(desk!=null && core) throw new InvalidDataException("missing_log");
+#endif
             string? executable=core ? PracticeBrowser.Worker(home) : null;
             using var joint = analyze?.Invoke(clock);
             if (joint != null)
@@ -284,6 +300,7 @@ public sealed partial class PracticePane : UserControl
                 Responses = s.Responses;
                 if (s.Finished) break;
                 joint?.Tick(s);
+                s.RememberAnswer(joint?.Result);
                 string? status=s.ModelStatus.Length>0 ? s.ModelStatus : joint?.Status;
                 if(reader?.Waiting==true) status="正在等待页面提供可读动作记录。若进入练习桌后仍在等待，请停止分析。";
                 if (previousStatus != status) needsPaint = true;
@@ -313,11 +330,17 @@ public sealed partial class PracticePane : UserControl
 #if UNIFIED
                     if(desk!=null)
                     {
-                        info.Text=(s.CheckpointFailed ? "检查点写入失败 · " : "") +
-                            (status ?? (core ? "独立引擎 · 本地 Akagi" : "备用连接 · Akagi"));
+                        if(s.Note is {} note)
+                        {
+                            if(s.Flow.Suggestion == null) ShowPrevious(s);
+                            else info.Text=note.Codex != null ? note.Text :
+                                note.Text + (joint == null ? "" : "    " + status);
+                        }
+                        else info.Text=status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志");
+                        if(s.CheckpointFailed) info.Text="检查点写入失败 · " + info.Text;
                     }
 #endif
-                    if (s.Flow.Suggestion != null && joint?.Thinking != true)
+                    if (s.Flow.Suggestion != null)
                     {
                         await Dispatcher.Yield(DispatcherPriority.Loaded);
                         if (!needsPaint && !cancel.IsCancellationRequested && IsVisible && owner.WindowState != WindowState.Minimized &&
@@ -370,6 +393,7 @@ public sealed partial class PracticePane : UserControl
             Current = null;
 #if UNIFIED
             expiry.Stop();
+            unmarked=null;
             Publish?.Invoke(new());
 #endif
             board.Present(PracticeFrames.Idle("已停止",outcome,""));

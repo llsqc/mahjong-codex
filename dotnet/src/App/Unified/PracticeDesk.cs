@@ -86,7 +86,7 @@ public sealed partial class PracticePane
             desk.Children.Add(progress);
             desk.Children.Add(area);
             area.Children.Add(Panel(Text("暂无完整练习记录","Heading"),
-                Text("这里显示本目录内已保存的练习。独立引擎只做实时分析，不写入复盘。","Caption")));
+                Text("这里显示本目录内已保存的练习。","Caption")));
             desk.Children.Add(info);
             if(RecoveryTools!=null) desk.Children.Add(RecoveryTools());
             return;
@@ -144,7 +144,7 @@ public sealed partial class PracticePane
             Text("本次运行有效。开始分析前仍需确认，选择本地模式不会调用 Codex。","Caption"));
     }
 
-    void LobbyDesk(ComboBox format,ComboBox source,System.Action refresh,System.Action connect,System.Action file)
+    void LobbyDesk(ComboBox format,ComboBox analysis,ComboBox source,System.Action refresh,System.Action connect,System.Action file)
     {
         area.Children.Clear();
         var hero=new DockPanel{MinHeight=132};
@@ -160,44 +160,28 @@ public sealed partial class PracticePane
         copy.VerticalAlignment=VerticalAlignment.Center;
         hero.Children.Add(copy);
         area.Children.Add(Felt(hero));
-        var analysis=Picker(defaultAnalysis,"Codex + Akagi","仅本地 Akagi");
-        var start=Button("开始分析   →",()=>{
-            string mode=format.SelectedIndex==0?"east_only":"hanchan";
-            bool cloud=analysis.SelectedIndex==0;
-            string consent=cloud ?
-                "本场将通过现有订阅向 Codex 发送本人手牌、公开局面、合法动作、计算事实和 Akagi 参考，消耗订阅额度。" :
-                "本场只使用本地 Akagi，不调用 Codex。";
-            if(MessageBox.Show(owner,$"{PracticeText.Mode(mode)} · 仅限本人 AI 练习桌。\n请在目标雀魂页点击只读扩展。助手只接收当前牌局数据，停止不会关闭网页。\n\n{consent}",
-                "确认开始分析",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)
-                _=RunAsync(null,"",mode,cloud ? JointAnalysis.Connect : null);
-        },true);
-        start.MinWidth=145;
-        start.MinHeight=42;
-        var launch=Button("打开雀魂",()=>{
-            try { PracticeBrowser.Launch(); }
-            catch(Exception e) when(Expected(e)) { info.Text="请自行用 Chrome 打开雀魂网页版。"; }
-        });
-        var actions=new WrapPanel();
-        actions.Children.Add(start);
-        actions.Children.Add(launch);
-        area.Children.Add(Panel(Text("网页练习","Heading"),Inputs(format,analysis,actions),
-            Text("在普通 Chrome 中打开雀魂，开始分析后点击该标签页的 MahjongCodex 只读扩展。"),
-            Text("首次请从程序目录加载 ChromeReader 扩展。停止分析不会关闭网页。本模式不保存复盘。","Caption")));
-        var row=new WrapPanel();
+        var row=new WrapPanel{Margin=new(0,6,0,6)};
+        source.Height=42;
+        source.VerticalAlignment=VerticalAlignment.Center;
         row.Children.Add(source);
-        row.Children.Add(Button("刷新",refresh));
-        row.Children.Add(Button("连接练习桌",connect));
+        row.Children.Add(Button("刷新会话",refresh));
         row.Children.Add(Button("选文件",file));
-        area.Children.Add(new Expander{Header="备用连接  ·  完整 Akagi 日志",Margin=new(0,6,0,0),
-            Content=Panel(Text("使用上方赛制，连接时单独确认是否启用 Codex。","Caption"),row)});
+        var start=Button("开始分析   →",connect,true);
+        start.MinHeight=42;
+        area.Children.Add(Panel(Text("原版 Akagi 会话","Heading"),
+            Text("先确认 Akagi 已在记录本次练习桌，再刷新并选择会话。也可以直接选择 inspector.jsonl。"),
+            row,Inputs(format,analysis,start),
+            Text("看到「已连接 · 等待开局」后再发牌。助手只读新增记录，不操作网页。","Caption")));
         info.Text="";
     }
 
     // Expire even while a browser read is pending. Stop and minimize disarm the timer.
     readonly DispatcherTimer expiry=new(DispatcherPriority.Normal);
+    DisplaySnapshot? unmarked;
     void PublishTimed(DisplaySnapshot value,IClock clock)
     {
         expiry.Stop();
+        unmarked=value.Turn==null ? null : value with { Turn=null, Trial=null };
         Publish?.Invoke(value);
         if(value.Turn is not {} turn) return;
         var remaining=turn.Deadline-clock.Now;
@@ -208,9 +192,23 @@ public sealed partial class PracticePane
     void ClearExpired()
     {
         expiry.Stop();
-        Publish?.Invoke(new());
-        caption.Text="等待下一次决策";
-        info.Text="";
+        Publish?.Invoke(unmarked ?? new());
+        unmarked=null;
+        if(Current is {} session) ShowPrevious(session);
+        else { caption.Text="等待下一次决策"; info.Text=""; }
+    }
+
+    void ShowPrevious(Session session)
+    {
+        if(session.Note is not {} note)
+        {
+            caption.Text="等待下一次决策";
+            info.Text="";
+            return;
+        }
+        caption.Text=session.Flow.Snapshot?.Key == note.Key
+            ? "本巡分析已过期 · 仅供回看" : "上一巡分析 · 仅供回看";
+        info.Text=note.Text;
     }
 
     void LiveDesk(BoardFrame frame)

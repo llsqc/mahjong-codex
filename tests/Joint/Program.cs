@@ -41,8 +41,8 @@ await Push(rows.Take(3));
 if(joint.Requests!=0) throw new Exception("missing Akagi");
 await Push([rows[3]]);
 if(joint.Requests!=1) throw new Exception("not bound");
-if (PracticeFrames.Live(session,joint) is not { SuggestedIndex:-1,Action:"Codex 分析中" })
-    throw new Exception("exposed reference");
+if (PracticeFrames.Live(session,joint) is not { SuggestedIndex:13,Status:"Akagi 建议" })
+    throw new Exception("missing immediate Akagi suggestion");
 for(int i=0;i<520 && joint.Result==null && joint.Status.Contains("分析中");i++)
 {
     await Task.Delay(10);
@@ -62,14 +62,16 @@ return 0;
 sealed class Probe : ICodexClient
 {
     public int Count;
-    public ValueTask<Answer> AskAsync(Request request,CancellationToken token)
+    public Task Gate { get; init; } = Task.CompletedTask;
+    public async ValueTask<Answer> AskAsync(Request request,CancellationToken token)
     {
         Count++;
+        await Gate.WaitAsync(token);
         if(request.Akagi.DecisionId!=request.DecisionId || request.State.Hand.Length!=14 ||
             request.Facts.Count==0 || request.State.MatchFormat!="hanchan") throw new Exception("input");
         var id=request.Actions.First(x=>x.Id!=request.Akagi.ActionId).Id;
-        return ValueTask.FromResult(Answer.FromJson(JsonSerializer.Serialize(new {
+        return Answer.FromJson(JsonSerializer.Serialize(new {
             decision_id=request.DecisionId,action_id=id,fact_ids=new[]{"ukeire."+id},reason="比较进张"
-        })));
+        }));
     }
 }

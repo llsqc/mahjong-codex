@@ -52,7 +52,7 @@ public sealed class LivePanel(System.Action<DisplaySnapshot> publish,IClock cloc
                 var valid=bound!=null && move!=null && view.Accepts(bound,clock,default);
                 var answer=valid && joint?.Result is {} result && result.Key==key && result.Reference==bound
                     ? result : null;
-                var primary=answer?.Action ?? (valid && joint?.Thinking!=true ? move : null);
+                var primary=answer?.Action ?? (valid ? move : null);
                 if(!Equals(previousAction,primary)) { verified=clock.Now; previousAction=primary; }
                 Suggestion? local=valid ? new(key,move!,AdviceSource.Akagi,verified,"Akagi 模型参考",bound!.Source) : null;
                 Suggestion? cloud=answer==null ? null : new(key,answer.Action,AdviceSource.Cloud,verified,answer.Reason,bound!.Source);

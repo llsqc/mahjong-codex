@@ -26,9 +26,6 @@ $artifacts = Join-Path $scratch ('build098-' + [guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
 if ($Unified) {
     if ($Practice -or $History -or !$Task228) { throw 'Unified requires Task228 only' }
-    $engine = Join-Path $scratch 'AkagiCore28/akagi-worker.exe'
-    if ((Get-Item -LiteralPath $engine).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint) -or
-        (Get-FileHash -LiteralPath $engine).Hash -cne $env:MahjongAkagiCoreHash) { throw 'Verify the local worker digest first' }
 }
 if ($Practice) { $History = $true }
 if ($History -and !$Task228) { throw "History needs Task228" }
@@ -40,7 +37,7 @@ if ($Task228) {
         $env:ArtifactsPath = $artifacts
         & $dotnet restore dotnet/tests/App.Tests/App.Tests.csproj --locked-mode --source $Feed -p:NuGetAudit=false
         if ($LASTEXITCODE) { throw 'Locked test graph restore failed' }
-        & $dotnet build dotnet/src/App -c Release --no-restore --artifacts-path $artifacts -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Task228.targets" -v:q
+        & $dotnet build dotnet/src/App -c Release --no-restore --artifacts-path $artifacts -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:AkagiLogClient=$($Unified.IsPresent)" "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Task228.targets" -v:q
         if ($LASTEXITCODE) { throw 'Portable build failed' }
         Copy-Item -LiteralPath "$artifacts/bin/App/release" -Destination $out -Recurse
     } finally {
@@ -107,7 +104,6 @@ if ($History) {
     Assert-PortableBinaries $out $root -WithHistory -WithPractice:$Practice
 }
 if ($Unified) {
-    Copy-Item -LiteralPath "$root/tools/ChromeReader" -Destination "$out/ChromeReader" -Recurse
     Rename-Item -LiteralPath "$out/MahjongCodex.App.exe" -NewName 'MahjongCodex.exe'
     Copy-Item -LiteralPath "$PSScriptRoot/Unified.txt" -Destination "$out/README.txt" -Force
     if (@(Get-ChildItem -LiteralPath $out -File -Filter '*.exe').Count -ne 1) { throw 'Expected one user entry' }
@@ -118,11 +114,4 @@ $files | ForEach-Object {
 } | Set-Content -LiteralPath "$out/SHA256SUMS.txt" -Encoding ascii
 [IO.Compression.ZipFile]::CreateFromDirectory($out,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 '{0}  {1}' -f (Get-FileHash -LiteralPath $zip).Hash,"$Name.zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
-# The local worker and its model stay outside the distributable archive.
-if ($Unified) {
-    Copy-VerifiedFile $engine "$out/engine/akagi-worker.exe" $env:MahjongAkagiCoreHash
-    foreach ($notice in 'NOTICE','LICENSE.txt') {
-        Copy-Item -LiteralPath "$scratch/AkagiCore28/$notice" -Destination "$out/engine/$notice"
-    }
-}
 Get-Content -LiteralPath "$zip.sha256"

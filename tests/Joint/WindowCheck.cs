@@ -41,8 +41,13 @@ static class WindowCheck
     {
         var path=Path.Combine(Directory.CreateDirectory(Path.Combine(root,"logs","window")).FullName,"inspector.jsonl");
         File.WriteAllText(path,"");
+        if(typeof(MahjongCodex.App.App).GetProperty("LogClient",BindingFlags.Static|BindingFlags.NonPublic)?.GetValue(null) is not true)
+            throw new Exception("wrong startup mode");
         var app=new MahjongCodex.App.Unified.ClientPages(root);
         var window=app.Window;
+        window.WindowStartupLocation=WindowStartupLocation.Manual;
+        window.Left=SystemParameters.VirtualScreenLeft-4000;
+        window.Top=SystemParameters.VirtualScreenTop-3000;
         window.ShowActivated=false;
         window.ShowInTaskbar=false;
         var pane=(PracticePane)typeof(MahjongCodex.App.Unified.ClientPages)
@@ -51,13 +56,37 @@ static class WindowCheck
         window.Show();
         try
         {
-            var fake=new Probe();
+            new AkagiSetup(Logs:Path.Combine(root,"logs")).Save(root);
+            await Task.Delay(120);
+            var buttons=Descendants(pane).OfType<System.Windows.Controls.Button>().ToArray();
+            void Click(string title)=>buttons.Single(b=>Equals(b.Content,title))
+                .RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            Click("开始分析   →");
+            if(pane.Busy || !pane.Status.Contains("请先刷新")) throw new Exception("missing selection");
+            Click("刷新会话");
+            await Task.Delay(120);
+            var picker=Descendants(pane).OfType<System.Windows.Controls.ComboBox>()
+                .Single(c=>c.SelectedItem is System.Windows.Controls.ComboBoxItem);
+            if(((System.Windows.Controls.ComboBoxItem)picker.SelectedItem).ToolTip as string!=path || pane.Busy)
+                throw new Exception("log discovery "+pane.Status);
+            Capture("selected");
+            var source=AkagiSetup.Load(root).Sessions(root).Single(s=>s.Path==path);
+            var gate=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var fake=new Probe { Gate=gate.Task };
             Func<IClock,JointAnalysis> factory=c=>new(fake,c);
             var method=typeof(PracticePane).GetMethod("RunAsync",BindingFlags.Instance|BindingFlags.NonPublic)!;
-            var monitor=(Task)method.Invoke(pane,[null,path,"hanchan",factory])!;
+            var monitor=(Task)method.Invoke(pane,[source,path,"hanchan",factory])!;
             File.AppendAllLines(path,rows.Take(4));
-            for(int i=0;i<180 && !pane.Status.Contains("Akagi 参考 ·");i++) await Task.Delay(20);
-            if(fake.Count!=1 || !pane.Status.Contains("Akagi 参考 ·")) throw new Exception(pane.Status);
+            bool Highlighted()=>panel.Tiles.Any(t=>t.Mark==MahjongCodex.Desktop.Theme.TileMark.Primary);
+            for(int i=0;i<130 && (fake.Count==0 || !Highlighted());i++) await Task.Delay(20);
+            if(fake.Count!=1 || !pane.Status.Contains("Codex 分析中") || !pane.Status.Contains("Akagi 参考 ·")
+                || panel.Origin!="建议来自 Akagi" || !Highlighted()) throw new Exception("pending "+pane.Status);
+            Capture("pending");
+            gate.SetResult();
+            for(int i=0;i<150 && panel.Origin!="建议来自 Codex";i++) await Task.Delay(20);
+            var both=pane.Status;
+            if(!both.Contains("Akagi 参考 · 摸切 5万") || !both.Contains("Codex · 手切 东"))
+                throw new Exception("both "+both);
             for(int i=0;i<50 && !panel.HasTurn;i++) await Task.Delay(20);
             await Task.Delay(450);
             if(!panel.HasPosition || !panel.ShowMatrix || panel.Origin!="建议来自 Codex" ||
@@ -86,7 +115,20 @@ static class WindowCheck
             window.Height=900;
             File.AppendAllLines(path,[rows[4]]);
             await Task.Delay(230);
-            if(panel.HasTurn || pane.Status.Contains("Akagi 参考 ·")) throw new Exception("stale");
+            if(panel.HasTurn || Highlighted() || pane.Status!=both) throw new Exception("history "+pane.Status);
+            Capture("previous");
+            string Event(int ts,string kind,int actor,string tile)=>System.Text.Json.JsonSerializer.Serialize(new {
+                kind="mjai_event",ts_ms=ts,@event=new {type=kind,actor,pai=tile,tsumogiri=kind=="dahai"}
+            });
+            File.AppendAllLines(path,[Event(1300,"tsumo",1,"?"),Event(1400,"dahai",1,"9s")]);
+            await Task.Delay(250);
+            if(Highlighted() || pane.Status!=both) throw new Exception("opponent "+pane.Status);
+            File.AppendAllLines(path,[Event(1500,"tsumo",2,"?"),Event(1600,"dahai",2,"9s"),
+                Event(1700,"tsumo",3,"?"),Event(1800,"dahai",3,"9s"),Event(1900,"tsumo",0,"4p")]);
+            await Task.Delay(350);
+            if(!panel.HasTurn || Highlighted() || pane.Status.Contains("Akagi 参考 ·"))
+                throw new Exception("replacement "+pane.Status);
+            Console.WriteLine("PASS immediate Akagi, both, discard, opponents, next decision");
             var run=(CancellationTokenSource)typeof(PracticePane).GetField("stop",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(pane)!;
             run.Cancel();
             await monitor.WaitAsync(TimeSpan.FromSeconds(4));
@@ -116,6 +158,31 @@ static class WindowCheck
                     }
                 }
             }
+            var local=(Task)method.Invoke(pane,[null,path,"east_only",null])!;
+            await Task.Delay(200);
+            if(panel.HasTurn || panel.HasPosition) throw new Exception("old rows replayed");
+            File.AppendAllLines(path,rows.Take(4));
+            for(int i=0;i<120 && !panel.HasTurn;i++) await Task.Delay(20);
+            if(!panel.HasTurn || !panel.Origin.Contains("Akagi") || fake.Count!=1)
+                throw new Exception("local "+panel.Origin+" "+pane.Status);
+            Capture("local");
+            for(int i=0;i<330 && panel.HasTurn;i++) await Task.Delay(20);
+            if(!panel.HasPosition || panel.HasTurn || Highlighted() || !pane.Status.Contains("摸切 5万"))
+                throw new Exception("expired "+pane.Status);
+            Capture("expired");
+            Console.WriteLine("PASS expired advice is text only");
+            ((CancellationTokenSource)typeof(PracticePane).GetField("stop",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(pane)!).Cancel();
+            await local.WaitAsync(TimeSpan.FromSeconds(4));
+            if(panel.HasPosition || pane.Busy) throw new Exception("local stop");
+            pane.Lobby();
+            var fast=(Task)method.Invoke(pane,[null,path,"east_only",null])!;
+            File.AppendAllLines(path,rows.Select(x=>x.Replace("\"ts_ms\":1","\"ts_ms\":2")));
+            await Task.Delay(450);
+            if(!panel.HasPosition || panel.HasTurn || Highlighted() || !pane.Status.Contains("摸切 5万"))
+                throw new Exception("fast discard "+pane.Status);
+            Console.WriteLine("PASS same-batch reaction and discard");
+            ((CancellationTokenSource)typeof(PracticePane).GetField("stop",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(pane)!).Cancel();
+            await fast.WaitAsync(TimeSpan.FromSeconds(4));
             window.Close();
         }
         finally { if(window.IsVisible) window.Close(); }

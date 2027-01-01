@@ -1,6 +1,6 @@
 # MahjongCodex 公司与家庭电脑接棒 · 第30批
 
-你是本项目总控。一次只在一台电脑开发。请直接在 Windows x64 恢复当前仓库、必要工作树、三级管理、第30批源码和离线验证环境。最新入口为 MahjongCodex.exe 与 ChromeReader，228 仅供旧版回归。先读 [当前进度](progress/STATUS.md) 和 [只读连接说明](reports/batch30/reader.md)。只在需要本人登录、安装授权或存在本地冲突时请用户介入。不要索取凭据或复制旧电脑的私有配置。
+一级总控先读 [CONTROL.md](CONTROL.md) 接任，收工前按该页更新快照。仅在获准换机恢复时执行下列步骤。一次只在一台电脑开发。在 Windows x64 恢复仓库、必要工作树、三级管理、第30批源码和离线验证环境。当前统一入口为 MahjongCodex.exe，接入原版 Akagi 日志，见[使用说明](migration/package/Unified.txt)。228 仅供旧版回归。不要索取凭据或复制旧电脑的私有配置。
 
 ## 1. 核验工作区
 
@@ -19,13 +19,11 @@
 python -B scripts/restore_home.py --check-only
 python -B scripts/restore_home.py
 python -B scripts/manage.py verify
-# 已安装 Node.js 时，离线检查只读适配器
-node tests/Direct/reader.mjs
 ~~~
 
 本次基线默认共 13 棵树。脚本恢复主线、总控、六条二级路线及五条暂停分支。已有 cs-perf、steam-home 保留并核对，无需为历史任务批量建树。构建失败时区分环境、测试、包源及私有运行时问题，勿放宽校验。已有原版 228 ZIP 可单独验哈希用于演示，不代表本机重建成功。
 
-恢复后按[第30批本机复建](docs/19-home-github.md#第30批本机复建)核对本机引擎。依赖齐备时构建统一入口，缺少本机引擎时仍完成源码、工作树、管理和离线检查，单列缺项。不要把旧版 228 或无模型的 ZIP 当作完整第30批。不要自动安装浏览器扩展、启动游戏或推理。
+恢复后按[第30批本机复建](docs/19-home-github.md#第30批本机复建)核对源码版本和统一入口。不要自动安装浏览器扩展、启动 Akagi、游戏或推理。
 
 ## 3. 接管但不派单
 

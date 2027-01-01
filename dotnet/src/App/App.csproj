@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <DefineConstants>$(DefineConstants);UNIFIED</DefineConstants>
+    <DefineConstants Condition="'$(AkagiLogClient)' == 'true'">$(DefineConstants);AKAGI_LOG_CLIENT</DefineConstants>
     <IsPackable>false</IsPackable>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>

@@ -131,6 +131,20 @@ public sealed partial class Session : IAsyncDisposable
         ProcessMs = (clock.Now - read).TotalMilliseconds;
     }
 
+    // Keep text only. A review must never be usable as a live action or model reference.
+    internal sealed record AnalysisNote(DecisionKey Key, string Akagi, string? Codex = null)
+    {
+        public string Text => "Akagi 参考 · " + Akagi + (Codex == null ? "" : "    " + Codex);
+    }
+    internal AnalysisNote? Note { get; private set; }
+
+    internal void RememberAnswer(Advice? answer)
+    {
+        if (Note is {} note && note.Codex == null && answer != null && answer.Key == note.Key &&
+            Flow.CurrentReference is {} bound && answer.Reference == bound)
+            Note = note with { Codex = $"Codex · {PracticeText.Advice(answer.Action)}    {answer.Reason}" };
+    }
+
     private void Apply(WebRow input)
     {
         int count = operations.Count;
@@ -144,6 +158,7 @@ public sealed partial class Session : IAsyncDisposable
                 displayedOn = null;
                 displayed = null;
                 Flow.SuspendReference();
+                Note = null;
             }
             return;
         }
@@ -153,7 +168,17 @@ public sealed partial class Session : IAsyncDisposable
         bool start = row.Kind == RowKind.MjaiEvent &&
             row.Data.GetProperty("event").GetProperty("type").GetString() == "start_game";
         var candidate = replies.Candidate(row,boundary.BetweenHandsResume,Recovering);
+        int previousHands = Flow.Hands;
         Flow.Feed(row,candidate);
+        // Observe each row: a fast discard can share a polling batch with its reaction.
+        if (Recovering || !Flow.Active || Flow.Hands != previousHands || Flow.Snapshot?.Session != previous?.Session)
+            Note = null;
+        if (!Recovering && Flow.Snapshot is { Key: {} key, Legal.Actions.Length: > 1 })
+        {
+            if (Note?.Key != key) Note = null;
+            if (Note == null && Flow.Suggestion is {} suggestion)
+                Note = new(key, PracticeText.Advice(suggestion));
+        }
         replies.After(row,Flow.Snapshot);
         if (row.Kind == RowKind.MjaiEvent && (Flow.Completed ||
             Flow.Active && !ReferenceEquals(previous, Flow.Snapshot)))

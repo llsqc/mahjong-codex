@@ -36,17 +36,18 @@ Windows x64，Python 3.13，PowerShell 7.2 以上。由 dotnet/global.json 固�
 
 ### 第30批本机复建
 
-完整恢复后在主仓 main 运行。先用 `node tests/Direct/reader.mjs` 验证离线合成页。核对 [第28批本地构建来源](../reports/batch28/README.md) 和 [第30批接入方式](../reports/batch30/reader.md)。本机须有独立核验过的 scratch/AkagiCore28/akagi-worker.exe、LICENSE.txt、NOTICE。引擎、模型与凭据不通过 Git 分发。以下示例使用已验收的引擎摘要和本机离线包源，按实际情况调整包源和 .NET 安装目录。自行构建的引擎须另行核验，不能直接信任未知文件的自报摘要。
+先核对 [一级总控交接](../CONTROL.md) 与实际构建分支。下列步骤仅适用于 Build.ps1 使用 AkagiLogClient 的日志版。若 main 仍为 PR #5 的 ChromeReader 版本，按该版本的手册核对，并报告差异，切勿混用两版产物。
+
+在已恢复日志版的主仓根目录使用本机可信包源，按实际环境调整路径。
 
 ~~~powershell
-$env:MahjongAkagiCoreHash = 'F3684999F8214ED6DF880FD3A7811E26B6D9681B7CEAF4B60FB170873DBF20BD'
 $name = 'Home30-' + [guid]::NewGuid().ToString('N').Substring(0,8)
 pwsh -NoProfile -File migration/package/Build.ps1 -Task228 -Unified -Feed (Resolve-Path scratch/feed).Path -Name $name
 if ($LASTEXITCODE) { throw 'Unified build failed' }
-Get-Item "scratch/$name/MahjongCodex.exe","scratch/$name/ChromeReader/manifest.json","scratch/$name/ChromeReader/reader.js","scratch/$name/engine/akagi-worker.exe"
+Get-Item "scratch/$name/MahjongCodex.exe","scratch/$name/README.txt" -ErrorAction Stop
 ~~~
 
-保留完整输出目录。只有 ZIP 时缺少本地引擎。合成样本覆盖东一局可见手牌和首次摸舍，未验证真实客户端兼容性、完整实战或真实联合推理。换机不启动实测。
+保留整个输出目录。此版无需打包 ChromeReader 或独立模型引擎。实机另需原版 Akagi 持续写入所选会话，见[使用说明](../migration/package/Unified.txt)。离线构建不证明实机或联合推理通过，换机不启动实测。
 
 ### 旧版 228 回归（可选）
 

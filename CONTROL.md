@@ -4,10 +4,10 @@
 
 ## 当前交接快照
 
-- 2027-01-02 02:34（本机 UTC+8），一级，integration/control 第30批。复核 dc68c64 交接与全文。TASK-411、412 均 DONE，features e6e1eb4、visual 865e0e3 已整合，业务提交 3f542e8。用户反馈本机试用暂未发现问题，未提供逐巡指标。停派、六卡冻结不变，授权不继承。
-- 本轮仅推送已验收的三条集成线并提交 control 到 main 的 PR，未授权合并。同步前刷新 origin/main 为 c02840e（PR #7）。下次接任先刷新并查 PR 状态，核对 git merge-base --is-ancestor 3f542e8 origin/main。未合入前 main 暂不含本次修复。历史任务树有缺少同名远端的情况，提交是否已备份以可达性为准。
-- 原机 47 棵树。仅盘点清理候选，未删除。原机 scratch/Batch30-Action-1 便携包不随 Git 迁移。换机先核对源码版本和[恢复入口](HOME.md)。不热替换旧进程。
-- 原版日志练习按实际操作保留建议，双通道均完成预热才就绪。隔离候选和整合版源码一致，331 项定向、CheckJoint、离屏 WPF、一级 16 秒模拟及清单校验通过。本轮复核管理 check、verify、差异和提交范围，未重新读取实局或实发。详见[进度](progress/STATUS.md)及[待办](progress/NEXT.md)。未验整局指标、全量视觉，旧 TASK-219 链接测试未复测。
+- 2027-01-02 02:52（本机 UTC+8），一级，integration/control 第30批。复核前任 82bd038 与本页全文。TASK-411、412 已完成，用户反馈本机试用暂未发现问题。停派，六卡冻结不变。后续工作需当次授权。
+- [PR #8](https://github.com/llsqc/mahjong-codex/pull/8) 已按保护规则合并，main、origin/main、origin/integration/control 和本机七条集成线快进到 1ba1e4a，树内容同 82bd038。本次收工记录另存本地 control，未再推送。远端其他路线仍为此前快照，勿据此重启派单。
+- 本机三轮清理后 38 棵工作树。仅移除已合入并无独有资料的 229、230、301、401、404、405、407、602、603 工作树，保留任务分支。旧包有存档、检查点、配置或扩展依赖，以及有独有数据或嵌套树的验证副本均保留。不得据此推定下一次获准清理。
+- 主仓 scratch 下 Batch30-Action-1 和 Batch30-TwoTurns-1 各 523 项通过清单核验。保留 Akagi 和开发环境，本地包不随 Git 迁移。日志练习按操作保留建议，双通道预热完才报告就绪。参见[进度](progress/STATUS.md)、[待办](progress/NEXT.md)和[恢复入口](HOME.md)。本次检查管理 check、verify 与差异，不重测实局、不追加推理。无整局逐次指标，未验全量视觉和旧 TASK-219 链接测试。
 
 ## 新会话先做什么
 

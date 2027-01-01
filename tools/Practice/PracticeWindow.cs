@@ -221,7 +221,7 @@ public sealed partial class PracticeWindow : Window
                     var frame = PracticeFrames.Live(s);
                     board.Present(frame);
                     double prepare = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
-                    info.Text = $"已读 {s.Rows} 条   ·   响应 {s.Responses} 条   ·   本批读取 {s.ReadMs:F1} ms   ·   处理 {s.ProcessMs:F1} ms   ·   准备牌面 {prepare:F1} ms";
+                    info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + $"已读 {s.Rows} 条   ·   响应 {s.Responses} 条   ·   本批读取 {s.ReadMs:F1} ms   ·   处理 {s.ProcessMs:F1} ms   ·   准备牌面 {prepare:F1} ms";
                     if (s.Flow.Suggestion != null)
                     {
                         await Dispatcher.Yield(DispatcherPriority.Loaded);
@@ -238,8 +238,8 @@ public sealed partial class PracticeWindow : Window
         }
         catch (Exception e) when (Expected(e))
         {
-            outcome = e is OperationCanceledException ? "已停止或超时，未完成对局未保存" :
-                "连接已停止，请核对日志与存档";
+            outcome = e is OperationCanceledException ? "已停止或超时，未完成记录请查 pending" :
+                "连接已停止，请查 pending 和原日志";
         }
         finally
         {

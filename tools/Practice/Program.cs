@@ -41,7 +41,7 @@ async Task Connect()
             if (Console.KeyAvailable && Console.ReadKey(true).Key == ConsoleKey.Q)
             {
                 Console.Clear();
-                Console.WriteLine("已停止，未完成的对局未存档。");
+                Console.WriteLine("已停止。可用 pending 核对未完成检查点。");
                 return;
             }
             await session.Poll(stop.Token);
@@ -72,7 +72,7 @@ do
         if (interactive)
         {
             menu.Status();
-            Console.WriteLine("\nAkagi 练习复盘   ·   无联合推理\n0  图形界面    1  连接练习桌    2  启动 Akagi    3  路径设置    4  刷新会话\nlist  历史    show 编号  复盘    diff 编号  分歧    issues 编号  提示异常    q  退出");
+            Console.WriteLine("\nAkagi 练习复盘   ·   无联合推理\n0  图形界面    1  连接练习桌    2  启动 Akagi    3  路径设置    4  刷新会话    5  离线重建\npending [编号]  未完成记录    rebuilt [编号]  离线重建记录\nlist  历史    show 编号  复盘    diff 编号  分歧    issues 编号  提示异常    q  退出");
             args = (Console.ReadLine() ?? "q").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         }
         switch (args)
@@ -83,6 +83,16 @@ do
             case ["2"] when interactive: menu.Launch(); break;
             case ["3"] when interactive: menu.Configure(); break;
             case ["4"] when interactive: menu.Refresh(); break;
+            case ["5"] when interactive: ArchiveMenu.Import(home,menu); break;
+            case ["pending"]: ArchiveMenu.ListPending(home); break;
+            case ["pending", var key] when Guid.TryParseExact(key,"N",out var id):
+                ArchiveMenu.Review(PracticeJournal.OpenCheckpoint(home,id),0); break;
+            case ["rebuilt"]:
+                foreach (var entry in PracticeJournal.History(Path.Combine(home,"practice-rebuilt")))
+                    Console.WriteLine($"离线重建 #{entry.Slot}  {Mode(entry.Format)}  {entry.Hands} 局  {entry.Count} 次舍牌");
+                break;
+            case ["rebuilt",var index] when long.TryParse(index,out var rebuilt):
+                ArchiveMenu.Review(PracticeJournal.Open(Path.Combine(home,"practice-rebuilt"),rebuilt),rebuilt); break;
             case ["list"]:
                 var items = PracticeJournal.History(home);
                 if (items.Count == 0) Console.WriteLine("暂无有效的练习记录。");
@@ -94,7 +104,7 @@ do
         }
     }
     catch (Exception ex) when (ex is IOException or OverflowException or InvalidDataException or ArgumentException or FormatException
-        or System.ComponentModel.Win32Exception or InvalidOperationException or UnauthorizedAccessException or OperationCanceledException or System.Text.Json.JsonException)
+        or System.ComponentModel.Win32Exception or InvalidOperationException or KeyNotFoundException or UnauthorizedAccessException or OperationCanceledException or System.Text.Json.JsonException)
     {
         if (interactive) Console.Clear();
         Console.Error.WriteLine(ex switch {

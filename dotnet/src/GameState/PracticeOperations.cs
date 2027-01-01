@@ -8,6 +8,9 @@ namespace MahjongCodex.GameState;
 public sealed partial class Tracker
 {
     public bool PracticeOperations { get; init; }
+    public bool ConfirmKanDraw { get; init; }
+    TimeSpan? pendingIndicator;
+
 
     // Internal evidence survives intervening markers, never the public live decision.
     private LegalActions? pendingChoices;

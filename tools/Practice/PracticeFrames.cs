@@ -46,7 +46,8 @@ public static class PracticeFrames
         var score = state.Scores[state.Self];
         var frame = new BoardFrame(false, "实时练习", Round(state.RoundWind,state.RoundNumber,state.Honba,flow.Hands),
             score.HasValue ? $"{score:N0} 点" : "", state.Hand.Select(t => t!.Code).ToArray(),
-            -1, -1, -1, advice == null ? "等待当前动作" : Advice(advice),
+            -1, -1, -1, advice != null ? Advice(advice) :
+                session.DisplayedThisTurn is { } prior ? "本巡已显示（已过期） " + Advice(prior) : "等待当前动作",
             $"本人已舍 {flow.Plays.Count} 次" + (state.Remaining is int left ? $"    ·    余 {left} 张" : ""),
             state.DoraIndicators.Where(t => t != null).Select(t => t!.Code).ToArray());
         return Place(frame, state.Draw?.Code, null, null,

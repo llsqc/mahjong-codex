@@ -157,7 +157,7 @@ public sealed class PracticeFlow
                         return;
                     }
                     Close(false);
-                    tracker = new(new(TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true, PracticeOperations = PracticeOperations };
+                    tracker = new(new(TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true, PracticeOperations = PracticeOperations, ConfirmKanDraw = PracticeOperations };
                 }
                 if (tracker == null) return;
                 var prior = kind == "dahai" && gate.Allow ? Suggestion?.Move : null;

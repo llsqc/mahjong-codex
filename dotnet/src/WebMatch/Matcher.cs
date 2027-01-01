@@ -19,6 +19,8 @@ public sealed class Matcher : IMatcher
     private readonly Dictionary<Trigger, Pair> answered = [];
     private TableSession? session;
     private Window? active;
+    private WebRow? replacement, waitingReply;
+    private bool ambiguousReply;
     private Window? resolved;
     // A diagnostic never participates in Resolve or authorizes a reply.
     private Window? repeatedDraw;
@@ -31,6 +33,8 @@ public sealed class Matcher : IMatcher
     {
         active = resolved = repeatedDraw = null;
         RepeatedEarly = false;
+        replacement = waitingReply = null;
+        ambiguousReply = false;
         early.Clear();
         blocked.Clear();
     }
@@ -76,6 +80,7 @@ public sealed class Matcher : IMatcher
         }
         try
         {
+            var observed = turn;
             if (turn != null)
             {
                 if (turn.Session.Source != TableSourceKind.AkagiLog ||
@@ -91,11 +96,47 @@ public sealed class Matcher : IMatcher
             if (row.Kind == RowKind.MjaiEvent && data.GetProperty("kind").GetString() == "mjai_event")
             {
                 active = resolved = repeatedDraw = null;
-                try { return Open(row, turn, stamp); }
+                var draw = replacement;
+                var buffered = waitingReply;
+                bool conflict = ambiguousReply;
+                replacement = waitingReply = null;
+                ambiguousReply = false;
+                var kind = data.GetProperty("event").GetProperty("type").GetString();
+                try
+                {
+                    if (kind == "tsumo" && row.Live && observed is { Key:null, State.Draw:not null, Prefix.Length:>=2 }
+                        && observed.Prefix[^2].Kind is "daiminkan" or "ankan" or "kakan"
+                        && observed.Prefix[^1].Actor == observed.State.Self)
+                    {
+                        replacement = row;
+                        return null;
+                    }
+                    if (kind == "dora" && draw is { } d && turn != null)
+                    {
+                        if (conflict || !row.Live || last - d.Seen >= Limit ||
+                            turn.Deadline != d.Seen + Limit || stamp < d.Data.GetProperty("ts_ms").GetInt64())
+                            return null;
+                        // Open only on the tracker's complete snapshot. Reuse the draw coordinates,
+                        // never a fresh five-second budget or a different decision.
+                        var drawStamp = d.Data.GetProperty("ts_ms").GetInt64();
+                        Open(row,turn,drawStamp,d.Data.GetProperty("event"));
+                        if (active == null || buffered is not { } reply) return null;
+                        long responseStamp = reply.Data.GetProperty("ts_ms").GetInt64();
+                        if (responseStamp < drawStamp) { active = null; return null; }
+                        return Reply(reply,turn,responseStamp);
+                    }
+                    return Open(row, turn, stamp);
+                }
                 finally { early.Clear(); blocked.Clear(); }
             }
             if (row.Kind != RowKind.BotReaction || data.GetProperty("kind").GetString() != "bot_reaction")
                 throw new FormatException();
+            if (replacement != null)
+            {
+                if (waitingReply.HasValue || !row.Live) ambiguousReply = true;
+                else waitingReply = row;
+                return null;
+            }
             if (row.Live && now - row.Seen < Limit) return Reply(row, turn, stamp);
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException or KeyNotFoundException
@@ -106,9 +147,9 @@ public sealed class Matcher : IMatcher
         return null;
     }
 
-    private BoundReference? Open(WebRow row, TableSnapshot? turn, long stamp)
+    private BoundReference? Open(WebRow row, TableSnapshot? turn, long stamp, JsonElement? trigger = null)
     {
-        var raw = row.Data.GetProperty("event");
+        var raw = trigger ?? row.Data.GetProperty("event");
         string? type = raw.GetProperty("type").GetString();
         if (type is "start_game" or "start_kyoku" or "end_game" or "end_kyoku")
         {

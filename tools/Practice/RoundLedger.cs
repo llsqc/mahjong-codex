@@ -68,9 +68,9 @@ internal sealed class RoundLedger
         }
     }
 
-    public PracticeGame Finish(string format, PracticeFlow flow, int recoveries)
+    public PracticeGame Snapshot(string format, PracticeFlow flow, int recoveries)
     {
-        if (!flow.Completed || rounds.Count != flow.Hands || flow.Plays.Count != discards.Count)
+        if (rounds.Count != flow.Hands || flow.Plays.Count != discards.Count)
             throw new InvalidDataException("incomplete_ledger");
         return new(format, rounds.Count, [.. discards])
         {

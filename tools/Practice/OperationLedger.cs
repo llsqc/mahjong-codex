@@ -18,7 +18,12 @@ internal sealed class OperationLedger(IClock clock)
     long lastDiscard;
     int Elapsed => (int)Math.Clamp((clock.Now - opened).TotalMilliseconds,0,7_200_000);
     public int Count => entries.Count;
-    public PracticeOperation[] Finish() => [.. entries];
+    public PracticeOperation[]? Snapshot(long seq)
+    {
+        if (current != null)
+            return [.. entries, current with { EndSeq = seq, ElapsedMs = Elapsed }];
+        return entries.Count == 0 ? null : [.. entries];
+    }
 
     public void Reference(PracticeFlow flow, bool displayed = false)
     {
@@ -60,7 +65,18 @@ internal sealed class OperationLedger(IClock clock)
     {
         string trigger = e.GetProperty("type").GetString()!;
         if (trigger == "start_game") { self = e.GetProperty("id").GetInt32(); return; }
-        if (trigger is "reach" or "reach_accepted" or "dora") return;
+        if (trigger == "dora")
+        {
+            if (!recovering && current is { Trigger:"tsumo", Scope:"uncertain", Choices.Length:0 } draw &&
+                flow.Snapshot is { Key: not null, Legal: { Complete:true, Actions.Length:>0 } legalAfterKan } confirmed)
+            {
+                key = confirmed.Key;
+                var list = legalAfterKan.Actions.Select(a => PracticeOperation.Code(a.Move,draw.Tile)).ToArray();
+                current = draw with { Choices = list, Scope = list.Length == 1 ? "forced" : "choice" };
+            }
+            return;
+        }
+        if (trigger is "reach" or "reach_accepted") return;
         int actor = e.TryGetProperty("actor",out var seat) ? seat.GetInt32() : -1;
         var snapshot = flow.Snapshot;
         var s = snapshot?.State;

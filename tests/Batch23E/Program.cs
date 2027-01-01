@@ -141,6 +141,8 @@ await StabilityChecks.Run(home, first);
 await SetupChecks.Run(home, begin);
 if (Environment.GetEnvironmentVariable("PRACTICE_OPERATIONS_TEST") is string cases)
     await OperationChecks.Run(home,cases);
+if (Environment.GetEnvironmentVariable("PRACTICE_RECOVERY_TEST") is string recovery)
+    await RecoveryChecks.Run(home,recovery);
 if (Environment.GetEnvironmentVariable("PRACTICE_BOARD_TEST") == "1")
     BoardChecks.Run(home,first);
 Console.WriteLine("PASS practice");

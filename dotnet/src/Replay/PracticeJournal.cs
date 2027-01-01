@@ -79,7 +79,13 @@ public static partial class PracticeJournal
         }
     }
 
-    public static long Save(string root, PracticeGame game)
+    public static long Save(string root, PracticeGame game) => Commit(root,game,false);
+
+    // Rebuilt timelines are never live evidence. On a concurrent slot collision rescan before retrying.
+    public static long SaveRebuilt(string root, PracticeGame game) =>
+        Commit(Path.Combine(root,"practice-rebuilt"),game,true);
+
+    private static long Commit(string root, PracticeGame game, bool rebuilt)
     {
         ArgumentNullException.ThrowIfNull(game);
         if (game.Plays is not { Length: <= 4096 }) throw new InvalidDataException("invalid_plays");
@@ -89,7 +95,15 @@ public static partial class PracticeJournal
         string folder = pins.Open(root, create: true)!;
         for (int retry = 0; ; retry++)
         {
-            long slot = Slots(folder).DefaultIfEmpty().Max() + 1;
+            var slots = Slots(folder).ToArray();
+            if (rebuilt)
+            {
+                var expected = Encode(game, 1);
+                foreach (long old in slots)
+                    if (Read(folder, old) is { } saved && Encode(saved, 1).AsSpan().SequenceEqual(expected))
+                        return old;
+            }
+            long slot = slots.DefaultIfEmpty().Max() + 1;
             Require(slot <= MaxSlot);
             string path = Path.Combine(folder, Name(slot));
             string temp = Path.Combine(folder, $"{Guid.NewGuid():N}.tmp");

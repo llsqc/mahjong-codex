@@ -24,7 +24,7 @@ def run(*args, success=True):
 
 folder = copy / "practice-journal-v1"
 assert "暂无有效" in run("list") and not folder.exists()
-for option in ("1", "2", "3", "4"):
+for option in ("1", "2", "3", "4", "5"):
     run(option, success=False)
 assert not (copy / "akagi.local.json").exists()
 shutil.copytree(fixture / folder.name, folder)
@@ -46,3 +46,16 @@ run("show", "21", success=False)
 assert before == {p: p.read_bytes() for p in folder.iterdir()}
 assert not (copy / "match-journal-v1").exists()
 print("PASS private runtime, offline-only CLI, 20 cold opens, 1654 rows, diff, no writes")
+
+if (fixture / "recovery").is_dir():
+    checkpoints = "practice-checkpoints-v1"
+    shutil.copytree(fixture / "recovery/hanchan-truncated" / checkpoints, copy / checkpoints)
+    shutil.copytree(fixture / "recovery/hanchan-reconnect/practice-rebuilt", copy / "practice-rebuilt")
+    [key] = [p.stem for p in (copy / checkpoints).glob("*.mcp")]
+    assert key in run("pending")
+    assert "未完成检查点" in run("pending", key)
+    assert "离线重建 #1" in run("rebuilt")
+    assert "离线重建" in run("rebuilt", "1") and "历史恢复 4" in run("rebuilt", "1")
+    assert items == run("list").splitlines()
+    assert before == {p: p.read_bytes() for p in folder.iterdir()}
+    print("PASS separate pending and rebuilt records, no silent import")

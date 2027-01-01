@@ -85,12 +85,18 @@ public sealed partial class Tracker : ITracker
             var state = State.FromJson(board.ToJsonString());
             Memory = phase is "between" or "result" or "ron" or "win" ? null :
                 StrategyMemory.Summarize(Prefix.DecisionId, state, Memory, acceptance);
-            var legal = PracticeOperations ? PracticeDecision(state, kind, row.Live) :
+            // A delayed marker can complete a replacement draw but cannot reset its deadline.
+            var confirm = PracticeOperations && ConfirmKanDraw && kind == "dora" &&
+                phase == "draw" && turn == self && CurrentDora && pendingIndicator.HasValue;
+            var origin = confirm ? pendingIndicator!.Value : row.Seen;
+            pendingIndicator = PracticeOperations && ConfirmKanDraw && row.Live && before == "kan" &&
+                kind == "tsumo" && turn == self && !CurrentDora ? row.Seen : null;
+            var legal = PracticeOperations ? PracticeDecision(state, confirm ? "tsumo" : kind, row.Live) :
                 row.Live && turn == self && kind is ("tsumo" or "chi" or "pon")
                 ? Decision(state, before == "kan") : null;
             return new(session, sequence, SyncStatus.Synchronized, row.Live, state, Prefix.Events,
                 true, legal == null ? null : Prefix.DecisionId, legal,
-                legal == null ? default : row.Seen + TimeSpan.FromSeconds(5));
+                legal == null ? default : origin + TimeSpan.FromSeconds(5));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException or KeyNotFoundException
             or ArgumentException or OverflowException or IndexOutOfRangeException or JsonException)

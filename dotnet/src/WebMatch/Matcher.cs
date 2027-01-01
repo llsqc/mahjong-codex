@@ -7,8 +7,8 @@ namespace MahjongCodex.WebMatch;
 public sealed class Matcher : IMatcher
 {
     private sealed record Window(Trigger Trigger, TableSnapshot Turn, long Stamp, bool Repeated);
-    private sealed record Pending(TimeSpan Seen, Trigger? Signature, long Stamp);
-    private sealed record Pair(Event Draw, long Through);
+    private sealed record Pending(TimeSpan Seen, Trigger? Signature, long Stamp, Window? Prior);
+    private sealed record Pair(Event TriggerEvent, long Through);
     private sealed record Clock(TimeSpan Now) : IClock;
 
     private static readonly TimeSpan Wait = TimeSpan.FromMilliseconds(500);
@@ -19,6 +19,7 @@ public sealed class Matcher : IMatcher
     private readonly Dictionary<Trigger, Pair> answered = [];
     private TableSession? session;
     private Window? active;
+    private Window? resolved;
     // A diagnostic never participates in Resolve or authorizes a reply.
     private Window? repeatedDraw;
     private readonly Dictionary<(Trigger, int), (TimeSpan Seen, long Stamp)> blocked = [];
@@ -28,7 +29,7 @@ public sealed class Matcher : IMatcher
 
     public void Cancel()
     {
-        active = repeatedDraw = null;
+        active = resolved = repeatedDraw = null;
         RepeatedEarly = false;
         early.Clear();
         blocked.Clear();
@@ -89,7 +90,7 @@ public sealed class Matcher : IMatcher
             if (stamp < 0) throw new FormatException();
             if (row.Kind == RowKind.MjaiEvent && data.GetProperty("kind").GetString() == "mjai_event")
             {
-                active = repeatedDraw = null;
+                active = resolved = repeatedDraw = null;
                 try { return Open(row, turn, stamp); }
                 finally { early.Clear(); blocked.Clear(); }
             }
@@ -143,15 +144,23 @@ public sealed class Matcher : IMatcher
         }
         if (repeated || previous != null)
         {
-            // The immediately preceding identical draw must itself have been resolved.
-            if (key.Kind != "draw" || previous == null || !answered.Remove(key, out var pair) ||
-                previous.MatchId != pair.Draw.MatchId || previous.HandId != pair.Draw.HandId ||
-                previous.Seq != pair.Draw.Seq || stamp <= pair.Through ||
-                !before.Any(e => e.Seq > previous.Seq && e.Actor == self && e.Kind == "discard")) return null;
+            // The immediately preceding identical trigger must have been resolved,
+            // with a distinct intervening action by that same player.
+            if (key.Kind is not ("draw" or "discard") || previous == null || !answered.Remove(key, out var pair) ||
+                previous.MatchId != pair.TriggerEvent.MatchId || previous.HandId != pair.TriggerEvent.HandId ||
+                previous.Seq != pair.TriggerEvent.Seq || previous.Kind != pair.TriggerEvent.Kind || stamp <= pair.Through ||
+                !before.Any(e => e.Seq > previous.Seq && e.Actor == key.Actor &&
+                    (key.Kind == "draw" ? e.Kind == "discard" : e.Kind is "draw" or "chi" or "pon"))) return null;
         }
 
         if (early.TryGetValue((key, self), out var pending) && (!window.Repeated || pending.Stamp >= stamp))
+        {
+            if (pending.Prior is { } prior && (stamp <= prior.Stamp ||
+                turn.Prefix.Length != prior.Turn.Prefix.Length + 1 ||
+                !before.Select(e => e.ToJson()).SequenceEqual(prior.Turn.Prefix.Select(e => e.ToJson()))))
+                return null;
             return pending.Signature == null ? null : Resolve(window, pending.Signature, pending.Stamp);
+        }
         active = window;
         return null;
     }
@@ -176,7 +185,16 @@ public sealed class Matcher : IMatcher
                 return Resolve(window, Signature(), stamp);
             }
         }
-        else if (turn != null) return null;
+        else if (turn != null)
+        {
+            // Only a distinct, immediately following trigger may use an early reply
+            // while the caller still holds the previous, already answered snapshot.
+            if (resolved is not { } previous || turn != previous.Turn || seat != turn.State!.Self ||
+                previous.Trigger.Kind != "discard" || last >= turn.Deadline || stamp <= previous.Stamp ||
+                key.Actor != seat || !(key.Kind == "draw" && (previous.Trigger.Actor + 1) % 4 == seat ||
+                key.Kind is "chi" or "pon" && key.Target == previous.Trigger.Actor && key.Tile == previous.Trigger.Tile))
+                return null;
+        }
 
         if (last - row.Seen >= Wait) return null;
         if (seen.Contains(key) && !answered.ContainsKey(key))
@@ -195,7 +213,7 @@ public sealed class Matcher : IMatcher
         if (early.TryGetValue((key, seat), out var prior))
             early[(key, seat)] = prior with { Signature = prior.Signature == signature ? signature : null,
                 Stamp = Math.Min(prior.Stamp, stamp) };
-        else if (early.Count < 32) early.Add((key, seat), new(row.Seen, signature, stamp));
+        else if (early.Count < 32) early.Add((key, seat), new(row.Seen, signature, stamp, resolved));
         else Cancel();
         return null;
     }
@@ -213,8 +231,12 @@ public sealed class Matcher : IMatcher
         }));
         var result = new BoundReference(turn.Key, ReferenceSource.BotReaction, value);
         if (!turn.Accepts(result, new Clock(last), default)) return null;
-        if (window.Trigger.Kind == "draw")
-            answered[window.Trigger] = new(turn.Prefix[^1], Math.Max(window.Stamp, stamp));
+        if (window.Trigger.Kind is "draw" or "discard")
+        {
+            long through = Math.Max(window.Stamp, stamp);
+            answered[window.Trigger] = new(turn.Prefix[^1], through);
+            if (window.Trigger.Kind == "discard") resolved = window with { Stamp = through };
+        }
         return result;
     }
 }

@@ -12,6 +12,7 @@ public sealed class Session : IAsyncDisposable
     readonly Tail tail;
     readonly ReplayBoundary boundary = new();
     readonly RoundLedger ledger = new();
+    readonly OperationLedger operations;
     public bool Recovering => boundary.Muted;
     public int Recoveries => boundary.Recoveries;
     // Check expiry on every tick, but skip formatting an unchanged table.
@@ -34,7 +35,11 @@ public sealed class Session : IAsyncDisposable
 
     public void MarkDisplayed()
     {
-        if (!Recovering && !Finished) Flow.MarkDisplayed();
+        if (!Recovering && !Finished)
+        {
+            Flow.MarkDisplayed();
+            operations.Reference(Flow, displayed:true);
+        }
     }
     readonly string format, home;
     readonly IClock clock;
@@ -50,7 +55,8 @@ public sealed class Session : IAsyncDisposable
         this.format = format;
         this.home = home;
         this.clock = clock;
-        Flow = new(format, clock);
+        Flow = new(format, clock) { PracticeOperations = true };
+        operations = new(clock);
         tail = open();
     }
     public PracticeFlow Flow { get; }
@@ -97,13 +103,15 @@ public sealed class Session : IAsyncDisposable
                 var e = row.Data.GetProperty("event");
                 boundary.Remember(e);
                 ledger.Accepted(e, input.Seq, Flow, previous?.State);
+                operations.Accepted(e, input.Seq, row.Seen, Flow, Recovering);
             }
+            if (!Recovering) operations.Reference(Flow);
             if (Flow.Completed)
             {
                 Finished = true;
-                if (Flow.Plays.Count > 0)
+                if (operations.Count > 0)
                 {
-                    var game = ledger.Finish(format, Flow, Recoveries);
+                    var game = ledger.Finish(format, Flow, Recoveries) with { Operations = operations.Finish() };
                     token.ThrowIfCancellationRequested();
                     Slot = PracticeJournal.Save(home, game);
                 }

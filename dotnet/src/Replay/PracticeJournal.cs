@@ -14,6 +14,7 @@ public sealed record PracticeGame(string Format, int Hands, PracticeDiscard[] Pl
 {
     public PracticeDetail[]? Details { get; init; }
     public PracticeRound[]? Rounds { get; init; }
+    public PracticeOperation[]? Operations { get; init; }
     public int Self { get; init; }
     public int Recoveries { get; init; }
 }
@@ -42,8 +43,10 @@ public static partial class PracticeJournal
 
     private static void Check(PracticeGame game)
     {
-        if (game is not { Format: "east_only" or "hanchan", Hands: > 0 and <= 256, Plays.Length: > 0 and <= 4096 })
+        if (game is not { Format: "east_only" or "hanchan", Hands: > 0 and <= 256, Plays.Length: <= 4096 })
             throw new InvalidDataException("invalid_practice_game");
+        Require(game.Plays.Length > 0 || game.Operations is { Length: > 0 });
+        CheckOperations(game);
         long seq = 0;
         int hand = 1;
         foreach (var play in game.Plays)
@@ -78,7 +81,7 @@ public static partial class PracticeJournal
     public static long Save(string root, PracticeGame game)
     {
         ArgumentNullException.ThrowIfNull(game);
-        if (game.Plays is not { Length: > 0 and <= 4096 }) throw new InvalidDataException("invalid_plays");
+        if (game.Plays is not { Length: <= 4096 }) throw new InvalidDataException("invalid_plays");
         game = Snapshot(game);
         Check(game);
         using var pins = new DirectoryPins();

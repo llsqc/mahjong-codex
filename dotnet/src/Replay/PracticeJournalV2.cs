@@ -17,15 +17,19 @@ public static partial class PracticeJournal
     // Version-specific constructor parameters make every wire field mandatory, including explicit nulls.
     private sealed record Legacy(string Format, int Hands, PracticeDiscard[] Plays);
     private sealed record Detailed(string Format, int Hands, PracticeDiscard[] Plays, PracticeDetail[] Details,
-        PracticeRound[] Rounds, int Self, int Recoveries);
+        PracticeRound[] Rounds, int Self, int Recoveries)
+    {
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public PracticeOperation[]? Operations { get; init; }
+    }
     private const int MaxV2Bytes = 2 * MaxBytes;
 
     private static byte[] Encode(PracticeGame game, long slot) =>
         game.Details == null
             ? JsonSerializer.SerializeToUtf8Bytes(new Entry<Legacy>(1, slot,
                 new(game.Format, game.Hands, game.Plays)), Options)
-            : JsonSerializer.SerializeToUtf8Bytes(new Entry<Detailed>(2, slot,
-                new(game.Format, game.Hands, game.Plays, game.Details, game.Rounds!, game.Self, game.Recoveries)), Options);
+            : JsonSerializer.SerializeToUtf8Bytes(new Entry<Detailed>(game.Operations == null ? 2 : 3, slot,
+                new(game.Format, game.Hands, game.Plays, game.Details, game.Rounds!, game.Self, game.Recoveries) { Operations = game.Operations }), Options);
 
     private static PracticeGame Decode(ReadOnlySpan<byte> body, long slot)
     {
@@ -37,11 +41,12 @@ public static partial class PracticeJournal
             var old = entry.Game.Deserialize<Legacy>(Options) ?? throw new InvalidDataException("missing_game");
             return new(old.Format, old.Hands, old.Plays);
         }
-        Require(entry.Version == 2);
+        Require(entry.Version is 2 or 3);
         var data = entry.Game.Deserialize<Detailed>(Options) ?? throw new InvalidDataException("missing_game");
+        Require((entry.Version == 3) == (data.Operations != null));
         var game = new PracticeGame(data.Format, data.Hands, data.Plays)
         {
-            Details = data.Details, Rounds = data.Rounds, Self = data.Self, Recoveries = data.Recoveries
+            Details = data.Details, Rounds = data.Rounds, Self = data.Self, Recoveries = data.Recoveries, Operations = data.Operations
         };
         CheckEvidence(game);
         return game;
@@ -49,7 +54,12 @@ public static partial class PracticeJournal
 
     private static PracticeGame Snapshot(PracticeGame game)
     {
-        game = game with { Plays = [.. game.Plays] };
+        Require(game.Operations == null || game.Operations.Length is > 0 and <= 16384);
+        game = game with {
+            Plays = [.. game.Plays],
+            Operations = game.Operations?.Select(o => o is { Choices.Length: <= 64 }
+                ? o with { Choices = [.. o.Choices] } : throw new InvalidDataException("operation")).ToArray()
+        };
         if (game.Details == null && game.Rounds == null)
         {
             Require(game.Self == 0 && game.Recoveries == 0);

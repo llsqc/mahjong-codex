@@ -41,6 +41,7 @@ public sealed class PracticeFlow
     }
 
     public TableSnapshot? Snapshot { get; private set; }
+    public bool PracticeOperations { get; init; }
     public bool Active => tracker != null;
     public bool Completed { get; private set; }
     public int Hands { get; private set; }
@@ -51,6 +52,7 @@ public sealed class PracticeFlow
         get
         {
             if (reference == null || Snapshot == null || clock.Now < last ||
+                PracticeOperations && Snapshot.Legal?.Actions.Length == 1 ||
                 !Snapshot.Accepts(reference, clock, default)) return null;
             return Snapshot.Legal!.Actions.Single(a => a.Id == reference.Value.ActionId);
         }
@@ -155,7 +157,7 @@ public sealed class PracticeFlow
                         return;
                     }
                     Close(false);
-                    tracker = new(new(TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true };
+                    tracker = new(new(TableSourceKind.AkagiLog, ++generation), $"practice-{generation}", format) { PracticeCalls = true, PracticeOperations = PracticeOperations };
                 }
                 if (tracker == null) return;
                 var prior = kind == "dahai" && gate.Allow ? Suggestion?.Move : null;

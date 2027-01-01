@@ -88,6 +88,20 @@ internal static class Projection
                 break;
             default: throw new FormatException();
         }
+        if (type == "ryukyoku" && input.TryGetProperty("reason",out var reason) &&
+            reason.ValueKind == JsonValueKind.String)
+        {
+            var code = reason.GetString() switch {
+                "kyushukyuhai" or "kyuushukyuuhai" or "yao9" or "nine_terminals" => "nine_terminals",
+                "sufonrenta" or "sufonrenda" or "kaze4" or "four_winds" => "four_winds",
+                "suchareach" or "reach4" or "four_riichi" => "four_riichi",
+                "sukaikan" or "kan4" or "four_kans" => "four_kans",
+                "sanchaho" or "ron3" or "triple_ron" => "triple_ron",
+                "fanpai" or "exhaustive" => "exhaustive",
+                _ => null
+            };
+            if (code != null) result["reason"] = code;
+        }
         if (type is "hora" or "ryukyoku" or "reach_accepted" or "end_game")
             foreach (string key in new[] { "scores", "deltas" })
                 if (input.TryGetProperty(key, out var values) && values.ValueKind != JsonValueKind.Null)

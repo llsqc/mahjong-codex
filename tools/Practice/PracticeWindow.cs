@@ -222,7 +222,7 @@ public sealed partial class PracticeWindow : Window
                     board.Present(frame);
                     double prepare = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                     info.Text = $"已读 {s.Rows} 条   ·   响应 {s.Responses} 条   ·   本批读取 {s.ReadMs:F1} ms   ·   处理 {s.ProcessMs:F1} ms   ·   准备牌面 {prepare:F1} ms";
-                    if (frame.SuggestedIndex >= 0)
+                    if (s.Flow.Suggestion != null)
                     {
                         await Dispatcher.Yield(DispatcherPriority.Loaded);
                         if (!needsPaint && !cancel.IsCancellationRequested && IsVisible && WindowState != WindowState.Minimized &&

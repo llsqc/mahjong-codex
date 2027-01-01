@@ -12,7 +12,10 @@
 | 第23–27批 | 网页接入、操作识别、重连、存档与联合分析的阶段工作 | [历次进度](../docs/history/STATUS-before-control.md)可追查当时报告 |
 | 第28–30批至 PR #5 | 引擎独立化、单入口、正式主界面和 ChromeReader 方案 | [第30批报告](../reports/batch30/README.md)对应此前路线 |
 | 961a87a | 正式入口切回原版 Akagi 追加日志与模型参考 | 需按日志版核验构建与连接 |
-| 865d007 | 先显示 Akagi，异步补充 Codex，保留上一巡文字 | 待核实候选包、跨巡有效性及实机延迟 |
+| 865d007 | 先显示 Akagi，异步补充 Codex，保留上一巡文字 | 已离线复现第一次本人出牌即取消 |
+| 6e12cd2 | [409 推理](../reports/TASK-409/verification.md)与[410 展示](../reports/TASK-410/check.md)支持两巡并行 | 91 项决策测试、CheckJoint 基础及 7 个分支、4 组离屏 WPF 和一级独立延迟乱序探针通过 |
+
+第30批本地包 Batch30-TwoTurns-1 用 Build.ps1 -Task228 -Unified 构建，归档 SHA256 为 79E848A50BE64F31B42EA6C9ED2E6B7F437C1290F73DDAFE04AF21110C258D5B。总控复核见[推理](../management/reviews/control/TASK-409/909681d0af966b63804b3b635ce747dec7480934.md)和[视觉](../management/reviews/visual/TASK-410/c99d74dd9348797bb91ed4a22d14762ec20538d8.md)。未覆盖 125% 全量视觉回归。
 
 ## 仍未确认
 

@@ -1,0 +1,14 @@
+{
+  "route": "features",
+  "goal": "定位旧结果缺失原因。按会话、局、本人实际舍牌计数和决策键隔离，第二次本人舍牌取消该请求，允许上一巡异步回看。双独立客户端，不重试，保留安全与合法性检查，模拟验证并行、取消、迟到与乱序。",
+  "paths": [
+    "tools/Practice/JointAnalysis.cs",
+    "dotnet/src/Decision/",
+    "tests/Joint/Program.cs",
+    "tests/Joint/Cases.cs"
+  ],
+  "ui": false,
+  "reviews": [
+    "control"
+  ]
+}

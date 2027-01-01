@@ -40,6 +40,18 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
         Opportunity opportunity, CancellationToken cancellationToken = default) =>
         DecideCoreAsync(turn, reference, opportunity, cancellationToken, null);
 
+    /// <summary>Only for review of a captured practice decision. The owner must cancel at its
+    /// discard boundary and independently revalidate before using an answer as live advice.</summary>
+    public ValueTask<Advice?> AnalyzePracticeAsync(TableSnapshot turn, BoundReference reference,
+        DecisionContext context, CancellationToken token)
+    {
+        if (!token.CanBeCanceled || client == null || !turn.Accepts(reference, clock, token))
+            return ValueTask.FromResult<Advice?>(null);
+        var opportunity = new Opportunity(context.Window, Later(TimeSpan.Zero, turn.Deadline - TimeSpan.FromSeconds(5)),
+            Context: context);
+        return DecideCoreAsync(turn, reference, opportunity, token, null, review: true);
+    }
+
     /// <summary>Submit once after matching ends. Missing and ambiguous references are terminal.</summary>
     public async ValueTask<BudgetResult> DecideBudgetedAsync(ResponseBudget budget,
         IReadOnlyList<BoundReference> matches, CancellationToken cancellationToken = default)
@@ -62,7 +74,7 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
     }
 
     private async ValueTask<Advice?> DecideCoreAsync(TableSnapshot turn, BoundReference? reference,
-        Opportunity opportunity, CancellationToken cancellationToken, ResponseBudget? budget, bool rejected = false)
+        Opportunity opportunity, CancellationToken cancellationToken, ResponseBudget? budget, bool rejected = false, bool review = false)
     {
         if (turn.Session != session || budget == null && cancellationToken.IsCancellationRequested) return null;
         var start = opportunity.Seen;
@@ -169,7 +181,10 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
                 lock (gate)
                     if (active != run || !turn.Accepts(reference, clock, token)) return null;
                 if (clock.Now >= cutoff) return Fallback("timeout");
-                Limits.Add(request, new(cutoff));
+                // Keep the original live submission gate. Only the response may outlive it.
+                // The practice host's two-hour session limit also bounds transport resources.
+                var receiveUntil = review ? start + TimeSpan.FromHours(2) : cutoff;
+                Limits.Add(request, new(receiveUntil));
                 var pending = client.AskAsync(request, token).AsTask();
                 if (shortTime)
                 {
@@ -178,12 +193,20 @@ public sealed class Scheduler(TableSession session, IClock clock, TimeProvider t
                     _ = RetireAsync(pending, end, run);
                     return immediate;
                 }
-                var answer = await Wait(pending, cutoff, token);
-                if (clock.Now >= cutoff) return Fallback("timeout");
+                var answer = await Wait(pending, receiveUntil, token);
+                if (clock.Now >= receiveUntil) return Fallback("timeout");
                 if (answer == null) return Fallback("invalid");
                 var verified = Evidence.Check(request, answer, facts);
                 var chosen = actions.Single(a => a.Id == verified.ActionId);
                 var reason = verified.Reason;
+                if (review)
+                {
+                    lock (gate)
+                    {
+                        if (active != run || token.IsCancellationRequested || clock.Now >= receiveUntil) return null;
+                        return new(key, chosen, AdviceSource.Cloud, reason, clock.Now - start, reference);
+                    }
+                }
                 return Finish(chosen, AdviceSource.Cloud, reason) ?? Fallback("timeout");
             }
             catch (Exception ex)

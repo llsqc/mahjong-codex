@@ -1,0 +1,9 @@
+{
+  "report": "management/reviews/features/TASK-406/33d18b0853b8d99ab975f5d047ea1211c160efad.md",
+  "result": "PASS",
+  "untested": "跨线装配、独立 QA 样本、实机按钮、整包、界面",
+  "checks": "audit 9 files, GameState 48/48, Scoring 68/68, 440 synthetic checks plus 20 synthetic games 13826 events 2208 windows",
+  "task": "TASK-406",
+  "sha": "33d18b0853b8d99ab975f5d047ea1211c160efad",
+  "reviewer": "features"
+}

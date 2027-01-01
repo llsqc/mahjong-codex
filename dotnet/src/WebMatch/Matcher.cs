@@ -20,13 +20,19 @@ public sealed class Matcher : IMatcher
     private readonly Dictionary<Trigger, Pair> answered = [];
     private TableSession? session;
     private Window? active;
+    // A diagnostic never participates in Resolve or authorizes a reply.
+    private Window? repeatedDraw;
+    private readonly Dictionary<(Trigger, int), (TimeSpan Seen, long Stamp)> blocked = [];
+    public bool RepeatedEarly { get; private set; }
     private long epoch, sequence;
     private TimeSpan last;
 
     public void Cancel()
     {
-        active = null;
+        active = repeatedDraw = null;
+        RepeatedEarly = false;
         early.Clear();
+        blocked.Clear();
     }
 
     private void ClearHand()
@@ -47,6 +53,7 @@ public sealed class Matcher : IMatcher
 
     public BoundReference? Feed(WebRow row, TableSnapshot? turn, TimeSpan now)
     {
+        RepeatedEarly = false;
         if (row.Epoch < epoch) return null;
         if (row.Epoch > epoch)
         {
@@ -83,9 +90,9 @@ public sealed class Matcher : IMatcher
             if (stamp < 0) throw new FormatException();
             if (row.Kind == RowKind.MjaiEvent && data.GetProperty("kind").GetString() == "mjai_event")
             {
-                active = null;
+                active = repeatedDraw = null;
                 try { return Open(row, turn, stamp); }
-                finally { early.Clear(); }
+                finally { early.Clear(); blocked.Clear(); }
             }
             if (row.Kind != RowKind.BotReaction || data.GetProperty("kind").GetString() != "bot_reaction")
                 throw new FormatException();
@@ -128,6 +135,13 @@ public sealed class Matcher : IMatcher
 
         var before = turn.Prefix.Take(turn.Prefix.Length - 1);
         var previous = before.LastOrDefault(e => Trigger.From(e) == key);
+        var window = new Window(key, turn, stamp, previous != null);
+        if (window.Repeated && key.Kind == "draw")
+        {
+            repeatedDraw = window;
+            RepeatedEarly = early.TryGetValue((key, self), out var buffered) && buffered.Stamp < stamp ||
+                blocked.TryGetValue((key, self), out var refused) && last - refused.Seen < Wait && refused.Stamp < stamp;
+        }
         if (repeated || previous != null)
         {
             // The immediately preceding identical draw must itself have been resolved.
@@ -137,7 +151,6 @@ public sealed class Matcher : IMatcher
                 !before.Any(e => e.Seq > previous.Seq && e.Actor == self && e.Kind == "discard")) return null;
         }
 
-        var window = new Window(key, turn, stamp, previous != null);
         if (early.TryGetValue((key, self), out var pending) && (!window.Repeated || pending.Stamp >= stamp))
             return pending.Signature == null ? null : Resolve(window, pending.Signature, pending.Stamp);
         active = window;
@@ -151,6 +164,9 @@ public sealed class Matcher : IMatcher
         int seat = Trigger.Seat(data.GetProperty("actor_id"));
         string Signature() => Trigger.Parse(data.GetProperty("action"), seat).Signature();
         if (turn == null) active = null;
+        if (repeatedDraw is { } draw && turn == draw.Turn && last < draw.Turn.Deadline &&
+            key == draw.Trigger && seat == draw.Turn.State!.Self && stamp < draw.Stamp)
+            RepeatedEarly = true;
         if (active is { } window)
         {
             if (turn != window.Turn || last >= window.Turn.Deadline) throw new FormatException();
@@ -163,7 +179,19 @@ public sealed class Matcher : IMatcher
         }
         else if (turn != null) return null;
 
-        if (last - row.Seen >= Wait || seen.Contains(key) && !answered.ContainsKey(key)) return null;
+        if (last - row.Seen >= Wait) return null;
+        if (seen.Contains(key) && !answered.ContainsKey(key))
+        {
+            // An unresolved preceding draw must still block matching. Keep only timing
+            // until the next event, separately from the actionable early buffer.
+            if (key.Kind == "draw")
+            {
+                if (blocked.TryGetValue((key, seat), out var old) && last - old.Seen < Wait)
+                    blocked[(key, seat)] = (old.Seen, Math.Min(stamp, old.Stamp));
+                else if (blocked.Count < 32) blocked[(key, seat)] = (row.Seen, stamp);
+            }
+            return null;
+        }
         string signature = Signature();
         if (early.TryGetValue((key, seat), out var prior))
             early[(key, seat)] = prior with { Signature = prior.Signature == signature ? signature : null,

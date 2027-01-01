@@ -1,0 +1,7 @@
+{
+  "route": "integration-game",
+  "goal": "按 docs/batch23h.md 记录练习桌同巡未匹配原因，保持现有合法性和时效保护。",
+  "paths": ["dotnet/src/WebFlow/PracticeFlow.cs","dotnet/src/WebMatch/Matcher.cs","dotnet/tests/WebFlow.Tests/Task604/","dotnet/tests/WebFlow.Tests/Task603/EvidenceTests.cs"],
+  "ui": false,
+  "reviews": []
+}

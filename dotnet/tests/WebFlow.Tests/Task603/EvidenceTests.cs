@@ -50,7 +50,7 @@ public sealed class EvidenceTests
         flow.MarkDisplayed();
         At(6100);
         flow.Feed(f.Cut());
-        Assert.Equal(new PracticeEvidence("normal", null, null, null, false, null, 6000),
+        Assert.Equal(new PracticeEvidence("normal", null, null, null, false, null, 6000) { MissReason = "no_match" },
             Assert.Single(flow.Evidence));
     }
 
@@ -96,7 +96,7 @@ public sealed class EvidenceTests
         At(250);
         flow.Feed(f.Cut());
         Assert.Null(Assert.Single(flow.Plays).Suggested);
-        Assert.Equal(new PracticeEvidence("riichi", null, null, null, false, null, 250), Assert.Single(flow.Evidence));
+        Assert.Equal(new PracticeEvidence("riichi", null, null, null, false, null, 250) { MissReason = "no_window" }, Assert.Single(flow.Evidence));
         flow.Feed(f.Event(new { type = "reach_accepted", actor = f.Self }));
         foreach (var actor in new[]{3,0,1})
         {
@@ -107,7 +107,7 @@ public sealed class EvidenceTests
         flow.Feed(f.Draw());
         At(440);
         flow.Feed(f.Cut());
-        Assert.Equal(new PracticeEvidence("locked", null, null, null, false, null, 140), flow.Evidence[1]);
+        Assert.Equal(new PracticeEvidence("locked", null, null, null, false, null, 140) { MissReason = "no_window" }, flow.Evidence[1]);
         foreach (var row in f.FinishHand()) flow.Feed(row);
         flow.Feed(f.Hand(2));
         flow.Feed(f.Draw());
@@ -134,7 +134,7 @@ public sealed class EvidenceTests
         flow.Feed(f.Event(new { type = call, actor = f.Self, target = 1, pai = tile, consumed = new[]{a,b} }));
         At(825);
         flow.Feed(f.Event(new { type = "dahai", actor = f.Self, pai = "8m", tsumogiri = false }));
-        Assert.Equal(new PracticeEvidence("normal", null, null, null, false, null, 325), flow.Evidence[1]);
+        Assert.Equal(new PracticeEvidence("normal", null, null, null, false, null, 325) { MissReason = "no_match" }, flow.Evidence[1]);
     }
 
     [Fact]
@@ -180,6 +180,6 @@ public sealed class EvidenceTests
         flow.Feed(f.Draw());
         At(400);
         flow.Feed(f.Cut());
-        Assert.Equal(new PracticeEvidence("normal", null, null, null, false, null, 100), Assert.Single(flow.Evidence));
+        Assert.Equal(new PracticeEvidence("normal", null, null, null, false, null, 100) { MissReason = "no_match" }, Assert.Single(flow.Evidence));
     }
 }

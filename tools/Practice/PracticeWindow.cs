@@ -32,7 +32,7 @@ public sealed partial class PracticePane : UserControl
     public long Rows { get; private set; }
     public long Responses { get; private set; }
 
-    static Button Button(string title, System.Action onClick, bool primary = false)
+    Button Button(string title, System.Action onClick, bool primary = false)
     {
         var button = new Button {
             Content = title, Padding = new(9,5,9,5), Margin = Spacing, MinHeight = 32,
@@ -40,6 +40,17 @@ public sealed partial class PracticePane : UserControl
             Background = Ink(primary ? "#FFD17B" : "#DCF0E9"), Foreground = Ink("#102D30"),
             FontWeight = FontWeights.SemiBold
         };
+#if UNIFIED
+        if(desk!=null)
+        {
+            button.ClearValue(BackgroundProperty);
+            button.ClearValue(ForegroundProperty);
+            button.ClearValue(BorderThicknessProperty);
+            button.Style=(Style)owner.FindResource(primary ? "V31.Button":"V31.SecondaryButton");
+            button.MinHeight=40;
+            button.Padding=new(16,7,16,7);
+        }
+#endif
         button.Click += (_,_) => onClick();
         return button;
     }
@@ -85,10 +96,20 @@ public sealed partial class PracticePane : UserControl
         bottom.Children.Add(controls);
         root.Children.Add(bottom);
         root.Children.Add(board);
+#if UNIFIED
+        if(owner is MahjongCodex.Desktop.MainPanel.MainPanelWindow) BuildDesk();
+#endif
         owner.Closed += (_,_) => { closed = true; stop?.Cancel(); };
         owner.StateChanged += (_,_) => {
-            if (stop == null || owner.WindowState != WindowState.Minimized) return;
+            if (stop == null) return;
+            if(owner.WindowState != WindowState.Minimized) { needsPaint=true; return; }
             needsPaint = true;
+#if UNIFIED
+            expiry.Stop();
+            Publish?.Invoke(new());
+            if(desk!=null) { caption.Text="同步中"; info.Text=""; }
+            restored=true;
+#endif
             board.Present(PracticeFrames.Idle("同步中","更新牌面",""));
         };
         owner.PreviewKeyDown += (sender,e)=> { if(IsVisible) OnKey(sender,e); };
@@ -101,6 +122,10 @@ public sealed partial class PracticePane : UserControl
         controls.Children.Clear();
         game = null;
         progress.Value = 0;
+#if UNIFIED
+        if(desk!=null) ResetDesk(title,action,detail);
+        else
+#endif
         board.Present(PracticeFrames.Idle("练习工具",action,detail));
         info.Text = "";
     }
@@ -109,11 +134,17 @@ public sealed partial class PracticePane : UserControl
     {
         if (stop != null) return;
         Reset("四人 AI 练习", "准备练习", "确认练习桌与文件后连接    ·    开局前请等待提示");
+#if UNIFIED
+        if(desk==null)
+#endif
         board.Present(new(false, "牌面示例", "未连接", "只读模式",
             ["2m","3m","4m","5p","6p","7p","2s","3s","4s","5s","6s","7s","1z","3z"],
             13,-1,-1,"准备练习",PracticeBrowser.Enabled ? "独立引擎无需选择日志，等待连接后再发牌" : "选择本次会话并确认连接，看到等待开局后再发牌",["4p"]));
         var format = Choice(108);
         format.Items.Add("四人东风"); format.Items.Add("四人半庄"); format.SelectedIndex = 0;
+#if UNIFIED
+        if(desk!=null) format.SelectedIndex=defaultFormat;
+#endif
         var source = Choice(236);
         var candidates = new List<PracticeSource>();
         void Refresh()
@@ -129,7 +160,7 @@ public sealed partial class PracticePane : UserControl
                         $"{Path.GetFileName(Path.GetDirectoryName(c.Path))}   {c.LastWriteUtc.ToLocalTime():HH:mm:ss}", ToolTip = c.Path });
                 if (candidates.Count > 0 && (candidates.Count == 1 || candidates[0].LastWriteUtc > candidates[1].LastWriteUtc))
                     source.SelectedIndex = 0;
-                info.Text = candidates.Count == 0 ? "未发现会话。可手动选文件，或进入文字菜单配置 Akagi。" :
+                info.Text = candidates.Count == 0 ? "未发现会话。可手动选文件，或在设置中配置 Akagi。" :
                     "按最近写入时间排列。请确认本次练习桌，连接后再发牌。";
             }
             catch (Exception ex) when (Expected(ex)) { info.Text = "无法自动发现。请手动选文件或检查 Akagi 路径。"; }
@@ -142,6 +173,19 @@ public sealed partial class PracticePane : UserControl
             if (choice is MessageBoxResult.Yes or MessageBoxResult.No)
                 _ = RunAsync(selected,path,mode,choice == MessageBoxResult.Yes ? JointAnalysis.Connect : null);
         }
+#if UNIFIED
+        if(desk!=null) { StartDesk(format); return; }
+        void StartDesk(ComboBox modePicker)
+        {
+            LobbyDesk(modePicker,source,Refresh,()=> {
+                if(source.SelectedIndex<0) { info.Text="请先刷新并选择本次会话。"; return; }
+                var c=candidates[source.SelectedIndex]; Confirm(c,c.Path);
+            },()=> {
+                var dialog=new Microsoft.Win32.OpenFileDialog{Filter="Akagi|inspector.jsonl",CheckFileExists=true};
+                if(dialog.ShowDialog(owner)==true) Confirm(null,dialog.FileName);
+            });
+        }
+#endif
         controls.Children.Add(format);
         if (PracticeBrowser.Enabled) controls.Children.Add(Button("独立引擎开桌",() => {
             var mode=format.SelectedIndex==0?"east_only":"hanchan";
@@ -186,7 +230,13 @@ public sealed partial class PracticePane : UserControl
         SavedSlot = null;
         Rows = Responses = 0;
         Reset(Mode(format), "正在连接", "仅读取新开的一场");
-        controls.Children.Add(Button("停止本场",cancel.Cancel));
+        controls.Children.Add(Button("停止本场",()=>
+        {
+#if UNIFIED
+            if(desk!=null) { ClearExpired(); caption.Text="正在停止"; }
+#endif
+            cancel.Cancel();
+        }));
         long? saved = null;
         string outcome = "本场结束，无本人舍牌";
         bool closing = false;
@@ -219,6 +269,9 @@ public sealed partial class PracticePane : UserControl
             string? previousStatus = null;
             Current = s;
             needsPaint = true;
+#if UNIFIED
+            using var live=Publish==null ? null : new LivePanel(value=>PublishTimed(value,clock),clock);
+#endif
             while (!s.Finished)
             {
                 var cycle = clock.Now;
@@ -230,22 +283,40 @@ public sealed partial class PracticePane : UserControl
                 string? status=s.ModelStatus.Length>0 ? s.ModelStatus : joint?.Status;
                 if (previousStatus != status) needsPaint = true;
                 previousStatus = status;
+#if UNIFIED
+                if(live!=null && owner.WindowState!=WindowState.Minimized)
+                {
+                    needsPaint |= live.Update(s,joint,restored);
+                    restored=false;
+                }
+#endif
                 if (owner.WindowState == WindowState.Minimized) needsPaint = true;
                 else if (s.TakeUpdate() || needsPaint)
                 {
                     needsPaint = false;
                     long start = Stopwatch.GetTimestamp();
                     var frame = PracticeFrames.Live(s,joint);
+#if UNIFIED
+                    if(desk!=null) LiveDesk(frame);
+                    else
+#endif
                     board.Present(frame);
                     double prepare = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                     info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + $"已读 {s.Rows} 条   ·   响应 {s.Responses} 条   ·   本批读取 {s.ReadMs:F1} ms   ·   处理 {s.ProcessMs:F1} ms   ·   准备牌面 {prepare:F1} ms";
                     if (status != null) info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + status;
                     else if (core) info.Text="独立引擎 · 本地 Akagi · 不调用 Codex";
+#if UNIFIED
+                    if(desk!=null)
+                    {
+                        info.Text=(s.CheckpointFailed ? "检查点写入失败 · " : "") +
+                            (status ?? (core ? "独立引擎 · 本地 Akagi" : "备用连接 · Akagi"));
+                    }
+#endif
                     if (s.Flow.Suggestion != null && joint?.Thinking != true)
                     {
                         await Dispatcher.Yield(DispatcherPriority.Loaded);
                         if (!needsPaint && !cancel.IsCancellationRequested && IsVisible && owner.WindowState != WindowState.Minimized &&
-                            board.IsVisible && board.ActualWidth > 0 && board.ActualHeight > 0)
+                            IsVisible && ActualWidth > 0 && ActualHeight > 0)
                             s.MarkDisplayed();
                     }
                 }
@@ -260,7 +331,7 @@ public sealed partial class PracticePane : UserControl
         {
             outcome="本地引擎缺失或校验失败";
         }
-        catch (Exception e) when (path.Length==0 && (Expected(e) || e is System.Net.WebSockets.WebSocketException
+        catch (Exception e) when (path.Length==0 && e.Message!="codex_missing" && (Expected(e) || e is System.Net.WebSockets.WebSocketException
             or System.Net.Http.HttpRequestException or KeyNotFoundException or System.Security.Cryptography.CryptographicException))
         {
             outcome=cancel.IsCancellationRequested ? "独立引擎已停止" : "专用网页未就绪或动作失同步，已停止";
@@ -284,6 +355,10 @@ public sealed partial class PracticePane : UserControl
             stop = null;
             BusyChanged?.Invoke();
             Current = null;
+#if UNIFIED
+            expiry.Stop();
+            Publish?.Invoke(new());
+#endif
             board.Present(PracticeFrames.Idle("已停止",outcome,""));
         }
         if (closing) { owner.Close(); return; }

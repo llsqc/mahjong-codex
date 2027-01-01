@@ -5,7 +5,7 @@ using MahjongCodex.Replay;
 
 namespace MahjongCodex.App.Unified;
 
-internal sealed partial class ClientPages
+public sealed partial class ClientPages
 {
     static TextBox Output()=>new()
     {
@@ -13,47 +13,6 @@ internal sealed partial class ClientPages
         VerticalScrollBarVisibility=ScrollBarVisibility.Auto, FontSize=15, BorderThickness=new Thickness(0),
         Background=System.Windows.Media.Brushes.WhiteSmoke
     };
-
-    Border Archives()
-    {
-        var mode=Choices(126,"全部赛制","四人东风","四人半庄");
-        var slot=Field("",78);
-        var hand=Field("",66);
-        var turn=Field("",66);
-        var result=Output();
-        var status=Label("");
-        void Execute(params string[] args)
-        {
-            status.Text="";
-            result.Clear();
-            Try(status,()=>{
-                using var text=new StringWriter();
-                history.Execute(text,args);
-                result.Text=text.ToString();
-                result.ScrollToHome();
-            });
-        }
-        void List()
-        {
-            if(mode.SelectedIndex==0) Execute("list");
-            else Execute("list",mode.SelectedIndex==1?"east":"south");
-        }
-        void Inspect()
-        {
-            var fields=new List<string>{"show",slot.Text.Trim()};
-            if(hand.Text.Trim()!="" || turn.Text.Trim()!="") fields.Add(hand.Text.Trim());
-            if(turn.Text.Trim()!="")fields.Add(turn.Text.Trim());
-            Execute(fields.ToArray());
-        }
-        mode.SelectionChanged+=(_,_)=>List();
-        List();
-        return Card("对局存档",Label("合成牌谱按编号倒序显示。选择编号后可查看整场，或填写从 1 开始的局号与巡号。"),
-            Row(mode,Button("刷新列表",List),Label("存档编号"),slot,Label("局号"),hand,Label("巡号"),turn,
-                Button("逐巡查看",Inspect,true),Button("只看分歧",()=>Execute("diff",slot.Text.Trim()))),
-            result,Row(Button("导出存档",()=>Execute("export",slot.Text.Trim())),
-                Button("导入存档",()=>Execute("import",slot.Text.Trim()))),
-            Label("导入和导出使用程序目录内的 match-编号.mcj。导入会追加记录，导出不会覆盖已有文件。"),status);
-    }
 
     Border Recovery()
     {

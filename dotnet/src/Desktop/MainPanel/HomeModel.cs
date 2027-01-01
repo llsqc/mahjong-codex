@@ -26,7 +26,9 @@ public sealed partial class PanelModel
     private DemoStatus? Demo => current.Demo;
     public bool IsDemo => Demo != null;
     private bool Synthetic => !IsDemo && Slots.Playback != null && Commands.ConfirmTarget == null && Commands.DemoCommand == null;
-    public bool ShowConnection => !IsDemo && !Synthetic;
+    public bool Managed { get; init; }
+    public bool ShowHeader => !Managed;
+    public bool ShowConnection => !Managed && !IsDemo && !Synthetic;
     public bool Other => Demo?.Mode == "other";
     public bool Call => Demo?.Mode == "call";
     public bool Self => Demo?.Mode == "self";
@@ -66,7 +68,7 @@ public sealed partial class PanelModel
         ? (p.RoundWind switch { "E" => "东", "S" => "南", "W" => "西", "N" => "北", _ => "？" })
             + "？一二三四"[p.RoundNumber ?? 0] + "局" : "";
     public string Honba => (current.Position?.Honba?.ToString() ?? "？") + " 本场";
-    public string TurnLabel => Demo is { TurnNumber: > 0 } d ? $"第 {d.TurnNumber} 巡" : "巡目未知";
+    public string TurnLabel => Managed ? "" : Demo is { TurnNumber: > 0 } d ? $"第 {d.TurnNumber} 巡" : "巡目未知";
     public string Score => current.Position is { } p
         ? p.Scores[p.Self]?.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) ?? "未知" : "";
     public string TableInfo
@@ -85,7 +87,7 @@ public sealed partial class PanelModel
         ? HasTrial ? "◆ 首选　◇ 对比" : "◆　建议舍牌" : IsDemo ? "离线演示" : Status;
     public bool Alert => Warning.Length > 0;
     public string Summary => Alert ? Warning : Turn?.IsResponse == true ? "鸣牌机会" : HasTurn || Other ? "普通巡" : "等待决策";
-    public string LayoutHint => current.Preferences?.Layout == BaseLayout.Detailed
+    public string LayoutHint => Managed ? (current.Position?.Remaining is int left ? $"余 {left} 张" : "") : current.Preferences?.Layout == BaseLayout.Detailed
         ? "普通巡详细" : "普通巡紧凑 · 关键事件自动展开";
     public string Placement
     {
@@ -100,7 +102,7 @@ public sealed partial class PanelModel
     }
     public string Points => Other ? "对手回合" : Primary is { } best && Turn?.Candidates is { IsDefault: false } rows &&
         rows.FirstOrDefault(c => c.Action.Id == best.Action.Id && DisplayTurn.SameMove(c.Action, best.Action))?.PointsRange is { } range
-        ? "预估打点 " + range : "打点未知";
+        ? "预估打点 " + range : Managed ? "" : "打点未知";
 
     public TrialSelection? TileSelection(PanelTile tile) => Options.FirstOrDefault(o =>
         o.Selection.Action.Move is { Kind: "discard", Tsumogiri: bool drawn } move &&

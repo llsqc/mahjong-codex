@@ -20,13 +20,18 @@ public sealed partial class PracticePane
     {
         if (stop != null) return;
         Reset("练习复盘","我的复盘","在本机选择一场练习");
-        controls.Children.Add(Button("对局助手",HomeRequested ?? Lobby));
+        if(HomeRequested==null) controls.Children.Add(Button("对局助手",Lobby));
         var games = Choice(144);
         controls.Children.Add(games);
         try
         {
             var entries = PracticeJournal.History(home).ToArray();
-            if (entries.Length == 0) { info.Text = "本目录还没有完整对局。"; return; }
+            if (entries.Length == 0)
+            {
+                controls.Children.Remove(games);
+                if(HomeRequested==null) info.Text="本目录还没有完整对局。";
+                return;
+            }
             foreach (var item in entries)
                 games.Items.Add($"#{item.Slot}   {Mode(item.Format)} · {item.Hands} 局");
             hands = Choice(106);
@@ -98,6 +103,10 @@ public sealed partial class PracticePane
         caption.Text = $"练习复盘     /     {(game == null ? "无法打开" : summary)}";
         if (game == null || indices.Length == 0)
         {
+#if UNIFIED
+            if(desk!=null) ReviewDesk(PracticeFrames.Idle("复盘","没有可显示的舍牌","请切换筛选或对局"));
+            else
+#endif
             board.Present(PracticeFrames.Idle("复盘","没有可显示的舍牌","请切换筛选或对局"));
             info.Text = game == null ? "存档不可用" : "本次筛选没有结果";
             return;
@@ -106,8 +115,19 @@ public sealed partial class PracticePane
         var p = game.Plays[i];
         int turn = i - Array.FindIndex(game.Plays,x => x.Hand == p.Hand) + 1;
         var r = game.Rounds?[p.Hand-1];
+#if UNIFIED
+        if(desk!=null) ReviewDesk(PracticeFrames.Review(game,i));
+        else
+#endif
         board.Present(PracticeFrames.Review(game,i));
         string result = r == null ? $"第 {p.Hand} 局" : PracticeReview.Round(r,game.Self);
+#if UNIFIED
+        if(desk!=null)
+        {
+            info.Text=$"{position+1} / {indices.Length}    ·    本局第 {turn} 次舍牌     {result}";
+            return;
+        }
+#endif
         string timing = game.Details == null ? "旧档无计时" : PracticeReview.Timing(game.Details[i]);
         info.Text = $"{position+1} / {indices.Length}    ·    本局第 {turn} 次舍牌     {result}\n{timing}";
     }

@@ -48,7 +48,7 @@ public sealed partial class PanelModel(ViewSlots slots, DisplayCommands commands
     public string? HostStatus => current.Status;
     public string Source => current.Session?.Source switch
     {
-        TableSourceKind.SteamVision => "Steam 视觉", TableSourceKind.AkagiLog => "Akagi 日志", _ => "来源未绑定"
+        TableSourceKind.SteamVision => "Steam 视觉", TableSourceKind.AkagiLog => "Akagi 日志", TableSourceKind.AkagiDirect => "独立引擎", _ => "来源未绑定"
     };
     public string Sync => current.Sync switch
     {

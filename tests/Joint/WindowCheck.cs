@@ -27,35 +27,96 @@ static class WindowCheck
         return done.Task;
     }
 
+    static IEnumerable<DependencyObject> Descendants(DependencyObject node)
+    {
+        for(int i=0;i<VisualTreeHelper.GetChildrenCount(node);i++)
+        {
+            var child=VisualTreeHelper.GetChild(node,i);
+            yield return child;
+            foreach(var item in Descendants(child)) yield return item;
+        }
+    }
+
     static async Task Show(string root,string[] rows)
     {
         var path=Path.Combine(Directory.CreateDirectory(Path.Combine(root,"logs","window")).FullName,"inspector.jsonl");
         File.WriteAllText(path,"");
-        var window=new Window {Width=960,Height=690,ShowActivated=false,ShowInTaskbar=false};
-        var pane=new PracticePane(root,window);
-        window.Content=pane;
+        var app=new MahjongCodex.App.Unified.ClientPages(root);
+        var window=app.Window;
+        window.ShowActivated=false;
+        window.ShowInTaskbar=false;
+        var pane=(PracticePane)typeof(MahjongCodex.App.Unified.ClientPages)
+            .GetField("practice",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(app)!;
+        var panel=(MahjongCodex.Desktop.MainPanel.PanelModel)window.DataContext;
         window.Show();
         try
         {
             var fake=new Probe();
             Func<IClock,JointAnalysis> factory=c=>new(fake,c);
             var method=typeof(PracticePane).GetMethod("RunAsync",BindingFlags.Instance|BindingFlags.NonPublic)!;
-            var monitor=(Task)method.Invoke(window.Content,[null,path,"hanchan",factory])!;
+            var monitor=(Task)method.Invoke(pane,[null,path,"hanchan",factory])!;
             File.AppendAllLines(path,rows.Take(4));
             for(int i=0;i<180 && !pane.Status.Contains("Akagi 参考 ·");i++) await Task.Delay(20);
             if(fake.Count!=1 || !pane.Status.Contains("Akagi 参考 ·")) throw new Exception(pane.Status);
-            var content=(FrameworkElement)window.Content;
-            content.UpdateLayout();
-            var image=new RenderTargetBitmap((int)Math.Ceiling(content.ActualWidth),(int)Math.Ceiling(content.ActualHeight),96,96,PixelFormats.Pbgra32);
-            image.Render(content);
-            var encoder=new PngBitmapEncoder();
-            encoder.Frames.Add(BitmapFrame.Create(image));
-            using(var file=File.Create(Path.Combine(root,"joint.png"))) encoder.Save(file);
+            for(int i=0;i<50 && !panel.HasTurn;i++) await Task.Delay(20);
+            await Task.Delay(450);
+            if(!panel.HasPosition || !panel.ShowMatrix || panel.Origin!="建议来自 Codex" ||
+                !panel.Tiles.Any(t=>t.Mark==MahjongCodex.Desktop.Theme.TileMark.Primary))
+                throw new Exception("panel "+panel.Status+" "+panel.Origin+" "+panel.Recommendation);
+            void Capture(string name)
+            {
+                var content=(FrameworkElement)window.Content;
+                content.UpdateLayout();
+                var image=new RenderTargetBitmap((int)Math.Ceiling(content.ActualWidth),(int)Math.Ceiling(content.ActualHeight),96,96,PixelFormats.Pbgra32);
+                var canvas=new DrawingVisual();
+                using(var dc=canvas.RenderOpen()) dc.DrawRectangle(window.Background,null,new Rect(content.RenderSize));
+                image.Render(canvas);
+                image.Render(content);
+                var encoder=new PngBitmapEncoder();
+                encoder.Frames.Add(BitmapFrame.Create(image));
+                using var file=File.Create(Path.Combine(root,name+".png"));
+                encoder.Save(file);
+            }
+            Capture("joint");
+            window.Width=1120;
+            window.Height=760;
+            await Task.Delay(120);
+            Capture("compact");
+            window.Width=1440;
+            window.Height=900;
             File.AppendAllLines(path,[rows[4]]);
             await Task.Delay(230);
-            if(pane.Status.Contains("Akagi 参考 ·")) throw new Exception("stale");
-            window.Close();
+            if(panel.HasTurn || pane.Status.Contains("Akagi 参考 ·")) throw new Exception("stale");
+            var run=(CancellationTokenSource)typeof(PracticePane).GetField("stop",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(pane)!;
+            run.Cancel();
             await monitor.WaitAsync(TimeSpan.FromSeconds(4));
+            if(panel.HasPosition || pane.Busy) throw new Exception("not stopped");
+            pane.Lobby();
+            if(!pane.IsVisible) throw new Exception("lobby not restored");
+            MahjongCodex.Replay.PracticeJournal.Save(root,new("hanchan",1,[new(1,5,"5m",true,"1z",false)])
+            {
+                Details=[new("normal",90,false,130,1400,["2m","4m","8m","3p","6p","8p","2s","4s","7s","1z","4z","5z","7z","5m"],"5m",["1p"])],
+                Rounds=[new("E",1,0,[25000,25000,25000,25000],null,"unknown")]
+            });
+            var tabs=(System.Windows.Controls.TabControl)window.FindName("Surface");
+            foreach(var i in new[]{1,2,0,2,1,0})
+            {
+                tabs.SelectedIndex=i;
+                await Task.Delay(80);
+                if(i==1 && !pane.Status.Contains("1 / 1")) throw new Exception("review "+pane.Status);
+                Capture("tab"+i);
+                if(i!=0)
+                {
+                    var node=(FrameworkElement)tabs.Template.FindName("EmbeddedPage",tabs);
+                    foreach(var expander in Descendants(node).OfType<System.Windows.Controls.Expander>().Take(1))
+                    {
+                        expander.IsExpanded=true;
+                        await Task.Delay(70);
+                        Capture("expanded"+i);
+                    }
+                }
+            }
+            window.Close();
         }
         finally { if(window.IsVisible) window.Close(); }
     }

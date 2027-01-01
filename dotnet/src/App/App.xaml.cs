@@ -25,6 +25,14 @@ public partial class App : Application
                 code = 1;
                 return;
             }
+            if (e.Args.Length == 0 && MahjongCodex.Practice.PracticeBrowser.Enabled)
+            {
+                var client = new Unified.ClientPages(AppContext.BaseDirectory);
+                MainWindow = client.Window;
+                client.Window.Loaded += (_, _) => FitWorkArea(client.Window);
+                client.Window.ShowDialog();
+                return;
+            }
             Func<CancellationToken, Task>? synthetic = null;
             if (e.Args is ["--synthetic-log"]) ConfigureSynthetic(ref synthetic);
             var mode = await StartupRouter.RunAsync(AppContext.BaseDirectory, e.Args,
@@ -54,7 +62,9 @@ public partial class App : Application
             code = 1;
             MessageBox.Show(e.Args is ["--synthetic-log"]
                 ? "合成联调启动失败，请检查独立配置和合成库。"
-                : "启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
+                : MahjongCodex.Practice.PracticeBrowser.Enabled
+                    ? "启动失败，请检查本机应用目录、运行时与文件权限。"
+                    : "启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
         }
         finally { Shutdown(code); }
     }
@@ -91,13 +101,13 @@ public partial class App : Application
             overlay.ToggleVisibility();
             if (!overlay.Hidden) overlay.Present(IntegratedDemo.Preview.ForPanel(demo.Current, clock.Now));
         }
-        var client = new Unified.ClientPages(panel, AppContext.BaseDirectory, matches, overlay.Hide);
-        demo.HomeRequested += (_, _) => client.ShowDemo();
+
+        demo.HomeRequested += (_, _) => panel.ShowAssistant();
         demo.OverlayRequested += (_, _) => Toggle();
         demo.Changed += (_, _) => Paint();
         panel.PreviewKeyDown += (_, e) =>
         {
-            if (client.Embedded || e.IsRepeat || System.Windows.Input.Keyboard.Modifiers != System.Windows.Input.ModifierKeys.None ||
+            if (e.IsRepeat || System.Windows.Input.Keyboard.Modifiers != System.Windows.Input.ModifierKeys.None ||
                 e.OriginalSource is System.Windows.Controls.TextBox or System.Windows.Controls.ComboBox) return;
             var key = e.Key == System.Windows.Input.Key.Escape ? "Esc" : e.Key.ToString();
             var prefs = demo.Current.Preferences;
@@ -112,7 +122,7 @@ public partial class App : Application
             e.Handled = true;
         };
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
-        timer.Tick += (_, _) => { if (!client.Embedded) demo.Tick(); };
+        timer.Tick += (_, _) => { demo.Tick(); };
         panel.WindowStartupLocation = WindowStartupLocation.CenterScreen;
         panel.SourceInitialized += (_, _) =>
         {

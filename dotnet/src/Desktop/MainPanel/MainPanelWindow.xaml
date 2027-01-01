@@ -10,6 +10,78 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="IsSynchronizedWithCurrentItem" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False" ClickMode="Press"
+                                IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Face" Background="White" BorderBrush="#DAE4DA"
+                                            CornerRadius="8" BorderThickness="1" Padding="10,0">
+                                            <Path HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                Data="M0,0 L4,4 8,0" Stroke="#10634B" StrokeThickness="1.6"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Face" Property="BorderBrush" Value="#10634B"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <TextBlock Margin="10,0,28,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                Text="{TemplateBinding Text}" TextTrimming="CharacterEllipsis"/>
+                            <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True"
+                                IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False">
+                                <Border Background="White" BorderBrush="#DAE4DA" BorderThickness="1"
+                                    CornerRadius="8" Padding="5" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ScrollViewer MaxHeight="330" CanContentScroll="True" VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+            <DataTemplate x:Key="V31.Table">
+                <Grid>
+                        <Border CornerRadius="19">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.3">
+                                    <GradientStop Offset="0" Color="#133B35"/>
+                                    <GradientStop Offset="1" Color="#0C5748"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="5" Opacity=".09"/></Border.Effect>
+                        </Border>
+                        <Border CornerRadius="19" Opacity=".09">
+                            <Border.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Offset=".38" Color="Transparent"/>
+                                    <GradientStop Offset="1" Color="White"/>
+                                </LinearGradientBrush>
+                            </Border.OpacityMask>
+                            <Border.Background>
+                                <DrawingBrush TileMode="Tile" Viewport="0,0,80,40" ViewportUnits="Absolute"
+                                              Viewbox="0,0,80,40" ViewboxUnits="Absolute">
+                                    <DrawingBrush.Drawing>
+                                        <GeometryDrawing Geometry="M-8,40 a8,8 0 0 1 16,0 M-14,40 a14,14 0 0 1 28,0 M-20,40 a20,20 0 0 1 40,0 M-26,40 a26,26 0 0 1 52,0 M-32,40 a32,32 0 0 1 64,0 M-38,40 a38,38 0 0 1 76,0 M32,60 a8,8 0 0 1 16,0 M26,60 a14,14 0 0 1 28,0 M20,60 a20,20 0 0 1 40,0 M14,60 a26,26 0 0 1 52,0 M8,60 a32,32 0 0 1 64,0 M2,60 a38,38 0 0 1 76,0 M72,40 a8,8 0 0 1 16,0 M66,40 a14,14 0 0 1 28,0 M60,40 a20,20 0 0 1 40,0 M54,40 a26,26 0 0 1 52,0 M48,40 a32,32 0 0 1 64,0 M42,40 a38,38 0 0 1 76,0">
+                                            <GeometryDrawing.Pen><Pen Brush="#D3F2CE" Thickness="1"/></GeometryDrawing.Pen>
+                                        </GeometryDrawing>
+                                    </DrawingBrush.Drawing>
+                                </DrawingBrush>
+                            </Border.Background>
+                        </Border>
+                </Grid>
+            </DataTemplate>
             <BooleanToVisibilityConverter x:Key="Visible"/>
             <Style x:Key="ControlButton" TargetType="Button">
                 <Setter Property="Background" Value="White"/>
@@ -138,11 +210,11 @@
                         <ContentControl.Content><Binding Path="Slots.Playback"/></ContentControl.Content>
                     </ContentControl>
                     <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <Grid>
-                        <ContentControl x:Name="EmbeddedPage" Visibility="Collapsed" Width="{Binding PageWidth}" HorizontalAlignment="Center" HorizontalContentAlignment="Stretch" Margin="0,0,0,28" Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Tag.Body}"/>
+                        <StackPanel>
+                        <ContentControl x:Name="EmbeddedPage" Visibility="Collapsed" Width="{Binding PageWidth}" HorizontalAlignment="Center" HorizontalContentAlignment="Stretch" Margin="0,0,0,6" Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Tag.Body}"/>
                         <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"
                                           Width="{Binding DataContext.PageWidth, RelativeSource={RelativeSource TemplatedParent}}" HorizontalAlignment="Center" Margin="0,0,0,28"/>
-                        </Grid>
+                        </StackPanel>
                     </ScrollViewer>
                 </DockPanel>
                 <ControlTemplate.Triggers>
@@ -153,6 +225,13 @@
                         <Setter TargetName="PART_SelectedContentHost" Property="Visibility" Value="Collapsed"/>
                         <Setter TargetName="EmbeddedPage" Property="Visibility" Value="Visible"/>
                     </DataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding Managed}" Value="True"/>
+                            <Condition Binding="{Binding HasPosition}" Value="True"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter TargetName="PART_SelectedContentHost" Property="Visibility" Value="Visible"/>
+                    </MultiDataTrigger>
                     <DataTrigger Binding="{Binding Narrow}" Value="True">
                         <Setter TargetName="Nav" Property="Grid.Row" Value="1"/>
                         <Setter TargetName="Nav" Property="Margin" Value="0"/>
@@ -169,7 +248,7 @@
         </TabControl.Template>
         <TabItem Header="对局助手" Style="{StaticResource Page}" Tag="M1,1 H6 V6 H1 Z M9,1 H14 V6 H9 Z M1,9 H6 V14 H1 Z M9,9 H14 V14 H9 Z">
             <StackPanel>
-                <DockPanel Margin="0,18,0,14" MinHeight="44">
+                <DockPanel Margin="0,18,0,14" MinHeight="44" Visibility="{Binding ShowHeader, Converter={StaticResource Visible}}">
                     <TextBlock FontSize="{Binding HeadSize}" FontWeight="Bold" VerticalAlignment="Center" Text="对局助手"/>
                     <Viewbox HorizontalAlignment="Right" StretchDirection="DownOnly" Visibility="{Binding IsDemo, Converter={StaticResource Visible}}">
                         <StackPanel Orientation="Horizontal">
@@ -189,33 +268,7 @@
                 </DockPanel>
                 <StackPanel Visibility="{Binding ShowBoard, Converter={StaticResource Visible}}">
                     <Grid Height="{Binding TableHeight}">
-                        <Border CornerRadius="19">
-                            <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.3">
-                                    <GradientStop Offset="0" Color="#133B35"/>
-                                    <GradientStop Offset="1" Color="#0C5748"/>
-                                </LinearGradientBrush>
-                            </Border.Background>
-                            <Border.Effect><DropShadowEffect BlurRadius="14" ShadowDepth="5" Opacity=".09"/></Border.Effect>
-                        </Border>
-                        <Border CornerRadius="19" Opacity=".09">
-                            <Border.OpacityMask>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Offset=".38" Color="Transparent"/>
-                                    <GradientStop Offset="1" Color="White"/>
-                                </LinearGradientBrush>
-                            </Border.OpacityMask>
-                            <Border.Background>
-                                <DrawingBrush TileMode="Tile" Viewport="0,0,80,40" ViewportUnits="Absolute"
-                                              Viewbox="0,0,80,40" ViewboxUnits="Absolute">
-                                    <DrawingBrush.Drawing>
-                                        <GeometryDrawing Geometry="M-8,40 a8,8 0 0 1 16,0 M-14,40 a14,14 0 0 1 28,0 M-20,40 a20,20 0 0 1 40,0 M-26,40 a26,26 0 0 1 52,0 M-32,40 a32,32 0 0 1 64,0 M-38,40 a38,38 0 0 1 76,0 M32,60 a8,8 0 0 1 16,0 M26,60 a14,14 0 0 1 28,0 M20,60 a20,20 0 0 1 40,0 M14,60 a26,26 0 0 1 52,0 M8,60 a32,32 0 0 1 64,0 M2,60 a38,38 0 0 1 76,0 M72,40 a8,8 0 0 1 16,0 M66,40 a14,14 0 0 1 28,0 M60,40 a20,20 0 0 1 40,0 M54,40 a26,26 0 0 1 52,0 M48,40 a32,32 0 0 1 64,0 M42,40 a38,38 0 0 1 76,0">
-                                            <GeometryDrawing.Pen><Pen Brush="#D3F2CE" Thickness="1"/></GeometryDrawing.Pen>
-                                        </GeometryDrawing>
-                                    </DrawingBrush.Drawing>
-                                </DrawingBrush>
-                            </Border.Background>
-                        </Border>
+                        <ContentPresenter ContentTemplate="{StaticResource V31.Table}" Content="felt"/>
                         <Grid TextElement.Foreground="White">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="3.4*"/><ColumnDefinition Width="93.2*"/><ColumnDefinition Width="3.4*"/></Grid.ColumnDefinitions>
                             <DockPanel Grid.Column="1" Margin="0,19,0,15">
@@ -231,7 +284,7 @@
                                             </Border>
                                             <TextBlock Text="{Binding Round}" VerticalAlignment="Center" FontWeight="Bold" FontSize="{Binding RoundSize}" Margin="12,0"/>
                                             <TextBlock Text="{Binding Honba}" VerticalAlignment="Center"/>
-                                            <Border Width="1" Height="20" Background="#55FFFFFF" Margin="18,0"/>
+                                            <Border Width="1" Height="20" Background="#55FFFFFF" Margin="18,0" Visibility="{Binding ShowHeader, Converter={StaticResource Visible}}"/>
                                             <TextBlock Text="{Binding TurnLabel}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Viewbox>
@@ -302,7 +355,7 @@
                                 <TextBlock Text="{Binding Summary}" FontSize="13" FontWeight="SemiBold"/>
                             </Border>
                             <TextBlock VerticalAlignment="Center" Text="{Binding Placement}" Foreground="#17483D" FontWeight="SemiBold"/>
-                            <Border Height="20" Width="1" Background="#C9D3CA" Margin="19,0"/>
+                            <Border Height="20" Width="1" Background="#C9D3CA" Margin="19,0" Visibility="{Binding ShowHeader, Converter={StaticResource Visible}}"/>
                             <TextBlock VerticalAlignment="Center" Text="{Binding Points}"/>
                         </WrapPanel>
                     </DockPanel>

@@ -1,14 +1,13 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using MahjongCodex.App.Demo;
 using MahjongCodex.Desktop.MainPanel;
 using MahjongCodex.Practice;
 
 namespace MahjongCodex.App.Unified;
 
-// Keep the three original tabs and their view models alive. Only replace their content.
-internal sealed partial class ClientPages
+// One window and one session owner across the three original tabs.
+public sealed partial class ClientPages
 {
     sealed class Strip(string caption, FrameworkElement? body) : WrapPanel
     {
@@ -21,50 +20,41 @@ internal sealed partial class ClientPages
     readonly string home;
     readonly TabControl tabs;
     readonly PracticePane practice;
-    readonly System.Action hideOverlay;
-    readonly JournalCommands history;
-    readonly string[][] labels=[
-        ["离线演示","网页练习"],
-        ["当前复盘","练习记录","对局存档","未完成与重建"],
-        ["通用偏好","Akagi 路径"]
-    ];
-    public bool Embedded => tabs.Tag is Strip { Active:true };
+    public MainPanelWindow Window => window;
+    readonly Desktop.Comparison.ComparisonView comparison;
     bool locked;
 
-    public ClientPages(MainPanelWindow window,string home,IEnumerable<DemoMatch> matches,System.Action hideOverlay)
+    public ClientPages(string home)
     {
-        this.window=window;
         this.home=home;
-        this.hideOverlay=hideOverlay;
+        var commands=new Desktop.Presentation.DisplayCommands();
+        comparison=new(commands);
+        window=new(new(comparison),commands,true) { WindowStartupLocation=WindowStartupLocation.CenterScreen };
         tabs=(TabControl)window.FindName("Surface");
-        history=new(home,matches.ToDictionary(m=>m.Id));
         practice=new(home,window)
         {
-            ReviewRequested=slot=>Navigate(1,1,slot),
-            HomeRequested=()=>Navigate(0,1)
+            ReviewRequested=slot=>Navigate(1,slot),
+            HomeRequested=()=>Navigate(0),
+            RecoveryTools=RecoverTools,
+            Publish=snapshot=> { window.Present(snapshot); comparison.Present(snapshot); }
         };
         practice.BusyChanged+=()=>Lock(practice.Busy);
-        tabs.SelectionChanged+=(_,e)=> { if(e.OriginalSource==tabs && tabs.SelectedIndex>=0) Select(0); };
-        Select(0);
+        tabs.SelectionChanged+=(_,e)=> { if(e.OriginalSource==tabs && tabs.SelectedIndex>=0 && !locked) Select(); };
+        Select();
     }
 
     void Lock(bool value)
     {
         locked=value;
         foreach(TabItem item in tabs.Items) item.IsEnabled=!value || item.IsSelected;
-        if(tabs.Tag is Strip strip)
-        {
-            strip.IsEnabled=!value;
-            if(strip.Body!=null && strip.Body!=practice) strip.Body.IsEnabled=!value;
-        }
+        if(tabs.Tag is Strip { Body: {} body }) body.IsEnabled=!value || practice.Busy;
     }
 
-    public void ShowDemo()=>Navigate(0,0);
-    void Navigate(int page,int section,long? slot=null)
+    void Navigate(int page,long? slot=null)
     {
         if(locked)return;
-        tabs.SelectedIndex=page;
-        Select(section,slot);
+        if(tabs.SelectedIndex!=page) tabs.SelectedIndex=page;
+        if(slot!=null) practice.History(slot);
     }
 
     Button Button(string text,System.Action click,bool primary=false)
@@ -81,32 +71,38 @@ internal sealed partial class ClientPages
         return b;
     }
 
-    void Select(int section,long? slot=null)
+    static Expander More(string title,Func<FrameworkElement> create)
     {
-        if(locked)return;
+        var more=new Expander {Header=title,Margin=new Thickness(0,15,0,22),Foreground=System.Windows.Media.Brushes.DarkSlateGray};
+        more.Expanded+=(_,_)=>more.Content??=create();
+        return more;
+    }
+
+    void Select()
+    {
+        // Detach the shared pane before reparenting between assistant and history.
+        tabs.Tag=null;
         int page=tabs.SelectedIndex;
-        FrameworkElement? body=null;
-        if(section!=0)
+        FrameworkElement body;
+        if(page==0) { practice.Lobby(); body=practice; }
+        else if(page==1)
         {
-            hideOverlay();
-            if(page==0 || page==1 && section==1)
-            {
-                practice.Height=Math.Clamp(window.ActualHeight-224,460,625);
-                if(page==0) practice.Lobby();
-                else practice.History(slot);
-                body=practice;
-            }
-            else body=page==2 ? Paths() : section==2 ? Archives() : Recovery();
+            practice.History();
+            body=practice;
         }
-        var bar=new Strip(labels[page][section],body){Margin=new Thickness(0,14,0,5)};
-        for(int i=0;i<labels[page].Length;i++)
+        else
         {
-            int option=i;
-            bar.Children.Add(Button(labels[page][i],()=>Select(option),option==section));
+            var settings=new StackPanel {Margin=new Thickness(0,24,0,0)};
+            settings.Children.Add(Label("偏好设置","Title"));
+            settings.Children.Add(practice.Settings());
+            settings.Children.Add(More("高级设置  ·  完整 Akagi 路径",Paths));
+            body=settings;
         }
-        tabs.Tag=bar;
+        tabs.Tag=new Strip(new[]{"四人练习","练习记录","本机设置"}[page],body);
         (tabs.Template?.FindName("Scroll",tabs) as ScrollViewer)?.ScrollToTop();
     }
+
+    internal FrameworkElement RecoverTools()=>More("记录恢复与明细",Recovery);
 
     static TextBlock Label(string text,string style="Caption")
     {
@@ -173,7 +169,7 @@ internal sealed partial class ClientPages
                 var d=new Microsoft.Win32.OpenFolderDialog{Title="选择 logs 目录"};
                 if(d.ShowDialog(window)==true)logs.Text=d.FolderName;
             })),discover,
-            Row(Button("保存设置",()=>Try(status,()=>{Read().Save(home);status.Text="已保存，返回网页练习后刷新会话。";}),true),
+            Row(Button("保存设置",()=>Try(status,()=>{Read().Save(home);status.Text="已保存，返回对局助手后在备用连接中刷新会话。";}),true),
                 Button("启动完整 Akagi",()=>Try(status,()=>{
                     var setup=Read();
                     var path=setup.Resolve(home);

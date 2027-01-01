@@ -32,10 +32,26 @@ foreach(string format in new[]{"east_only","hanchan"})
     Console.WriteLine($"{format}: rows={session.Rows} cpu={session.Responses} {session.ModelStatus} {joint.Status} {(clock.Now-at).TotalMilliseconds:F0} ms");
     Need(session.Flow.CurrentReference?.Source==ReferenceSource.LocalWorker && joint.Result?.Source==AdviceSource.Cloud &&
         session.Flow.Snapshot?.State?.MatchFormat==format && session.Flow.Snapshot.State.Hand.Length==14,"joint");
+    MahjongCodex.Desktop.Presentation.DisplaySnapshot shown=new();
+    using var live=new LivePanel(x=>shown=x,clock);
+    live.Update(session,null,false);
+    Need(shown.Turn?.Primary?.Source==AdviceSource.Akagi && shown.Turn.Codex==null,"local only");
+    for(int i=0;i<100;i++)
+    {
+        live.Update(session,joint,false);
+        if(shown.Turn?.Candidates!=null) break;
+        await Task.Delay(10);
+    }
+    Need(shown.Turn is {Primary.Source:AdviceSource.Cloud,Akagi.Source:AdviceSource.Akagi} &&
+        shown.Turn.Candidates?.Any(c=>c.Shanten!=null && c.UnseenUpper!=null &&
+            c.Risks is {Length:3} risks && risks.All(r=>r.Text is not (null or "未知")))==true,"live matrix");
+    Need(shown.At(shown.Turn!.Deadline).Turn==null,"deadline");
+    Console.WriteLine("PASS local, joint, shanten, improvements, seat risks, expiry");
     feed.Push(new {n=2,name="DiscardTile",seat=0,tile="5m",moqie=true});
     await session.Poll(default);
     joint.Tick(session);
-    Need(session.Flow.CurrentReference==null && joint.Result==null,"stale");
+    live.Update(session,joint,false);
+    Need(session.Flow.CurrentReference==null && joint.Result==null && shown.Turn?.Primary==null,"stale");
     feed.Push(new {n=3,name="DealTile",seat=1,tile="9m"});
     await session.Poll(default);
     Need(session.Flow.Snapshot!.Prefix[^1].Draw==null,"hidden draw");

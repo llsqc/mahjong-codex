@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第24批 · 四麻操作与规则
+
+605、406、703 DONE，三级已解绑，已停派。178 项中 160 DONE、5 BLOCKED、1 READY、12 WAIT。[本地离线验收及第四轮计划](../reports/batch24/README.md)，未推送。等待用户确认 Akagi 四人 AI 练习桌和会话。界面优化、Steam 视觉、真实联合推理继续暂停。下方为历史快照。
+
 ## 第 23 批第八阶段 · 图形练习与复盘
 
 第三轮已结束。桌面 502 DONE，独立界面复核通过。三级已解绑，已停派。175 项中 157 DONE、5 BLOCKED、1 READY、12 WAIT。[验收和第四轮流程](../reports/batch23i/README.md)仅在本地 integration/control，未推送。等用户确认第四轮 Akagi 四人 AI 练习桌和会话。Steam 视觉、真实联合推理与真实切换继续暂停。下方为历史快照。

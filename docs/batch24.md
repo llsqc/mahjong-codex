@@ -1,5 +1,7 @@
 # 第24批 · 练习桌全操作和规则
 
+离线验收已完成，已停派。见[验收结果](../reports/batch24/README.md)。以下为开发约定。
+
 仅 features（核心）、integration-game（网页）、qa 三个二级各自主拆一张非 UI 卡，创建一名三级，沿用 batch23g 流程。派单后在本路线 scratch/l324.json 写 {"TASK-编号":"本次唯一代号"} 供一级绑定。仅合成数据。禁止接触实机文件、账号、游戏、网络、模型、界面优化、Steam 视觉、真实推理、冻结卡及发布。用 ../../scratch/activate.ps1、../../scratch/feed 锁定离线还原。路线独立验证本线，最后一级整合复验。不得削弱原有检查或篡改旧基线。
 
 ## 核心 features

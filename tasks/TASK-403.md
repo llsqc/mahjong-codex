@@ -1,10 +1,10 @@
 # TASK-403 练习桌本人舍牌与参考复盘
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 replay
 依赖 TASK-402
-工作树 -
+工作树 feat-practice
 
 ## 归属与委托
 

@@ -25,6 +25,8 @@ pwsh -NoProfile -File scripts/build_home.ps1
 
 ## 3. 接管但不派单
 
+换机后继续执行[方案 A](docs/14-governance.md)。恢复环境和工作树只恢复进度，不继承上次分发、启动会话或一级亲改的授权。默认不创建、唤醒、发消息或指派任何下级。核对 permissions.json 的 delegation、角色权限和 workflow.json 后报告差异。即使路线已放行或任务 READY，也先等用户明确本次授权。业务修改由获准二级组织。只有用户明确指定一级直接修改时才由一级亲改该项。
+
 在 .worktrees/control 阅读 management/README.md 和 management/workflow.json。执行 python -B scripts/manage.py sessions 与 python -B scripts/manage.py handover。核对上级、分支、提交、路线上未合入的任务和冻结原因。默认八棵树，后续仅按已启用并已同步的路线和在途卡扩展。未启用路线不建树。缺少远端引用、旧制度或本地独有提交时保留现场，不自动补派。绝不复制 scratch/session-bindings.json，旧机确认停工后才可按用户授权重新绑定。
 
 在 .worktrees/control 担任总控，.worktrees/csharp 保留迁移子总控权限。独立开发树只按后续明确授权创建。依靠看板、交接和 Git 恢复上下文，不复制历史会话。核对 218–228 均 DONE，011–013、070、078 为 BLOCKED，099 即使 READY 仍冻结。不要改动家庭视觉专项。不得创建定时器或新开发会话、启动下一批、上传或发布。

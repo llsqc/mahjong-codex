@@ -10,6 +10,12 @@ python -B scripts/manage.py ready --scope csharp
 python -B scripts/manage.py handover
 ~~~
 
+## 派单前先核对方案 A
+
+先按[三级管理规范](../docs/14-governance.md)核实本次授权。默认只查状态、分析和设计。明确指定一级亲改时不建下级会话、不派卡。用户明确授权分发时，一级只联系必要二级，按需复用，不直接向三级派单。
+
+`permissions.json` 的 delegation 记录长期授权边界，角色列表约束管理命令。只有二级具有 assign 和 open 权限。脚本不能读取用户对话，宿主和父级必须在创建、唤醒、发消息或派单前核实本次授权。dispatch、冻结表、委托与分支校验仍须全部通过。以下命令示例不构成授权。
+
 ## 本机绑定
 
 逻辑标识为 control、路线名、TASK-NNN。对应树的分支头是最新已提交进度，卡和交接保留任务上下文。available 只表示管理树存在。bound 只表示有本机登记，stale 表示逻辑岗位已消失。不得据此推断聊天在线或授权。

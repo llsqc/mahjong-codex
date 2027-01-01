@@ -21,6 +21,23 @@ class Governance(unittest.TestCase):
             with self.assertRaises(ValueError):
                 scopes.authorize(self.reg,self.roles,"csharp",b,"sync")
 
+    def test_explicit_delegation_policy(self):
+        policy=self.roles["delegation"]
+        self.assertEqual(policy["default"],"no_dispatch")
+        self.assertEqual(policy["dispatch_requires"],"explicit_user_authorization_to_l2")
+        self.assertEqual(policy["controller_direct_edit"],"explicit_user_instruction_only")
+        self.assertEqual(policy["scope"],"current_request_only")
+        self.assertIs(policy["resume_on_restore"],False)
+        self.assertIs(policy["allow_skip_level"],False)
+        self.assertEqual(policy["implementation_owner"],"subcontroller")
+        for action in ("assign","open"):
+            with self.assertRaisesRegex(ValueError,"out of scope"):
+                scopes.authorize(self.reg,self.roles,"control","integration/control",action,"TASK-100")
+            scopes.authorize(self.reg,self.roles,"csharp","integration/csharp",action,"TASK-081")
+        self.assertEqual(self.roles["developer"],[])
+        for action in ("audit","plan","merge","accept"):
+            scopes.authorize(self.reg,self.roles,"control","integration/control",action)
+
     def test_delegation(self):
         args=(self.reg,self.roles,"csharp","integration/csharp","assign")
         scopes.authorize(*args,"TASK-081")

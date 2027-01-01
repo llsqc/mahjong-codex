@@ -1,7 +1,14 @@
 {
+  "delegation": {
+    "default": "no_dispatch",
+    "dispatch_requires": "explicit_user_authorization_to_l2",
+    "implementation_owner": "subcontroller",
+    "controller_direct_edit": "explicit_user_instruction_only",
+    "scope": "current_request_only",
+    "resume_on_restore": false,
+    "allow_skip_level": false
+  },
   "controller": [
-    "assign",
-    "open",
     "refresh",
     "sync",
     "audit",

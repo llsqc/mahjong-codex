@@ -82,7 +82,8 @@ public sealed class ShellTests : IDisposable
         foreach (var source in Enum.GetValues<TableSourceKind>())
         {
             Bind(source, 2 + (int)source);
-            var data = sample.GetProperty(source.ToString());
+            // Direct and log adapters present the same normalized web snapshot.
+            var data = sample.GetProperty(source == TableSourceKind.AkagiDirect ? "AkagiLog" : source.ToString());
             var actions = data.GetProperty("actions").EnumerateArray()
                 .Select(a => Domain.Action.FromJson(a.GetRawText())).ToImmutableArray();
             var snapshot = new TableSnapshot(vm.Session!, 1, SyncStatus.Synchronized, true,

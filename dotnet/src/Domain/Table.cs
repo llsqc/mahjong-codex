@@ -4,7 +4,7 @@ using static MahjongCodex.Domain.Check;
 
 namespace MahjongCodex.Domain;
 
-public enum TableSourceKind { SteamVision, AkagiLog }
+public enum TableSourceKind { SteamVision, AkagiLog, AkagiDirect }
 public enum SyncStatus { Waiting, Synchronized, Desynchronized }
 public enum ReferenceSource { LocalWorker, BotReaction }
 public enum AdviceSource { Offline, Akagi, Cloud }

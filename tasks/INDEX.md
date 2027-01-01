@@ -158,3 +158,33 @@
 | [TASK-226 复杂合成日志回放](TASK-226.md) | P0 | DONE | cs-longlog | TASK-222 TASK-103 TASK-106 |
 | [TASK-227 离线整体装配与验收](TASK-227.md) | P0 | DONE | cs-accept | TASK-221 TASK-224 TASK-225 TASK-226 TASK-121 |
 | [TASK-228 便携 EXE 离线交付](TASK-228.md) | P0 | DONE | cs-portable | TASK-227 TASK-098 TASK-113 |
+| [TASK-229 合成对局逐巡游标](TASK-229.md) | P0 | DONE | cs-cursor | TASK-228 |
+| [TASK-230 验证中心指定窗口帧源](TASK-230.md) | P0 | DONE | cs-feed | TASK-005 |
+| [TASK-300 离线视觉证据配对与复验准备](TASK-300.md) | P0 | DONE | vis-compare | - |
+| [TASK-301 验证中心布局与 DPI 离线检查](TASK-301.md) | P0 | DONE | vis-dpi | TASK-300 |
+| [TASK-400 完整离线对局存档与复盘重开](TASK-400.md) | P0 | DONE | feat-journal | TASK-228 |
+| [TASK-401 验证中心合成会话记录与重放](TASK-401.md) | P0 | DONE | feat-validation | TASK-400 |
+| [TASK-402 离线对局历史、指定重开与单条交换](TASK-402.md) | P0 | DONE | feat-history | TASK-400 |
+| [TASK-403 练习桌本人舍牌与参考复盘](TASK-403.md) | P0 | DONE | feat-practice | TASK-402 |
+| [TASK-404 练习复盘逐巡证据与局况存档](TASK-404.md) | P0 | DONE | feat-evidence | TASK-403 |
+| [TASK-405 练习复盘缺失原因与纯文本牌图](TASK-405.md) | P0 | DONE | feat-tiles | TASK-404 |
+| [TASK-406 练习桌完整操作窗口与规则状态](TASK-406.md) | P0 | DONE | feat-operations | - |
+| [TASK-407 练习桌未完成对局独立检查点](TASK-407.md) | P0 | DONE | feat-checkpoint | TASK-405 |
+| [TASK-408 检查点核对与整场复盘合档](TASK-408.md) | P0 | DONE | feat-recovery | TASK-407 |
+| [TASK-500 离线整场播放与复盘](TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
+| [TASK-501 独立中文验证中心与合成宿主](TASK-501.md) | P0 | DONE | desktop501 | - |
+| [TASK-502 图形练习牌面与复盘标记](TASK-502.md) | P0 | DONE | desktop502 | - |
+| [TASK-600 冻结合成对局事件源](TASK-600.md) | P0 | DONE | frozen600 | - |
+| [TASK-601 合成牌桌像素分析与拒识](TASK-601.md) | P0 | DONE | vision601 | - |
+| [TASK-602 练习桌事件处理与本人舍牌记录](TASK-602.md) | P0 | DONE | practice602 | - |
+| [TASK-603 练习桌同巡参考证据与首显回执](TASK-603.md) | P0 | DONE | evidence603 | TASK-602 |
+| [TASK-604 练习桌当巡未匹配原因](TASK-604.md) | P0 | DONE | miss604 | TASK-603 |
+| [TASK-605 练习桌 MJAI 操作匹配与投影](TASK-605.md) | P0 | DONE | ops605 | TASK-604 |
+| [TASK-606 练习桌完整前缀恢复与响应隔离](TASK-606.md) | P0 | DONE | reconnect606 | TASK-605 |
+| [TASK-607 练习桌局间恢复与结算连续性](TASK-607.md) | P0 | DONE | between607 | TASK-606 |
+| [TASK-700 离线整场验收工具与故障回归](TASK-700.md) | P0 | DONE | qa-700 | - |
+| [TASK-701 验证中心合成会话独立验收工具](TASK-701.md) | P0 | DONE | qa-701 | - |
+| [TASK-702 跨进程复盘与存档可靠性自动化](TASK-702.md) | P0 | DONE | qa-702 | TASK-700 |
+| [TASK-703 双赛制练习桌操作样本与离线回归](TASK-703.md) | P0 | DONE | qa-703 | - |
+| [TASK-704 双赛制长局重连样本与负例自检](TASK-704.md) | P0 | DONE | qa-704 | - |
+| [TASK-705 双赛制局间恢复与提前建议样本](TASK-705.md) | P0 | DONE | qa-705 | - |

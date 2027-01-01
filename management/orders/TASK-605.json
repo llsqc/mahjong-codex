@@ -1,0 +1,7 @@
+{
+  "route": "integration-game",
+  "goal": "按 docs/batch24.md 在可信练习窗口绑定 MJAI 特殊操作，核对投影兼容性，拒绝歧义和串巡。",
+  "paths": ["dotnet/src/WebFlow/PracticeFlow.cs","dotnet/src/WebMatch/Matcher.cs","dotnet/src/WebMatch/Mjai.cs","dotnet/src/WebMatch/Operations.cs","dotnet/src/WebStream/Projection.cs","dotnet/tests/WebMatch.Tests/Task605/","dotnet/tests/WebStream.Tests/Task605/","dotnet/tests/WebFlow.Tests/Task605/"],
+  "ui": false,
+  "reviews": []
+}

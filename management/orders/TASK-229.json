@@ -1,0 +1,7 @@
+{
+  "route": "csharp",
+  "goal": "仅对批次合成事件逐巡推进 MatchCursor 并对照 20 场，不接实机或 UI",
+  "paths": ["dotnet/src/App/Runtime/Composition/MatchCursor.cs"],
+  "ui": false,
+  "reviews": []
+}

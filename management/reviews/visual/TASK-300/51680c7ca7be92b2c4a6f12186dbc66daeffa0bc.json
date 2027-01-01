@@ -1,0 +1,9 @@
+{
+  "checks": "audit 5 paths, Test.ps1 24 pixels, 5 rejection cases, unchanged hashes and checklist reviewed",
+  "task": "TASK-300",
+  "report": "management/reviews/visual/TASK-300/51680c7ca7be92b2c4a6f12186dbc66daeffa0bc.md",
+  "untested": "TASK-500 界面与交付包另验，实机冻结",
+  "reviewer": "visual",
+  "sha": "51680c7ca7be92b2c4a6f12186dbc66daeffa0bc",
+  "result": "PASS"
+}

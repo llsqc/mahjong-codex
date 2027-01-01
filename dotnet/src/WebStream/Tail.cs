@@ -18,10 +18,14 @@ public sealed class Tail : IWebTail
     private int length;
     private int? seat;
     private bool skip, lost, initialFailure, closed;
+    public Guid FirstGameKey { get; private set; }
 
     public Tail(string path) : this(new SessionFile(path)) { }
 
-    internal Tail(SessionFile source)
+    /// <summary>One explicitly selected practice file. Ignore prior events and any unfinished old line.</summary>
+    public static Tail BindPractice(string path) => new(SessionFile.SelectPractice(path), true);
+
+    internal Tail(SessionFile source, bool appendOnly = false)
     {
         this.source = source;
         try
@@ -30,6 +34,12 @@ public sealed class Tail : IWebTail
             size = history = file.Length;
             digest = Anchor(file, size);
             identity = id;
+            if (appendOnly && size > 0)
+            {
+                offset = size;
+                file.Position = size - 1;
+                skip = file.ReadByte() != '\n';
+            }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
@@ -96,7 +106,12 @@ public sealed class Tail : IWebTail
             try
             {
                 if (Projection.Parse(pending.AsMemory(0, length), ref seat) is { } item)
+                {
+                    if (live && source.Selected && FirstGameKey == Guid.Empty && item.Kind == RowKind.MjaiEvent &&
+                        item.Data.GetProperty("event").GetProperty("type").GetString()=="start_game")
+                        FirstGameKey = source.GameKey(offset - length - 1, item.Data);
                     rows.Add(new(item.Kind, epoch, ++seq, now, live, item.Data));
+                }
             }
             catch (Exception e) when (e is JsonException or InvalidOperationException or KeyNotFoundException
                 or FormatException or ArgumentException or OverflowException)

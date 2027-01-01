@@ -88,11 +88,44 @@ internal static class Projection
                 break;
             default: throw new FormatException();
         }
+        if (type == "ryukyoku" && input.TryGetProperty("reason",out var reason) &&
+            reason.ValueKind == JsonValueKind.String)
+        {
+            var code = reason.GetString() switch {
+                "kyushukyuhai" or "kyuushukyuuhai" or "yao9" or "nine_terminals" => "nine_terminals",
+                "sufonrenta" or "sufonrenda" or "kaze4" or "four_winds" => "four_winds",
+                "suchareach" or "reach4" or "four_riichi" => "four_riichi",
+                "sukaikan" or "kan4" or "four_kans" => "four_kans",
+                "sanchaho" or "ron3" or "triple_ron" => "triple_ron",
+                "fanpai" or "exhaustive" => "exhaustive",
+                _ => null
+            };
+            if (code != null) result["reason"] = code;
+        }
         if (type is "hora" or "ryukyoku" or "reach_accepted" or "end_game")
             foreach (string key in new[] { "scores", "deltas" })
                 if (input.TryGetProperty(key, out var values) && values.ValueKind != JsonValueKind.Null)
                     result[key] = ArrayOf(values, 4, v => v.GetInt32());
         return result;
+    }
+
+    // Keep all supplied operation coordinates, even if inconsistent with the type.
+    // The matcher must be able to reject a contradiction instead of inferring a match.
+    private static Dictionary<string, object> ProjectAction(JsonElement input)
+    {
+        var type = input.GetProperty("type").GetString() ?? throw new FormatException();
+        var action = new Dictionary<string, object> { ["type"] = type };
+        if (input.TryGetProperty("actor", out var who)) action["actor"] = Seat(who);
+        if (input.TryGetProperty("pai", out var tile)) action["pai"] = Tile(tile);
+        if (input.TryGetProperty("target", out var target)) action["target"] = Seat(target);
+        if (input.TryGetProperty("tsumogiri", out var cut)) action["tsumogiri"] = cut.GetBoolean();
+        if (input.TryGetProperty("consumed", out var used))
+        {
+            int count = type switch { "chi" or "pon" => 2, "daiminkan" or "kakan" => 3, "ankan" => 4, _ => 0 };
+            Require(count > 0);
+            action["consumed"] = ArrayOf(used, count, Tile);
+        }
+        return action;
     }
 
     internal static (RowKind Kind, JsonElement Data)? Parse(ReadOnlyMemory<byte> bytes, ref int? seat)
@@ -117,14 +150,19 @@ internal static class Projection
         }
 
         int actor = Seat(input.GetProperty("actor_id"));
-        var action = ProjectEvent(input.GetProperty("action"), seat);
+        var action = ProjectAction(input.GetProperty("action"));
         Require(action["type"] is "none" or "dahai" or "reach" or "hora" or "ryukyoku"
             or "chi" or "pon" or "daiminkan" or "kakan" or "ankan");
         if (actor != seat || (action.TryGetValue("actor", out var who) && (int)who != actor)) return null;
+        var rawTrigger = input.GetProperty("trigger");
+        var trigger = ProjectEvent(rawTrigger, seat);
+        // Never turn an inconsistent response into an exact trigger by stripping coordinates.
+        foreach (var key in new[] { "actor", "pai", "target", "tsumogiri", "consumed" })
+            if (rawTrigger.TryGetProperty(key, out _) && !trigger.ContainsKey(key)) return null;
         var data = new Dictionary<string, object>
         {
             ["kind"] = kind, ["ts_ms"] = ts_ms, ["actor_id"] = actor, ["action"] = action,
-            ["trigger"] = ProjectEvent(input.GetProperty("trigger"), seat)
+            ["trigger"] = trigger
         };
         if (input.TryGetProperty("reaction_ms", out var duration) && duration.ValueKind != JsonValueKind.Null)
         {

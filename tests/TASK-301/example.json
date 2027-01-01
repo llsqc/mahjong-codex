@@ -1,0 +1,24 @@
+{
+  "dpi": 96,
+  "client_px": [1120,760],
+  "viewport_dip": [1120,760],
+  "bands": {"top":[0,0,1120,120], "middle":[0,120,1120,520], "bottom":[0,640,1120,120]},
+  "items": {
+    "mode":        {"band":"top", "rect":[10,10,130,40], "need_dip":[104,28]},
+    "target":      {"band":"top", "rect":[150,10,350,40], "need_dip":[260,32]},
+    "detect":      {"band":"top", "rect":[510,10,120,40], "need_dip":[90,32]},
+    "environment": {"band":"top", "rect":[10,60,470,48], "need_dip":[450,32]},
+    "status":      {"band":"top", "rect":[500,60,130,48], "need_dip":[110,32]},
+    "stats":       {"band":"top", "rect":[640,60,200,48], "need_dip":[185,32]},
+    "latency":     {"band":"top", "rect":[850,60,90,48], "need_dip":[80,32]},
+    "region":      {"band":"middle", "rect":[10,130,580,40], "need_dip":[430,32]},
+    "preview":     {"band":"middle", "rect":[10,180,580,440], "need_dip":[540,380]},
+    "events":      {"band":"middle", "rect":[610,130,320,260], "need_dip":[300,180]},
+    "faults":      {"band":"middle", "rect":[610,400,320,220], "need_dip":[280,180]},
+    "start":       {"band":"bottom", "rect":[10,660,120,52], "need_dip":[94,38]},
+    "pause":       {"band":"bottom", "rect":[140,660,120,52], "need_dip":[94,38]},
+    "resume":      {"band":"bottom", "rect":[270,660,120,52], "need_dip":[94,38]},
+    "stop":        {"band":"bottom", "rect":[400,660,120,52], "need_dip":[94,38]},
+    "emergency":   {"band":"bottom", "rect":[530,660,184,52], "need_dip":[150,38]}
+  }
+}

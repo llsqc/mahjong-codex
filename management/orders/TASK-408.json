@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "按会话严格核对检查点并生成一份可区分原始和重建证据的正式复盘，不接入真实源或界面",
+  "paths": ["dotnet/src/Replay/PracticeRecovery.cs", "dotnet/src/Replay/PracticeChecks.cs", "dotnet/src/Replay/PracticeCheckpoints.cs", "dotnet/src/Replay/PracticeJournal.cs", "dotnet/src/Replay/PracticeJournalV2.cs", "dotnet/tests/Replay.Tests/PracticeRecoveryTests.cs"],
+  "ui": false,
+  "reviews": []
+}

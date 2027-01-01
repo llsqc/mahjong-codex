@@ -1,0 +1,7 @@
+{
+ "route":"desktop",
+ "goal":"按 docs/batch23i.md 实现可复用图形练习牌面与合成预览，仅组件，不触及真实源和顶层装配。",
+ "paths":["dotnet/src/Desktop/Practice/"],
+ "ui":true,
+ "reviews":["visual"]
+}

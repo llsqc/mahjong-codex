@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "MahjongCodex 只读连接",
+  "version": "1.0.1",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtYbCKVdeSgSOrEwWaH591JbLD1KusthODrFrsD7kOaHxEb+7JAx2/cFqLbBHEujNrSMBN87v/geBFsl1WrdPrXQd1O3Rmh718J+YahOly+xC9r4qKP31opiKegx5wYNb26VCOtSwDVf0dUMWA6GBxMQofyZGbCMmhitw4WFgYxCA/8ZKI+qOJwLBwLt7bPVm17pCcInJC+t7Dx9o+r0GHGu2GLyT94vJIoUuAg43uUEu9MC27KLiNFtaiSAFLOLiKK/n3YV5LugoSRcMDkB7pq13KT6Men9CLxPqDG1wnQAzkZq9tLlImNRkaP5ioNx8l7mWUsqQnvZlHl6G3zoRFwIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "只读连接当前雀魂页，重复点击停止"
+  },
+  "background": {
+    "service_worker": "reader.js"
+  }
+}

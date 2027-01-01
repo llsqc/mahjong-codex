@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>../../scratch/checks/obj/</BaseIntermediateOutputPath>
+    <BaseOutputPath>../../scratch/checks/bin/</BaseOutputPath>
+  </PropertyGroup>
+</Project>

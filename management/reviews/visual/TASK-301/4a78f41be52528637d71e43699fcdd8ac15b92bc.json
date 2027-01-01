@@ -1,0 +1,9 @@
+{
+  "checks": "audit 6 paths, example, unittest 6/6, 12 valid and 16 invalid independent synthetic CLI cases, checklist reviewed",
+  "result": "PASS",
+  "task": "TASK-301",
+  "report": "management/reviews/visual/TASK-301/4a78f41be52528637d71e43699fcdd8ac15b92bc.md",
+  "reviewer": "visual",
+  "sha": "4a78f41be52528637d71e43699fcdd8ac15b92bc",
+  "untested": "未启窗，系统 DPI、桌面候选、交付包与实机均未验证"
+}

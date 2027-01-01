@@ -1,0 +1,7 @@
+{
+  "route": "integration-game",
+  "goal": "按 docs/batch23b.md 实现 TableAnalyser 与合成像素夹具，只做离线分区识别，不接窗口或真实源。",
+  "paths": ["dotnet/src/Vision/Validation/", "dotnet/tests/Vision.Tests/Validation/"],
+  "ui": false,
+  "reviews": []
+}

@@ -1,6 +1,97 @@
 # 项目进度
 
-## 当前里程碑 · V3.1 便携版 228
+## 第30批 · 换机基线
+
+本次统一七条集成分支的治理配置、管理脚本、方案 A 和看板，dispatch 保持为空。按 [HOME.md](../HOME.md) 恢复，默认 13 棵工作树。当前 ChromeReader 增加四人桌可见手牌、牌河及首摸首舍的离线样本验证（f12b2b5）。旧的本机候选目录不代表最新源码。真实页面与联合推理待用户确认，不继承旧授权。以下为历史。
+
+
+## 第30批 · Chrome 只读连接候选
+
+主仓 scratch/Batch30-Reader-2，首次手动加载同目录 ChromeReader。只读兼容性待实机，不自动启动、安装或实发。[验收说明](../reports/batch30/reader.md)。下文为历史。
+
+## 第30批 · 悬浮条圆角修订
+
+本机 scratch/Batch30-Overlay-1/MahjongCodex.exe。沿用 Chrome 普通窗口版。仅将悬浮窗收起态圆角从 40 改为 14，未增加实时首页入口。175% 缩放下用新旧交付程序集分别离线显示 187、275、315、400 四种逻辑宽度，展开态圆角仍为 16。对照图保存在 control 的 scratch/round30。未启动雀魂或推理。
+
+## 第30批 · Chrome 普通窗口修订
+
+主仓 scratch/Batch30-Chrome-1/MahjongCodex.exe。普通 Chrome 独立持久配置，停止仅请求关闭游戏标签。tests/Direct 用隔离本地页面两次启动验证 localStorage 保留，真实本地 CPU 与模拟 Codex 通过。未验证真实登录有效期或实机联动。下文为历史。
+
+## 第30批 · 正式首页与实时分析
+
+本机主仓 scratch/Batch30-0081bf14/MahjongCodex.exe。三页统一样式，正式首页直接进入网页练习。离线核心验证通过，两个链接样本受权限限制，真实网页与真实 Codex 待用户确认后实测。[验收记录](../reports/batch30/README.md)。以下为历史。
+
+## 第29批 · 单入口整合候选
+
+主仓 scratch/Batch29-71307078 只需打开 MahjongCodex.exe。已完成主要离线链路与窗口核对，两个链接测试因本机权限未完成，部分显示条件待验。未启动实机，等待用户确认。[验收记录](../reports/batch29/README.md)。以下为历史。
+
+## 第28批 · 独立网页引擎
+
+一级直属整合。本机 scratch/Batch28-1e220fbf 配套同级 AkagiCore28，完整 Akagi 原件保留。已用合成展示事件、实际 Chromium 和真实本地 CPU、模拟 Codex 通过离线联测。原版日志路径的模拟联合回归通过。网页动作监听为重写的适配器，真实页面接口和实机联动待验。等用户确认，不自动启动或派单。[验收与重建](../reports/batch28/README.md)。以下为历史。
+
+
+## 第27批 · 仅网页练习桌 Codex 联合分析
+
+用户恢复本链路的真实联合推理，一级直属整合，其他路线停派。没有重开旧 070 或改动历史账本。已通过一次真实合成请求、定向离线测试和打包窗口合成显示核对。等待用户确认四人 AI 练习桌后做首次实机联合测试。未读取实机、未发布。见[验收与限制](../reports/batch27/README.md)。下文为历史快照。
+
+
+## 第26批 · 局间重连、完整复盘和建议补配
+
+第五轮使用雀魂自带自动切牌。607、408、705 DONE，三级已解绑，已停派。184 项中 166 DONE、5 BLOCKED、1 READY、12 WAIT。[离线验收和第六轮计划](../reports/batch26/README.md)。待用户安排第六轮，未启动实机、界面优化、Steam 视觉或真实联合推理，未推送。以下为历史快照。
+
+## 第25批 · 长局重连和复盘存档
+
+第四轮实机已结束。606、407、704 DONE，三级已解绑，已停派。181 项中 163 DONE、5 BLOCKED、1 READY、12 WAIT。[本地离线验收和第五轮计划](../reports/batch25/README.md)，未推送。等用户安排第五轮 Akagi 练习，尚未连接。界面优化、Steam 视觉、真实联合推理继续暂停。以下为历史快照。
+
+## 第24批 · 四麻操作与规则
+
+605、406、703 DONE，三级已解绑，已停派。178 项中 160 DONE、5 BLOCKED、1 READY、12 WAIT。[本地离线验收及第四轮计划](../reports/batch24/README.md)，未推送。等待用户确认 Akagi 四人 AI 练习桌和会话。界面优化、Steam 视觉、真实联合推理继续暂停。下方为历史快照。
+
+## 第 23 批第八阶段 · 图形练习与复盘
+
+第三轮已结束。桌面 502 DONE，独立界面复核通过。三级已解绑，已停派。175 项中 157 DONE、5 BLOCKED、1 READY、12 WAIT。[验收和第四轮流程](../reports/batch23i/README.md)仅在本地 integration/control，未推送。等用户确认第四轮 Akagi 四人 AI 练习桌和会话。Steam 视觉、真实联合推理与真实切换继续暂停。下方为历史快照。
+
+## 第 23 批第七阶段 · 练习提示与复盘
+
+第二轮已结束。网页接入 604、复盘存档 405 均 DONE，已停派。174 项中 156 DONE、5 BLOCKED、1 READY、12 WAIT。[离线验收和第三轮流程](../reports/batch23h/README.md)仅在本地 integration/control，未推送。等待第三轮练习桌确认，Steam 视觉、真实联合推理与真实切换继续暂停。下方为历次快照。
+
+## 第 23 批第六阶段 · 练习桌稳定性与复盘增强
+
+仅网页接入、复盘存档二级各派一名三级。603、404 已验收停派。172 项中 154 DONE、5 BLOCKED、1 READY、12 WAIT。整合及[合成验收报告](../reports/batch23g/README.md)仅在本地 integration/control，未推送。旧版和新版记录目录独立，不迁移首次实机数据。
+
+下一步等用户确认第二轮 Akagi 四人 AI 练习桌、赛制及文件。建议先东风，新版控制台进入等待开局后再发牌。真实联合推理、Steam 视觉与真实切换继续暂停，078 等待实机证据。
+
+## 第 23 批第五阶段补充 · Akagi 启动与会话发现
+
+一级直接完成 Practice 工具设置、启动和自动发现，无新增派单。见[操作说明](../docs/practice.md)、[本地离线验收](../reports/batch23f/README.md)。仅本地 integration/control，未推送。确认新练习桌时可由用户在工具内选择日志，不再要求手动粘贴。尚未启动真实 Akagi 或连接实机，Steam 与真实联合推理继续暂停。
+
+## 第 23 批第五阶段 · Akagi 网页练习桌
+
+仅 integration-game 和 features 各组织一个三级，602、403 均已验收并停派。170 项中 152 DONE、5 BLOCKED、1 READY、12 WAIT。一级已复验独立 Practice 工具，见[整合报告](../reports/batch23e/README.md)和[使用说明](../docs/practice.md)。本地 integration/control 未推送。仅离线合成通过，未读取真实日志。
+
+下一步须用户确认当次 Akagi 四人 AI 练习桌、赛制及 inspector.jsonl 完整路径。先连接再开新局，一次一场，先东风再另约半庄。TASK-078 仍需实机证据。Steam、真实 Codex 推理与切换继续暂停。
+
+## 第 23 批第四阶段 · 离线复盘与可靠性
+
+仅 features、qa 各派一名三级，402 与 702 验收完成。168 项中 150 DONE、5 BLOCKED、1 READY、12 WAIT。本轮停派，未解冻实机及真实推理。一级完成便携历史工具及两线交叉复验，见[第四阶段报告](../reports/batch23d/README.md)和[使用说明](../docs/history.md)。只在本地 integration/control，未推送，main 仍为 228 基线。
+
+## 第 23 批第三阶段 · Steam 采集离线校准
+
+一级总控直接完成采集暂停策略、重定位去重、V2 日志和可选本地标注，见[离线验收报告](../reports/batch23c/README.md)。未新增派单，任务计数不变。仅本地 integration/control，未推送。实窗复测待确认，真实 Codex 联合推理继续暂停。
+
+## 第 23 批第二阶段 · Steam 验证中心的离线开发
+
+230、301、401、501、601、701 已由六个二级各自组织验收，合计 166 项，148 DONE、5 BLOCKED、1 READY、12 WAIT。见[阶段报告](../reports/batch23b/README.md)、[使用说明](../docs/validation-center.md)。仅本地 integration/control。已结束本轮派单，管理岗位和开发树保留。未推送，其他机器不能从 main 恢复本阶段。
+
+下一步等用户当次确认 Steam 四人练习桌已就绪并指明完整窗口标题。届时由一级统一处理，仅限校准。旧 011–013 仍 BLOCKED，不调用历史采集器。不得读取真实日志、授权真实推理或重建 070 账本。合成字形和结果不能作为真实识别的证据。
+
+## 第 23 批首轮 · 本地离线候选
+
+离线首轮 229、300、400、500、600、700 已由六条路线验收，一级在 integration/control 装配并复测。合计 160 项，142 DONE、5 BLOCKED、1 READY、12 WAIT。见[候选报告](../reports/batch23/README.md)和[任务表](../tasks/INDEX.md)。仍以 228 为已发布到主线的基线。第 23 批尚未推送，其他电脑不能从 main 取得本次变更。
+
+保留六个二级岗位和工作树，首轮停派。Steam 011、012、013 离线准备已恢复，等用户确认当次四麻练习桌和窗口。采集前由一级核对目标。078 网页、070 真实联合推理和 099 切换仍冻结。历史暂停说明按本节及 workflow.json 更新。
+
+## 上一里程碑 · V3.1 便携版 228
 
 第二十二批 218–228 全部 DONE，已整合 C# 路线 cf2567b。共 154 项，136 项 DONE、5 项 BLOCKED、1 项 READY、12 项 WAIT。见[全局任务表](../tasks/INDEX.md)、[迁移审计](../docs/migration/gaps-218.md)和[家庭接棒](../HOME.md)。本批收尾后停止派单。
 

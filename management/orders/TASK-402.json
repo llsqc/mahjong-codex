@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "扩展 Replay 对局历史、指定重开及严格校验的单条导入导出，保持旧档与 Load 语义",
+  "paths": ["dotnet/src/Replay/MatchJournal.cs", "dotnet/src/Replay/JournalHistory.cs", "dotnet/tests/Replay.Tests/JournalHistoryTests.cs"],
+  "ui": false,
+  "reviews": []
+}

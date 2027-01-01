@@ -25,12 +25,21 @@ public partial class App : Application
                 code = 1;
                 return;
             }
+            if (e.Args.Length == 0 && MahjongCodex.Practice.PracticeBrowser.Enabled)
+            {
+                var client = new Unified.ClientPages(AppContext.BaseDirectory);
+                MainWindow = client.Window;
+                client.Window.Loaded += (_, _) => FitWorkArea(client.Window);
+                client.Window.ShowDialog();
+                return;
+            }
             Func<CancellationToken, Task>? synthetic = null;
             if (e.Args is ["--synthetic-log"]) ConfigureSynthetic(ref synthetic);
             var mode = await StartupRouter.RunAsync(AppContext.BaseDirectory, e.Args,
                 async (directory, token) =>
                 {
                     var matches = await Task.Run(() => Demo.DemoLibrary.LoadAsync(directory, token), token);
+                    Batch23.MatchComposition.Configure(AppContext.BaseDirectory);
                     ShowPlayback(matches);
                 }, () => ShowAssistantAsync(null), synthetic, token: CancellationToken.None);
             if (mode is StartupMode.Unavailable or StartupMode.InvalidArguments)
@@ -53,7 +62,9 @@ public partial class App : Application
             code = 1;
             MessageBox.Show(e.Args is ["--synthetic-log"]
                 ? "合成联调启动失败，请检查独立配置和合成库。"
-                : "启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
+                : MahjongCodex.Practice.PracticeBrowser.Enabled
+                    ? "启动失败，请检查本机应用目录、运行时与文件权限。"
+                    : "启动失败。请保留完整应用目录并检查 demo-v1 内的 20 份演示文件。", "启动自检");
         }
         finally { Shutdown(code); }
     }
@@ -90,6 +101,7 @@ public partial class App : Application
             overlay.ToggleVisibility();
             if (!overlay.Hidden) overlay.Present(IntegratedDemo.Preview.ForPanel(demo.Current, clock.Now));
         }
+
         demo.HomeRequested += (_, _) => panel.ShowAssistant();
         demo.OverlayRequested += (_, _) => Toggle();
         demo.Changed += (_, _) => Paint();
@@ -110,7 +122,7 @@ public partial class App : Application
             e.Handled = true;
         };
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
-        timer.Tick += (_, _) => demo.Tick();
+        timer.Tick += (_, _) => { demo.Tick(); };
         panel.WindowStartupLocation = WindowStartupLocation.CenterScreen;
         panel.SourceInitialized += (_, _) =>
         {
@@ -209,7 +221,9 @@ public static class StartupPolicy
     public static SettingsViewModel Settings()
     {
         var settings = new SettingsViewModel(new DesktopSettings());
-        foreach (var source in Enum.GetValues<TableSourceKind>()) settings.SetReady(source, false);
+        // The legacy selector only has two sources. Direct sessions require explicit consent in PracticePane.
+        settings.SetReady(TableSourceKind.SteamVision, false);
+        settings.SetReady(TableSourceKind.AkagiLog, false);
         return settings;
     }
 

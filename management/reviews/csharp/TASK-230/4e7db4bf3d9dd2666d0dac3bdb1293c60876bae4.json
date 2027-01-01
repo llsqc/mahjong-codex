@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "sha": "4e7db4bf3d9dd2666d0dac3bdb1293c60876bae4",
+  "report": "management/reviews/csharp/TASK-230/4e7db4bf3d9dd2666d0dac3bdb1293c60876bae4.md",
+  "task": "TASK-230",
+  "untested": "真实枚举与 Steam Unity、实机 DPI 和遮挡、渲染时效、长稳性能、跨线装配",
+  "reviewer": "csharp",
+  "checks": "audit 9 paths，Domain 与测试 Release 0 警告 0 错误，139 项合成断言与 50 项独立检查，自建非游戏窗被拒，合成身份下原生取帧 12 帧 48 角点一致"
+}

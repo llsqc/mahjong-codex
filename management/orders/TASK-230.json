@@ -1,0 +1,7 @@
+{
+  "route": "csharp",
+  "goal": "实现验证中心指定窗口帧源，仅以合成源验证拒绝边界和帧布局",
+  "paths": ["dotnet/src/Domain/ValidationNative/"],
+  "ui": false,
+  "reviews": []
+}

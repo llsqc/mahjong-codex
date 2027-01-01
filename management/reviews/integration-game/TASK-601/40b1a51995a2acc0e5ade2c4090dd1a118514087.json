@@ -1,0 +1,9 @@
+{
+  "task": "TASK-601",
+  "sha": "40b1a51995a2acc0e5ade2c4090dd1a118514087",
+  "reviewer": "integration-game",
+  "result": "PASS",
+  "checks": "Vision 46/46，独立补充 3/3，61 步合成、拒识与值域",
+  "untested": "实机与标注、UI、跨线落盘、PNG 及性能",
+  "report": "management/reviews/integration-game/TASK-601/40b1a51995a2acc0e5ade2c4090dd1a118514087.md"
+}

@@ -21,8 +21,22 @@ internal sealed partial class SessionFile
     private readonly record struct Stamp(Identity Id, uint CreatedHigh, uint CreatedLow);
     private Stamp[]? selection;
     private volatile bool retired;
+    internal string CandidatePath => path;
+    internal DateTime LastWriteUtc { get; private set; }
     internal long ScanSize { get; private set; }
     internal bool Selected => selection != null;
+
+    // Stable across re-opening this selected file, distinct across rotations and games.
+    // No path, names or source event data leave the reader.
+    internal Guid GameKey(long offset, System.Text.Json.JsonElement start)
+    {
+        if (selection == null) throw new InvalidOperationException("unselected");
+        var file = selection[^1];
+        var bytes = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new {
+            file.Id.Volume, file.Id.High, file.Id.Low, file.CreatedHigh, file.CreatedLow, offset, start
+        });
+        return new Guid(System.Security.Cryptography.SHA256.HashData(bytes).AsSpan(0,16));
+    }
     internal void Retire() => retired = true;
     internal string VerifiedPath()
     {
@@ -98,6 +112,20 @@ internal sealed partial class SessionFile
         }
     }
 
+    // Explicit selection never enumerates sibling sessions. Reuse pinned parents on every poll.
+    internal static SessionFile SelectPractice(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path) ||
+            !char.IsAsciiLetter(path[0]) || path[1] != ':' || !path[3..].Split('/', '\\').All(Safe))
+            throw new ArgumentException("path");
+        var selected = new SessionFile(path);
+        using var parents = new Parents();
+        parents.Pin(Path.GetDirectoryName(selected.path)!, null, default);
+        using var leaf = Inspect(selected.path, false, false, out var file);
+        selected.selection = [.. parents.Stamps, file];
+        return selected;
+    }
+
     internal static List<SessionFile> Scan(string root, CancellationToken token)
     {
         if (string.IsNullOrWhiteSpace(root) || !Path.IsPathFullyQualified(root) ||
@@ -120,6 +148,9 @@ internal sealed partial class SessionFile
                 var candidate = new SessionFile(Path.Combine(dir, Name));
                 using var leaf = Inspect(candidate.path, false, false, out var file);
                 if (!GetFileInformationByHandle(leaf, out var info)) continue;
+                long write = ((long)info.WriteHigh << 32) | info.WriteLow;
+                if (write < 0 || write > DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc).ToFileTimeUtc()) continue;
+                candidate.LastWriteUtc = DateTime.FromFileTimeUtc(write);
                 candidate.ScanSize = ((long)info.SizeHigh << 32) | info.SizeLow;
                 candidate.selection = [.. parents.Stamps, folder, file];
                 result.Add(candidate);

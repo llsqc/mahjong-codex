@@ -1,0 +1,9 @@
+{
+  "report": "management/reviews/visual/TASK-501/8d9e6305cb0ab5f8cba665d5f77d283f4eabae0e.md",
+  "task": "TASK-501",
+  "sha": "8d9e6305cb0ab5f8cba665d5f77d283f4eabae0e",
+  "reviewer": "visual",
+  "untested": "系统 100% 与 125%、真实目标和授权、实测性能、集成与正式包",
+  "checks": "ValidationHost --check 64 项，TASK-301 几何 4/4，168 DPI 自建窗 7 状态、6 操作、5 预览、连续通知与释放通过，失败 0",
+  "result": "PASS"
+}

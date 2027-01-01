@@ -1,0 +1,9 @@
+{
+  "sha": "18be6f828ba4a0f9da6669f98e1770f68bc07565",
+  "checks": "audit 9 paths, Release, 126 host and 77 independent checks, sequential window reopening, parallel STA, 37 faces, 3 sizes",
+  "report": "management/reviews/desktop/TASK-502/18be6f828ba4a0f9da6669f98e1770f68bc07565.md",
+  "task": "TASK-502",
+  "untested": "visual independent review, multi-DPI system, integrated menu and timer, real data and delivery package",
+  "reviewer": "desktop",
+  "result": "PASS"
+}

@@ -11,13 +11,32 @@ internal static class TurnEvidence
     public static ImmutableArray<CandidateEvidence> Candidates(TableSnapshot view, IClock clock,
         CancellationToken token)
     {
-        var state = view.State!;
-        var actions = view.Legal!.Actions;
-        var facts = Defense.Facts(state, actions, view.PrefixComplete ? view.Prefix : [], token);
         var search = new Search(clock, capacity: 0).Analyze(view, view.Deadline, token);
         var shapes = search.Status == "complete"
             ? search.Projections.ToDictionary(p => p.ActionId, p => p.Current) : [];
 
+        return Rows(view,token,action=>shapes.TryGetValue(action.Id,out var shape)
+            ? new(action,shape.Shanten,shape.Unseen,[.. shape.Improvements.Select(i=>new Improvement(new(i.Base),i.Unseen))])
+            : new(action));
+    }
+
+    // The live UI needs only the immediate discard shape, not a two-draw search.
+    public static ImmutableArray<CandidateEvidence> Immediate(TableSnapshot view,CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        var shapes=new MahjongCodex.Tiles.TileMath().ForDiscards(view.State!,view.Legal!.Actions);
+        return Rows(view,token,action=>shapes.TryGetValue(action.Id,out var shape)
+            ? new(action,shape.Shanten.Minimum,shape.Improvements.Sum(i=>i.Unseen),
+                [.. shape.Improvements.Select(i=>new Improvement(i.Tile,i.Unseen))])
+            : new(action));
+    }
+
+    static ImmutableArray<CandidateEvidence> Rows(TableSnapshot view,CancellationToken token,
+        Func<MahjongCodex.Domain.Action,CandidateEvidence> describe)
+    {
+        var state=view.State!;
+        var actions=view.Legal!.Actions;
+        var facts=Defense.Facts(state,actions,view.PrefixComplete ? view.Prefix : [],token);
         return [.. actions.Select(action =>
         {
             SeatRisk Risk(Seat seat, int offset)
@@ -35,11 +54,8 @@ internal static class TurnEvidence
                 return new(seat, level, state.Riichi?[actor], Read("defense"), estimate);
             }
 
-            shapes.TryGetValue(action.Id, out var shape);
-            return new CandidateEvidence(action, shape?.Shanten, shape?.Unseen,
-                shape == null ? null : [.. shape.Improvements.Select(i => new Improvement(new(i.Base), i.Unseen))],
-                action.Kind is "discard" or "riichi"
-                    ? [Risk(Seat.Upper, 3), Risk(Seat.Across, 2), Risk(Seat.Lower, 1)] : null);
+            return describe(action) with { Risks=action.Kind is "discard" or "riichi"
+                    ? [Risk(Seat.Upper, 3), Risk(Seat.Across, 2), Risk(Seat.Lower, 1)] : null };
         })];
     }
 

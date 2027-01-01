@@ -1,0 +1,9 @@
+{
+  "task": "TASK-402",
+  "sha": "ede9c98995bb7f7d850f972f939d05a1082a5d58",
+  "untested": "一级与 QA 交叉复测、整包、非 Windows、实机、掉电、恶意并发",
+  "checks": "audit 6 files, tests 15/15, frozen library 20 matches, 21 legacy round trips, cross-process replay, 7 rejected imports, 19 surviving slots",
+  "reviewer": "features",
+  "report": "management/reviews/features/TASK-402/ede9c98995bb7f7d850f972f939d05a1082a5d58.md",
+  "result": "PASS"
+}

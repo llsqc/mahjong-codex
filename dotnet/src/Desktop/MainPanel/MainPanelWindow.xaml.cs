@@ -11,9 +11,9 @@ public partial class MainPanelWindow : Window, IDisplaySink
     private readonly PanelModel model;
     private bool closed;
 
-    public MainPanelWindow(ViewSlots slots, DisplayCommands commands)
+    public MainPanelWindow(ViewSlots slots, DisplayCommands commands, bool managed = false)
     {
-        model = new(slots, commands);
+        model = new(slots, commands) { Managed = managed };
         InitializeComponent();
         DataContext = model;
         Surface.SizeChanged += (_, e) => model.Resize(e.NewSize.Width);

@@ -3,6 +3,9 @@
 param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Name,
       [Parameter(Mandatory)][string]$Feed,
       [switch]$Task228,
+      [switch]$History,
+      [switch]$Practice,
+      [switch]$Unified,
       [string]$DotNetHome = "$env:ProgramFiles\dotnet")
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
@@ -21,6 +24,14 @@ $dotnet = Join-Path $source 'dotnet.exe'
 # Never reuse the normal build/test obj, including SDK apphost intermediate files.
 $artifacts = Join-Path $scratch ('build098-' + [guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
+if ($Unified) {
+    if ($Practice -or $History -or !$Task228) { throw 'Unified requires Task228 only' }
+    $engine = Join-Path $scratch 'AkagiCore28/akagi-worker.exe'
+    if ((Get-Item -LiteralPath $engine).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint) -or
+        (Get-FileHash -LiteralPath $engine).Hash -cne $env:MahjongAkagiCoreHash) { throw 'Verify the local worker digest first' }
+}
+if ($Practice) { $History = $true }
+if ($History -and !$Task228) { throw "History needs Task228" }
 if ($Task228) {
     # Restore the test graph once. Keep generated files separate even after local tests.
     $previousArtifacts = $env:ArtifactsPath
@@ -79,10 +90,39 @@ foreach ($i in 1..20) {
 }
 foreach ($doc in 'README.txt','NOTICE.txt','Rollback.ps1','RC3.sha256','runtime-10.0.16.sha256') { Copy-Item -LiteralPath "$PSScriptRoot/$doc" -Destination $out }
 [IO.File]::WriteAllText("$out/portable.flag","offline-demo-v1")
+function Add-OfflineTool([string]$Tool) {
+    $project = "$root/tools/$Tool/$Tool.csproj"
+    & $dotnet restore $project --artifacts-path $artifacts --source $Feed --locked-mode -p:NuGetAudit=false -v:q
+    if ($LASTEXITCODE) { throw "$Tool restore failed" }
+    & $dotnet publish $project --artifacts-path $artifacts --no-restore -c Release --no-self-contained "-p:CandidateDir=$out" -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -o "$artifacts/$Tool" -v:q
+    if ($LASTEXITCODE) { throw "$Tool publish failed" }
+    foreach ($suffix in 'exe','dll','deps.json','runtimeconfig.json') {
+        Copy-Item -LiteralPath "$artifacts/$Tool/MahjongCodex.$Tool.$suffix" -Destination $out
+    }
+    Copy-Item -LiteralPath "$root/docs/$($Tool.ToLowerInvariant()).md" -Destination $out
+}
+if ($History) {
+    Add-OfflineTool History
+    if ($Practice) { Add-OfflineTool Practice }
+    Assert-PortableBinaries $out $root -WithHistory -WithPractice:$Practice
+}
+if ($Unified) {
+    Copy-Item -LiteralPath "$root/tools/ChromeReader" -Destination "$out/ChromeReader" -Recurse
+    Rename-Item -LiteralPath "$out/MahjongCodex.App.exe" -NewName 'MahjongCodex.exe'
+    Copy-Item -LiteralPath "$PSScriptRoot/Unified.txt" -Destination "$out/README.txt" -Force
+    if (@(Get-ChildItem -LiteralPath $out -File -Filter '*.exe').Count -ne 1) { throw 'Expected one user entry' }
+}
 $files = Get-ChildItem -LiteralPath $out -Force -File -Recurse | Sort-Object FullName
 $files | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName).Hash,[IO.Path]::GetRelativePath($out,$_.FullName).Replace('\','/')
 } | Set-Content -LiteralPath "$out/SHA256SUMS.txt" -Encoding ascii
 [IO.Compression.ZipFile]::CreateFromDirectory($out,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 '{0}  {1}' -f (Get-FileHash -LiteralPath $zip).Hash,"$Name.zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+# The local worker and its model stay outside the distributable archive.
+if ($Unified) {
+    Copy-VerifiedFile $engine "$out/engine/akagi-worker.exe" $env:MahjongAkagiCoreHash
+    foreach ($notice in 'NOTICE','LICENSE.txt') {
+        Copy-Item -LiteralPath "$scratch/AkagiCore28/$notice" -Destination "$out/engine/$notice"
+    }
+}
 Get-Content -LiteralPath "$zip.sha256"

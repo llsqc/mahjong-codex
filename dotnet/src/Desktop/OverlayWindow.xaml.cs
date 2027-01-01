@@ -74,7 +74,8 @@ public partial class OverlayWindow : Window
             bool mini = panel.Primary == null;
             Width = Card.Width = mini ? (panel.Caption.Length <= 11 ? 187 : 275) : detailed ? 400 : 315;
             Card.Padding = mini ? new Thickness(13, 9, 13, 9) : new Thickness(17, 13, 17, 13);
-            Card.CornerRadius = new CornerRadius(mini ? 40 : 16);
+            // Keep the end caps circular and shorter than half the status strip height.
+            Card.CornerRadius = new CornerRadius(mini ? 14 : 16);
             Grip.BorderThickness = new Thickness(0, 0, 0, mini ? 0 : 1);
             Grip.Padding = new Thickness(0, 0, 0, mini ? 0 : 8);
             Switch.Visibility = VisibleIf(!mini && !panel.Response && presenter != null);

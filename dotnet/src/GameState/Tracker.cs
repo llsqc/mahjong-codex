@@ -32,7 +32,7 @@ public sealed partial class Tracker : ITracker
 
     public Tracker(TableSession session, string matchId, string matchFormat)
     {
-        Require(session.Source == TableSourceKind.AkagiLog && !string.IsNullOrWhiteSpace(matchId)
+        Require(session.Source is TableSourceKind.AkagiLog or TableSourceKind.AkagiDirect && !string.IsNullOrWhiteSpace(matchId)
             && !matchId.Contains('/') && matchFormat is "east_only" or "hanchan");
         (this.session, this.matchId, format) = (session, matchId, matchFormat);
     }
@@ -85,11 +85,18 @@ public sealed partial class Tracker : ITracker
             var state = State.FromJson(board.ToJsonString());
             Memory = phase is "between" or "result" or "ron" or "win" ? null :
                 StrategyMemory.Summarize(Prefix.DecisionId, state, Memory, acceptance);
-            var legal = row.Live && turn == self && kind is ("tsumo" or "chi" or "pon")
+            // A delayed marker can complete a replacement draw but cannot reset its deadline.
+            var confirm = PracticeOperations && ConfirmKanDraw && kind == "dora" &&
+                phase == "draw" && turn == self && CurrentDora && pendingIndicator.HasValue;
+            var origin = confirm ? pendingIndicator!.Value : row.Seen;
+            pendingIndicator = PracticeOperations && ConfirmKanDraw && row.Live && before == "kan" &&
+                kind == "tsumo" && turn == self && !CurrentDora ? row.Seen : null;
+            var legal = PracticeOperations ? PracticeDecision(state, confirm ? "tsumo" : kind, row.Live) :
+                row.Live && turn == self && kind is ("tsumo" or "chi" or "pon")
                 ? Decision(state, before == "kan") : null;
             return new(session, sequence, SyncStatus.Synchronized, row.Live, state, Prefix.Events,
                 true, legal == null ? null : Prefix.DecisionId, legal,
-                legal == null ? default : row.Seen + TimeSpan.FromSeconds(5));
+                legal == null ? default : origin + TimeSpan.FromSeconds(5));
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException or KeyNotFoundException
             or ArgumentException or OverflowException or IndexOutOfRangeException or JsonException)
@@ -139,6 +146,8 @@ public sealed partial class Tracker : ITracker
         acceptance = null;
         winners.Clear();
         passed = PassedWin.Clear;
+        pendingChoices = null;
+        pendingWait = false;
         Memory = null;
         board = JsonSerializer.SerializeToNode(new
         {
@@ -160,6 +169,10 @@ public sealed partial class Tracker : ITracker
         static int[][] EmptyRows() => [[], [], [], []];
     }
 
+    // Practice matches against the enumerated legal subset, including kuikae restrictions.
+    // Other consumers still require a fully selectable hand after a call.
+    public bool PracticeCalls { get; init; }
+
     private LegalActions? Decision(State s, bool replacement)
     {
         if (passed == PassedWin.Unknown || Locked(self) || s.Scores.Any(v => v < 0)
@@ -169,7 +182,7 @@ public sealed partial class Tracker : ITracker
             .Distinct().Count() >= 9) return null;
         var w = new ActionWindow(phase == "draw" ? "draw" : "after_call", null, null, []);
         var legal = Web.Inspect(s, w, passed, null).Legal;
-        if (!legal.Complete || phase == "call" && !legal.Actions.Select(a => a.Move.Tile).ToHashSet().SetEquals(s.Hand)
+        if (!legal.Complete || legal.Actions.IsEmpty || phase == "call" && !PracticeCalls && !legal.Actions.Select(a => a.Move.Tile).ToHashSet().SetEquals(s.Hand)
             || phase == "draw" && (s.Remaining < 4 || s.Scores[self] < 1000)
             && !Loose.Inspect(s, w, passed, null).Legal.Complete) return null;
         var scoring = new WinEvents(FirstDraw: first, Last: s.Remaining == 0, KanWin: replacement);

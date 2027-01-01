@@ -1,0 +1,9 @@
+# desktop 路线看板
+
+集成分支用 sync 同步已提交状态，手动改卡后用 refresh。实时跨路线状态用 python scripts/manage.py board --all 查看。
+
+| 任务 | 优先级 | 状态 | 分工 | 依赖 |
+|---|---|---|---|---|
+| [TASK-500 离线整场播放与复盘](../../tasks/TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
+| [TASK-501 独立中文验证中心与合成宿主](../../tasks/TASK-501.md) | P0 | DONE | desktop501 | - |
+| [TASK-502 图形练习牌面与复盘标记](../../tasks/TASK-502.md) | P0 | DONE | desktop502 | - |

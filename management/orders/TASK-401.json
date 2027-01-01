@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "仅实现验证中心 Replay 层合成会话记录、脱敏关键帧与重放，不涉及采集或界面",
+  "paths": ["dotnet/src/Replay/Validation/", "dotnet/tests/Replay.Tests/ValidationJournalTests.cs"],
+  "ui": false,
+  "reviews": []
+}

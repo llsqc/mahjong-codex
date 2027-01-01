@@ -1,0 +1,9 @@
+{
+  "checks": "audit 12 paths, Release build, WPF 88 + independent 120 layouts passed, 20 matches 140 hands 1498 decisions 1623 snapshots 21 reviews and faults",
+  "result": "PASS",
+  "task": "TASK-500",
+  "report": "management/reviews/desktop/TASK-500/3b46233ae6cf5cfc778b78f4742a7d04e0131229.md",
+  "untested": "visual window comparison, final composition and persistent reopen, live sources",
+  "sha": "3b46233ae6cf5cfc778b78f4742a7d04e0131229",
+  "reviewer": "desktop"
+}

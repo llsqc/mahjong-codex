@@ -102,15 +102,15 @@ internal sealed class Protocol(ISimulatedTransport peer, CancellationToken token
         }
     }
 
-    internal async Task Initialize()
+    internal async Task<string[]> Initialize()
     {
         await Call("initialize", new { clientInfo = new { name = "mahjong_client", version = "1" },
             capabilities = new { experimentalApi = true } });
         await Write(new { method = "initialized" });
         var config = (await Call("config/read", new { })).GetProperty("config");
-        if (config.TryGetProperty("mcp_servers", out var servers) &&
-            servers.EnumerateObject().Any(s => Get(s.Value, "enabled").ValueKind != JsonValueKind.False))
-            throw new CodexFailure(Unsupported, "mcp_enabled");
+        return config.TryGetProperty("mcp_servers", out var servers)
+            ? servers.EnumerateObject().Where(s => Get(s.Value,"enabled").ValueKind != JsonValueKind.False)
+                .Select(s => s.Name).ToArray() : [];
     }
 
     internal async Task CheckAccess(bool cold)

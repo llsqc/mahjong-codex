@@ -1,0 +1,9 @@
+{
+  "task": "TASK-401",
+  "result": "PASS",
+  "report": "management/reviews/features/TASK-401/b0957a8cd1d9cfc12a121225c4fb14804d7fbce6.md",
+  "sha": "b0957a8cd1d9cfc12a121225c4fb14804d7fbce6",
+  "reviewer": "features",
+  "untested": "跨线集成、实机、真实重绘与性能、掉电、恶意并发和文件符号链接",
+  "checks": "audit 8 files, ValidationJournalTests 9/9, 101 frames and 41 clip images, 14 issue codes, 8 invalid inputs rejected, PNG limits"
+}

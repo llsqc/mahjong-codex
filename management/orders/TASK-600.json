@@ -1,0 +1,7 @@
+{
+  "route": "integration-game",
+  "goal": "按第23批契约仅从冻结的20场合成记录逐事件输出 WebRow，拒绝损坏和越界输入，不接实机或 UI。",
+  "paths": ["dotnet/src/WebStream/FrozenRows.cs","dotnet/tests/WebStream.Tests/FrozenRowsTests.cs"],
+  "ui": false,
+  "reviews": []
+}

@@ -1,6 +1,6 @@
 # TASK-605 练习桌 MJAI 操作匹配与投影
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-604
@@ -28,4 +28,4 @@
 
 ## 进度
 
-待分配。
+MJAI 语义匹配与投影完成。合成定向测试 116 项通过，见 reports/TASK-605/README.md。待路线独立复验与一级跨线装配。

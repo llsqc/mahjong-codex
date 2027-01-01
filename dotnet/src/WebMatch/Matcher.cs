@@ -1,6 +1,5 @@
 using System.Text.Json;
 using MahjongCodex.Domain;
-using Action = MahjongCodex.Domain.Action;
 
 namespace MahjongCodex.WebMatch;
 
@@ -8,7 +7,7 @@ namespace MahjongCodex.WebMatch;
 public sealed class Matcher : IMatcher
 {
     private sealed record Window(Trigger Trigger, TableSnapshot Turn, long Stamp, bool Repeated);
-    private sealed record Pending(TimeSpan Seen, string? Signature, long Stamp);
+    private sealed record Pending(TimeSpan Seen, Trigger? Signature, long Stamp);
     private sealed record Pair(Event Draw, long Through);
     private sealed record Clock(TimeSpan Now) : IClock;
 
@@ -162,7 +161,7 @@ public sealed class Matcher : IMatcher
         var data = row.Data;
         var key = Trigger.Parse(data.GetProperty("trigger"));
         int seat = Trigger.Seat(data.GetProperty("actor_id"));
-        string Signature() => Trigger.Parse(data.GetProperty("action"), seat).Signature();
+        Trigger Signature() => Trigger.Parse(data.GetProperty("action"), seat);
         if (turn == null) active = null;
         if (repeatedDraw is { } draw && turn == draw.Turn && last < draw.Turn.Deadline &&
             key == draw.Trigger && seat == draw.Turn.State!.Self && stamp < draw.Stamp)
@@ -192,7 +191,7 @@ public sealed class Matcher : IMatcher
             }
             return null;
         }
-        string signature = Signature();
+        var signature = Signature();
         if (early.TryGetValue((key, seat), out var prior))
             early[(key, seat)] = prior with { Signature = prior.Signature == signature ? signature : null,
                 Stamp = Math.Min(prior.Stamp, stamp) };
@@ -201,11 +200,13 @@ public sealed class Matcher : IMatcher
         return null;
     }
 
-    private BoundReference? Resolve(Window window, string signature, long stamp)
+    private BoundReference? Resolve(Window window, Trigger signature, long stamp)
     {
         var turn = window.Turn;
-        var action = Action.MatchSignature(signature, turn.Legal!.Actions);
-        if (!window.Trigger.Allows(turn.State!.Self, action.Move)) return null;
+        var candidates = turn.Legal!.Actions.Where(a => signature.Matches(window.Trigger, a.Move))
+            .Take(2).ToArray();
+        if (candidates.Length != 1) return null;
+        var action = candidates[0];
         var value = Reference.FromJson(JsonSerializer.Serialize(new
         {
             decision_id = turn.Key!.DecisionId, action_id = action.Id, ranked = new[] { action.Id }

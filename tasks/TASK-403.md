@@ -1,6 +1,6 @@
 # TASK-403 练习桌本人舍牌与参考复盘
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-402
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+已完成独立练习复盘，定向 6/6，合成跨进程往返通过。见 reports/TASK-403/verification.md 与 progress/handoffs/TASK-403.md，待 features 独立复验。

@@ -1,0 +1,9 @@
+{
+  "untested": "跨线、整包、实机、文件符号链接、掉电、恶意并发",
+  "report": "management/reviews/features/TASK-403/574f99ea8a42733127c932c2fa90bfb4a5ef0a68.md",
+  "sha": "574f99ea8a42733127c932c2fa90bfb4a5ef0a68",
+  "task": "TASK-403",
+  "result": "PASS",
+  "reviewer": "features",
+  "checks": "audit 8 files, tests 6/6, cross-process 3 games 76 discards 37 tile codes, 13 invalid cases, damaged slot isolation and legacy bytes"
+}

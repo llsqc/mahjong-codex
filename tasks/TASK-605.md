@@ -1,6 +1,6 @@
 # TASK-605 练习桌 MJAI 操作匹配与投影
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 state
 依赖 TASK-604
@@ -28,4 +28,4 @@
 
 ## 进度
 
-待分配。
+MJAI 语义匹配与投影完成。合成定向测试 116 项通过，见 reports/TASK-605/README.md。已通过 audit、[路线独立复验](../management/reviews/integration-game/TASK-605/26d857d9c503c7a57e766722ddd36815c6e70d87.md)及 accept。合并候选 WebMatch 56 项、WebStream 37 项、WebFlow 56 项通过，零失败零跳过。规则开关和跨线装配待一级。

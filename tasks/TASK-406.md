@@ -1,6 +1,6 @@
 # TASK-406 练习桌完整操作窗口与规则状态
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 -

@@ -1,5 +1,7 @@
 # 第25批 · 四人练习长局稳定与复盘恢复
 
+离线验收已完成，已停派。见[验收结果](../reports/batch25/README.md)。以下为开发约定。
+
 仅 integration-game、features（仅复盘存档）、qa 三路线。沿用第24批各二级自主拆一张非 UI 卡并创建一名三级、独立复验、合入路线，派单后在本路线 scratch/l325.json 写 {"TASK-编号":"本次唯一代号"} 供一级绑定。仅用合成数据，不读真实日志或用户存档，不运行界面、实机、游戏、网络、Steam、真实推理，不动冻结卡，不推送发布。使用 ../../scratch/activate.ps1 和 ../../scratch/feed。保留旧测试，不更改其他路线。一级独立装配。
 
 ## 网页接入 integration-game

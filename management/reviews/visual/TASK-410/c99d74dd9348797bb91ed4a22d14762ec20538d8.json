@@ -1,0 +1,9 @@
+{
+  "task": "TASK-410",
+  "sha": "c99d74dd9348797bb91ed4a22d14762ec20538d8",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "交付版 CheckJoint --window 四组合成 WPF 断言通过，失败 0。总控人工对照 3980c50 原型和两巡同屏、迟到回看截图。",
+  "untested": "125% 和更窄视口、其他页面全量视觉回归、实机",
+  "report": "management/reviews/visual/TASK-410/c99d74dd9348797bb91ed4a22d14762ec20538d8.md"
+}

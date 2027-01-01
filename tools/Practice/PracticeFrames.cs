@@ -32,7 +32,9 @@ public static class PracticeFrames
             PlayedIndex = actual, SuggestedIndex = suggested };
     }
 
-    public static BoardFrame Live(Session session)
+    public static BoardFrame Live(Session session) => Live(session,null);
+
+    public static BoardFrame Live(Session session, JointAnalysis? joint)
     {
         if (session.Finished) return Idle("已结束", "练习结束", "已停止读取");
         if (session.Recovering) return Idle("同步中", "正在核对历史", "恢复前暂停所有提示");
@@ -41,13 +43,19 @@ public static class PracticeFrames
         var state = flow.Snapshot?.State;
         if (state == null || state.Hand.Any(t => t == null))
             return Idle("同步中", "等待完整手牌", "当前没有可用参考");
-        var advice = flow.Suggestion;
+        var reference = flow.Suggestion;
+        var decision = joint?.Result is { } result && result.Key == flow.Snapshot?.Key &&
+            result.Reference == flow.CurrentReference ? result : null;
+        bool waiting = joint?.Thinking == true && reference != null;
+        var advice = waiting ? null : decision?.Action ?? reference;
+        string source = joint == null || reference == null ? "实时练习" :
+            waiting ? "联合分析" : decision != null ? "Codex 建议" : "Akagi 兜底";
         var move = advice?.Move;
         var score = state.Scores[state.Self];
-        var frame = new BoardFrame(false, "实时练习", Round(state.RoundWind,state.RoundNumber,state.Honba,flow.Hands),
+        var frame = new BoardFrame(false, source, Round(state.RoundWind,state.RoundNumber,state.Honba,flow.Hands),
             score.HasValue ? $"{score:N0} 点" : "", state.Hand.Select(t => t!.Code).ToArray(),
-            -1, -1, -1, advice != null ? Advice(advice) :
-                session.DisplayedThisTurn is { } prior ? "本巡已显示（已过期） " + Advice(prior) : "等待当前动作",
+            -1, -1, -1, waiting ? "Codex 分析中" : advice != null ? Advice(advice) :
+                joint == null && session.DisplayedThisTurn is { } prior ? "本巡已显示（已过期） " + Advice(prior) : "等待当前动作",
             $"本人已舍 {flow.Plays.Count} 次" + (state.Remaining is int left ? $"    ·    余 {left} 张" : ""),
             state.DoraIndicators.Where(t => t != null).Select(t => t!.Code).ToArray());
         return Place(frame, state.Draw?.Code, null, null,

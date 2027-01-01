@@ -21,6 +21,7 @@ public sealed class CodexFailure(AdapterFailure kind, string code) : Exception(c
 public sealed class DecisionClient(Func<ISimulatedTransport> connect, IClock clock, TimeProvider timers,
     Func<Request, TimeSpan> deadline, bool compact = false) : ICodexClient, IDisposable
 {
+    internal Action<string[]>? DisableServers { get; init; }
     private readonly Dictionary<string, string> latest = new();
     private readonly HashSet<string> threads = [];
     private ISimulatedTransport? peer;
@@ -31,6 +32,7 @@ public sealed class DecisionClient(Func<ISimulatedTransport> connect, IClock clo
     private readonly CancellationTokenSource lifetime = new();
     public TimeSpan? FirstMessage { get; private set; }
     public TimeSpan Elapsed { get; private set; }
+    public string? FailureCode { get; private set; }
     public bool TurnSent { get; private set; }
 
     public void Dispose()
@@ -80,6 +82,7 @@ public sealed class DecisionClient(Func<ISimulatedTransport> connect, IClock clo
             busy = true;
         }
         var start = clock.Now;
+        FailureCode = null;
         TurnSent = false;
         FirstMessage = null;
         bool active = false;
@@ -110,7 +113,16 @@ public sealed class DecisionClient(Func<ISimulatedTransport> connect, IClock clo
             bool cold = peer is null;
             peer ??= connect();
             var rpc = new Protocol(peer, linked.Token, Guard, () => ++sequence, clock);
-            if (cold) await rpc.Initialize();
+            if (cold && await rpc.Initialize() is { Length: > 0 } enabled)
+            {
+                if (DisableServers == null) throw new CodexFailure(Unsupported, "mcp_enabled");
+                Drop();
+                DisableServers(enabled);
+                Guard();
+                peer = connect();
+                rpc = new Protocol(peer, linked.Token, Guard, () => ++sequence, clock);
+                if ((await rpc.Initialize()).Length != 0) throw new CodexFailure(Unsupported, "mcp_enabled");
+            }
             await rpc.CheckAccess(cold);
             Answer? answer = null;
             if (request != null)
@@ -125,6 +137,7 @@ public sealed class DecisionClient(Func<ISimulatedTransport> connect, IClock clo
             active = false;
             return answer;
         }
+        catch (CodexFailure ex) { FailureCode = ex.Code; throw; }
         catch (OperationCanceledException)
         {
             throw cancellationToken.IsCancellationRequested || lifetime.IsCancellationRequested

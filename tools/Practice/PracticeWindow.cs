@@ -89,7 +89,7 @@ public sealed partial class PracticeWindow : Window
             board.Present(PracticeFrames.Idle("同步中","更新牌面",""));
         };
         PreviewKeyDown += OnKey;
-        Reset("四人 AI 练习", "选择练习或复盘", "仅限 Akagi 练习桌    ·    无联合推理");
+        Reset("四人 AI 练习", "选择练习或复盘", "仅限 Akagi 四人 AI 练习桌");
     }
 
     void Reset(string title, string action, string detail)
@@ -134,9 +134,10 @@ public sealed partial class PracticeWindow : Window
         void Confirm(PracticeSource? selected, string path)
         {
             var mode = format.SelectedIndex == 0 ? "east_only" : "hanchan";
-            if (MessageBox.Show(this, $"{Mode(mode)} AI 练习桌\n{path}\n\n只读新追加的一场，终局在本机保存手牌、建议、时延与点数。确认连接？",
-                "核对本场文件", MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No) == MessageBoxResult.Yes)
-                _ = RunAsync(selected,path,mode);
+            var choice = MessageBox.Show(this, $"{Mode(mode)} AI 练习桌\n{path}\n\n只读新追加的一场，在本机记录手牌、参考、时延与点数。\n\n是：启用 Codex。将本人手牌、公开牌局、合法动作、计算事实和 Akagi 参考发给 Codex，消耗当前订阅额度。每个有效决策最多一次。\n否：仅连接 Akagi。\n取消：不连接。",
+                "本场是否使用 Codex 联合分析？", MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
+            if (choice is MessageBoxResult.Yes or MessageBoxResult.No)
+                _ = RunAsync(selected,path,mode,choice == MessageBoxResult.Yes ? JointAnalysis.Connect : null);
         }
         controls.Children.Add(format);
         controls.Children.Add(source);
@@ -180,7 +181,7 @@ public sealed partial class PracticeWindow : Window
 
     public Task MonitorAsync(PracticeSource source, string format) => RunAsync(source,source.Path,format);
 
-    async Task RunAsync(PracticeSource? source, string path, string format)
+    async Task RunAsync(PracticeSource? source, string path, string format, Func<IClock,JointAnalysis>? analyze = null)
     {
         Dispatcher.VerifyAccess();
         if (stop != null || closed || !IsVisible || format is not ("east_only" or "hanchan")) return;
@@ -204,6 +205,14 @@ public sealed partial class PracticeWindow : Window
         try
         {
             await using var s = source == null ? new Session(path,format,home,clock) : new Session(source,format,home,clock);
+            using var joint = analyze?.Invoke(clock);
+            if (joint != null)
+            {
+                info.Text = "正在检查 Codex 订阅与隔离环境，请等待就绪后再发牌。";
+                await joint.WarmAsync(cancel.Token);
+                caption.Text = $"MahjongCodex     /     {Mode(format)} · Codex 联合分析";
+            }
+            string? previousStatus = null;
             Current = s;
             needsPaint = true;
             while (!s.Finished)
@@ -213,16 +222,20 @@ public sealed partial class PracticeWindow : Window
                 Rows = s.Rows;
                 Responses = s.Responses;
                 if (s.Finished) break;
+                joint?.Tick(s);
+                if (previousStatus != joint?.Status) needsPaint = true;
+                previousStatus = joint?.Status;
                 if (WindowState == WindowState.Minimized) needsPaint = true;
                 else if (s.TakeUpdate() || needsPaint)
                 {
                     needsPaint = false;
                     long start = Stopwatch.GetTimestamp();
-                    var frame = PracticeFrames.Live(s);
+                    var frame = PracticeFrames.Live(s,joint);
                     board.Present(frame);
                     double prepare = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
                     info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + $"已读 {s.Rows} 条   ·   响应 {s.Responses} 条   ·   本批读取 {s.ReadMs:F1} ms   ·   处理 {s.ProcessMs:F1} ms   ·   准备牌面 {prepare:F1} ms";
-                    if (s.Flow.Suggestion != null)
+                    if (joint != null) info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + joint.Status;
+                    if (s.Flow.Suggestion != null && joint?.Thinking != true)
                     {
                         await Dispatcher.Yield(DispatcherPriority.Loaded);
                         if (!needsPaint && !cancel.IsCancellationRequested && IsVisible && WindowState != WindowState.Minimized &&
@@ -235,6 +248,14 @@ public sealed partial class PracticeWindow : Window
                 await Task.Delay(Math.Max(1,(int)Math.Ceiling(remaining)),cancel.Token);
             }
             saved = SavedSlot = s.Slot;
+        }
+        catch (IOException e) when (e.Message=="codex_missing")
+        {
+            outcome = "未找到本机 Codex 桌面客户端，请核对安装";
+        }
+        catch (MahjongCodex.Codex.CodexFailure e)
+        {
+            outcome = $"Codex 预检失败（{e.Code}），未开始联合分析";
         }
         catch (Exception e) when (Expected(e))
         {

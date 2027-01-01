@@ -41,6 +41,8 @@ public sealed class PracticeFlow
     }
 
     public TableSnapshot? Snapshot { get; private set; }
+    public DecisionContext? CurrentDecision => Suggestion == null ? null : tracker?.Context;
+    public BoundReference? CurrentReference => Suggestion == null ? null : reference;
     public bool PracticeOperations { get; init; }
     public bool Active => tracker != null;
     public bool Completed { get; private set; }

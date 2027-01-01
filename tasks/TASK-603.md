@@ -1,10 +1,10 @@
 # TASK-603 练习桌同巡参考证据与首显回执
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 TASK-602
-工作树 -
+工作树 evidence603
 
 ## 归属与委托
 

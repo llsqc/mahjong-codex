@@ -1,0 +1,9 @@
+{
+  "task": "TASK-607",
+  "sha": "433de9e138a0a66136f769b7e2e2e3491988ca82",
+  "reviewer": "integration-game",
+  "result": "PASS",
+  "checks": "WebFlow 94、WebMatch 69、独立补充 18 项，双赛制 291 行局间恢复全通过",
+  "untested": "一级补配、跨线归档、高负载、实机、界面、推理和整包",
+  "report": "management/reviews/integration-game/TASK-607/433de9e138a0a66136f769b7e2e2e3491988ca82.md"
+}

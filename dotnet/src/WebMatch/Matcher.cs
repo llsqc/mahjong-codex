@@ -259,6 +259,26 @@ public sealed class Matcher : IMatcher
         return null;
     }
 
+    // Called only after Feed has validated the actual trigger, not as a substitute for it.
+    public BoundReference? RecoverEarly(WebRow reply, WebRow trigger, TableSnapshot? turn)
+    {
+        if (active is not { Repeated:false } window || turn != window.Turn ||
+            !trigger.Live || trigger.Kind != RowKind.MjaiEvent || trigger.Seq != sequence ||
+            trigger.Epoch != epoch || reply.Epoch != epoch || !reply.Live ||
+            reply.Kind != RowKind.BotReaction || reply.Seen > trigger.Seen ||
+            last - reply.Seen > TimeSpan.FromMilliseconds(150) || last >= turn.Deadline)
+            return null;
+        long stamp = reply.Data.GetProperty("ts_ms").GetInt64();
+        if (stamp < 0 || window.Stamp - stamp is < 0 or > 20 ||
+            window.Stamp != trigger.Data.GetProperty("ts_ms").GetInt64() ||
+            !JsonElement.DeepEquals(reply.Data.GetProperty("trigger"),trigger.Data.GetProperty("event")) ||
+            Trigger.Seat(reply.Data.GetProperty("actor_id")) != turn.State!.Self ||
+            Trigger.Parse(reply.Data.GetProperty("trigger")) != window.Trigger) return null;
+        var result = Resolve(window,Trigger.Parse(reply.Data.GetProperty("action"),turn.State.Self),stamp);
+        if (result != null) active = null;
+        return result;
+    }
+
     private BoundReference? Resolve(Window window, Trigger signature, long stamp)
     {
         var turn = window.Turn;

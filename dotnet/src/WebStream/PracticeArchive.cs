@@ -6,7 +6,7 @@ namespace MahjongCodex.WebStream;
 // A finite, explicitly selected practice file. Never exposes a live tail, path or unprojected fields.
 public static class PracticeArchive
 {
-    public sealed record Item(long Line, RowKind Kind, JsonElement Data);
+    public sealed record Item(long Line, RowKind Kind, JsonElement Data, Guid GameKey = default);
     public static IEnumerable<Item> Read(string path, CancellationToken token)
     {
         var source = SessionFile.SelectPractice(path);
@@ -30,6 +30,7 @@ public static class PracticeArchive
                 continue;
             }
             long n = number++;
+            long start = offset - used;
             var item = Projection.Parse(line.AsMemory(0,used),ref seat);
             used = 0;
             if (item is not { } row) continue;
@@ -38,7 +39,9 @@ public static class PracticeArchive
                 using var check = source.Open(out var id);
                 if (identity != id || check.Length < size) throw new IOException("stale");
             }
-            yield return new(n,row.Kind,row.Data);
+            Guid key = row.Kind == RowKind.MjaiEvent && row.Data.GetProperty("event").GetProperty("type").GetString()=="start_game"
+                ? source.GameKey(start,row.Data) : Guid.Empty;
+            yield return new(n,row.Kind,row.Data,key);
         }
     }
 }

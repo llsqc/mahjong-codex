@@ -13,8 +13,24 @@ public sealed partial class Session
 
     // No tail, screen, writer or return of a live Session. A virtual timeline is local to the replay.
     // Count games only after end_game. Repeated start_game is never a shortcut into the last hand.
-    public static PracticeGame Rebuild(string path, string format, int number, CancellationToken token)
+    public static PracticeGame Rebuild(string path, string format, int number, CancellationToken token) =>
+        Decode(path,format,number,token).Game;
+
+    public static (long Slot, bool Recovered) Archive(string home, string path, string format,
+        int number, CancellationToken token)
     {
+        var (id,game) = Decode(path,format,number,token);
+        using var lease = new GameLease(id);
+        token.ThrowIfCancellationRequested();
+        if (PracticeJournal.OpenCheckpoint(home,id) != null)
+            return (PracticeJournal.SaveRecovered(home,id,game),true);
+        if (PracticeJournal.FindRecovery(home,id,game) is long slot) return (slot,true);
+        return (PracticeJournal.SaveRebuilt(home,game),false);
+    }
+
+    static (Guid Key, PracticeGame Game) Decode(string path, string format, int number, CancellationToken token)
+    {
+        Guid id = Guid.Empty;
         if (number < 1 || format is not ("east_only" or "hanchan")) throw new ArgumentException();
         var clock = new ArchiveClock();
         var replay = new Session((Func<Tail>?)null, format, "", clock);
@@ -34,6 +50,7 @@ public sealed partial class Session
                 continue;
             }
 
+            if (id == Guid.Empty) id = item.GameKey;
             long stamp = item.Data.GetProperty("ts_ms").GetInt64();
             origin ??= stamp;
             long elapsed = stamp - origin.Value;
@@ -49,7 +66,8 @@ public sealed partial class Session
             var gameData = replay.Snapshot();
             if (gameData.Rounds!.Any(r => r.Result == "unknown"))
                 throw new InvalidDataException("missing_result");
-            return gameData;
+            if (id == Guid.Empty) throw new InvalidDataException("missing_source");
+            return (id,gameData);
         }
         throw new InvalidDataException("missing_end_game");
     }

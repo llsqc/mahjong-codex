@@ -170,6 +170,7 @@
 | [TASK-405 练习复盘缺失原因与纯文本牌图](TASK-405.md) | P0 | DONE | feat-tiles | TASK-404 |
 | [TASK-406 练习桌完整操作窗口与规则状态](TASK-406.md) | P0 | DONE | feat-operations | - |
 | [TASK-407 练习桌未完成对局独立检查点](TASK-407.md) | P0 | DONE | feat-checkpoint | TASK-405 |
+| [TASK-408 检查点核对与整场复盘合档](TASK-408.md) | P0 | DONE | feat-recovery | TASK-407 |
 | [TASK-500 离线整场播放与复盘](TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
 | [TASK-501 独立中文验证中心与合成宿主](TASK-501.md) | P0 | DONE | desktop501 | - |
 | [TASK-502 图形练习牌面与复盘标记](TASK-502.md) | P0 | DONE | desktop502 | - |
@@ -180,8 +181,10 @@
 | [TASK-604 练习桌当巡未匹配原因](TASK-604.md) | P0 | DONE | miss604 | TASK-603 |
 | [TASK-605 练习桌 MJAI 操作匹配与投影](TASK-605.md) | P0 | DONE | ops605 | TASK-604 |
 | [TASK-606 练习桌完整前缀恢复与响应隔离](TASK-606.md) | P0 | DONE | reconnect606 | TASK-605 |
+| [TASK-607 练习桌局间恢复与结算连续性](TASK-607.md) | P0 | DONE | between607 | TASK-606 |
 | [TASK-700 离线整场验收工具与故障回归](TASK-700.md) | P0 | DONE | qa-700 | - |
 | [TASK-701 验证中心合成会话独立验收工具](TASK-701.md) | P0 | DONE | qa-701 | - |
 | [TASK-702 跨进程复盘与存档可靠性自动化](TASK-702.md) | P0 | DONE | qa-702 | TASK-700 |
 | [TASK-703 双赛制练习桌操作样本与离线回归](TASK-703.md) | P0 | DONE | qa-703 | - |
 | [TASK-704 双赛制长局重连样本与负例自检](TASK-704.md) | P0 | DONE | qa-704 | - |
+| [TASK-705 双赛制局间恢复与提前建议样本](TASK-705.md) | P0 | DONE | qa-705 | - |

@@ -1,5 +1,7 @@
 # 第26批 · 局间恢复与整场复盘
 
+已完成离线验收，已停派。[验收记录](../reports/batch26/README.md)。下文为本批派单约定。
+
 仅 integration-game、features（仅复盘存档）、qa。沿用第25批，每二级自主拆一张非界面卡，指派一名三级，独立复验并合入路线。指派后立刻写本路线 scratch/l326.json，格式 {"TASK-编号":"唯一代号"} 供一级绑定。仅合成数据和定向离线验证，禁止真实日志、实机、界面、游戏、Steam、网络、推理、冻结卡和推送。使用 ../../scratch/activate.ps1 及 ../../scratch/feed。勿削弱旧检查。第五轮为雀魂自带自动切牌，实际动作与 Akagi 建议不同不算漏配。
 
 ## integration-game 网页

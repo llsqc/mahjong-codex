@@ -14,11 +14,11 @@ internal static class ArchiveMenu
         if (string.IsNullOrWhiteSpace(path)) return;
         Console.WriteLine("输入文件内场次，从 1 开始，仅在 end_game 后换场。");
         if (!int.TryParse(Console.ReadLine(), out int n) || n < 1) return;
-        Console.WriteLine($"{path}\n{Mode(format)} 第 {n} 场。离线读取至本场结束，另存重建记录，无实机首显。输入 YES 确认。");
+        Console.WriteLine($"{path}\n{Mode(format)} 第 {n} 场。离线读取至本场结束，同源检查点核对通过后自动合档并清理该检查点，否则无检查点时单独存为重建档。输入 YES 确认。");
         if (Console.ReadLine() != "YES") return;
-        var game = Session.Rebuild(path, format, n, default);
-        long slot = PracticeJournal.SaveRebuilt(home, game);
-        Console.WriteLine($"离线重建 #{slot}，{game.Hands} 局，恢复 {game.Recoveries} 次。使用 rebuilt {slot} 查看。");
+        var (slot,recovered) = Session.Archive(home,path,format,n,default);
+        Console.WriteLine(recovered ? $"已恢复完整记录 #{slot}，使用 show {slot} 查看。" :
+            $"离线重建 #{slot}，使用 rebuilt {slot} 查看。");
     }
 
     public static void ListPending(string home)

@@ -130,7 +130,9 @@ public sealed class PracticeFlow
         }
     }
 
-    public void Feed(WebRow row)
+    public void Feed(WebRow row) => Feed(row,null);
+
+    public void Feed(WebRow row, WebRow? recovered)
     {
         var now = clock.Now;
         var gate = guard.Feed(row, now);
@@ -193,6 +195,8 @@ public sealed class PracticeFlow
             bool usable = gate.Allow && (row.Kind != RowKind.BotReaction ||
                 row.Data.GetProperty("ts_ms").GetInt64() >= handStamp);
             var bound = matcher.Feed(row with { Live = usable }, Snapshot, now);
+            if (bound == null && PracticeOperations && usable && recovered is { } reply)
+                bound = matcher.RecoverEarly(reply,row,Snapshot);
             if (turn != null && matcher.RepeatedEarly) turn.RepeatedEarly = true;
             if (bound != null && Snapshot!.Accepts(bound, clock, default))
             {

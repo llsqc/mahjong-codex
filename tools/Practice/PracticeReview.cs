@@ -48,6 +48,9 @@ public static class PracticeReview
     {
         if (issues) writer.WriteLine("提示异常 · 无匹配、无首显、过期或首显距出牌不足 250 ms    统计按全场计算");
         writer.WriteLine($"练习记录 #{slot}   {Mode(game.Format)}  ·  {game.Hands} 局");
+        int live = game.LivePlays ?? game.Plays.Length;
+        if (game.LivePlays != null)
+            writer.WriteLine($"实机舍牌 {live} · 日志重建 {game.Plays.Length-live} · 首显统计仅含实机部分");
         int changed = 0, missing = 0, index = 0, normal = 0, matched = 0, declared = 0, locked = 0;
         for (int h = 1; h <= game.Hands; h++)
         {
@@ -68,13 +71,13 @@ public static class PracticeReview
                 if (d?.Kind == "locked") locked++;
                 if (d?.Kind == "riichi") declared++;
                 if (diff && !different) continue;
-                if (issues && !PracticeFrames.Issue(p,d)) continue;
+                if (issues && (index > live || !PracticeFrames.Issue(p,d))) continue;
                 if (!heading && game.Rounds is { } rounds)
                     writer.WriteLine($"\n第 {h} 局   {Round(rounds[h-1], game.Self)}");
                 heading = true;
                 writer.WriteLine($"第 {h} 局 · 舍牌 {turn}   实际 {Discard(p.Played,p.Drawn)}   Akagi {Discard(p.Suggested,p.SuggestedDrawn)}{(different ? "   有分歧" : "")}");
                 if (d == null) continue;
-                writer.WriteLine($"  {Timing(d)}");
+                writer.WriteLine($"  {(index > live ? "日志重建 · " : "")}{Timing(d)}");
                 if (different && p.Played == p.Suggested)
                     writer.WriteLine("  牌面相同，摸切与手切不同。");
                 if (d.Tiles.Length > 0)
@@ -92,7 +95,7 @@ public static class PracticeReview
         writer.WriteLine($"普通舍牌匹配 {rate}    立直宣言 {declared}    立直后摸切 {locked}    历史恢复 {game.Recoveries}");
         int quick = details.Count(d => d.DisplayMs is int ms && d.ThinkMs - ms < 250);
         int valid = details.Count(d => d.DisplayMs != null && !d.Expired);
-        writer.WriteLine($"有首显且出牌时未过期 {valid}/{index}    首显至出牌不足 250 ms {quick}    已匹配未记录显示 {details.Count(d => d.MatchMs != null && d.DisplayMs == null)}");
+        writer.WriteLine($"有首显且出牌时未过期 {valid}/{live}    首显至出牌不足 250 ms {quick}    已匹配未记录显示 {details.Take(live).Count(d => d.MatchMs != null && d.DisplayMs == null)}");
         int early = details.Count(d => d.MissReason == "repeated_early");
         int absent = details.Count(d => d.MissReason == "no_window");
         int other = details.Count(d => d.MissReason == "no_match");

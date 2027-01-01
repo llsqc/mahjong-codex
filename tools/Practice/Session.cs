@@ -11,6 +11,7 @@ public sealed partial class Session : IAsyncDisposable
 {
     readonly Tail? tail;
     readonly PracticeBoundary boundary = new();
+    readonly RecoveryReplies replies = new();
     readonly RoundLedger ledger = new();
     readonly OperationLedger operations;
     public bool Recovering => boundary.Muted;
@@ -71,7 +72,7 @@ public sealed partial class Session : IAsyncDisposable
         Flow = new(format, clock) { PracticeOperations = true };
         operations = new(clock);
         tail = open?.Invoke();
-        if (tail != null) writer = new CheckpointWriter(home);
+
     }
     public PracticeFlow Flow { get; }
     public long? Slot { get; private set; }
@@ -101,6 +102,13 @@ public sealed partial class Session : IAsyncDisposable
         foreach (var input in batch)
         {
             token.ThrowIfCancellationRequested();
+            if (writer == null && tail.FirstGameKey != Guid.Empty)
+            {
+                var id = tail.FirstGameKey;
+                lease = new GameLease(id);
+                existing = PracticeJournal.OpenCheckpoint(home,id) != null;
+                writer = new CheckpointWriter(home,id);
+            }
             Apply(input);
             if (!Flow.Completed) continue;
             Finished = true;
@@ -109,8 +117,13 @@ public sealed partial class Session : IAsyncDisposable
             {
                 var game = Snapshot();
                 token.ThrowIfCancellationRequested();
-                Slot = PracticeJournal.Save(home, game);
-                writer.Committed();
+                if (existing)
+                    Slot = PracticeJournal.SaveRecovered(home,writer.Id,game);
+                else
+                {
+                    Slot = PracticeJournal.Save(home,game);
+                    writer.Committed();
+                }
             }
             return;
         }
@@ -124,6 +137,7 @@ public sealed partial class Session : IAsyncDisposable
         if (input.Kind == RowKind.BotReaction) Responses++;
         if (!boundary.Forward(input, out var row))
         {
+            replies.Ignored(input,Flow.Active);
             if (Recovering)
             {
                 displayedOn = null;
@@ -137,7 +151,9 @@ public sealed partial class Session : IAsyncDisposable
         var previous = Flow.Snapshot;
         bool start = row.Kind == RowKind.MjaiEvent &&
             row.Data.GetProperty("event").GetProperty("type").GetString() == "start_game";
-        Flow.Feed(row);
+        var candidate = replies.Candidate(row,boundary.BetweenHandsResume,Recovering);
+        Flow.Feed(row,candidate);
+        replies.After(row,Flow.Snapshot);
         if (row.Kind == RowKind.MjaiEvent && (Flow.Completed ||
             Flow.Active && !ReferenceEquals(previous, Flow.Snapshot)))
         {
@@ -154,19 +170,25 @@ public sealed partial class Session : IAsyncDisposable
                 is "start_kyoku" or "end_kyoku" or "hora" or "ryukyoku")) Checkpoint();
     }
 
-    readonly CheckpointWriter? writer;
+    CheckpointWriter? writer;
+    GameLease? lease;
+    bool existing;
     public Guid CheckpointId => writer?.Id ?? Guid.Empty;
     public bool CheckpointFailed => writer?.Failed == true;
     PracticeGame Snapshot() => ledger.Snapshot(format, Flow, Recoveries) with { Operations = operations.Snapshot(Rows) };
 
     void Checkpoint()
     {
-        if (writer != null && Flow.Hands > 0 && !Finished) writer.Enqueue(Snapshot());
+        if (!existing && writer != null && Flow.Hands > 0 && !Finished) writer.Enqueue(Snapshot());
     }
 
     public async ValueTask DisposeAsync()
     {
-        if (tail != null) await tail.DisposeAsync();
-        if (writer != null) await writer.Drain();
+        try
+        {
+            if (tail != null) await tail.DisposeAsync();
+            if (writer != null) await writer.Drain();
+        }
+        finally { lease?.Dispose(); }
     }
 }

@@ -25,6 +25,18 @@ internal sealed partial class SessionFile
     internal DateTime LastWriteUtc { get; private set; }
     internal long ScanSize { get; private set; }
     internal bool Selected => selection != null;
+
+    // Stable across re-opening this selected file, distinct across rotations and games.
+    // No path, names or source event data leave the reader.
+    internal Guid GameKey(long offset, System.Text.Json.JsonElement start)
+    {
+        if (selection == null) throw new InvalidOperationException("unselected");
+        var file = selection[^1];
+        var bytes = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new {
+            file.Id.Volume, file.Id.High, file.Id.Low, file.CreatedHigh, file.CreatedLow, offset, start
+        });
+        return new Guid(System.Security.Cryptography.SHA256.HashData(bytes).AsSpan(0,16));
+    }
     internal void Retire() => retired = true;
     internal string VerifiedPath()
     {

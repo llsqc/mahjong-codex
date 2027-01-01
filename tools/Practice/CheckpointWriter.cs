@@ -4,12 +4,12 @@ namespace MahjongCodex.Practice;
 
 // One writer per game. A newer snapshot contains all closed decisions in its predecessor.
 // At most one pending snapshot keeps slow storage off the live ingestion path.
-internal sealed class CheckpointWriter(string home)
+internal sealed class CheckpointWriter(string home, Guid id)
 {
     readonly object gate = new();
     Task? worker;
     PracticeGame? pending;
-    public Guid Id { get; } = Guid.NewGuid();
+    public Guid Id { get; } = id;
     public volatile bool Failed;
 
     public void Enqueue(PracticeGame snapshot)

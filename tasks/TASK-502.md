@@ -1,6 +1,6 @@
 # TASK-502 图形练习牌面与复盘标记
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 -
@@ -25,4 +25,4 @@ desktop 子总控在 integration/desktop 负责验收。委托 management/orders
 
 ## 进度
 
-待指派。
+已完成控件、合成预览、126 项检查与两次 STA 自建窗重开。见 reports/TASK-502/README.md。待 desktop 和 visual 独立复验与一级装配。

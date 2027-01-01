@@ -1,6 +1,6 @@
 # TASK-409 Codex 双通道异步推理与过期控制
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 -
@@ -20,4 +20,4 @@
 
 ## 进度
 
-等待分派。
+已实现两通道、本人舍牌边界、实时与延迟结果分离及定向模拟测试，见 reports/TASK-409/verification.md。真实联测未执行，交 features 及 control 复验。

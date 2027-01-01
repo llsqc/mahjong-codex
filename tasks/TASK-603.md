@@ -1,6 +1,6 @@
 # TASK-603 练习桌同巡参考证据与首显回执
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-602
@@ -28,4 +28,4 @@
 
 ## 进度
 
-待分配。
+同巡证据与首显回执已实现。合成测试 24 项通过，详见 reports/TASK-603/README.md。待 integration-game 独立复验。

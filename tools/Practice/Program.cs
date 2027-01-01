@@ -6,6 +6,7 @@ using MahjongCodex.Replay;
 
 Console.OutputEncoding = Encoding.UTF8;
 string home = AppContext.BaseDirectory;
+var menu = new SetupMenu(home);
 bool interactive = args.Length == 0 && !Console.IsInputRedirected && !Console.IsOutputRedirected;
 
 void Review(long slot, bool diff)
@@ -31,9 +32,9 @@ async Task Connect()
     Console.WriteLine("仅限四人 AI 练习桌，连接后再开局。输入 1 东风或 2 半庄，其他输入取消。");
     string? format = Console.ReadLine() switch { "1" => "east_only", "2" => "hanchan", _ => null };
     if (format == null) return;
-    Console.WriteLine("粘贴本次 inspector.jsonl 的完整路径，回车取消。");
-    string path = (Console.ReadLine() ?? "").Trim().Trim('"');
-    if (path.Length == 0) return;
+    var (source, path) = menu.Pick();
+    if (string.IsNullOrEmpty(path)) return;
+    Console.WriteLine($"本场文件  {path}");
     Console.WriteLine($"{Mode(format)} · 只读该文件，终局仅保存本人舍牌与已匹配参考。输入 YES 确认本场授权。");
     if (Console.ReadLine() != "YES") return;
     Console.Clear();
@@ -43,7 +44,8 @@ async Task Connect()
     Console.CancelKeyPress += cancel;
     try
     {
-        await using var session = new Session(path, format, home, clock);
+        await using var session = source == null ? new Session(path, format, home, clock)
+            : new Session(source, format, home, clock);
         string last = "";
         while (!session.Finished)
         {
@@ -81,13 +83,17 @@ do
     {
         if (interactive)
         {
-            Console.WriteLine("\nAkagi 练习复盘   ·   无联合推理\n1  连接练习桌    list  历史    show 编号  复盘    diff 编号  分歧    q  退出");
+            menu.Status();
+            Console.WriteLine("\nAkagi 练习复盘   ·   无联合推理\n1  连接练习桌    2  启动 Akagi    3  路径设置    4  刷新会话\nlist  历史    show 编号  复盘    diff 编号  分歧    q  退出");
             args = (Console.ReadLine() ?? "q").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         }
         switch (args)
         {
             case ["q"]: return 0;
             case ["1"] when interactive: await Connect(); break;
+            case ["2"] when interactive: menu.Launch(); break;
+            case ["3"] when interactive: menu.Configure(); break;
+            case ["4"] when interactive: menu.Refresh(); break;
             case ["list"]:
                 var items = PracticeJournal.History(home);
                 if (items.Count == 0) Console.WriteLine("暂无有效的练习记录。");
@@ -99,12 +105,12 @@ do
         }
     }
     catch (Exception ex) when (ex is IOException or InvalidDataException or ArgumentException or FormatException
-        or InvalidOperationException or UnauthorizedAccessException or OperationCanceledException or System.Text.Json.JsonException)
+        or System.ComponentModel.Win32Exception or InvalidOperationException or UnauthorizedAccessException or OperationCanceledException or System.Text.Json.JsonException)
     {
         if (interactive) Console.Clear();
         Console.Error.WriteLine(ex switch {
             OperationCanceledException => "已取消或达到两小时上限。",
-            ArgumentException => "请核对命令和本地路径，应为 logs 下的单个会话文件 inspector.jsonl。",
+            ArgumentException => "请核对命令和本地路径。程序须为 akagi.exe，日志目录须为 logs。",
             InvalidDataException or FormatException => "记录无效、日志变化或事件失同步。请重新选择并从新开局连接。",
             _ => "操作已停止。请检查文件、权限及存档目录，输入 list 确认保存结果。"
         });

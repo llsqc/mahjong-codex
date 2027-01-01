@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第 23 批第五阶段补充 · Akagi 启动与会话发现
+
+一级直接完成 Practice 工具设置、启动和自动发现，无新增派单。见[操作说明](../docs/practice.md)、[本地离线验收](../reports/batch23f/README.md)。仅本地 integration/control，未推送。确认新练习桌时可由用户在工具内选择日志，不再要求手动粘贴。尚未启动真实 Akagi 或连接实机，Steam 与真实联合推理继续暂停。
+
 ## 第 23 批第五阶段 · Akagi 网页练习桌
 
 仅 integration-game 和 features 各组织一个三级，602、403 均已验收并停派。170 项中 152 DONE、5 BLOCKED、1 READY、12 WAIT。一级已复验独立 Practice 工具，见[整合报告](../reports/batch23e/README.md)和[使用说明](../docs/practice.md)。本地 integration/control 未推送。仅离线合成通过，未读取真实日志。

@@ -2,14 +2,32 @@ using MahjongCodex.Domain;
 using MahjongCodex.Replay;
 using MahjongCodex.WebFlow;
 using MahjongCodex.WebStream;
+using MahjongCodex.WebStream.Discovery;
 
 namespace MahjongCodex.Practice;
 
 // The host consumes at most one new game. Never change files, infer a missed event or request advice.
-public sealed class Session(string path, string format, string home, IClock clock) : IAsyncDisposable
+public sealed class Session : IAsyncDisposable
 {
-    readonly Tail tail = Tail.BindPractice(path);
-    public PracticeFlow Flow { get; } = new(format, clock);
+    readonly Tail tail;
+    readonly string format, home;
+    readonly IClock clock;
+
+    public Session(string path, string format, string home, IClock clock)
+        : this(() => Tail.BindPractice(path), format, home, clock) { }
+
+    public Session(PracticeSource source, string format, string home, IClock clock)
+        : this(source.Open, format, home, clock) { }
+
+    private Session(Func<Tail> open, string format, string home, IClock clock)
+    {
+        this.format = format;
+        this.home = home;
+        this.clock = clock;
+        Flow = new(format, clock);
+        tail = open();
+    }
+    public PracticeFlow Flow { get; }
     public long? Slot { get; private set; }
     public long Responses { get; private set; }
     public long Rows { get; private set; }

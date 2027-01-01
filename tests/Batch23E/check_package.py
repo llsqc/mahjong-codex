@@ -24,7 +24,9 @@ def run(*args, success=True):
 
 folder = copy / "practice-journal-v1"
 assert "暂无有效" in run("list") and not folder.exists()
-run("1", success=False)
+for option in ("1", "2", "3", "4"):
+    run(option, success=False)
+assert not (copy / "akagi.local.json").exists()
 shutil.copytree(fixture / folder.name, folder)
 before = {p: p.read_bytes() for p in folder.iterdir()}
 assert len(before) == 20

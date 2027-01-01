@@ -5,6 +5,13 @@ using MahjongCodex.Practice;
 using MahjongCodex.Replay;
 using MahjongCodex.WebStream;
 
+if (Path.GetFileName(Environment.ProcessPath) == "akagi.exe" && args.Length == 0)
+{
+    File.WriteAllText("stub.started", Environment.CurrentDirectory);
+    await Task.Delay(3000);
+    return;
+}
+
 static void Need(bool condition, string label)
 {
     if (!condition) throw new InvalidDataException(label);
@@ -125,5 +132,6 @@ foreach (var bad in new[] { "inspector.jsonl", path + ".bak", Path.Combine(home,
     Need(denied, "path");
 }
 Need(PracticeJournal.History(home).Select(i => i.Slot).SequenceEqual(Enumerable.Range(1,20).Reverse().Select(i => (long)i)), "history");
+await SetupChecks.Run(home, begin);
 Console.WriteLine("PASS practice");
 sealed class Clock : IClock { public TimeSpan Now { get; set; } }

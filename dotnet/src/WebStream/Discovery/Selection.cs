@@ -21,6 +21,8 @@ internal sealed partial class SessionFile
     private readonly record struct Stamp(Identity Id, uint CreatedHigh, uint CreatedLow);
     private Stamp[]? selection;
     private volatile bool retired;
+    internal string CandidatePath => path;
+    internal DateTime LastWriteUtc { get; private set; }
     internal long ScanSize { get; private set; }
     internal bool Selected => selection != null;
     internal void Retire() => retired = true;
@@ -134,6 +136,9 @@ internal sealed partial class SessionFile
                 var candidate = new SessionFile(Path.Combine(dir, Name));
                 using var leaf = Inspect(candidate.path, false, false, out var file);
                 if (!GetFileInformationByHandle(leaf, out var info)) continue;
+                long write = ((long)info.WriteHigh << 32) | info.WriteLow;
+                if (write < 0 || write > DateTime.SpecifyKind(DateTime.MaxValue, DateTimeKind.Utc).ToFileTimeUtc()) continue;
+                candidate.LastWriteUtc = DateTime.FromFileTimeUtc(write);
                 candidate.ScanSize = ((long)info.SizeHigh << 32) | info.SizeLow;
                 candidate.selection = [.. parents.Stamps, folder, file];
                 result.Add(candidate);

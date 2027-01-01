@@ -1,5 +1,9 @@
 # 项目进度
 
+## 第 23 批第七阶段 · 练习提示与复盘
+
+第二轮已结束。网页接入 604、复盘存档 405 均 DONE，已停派。174 项中 156 DONE、5 BLOCKED、1 READY、12 WAIT。[离线验收和第三轮流程](../reports/batch23h/README.md)仅在本地 integration/control，未推送。等待第三轮练习桌确认，Steam 视觉、真实联合推理与真实切换继续暂停。下方为历次快照。
+
 ## 第 23 批第六阶段 · 练习桌稳定性与复盘增强
 
 仅网页接入、复盘存档二级各派一名三级。603、404 已验收停派。172 项中 154 DONE、5 BLOCKED、1 READY、12 WAIT。整合及[合成验收报告](../reports/batch23g/README.md)仅在本地 integration/control，未推送。旧版和新版记录目录独立，不迁移首次实机数据。

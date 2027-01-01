@@ -1,6 +1,6 @@
 # TASK-606 练习桌完整前缀恢复与响应隔离
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 TASK-605

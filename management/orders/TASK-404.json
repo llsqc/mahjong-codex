@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "练习复盘兼容旧版并记录逐巡证据与局况，不接入真实源或界面",
+  "paths": ["dotnet/src/Replay/PracticeJournal.cs", "dotnet/src/Replay/PracticeJournalV2.cs", "dotnet/tests/Replay.Tests/PracticeJournalV2Tests.cs"],
+  "ui": false,
+  "reviews": []
+}

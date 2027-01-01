@@ -15,4 +15,3 @@
 ## 复盘存档
 
 在 Replay 中持久化并校验 MissReason，兼容旧档。提供纯文本牌图组件 public static class PracticeTiles（MahjongCodex.Replay 命名空间），public static string Render(string[] tiles, string? played, string? suggested)，用等宽多行字符牌面清楚区分万筒索字牌红五、实际和建议，同牌只标一次，普通 Windows 控制台不依赖特殊麻将字体。另提供同参数 RenderChinese 用于默认中文等宽输出。三级自行设计并覆盖合成测试，一级负责在复盘接入。
-

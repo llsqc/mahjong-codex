@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "sha": "18be6f828ba4a0f9da6669f98e1770f68bc07565",
+  "reviewer": "visual",
+  "untested": "系统 100% 和 125%、键盘切换、顶层装配、计时、交付包及实机",
+  "report": "management/reviews/visual/TASK-502/18be6f828ba4a0f9da6669f98e1770f68bc07565.md",
+  "checks": "PracticeHost 126/126，跨 STA 重开两次，独立新旧控件 60/60 一致，168 DPI 自建宿主三尺寸 30 帧与人工抽查通过",
+  "task": "TASK-502"
+}

@@ -173,6 +173,8 @@
 | [TASK-408 检查点核对与整场复盘合档](TASK-408.md) | P0 | DONE | feat-recovery | TASK-407 |
 | [TASK-409 Codex 双通道异步推理与过期控制](TASK-409.md) | P0 | DONE | feat-409 | - |
 | [TASK-410 当前与上一巡建议并存](TASK-410.md) | P0 | DONE | feat-410 | - |
+| [TASK-411 联合推理失败排查与持续接收](TASK-411.md) | P0 | DONE | feat-411 | - |
+| [TASK-412 练习按实际操作结束决策](TASK-412.md) | P0 | DONE | feat-412 | - |
 | [TASK-500 离线整场播放与复盘](TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
 | [TASK-501 独立中文验证中心与合成宿主](TASK-501.md) | P0 | DONE | desktop501 | - |
 | [TASK-502 图形练习牌面与复盘标记](TASK-502.md) | P0 | DONE | desktop502 | - |

@@ -1,6 +1,6 @@
 # TASK-606 练习桌完整前缀恢复与响应隔离
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 state
 依赖 TASK-605
@@ -28,4 +28,4 @@ C# / net10.0，复用 WebFlow 与 WebMatch，参考 tools/Practice/ReplayBoundar
 
 ## 进度
 
-待分配。
+合成重连与响应隔离实现完成。WebFlow 70 项、WebMatch 69 项通过，详见 reports/TASK-606/README.md。已通过 audit、[路线独立复验](../management/reviews/integration-game/TASK-606/db7031496720b0d38c341ba63fbfe4de8fdb5d9f.md)及 accept。合并候选 WebMatch 69 项、WebFlow 70 项通过，零失败零跳过。正式入口切换与跨线装配待一级。

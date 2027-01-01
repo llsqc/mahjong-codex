@@ -1,0 +1,9 @@
+{
+  "task": "TASK-412",
+  "sha": "7f4d6e66acce2e899f43c70e516dfbc776d570e2",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "交付版 dotnet CheckJoint.dll --window 离屏 WPF 四组通过，失败 0。",
+  "untested": "其他页面全量回归、125% 和更窄视口、真实牌局",
+  "report": "management/reviews/visual/TASK-412/7f4d6e66acce2e899f43c70e516dfbc776d570e2.md"
+}

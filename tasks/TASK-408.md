@@ -1,6 +1,6 @@
 # TASK-408 检查点核对与整场复盘合档
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-407
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+已实现前缀核对、v4 证据分界、原子入档和回读后清理。离线定向 34/34。见 reports/TASK-408/verification.md 与 progress/handoffs/TASK-408.md，features 独立和合并候选各 34/34，四进程仅一槽，清除受阻可重试，14 个前缀冲突拒绝。见 [复验报告](../management/reviews/features/TASK-408/97fc7a8db18cf8e895d5bd6a6729dd566cdec487.md)。跨线待一级复核。

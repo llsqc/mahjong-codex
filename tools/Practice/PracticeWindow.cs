@@ -106,6 +106,7 @@ public sealed partial class PracticePane : UserControl
             needsPaint = true;
 #if UNIFIED
             expiry.Stop();
+            unmarked=null;
             Publish?.Invoke(new());
             if(desk!=null) { caption.Text="同步中"; info.Text=""; }
             restored=true;
@@ -245,7 +246,7 @@ public sealed partial class PracticePane : UserControl
         controls.Children.Add(Button("停止本场",()=>
         {
 #if UNIFIED
-            if(desk!=null) { ClearExpired(); caption.Text="正在停止"; }
+            if(desk!=null) { unmarked=null; ClearExpired(); caption.Text="正在停止"; info.Text=""; }
 #endif
             cancel.Cancel();
         }));
@@ -299,6 +300,7 @@ public sealed partial class PracticePane : UserControl
                 Responses = s.Responses;
                 if (s.Finished) break;
                 joint?.Tick(s);
+                s.RememberAnswer(joint?.Result);
                 string? status=s.ModelStatus.Length>0 ? s.ModelStatus : joint?.Status;
                 if(reader?.Waiting==true) status="正在等待页面提供可读动作记录。若进入练习桌后仍在等待，请停止分析。";
                 if (previousStatus != status) needsPaint = true;
@@ -328,11 +330,17 @@ public sealed partial class PracticePane : UserControl
 #if UNIFIED
                     if(desk!=null)
                     {
-                        info.Text=(s.CheckpointFailed ? "检查点写入失败 · " : "") +
-                            (status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志"));
+                        if(s.Note is {} note)
+                        {
+                            if(s.Flow.Suggestion == null) ShowPrevious(s);
+                            else info.Text=note.Codex != null ? note.Text :
+                                note.Text + (joint == null ? "" : "    " + status);
+                        }
+                        else info.Text=status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志");
+                        if(s.CheckpointFailed) info.Text="检查点写入失败 · " + info.Text;
                     }
 #endif
-                    if (s.Flow.Suggestion != null && joint?.Thinking != true)
+                    if (s.Flow.Suggestion != null)
                     {
                         await Dispatcher.Yield(DispatcherPriority.Loaded);
                         if (!needsPaint && !cancel.IsCancellationRequested && IsVisible && owner.WindowState != WindowState.Minimized &&
@@ -385,6 +393,7 @@ public sealed partial class PracticePane : UserControl
             Current = null;
 #if UNIFIED
             expiry.Stop();
+            unmarked=null;
             Publish?.Invoke(new());
 #endif
             board.Present(PracticeFrames.Idle("已停止",outcome,""));

@@ -177,9 +177,11 @@ public sealed partial class PracticePane
 
     // Expire even while a browser read is pending. Stop and minimize disarm the timer.
     readonly DispatcherTimer expiry=new(DispatcherPriority.Normal);
+    DisplaySnapshot? unmarked;
     void PublishTimed(DisplaySnapshot value,IClock clock)
     {
         expiry.Stop();
+        unmarked=value.Turn==null ? null : value with { Turn=null, Trial=null };
         Publish?.Invoke(value);
         if(value.Turn is not {} turn) return;
         var remaining=turn.Deadline-clock.Now;
@@ -190,9 +192,23 @@ public sealed partial class PracticePane
     void ClearExpired()
     {
         expiry.Stop();
-        Publish?.Invoke(new());
-        caption.Text="等待下一次决策";
-        info.Text="";
+        Publish?.Invoke(unmarked ?? new());
+        unmarked=null;
+        if(Current is {} session) ShowPrevious(session);
+        else { caption.Text="等待下一次决策"; info.Text=""; }
+    }
+
+    void ShowPrevious(Session session)
+    {
+        if(session.Note is not {} note)
+        {
+            caption.Text="等待下一次决策";
+            info.Text="";
+            return;
+        }
+        caption.Text=session.Flow.Snapshot?.Key == note.Key
+            ? "本巡分析已过期 · 仅供回看" : "上一巡分析 · 仅供回看";
+        info.Text=note.Text;
     }
 
     void LiveDesk(BoardFrame frame)

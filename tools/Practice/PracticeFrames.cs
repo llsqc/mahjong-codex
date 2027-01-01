@@ -47,14 +47,14 @@ public static class PracticeFrames
         var decision = joint?.Result is { } result && result.Key == flow.Snapshot?.Key &&
             result.Reference == flow.CurrentReference ? result : null;
         bool waiting = joint?.Thinking == true && reference != null;
-        var advice = waiting ? null : decision?.Action ?? reference;
+        var advice = decision?.Action ?? reference;
         string source = reference == null ? "实时练习" : joint == null ? (flow.Direct ? "本地 Akagi" : "实时练习") :
-            waiting ? "联合分析" : decision != null ? "Codex 建议" : "Akagi 兜底";
+            waiting ? "Akagi 建议" : decision != null ? "Codex 建议" : "Akagi 兜底";
         var move = advice?.Move;
         var score = state.Scores[state.Self];
         var frame = new BoardFrame(false, source, Round(state.RoundWind,state.RoundNumber,state.Honba,flow.Hands),
             score.HasValue ? $"{score:N0} 点" : "", state.Hand.Select(t => t!.Code).ToArray(),
-            -1, -1, -1, waiting ? "Codex 分析中" : advice != null ? Advice(advice) :
+            -1, -1, -1, advice != null ? Advice(advice) :
                 joint == null && session.DisplayedThisTurn is { } prior ? "本巡已显示（已过期） " + Advice(prior) : "等待当前动作",
             $"本人已舍 {flow.Plays.Count} 次" + (state.Remaining is int left ? $"    ·    余 {left} 张" : ""),
             state.DoraIndicators.Where(t => t != null).Select(t => t!.Code).ToArray());

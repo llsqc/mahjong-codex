@@ -9,6 +9,9 @@ namespace MahjongCodex.WebFlow;
 public sealed record PracticePlay(int Hand, long Seq, string Played, bool Drawn,
     string? Suggested, bool? SuggestedDrawn);
 
+public sealed record PracticeEvidence(string Kind, string? Suggested, bool? SuggestedDrawn,
+    int? MatchMs, bool Expired, int? DisplayMs, int ThinkMs);
+
 /// <summary>One ordered, sanitized stream. Consume completed plays before the next game.</summary>
 public sealed class PracticeFlow
 {
@@ -18,6 +21,8 @@ public sealed class PracticeFlow
     private readonly string format;
     private readonly HashSet<(long Stamp, int Seat)> starts = [];
     private List<PracticePlay> plays = [];
+    private List<PracticeEvidence> evidence = [];
+    private Turn? turn;
     private Tracker? tracker;
     private BoundReference? reference;
     private TimeSpan last;
@@ -29,6 +34,7 @@ public sealed class PracticeFlow
         this.format = format;
         this.clock = clock ?? throw new ArgumentNullException(nameof(clock));
         Plays = plays.AsReadOnly();
+        Evidence = evidence.AsReadOnly();
     }
 
     public TableSnapshot? Snapshot { get; private set; }
@@ -36,6 +42,7 @@ public sealed class PracticeFlow
     public bool Completed { get; private set; }
     public int Hands { get; private set; }
     public IReadOnlyList<PracticePlay> Plays { get; private set; }
+    public IReadOnlyList<PracticeEvidence> Evidence { get; private set; }
     public Action? Suggestion
     {
         get
@@ -46,17 +53,61 @@ public sealed class PracticeFlow
         }
     }
 
+    // The live reference is revoked on every event. A successful discard match may
+    // survive a reach marker or the live deadline, but only for this turn's evidence.
+    private sealed class Turn(TimeSpan seen)
+    {
+        private Move? matched;
+        private int? matchMs, displayMs;
+
+        private int Elapsed(TimeSpan now) =>
+            (int)Math.Clamp((now - seen).Ticks / TimeSpan.TicksPerMillisecond, 0, 7_200_000);
+
+        public void Bind(Move move, TimeSpan now)
+        {
+            int ms = Elapsed(now);
+            if (matched != null || move.Tsumogiri == null || now < seen || ms >= 5000) return;
+            matched = move;
+            matchMs = ms;
+        }
+
+        public void Display(TimeSpan now)
+        {
+            int ms = Elapsed(now);
+            if (matchMs <= ms && ms < 5000) displayMs ??= ms;
+        }
+
+        public PracticeEvidence Finish(string kind, TimeSpan now)
+        {
+            int ms = Elapsed(now);
+            return new(kind, matched?.Tile?.Code, matched?.Tsumogiri, matchMs,
+                matched != null && ms >= 5000, displayMs, ms);
+        }
+    }
+
+    public void MarkDisplayed()
+    {
+        if (turn != null && Suggestion?.Move.Tsumogiri != null) turn.Display(clock.Now);
+    }
+
     private void Close(bool completed)
     {
+        turn = null;
         matcher.Reset();
         tracker = null;
         reference = null;
         Snapshot = null;
-        if (!completed && !Completed) plays.Clear();
+        if (!completed && !Completed)
+        {
+            plays.Clear();
+            evidence.Clear();
+        }
         Completed = completed;
         if (!completed)
         {
             Hands = 0;
+            evidence = [];
+            Evidence = evidence.AsReadOnly();
             plays = [];
             Plays = plays.AsReadOnly();
         }
@@ -105,19 +156,30 @@ public sealed class PracticeFlow
                     Hands++;
                     handStamp = row.Data.GetProperty("ts_ms").GetInt64();
                 }
-                if (kind == "dahai" && Snapshot.Prefix[^1].Actor == Snapshot.State!.Self)
+                if (kind is "tsumo" or "chi" or "pon" && Snapshot.Prefix[^1].Actor == Snapshot.State!.Self)
+                    turn = new(row.Seen);
+                else if (kind == "dahai" && Snapshot.Prefix[^1].Actor == Snapshot.State!.Self)
                 {
                     var actual = Snapshot.Prefix[^1].Move!;
                     plays.Add(new(Hands, row.Seq, actual.Tile!.Code, actual.Tsumogiri!.Value,
                         prior?.Tsumogiri != null ? prior.Tile?.Code : null, prior?.Tsumogiri));
+                    var category = actual.Kind == "riichi" ? "riichi" :
+                        Snapshot.State.Riichi?[Snapshot.State.Self] == true ? "locked" : "normal";
+                    evidence.Add(turn?.Finish(category, now) ?? new(category, null, null, null, false, null, 0));
+                    turn = null;
                 }
+                else if (kind is not ("reach" or "dora")) turn = null;
             }
             if (tracker == null) return;
             // A new hand resets Matcher's trigger history. Reject late replies from prior hands.
             bool usable = gate.Allow && (row.Kind != RowKind.BotReaction ||
                 row.Data.GetProperty("ts_ms").GetInt64() >= handStamp);
             var bound = matcher.Feed(row with { Live = usable }, Snapshot, now);
-            if (bound != null && Snapshot!.Accepts(bound, clock, default)) reference = bound;
+            if (bound != null && Snapshot!.Accepts(bound, clock, default))
+            {
+                reference = bound;
+                if (turn != null && Suggestion is { } suggestion) turn.Bind(suggestion.Move, clock.Now);
+            }
         }
         catch (Exception ex) when (ex is FormatException or InvalidOperationException or
             KeyNotFoundException or ArgumentException or OverflowException or System.Text.Json.JsonException)

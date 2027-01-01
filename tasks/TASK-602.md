@@ -1,10 +1,10 @@
 # TASK-602 练习桌事件处理与本人舍牌记录
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 state
 依赖 -
-工作树 -
+工作树 practice602
 
 ## 归属与委托
 

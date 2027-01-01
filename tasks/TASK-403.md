@@ -1,6 +1,6 @@
 # TASK-403 练习桌本人舍牌与参考复盘
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 replay
 依赖 TASK-402
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+已完成独立练习复盘，定向 6/6，合成跨进程往返通过。见 reports/TASK-403/verification.md 与 progress/handoffs/TASK-403.md，features 独立及候选复测各 6/6。独立跨进程 76 条舍牌一致，候选探针 6a6c7159593b458e9981b7eaec309c9b 写读均通过。见 [复验报告](../management/reviews/features/TASK-403/574f99ea8a42733127c932c2fa90bfb4a5ef0a68.md)。跨线由一级协调。

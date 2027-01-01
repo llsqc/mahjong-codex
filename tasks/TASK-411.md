@@ -1,6 +1,6 @@
 # TASK-411 联合推理失败排查与持续接收
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 -
@@ -20,4 +20,4 @@
 
 ## 进度
 
-等待分派。
+双客户端预热提前就绪已离线复现并修复，接入 412 操作边界并透传脱敏失败分类。见 reports/TASK-411/verification.md，待 features 与 control 复验。

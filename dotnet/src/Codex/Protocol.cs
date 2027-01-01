@@ -70,6 +70,27 @@ internal sealed class Protocol(ISimulatedTransport peer, CancellationToken token
         return msg;
     }
 
+    // Error text and extra details may contain private payloads. Accept only known tags.
+    private static string ErrorCode(JsonElement error,string fallback)
+    {
+        var info = Get(error,"codexErrorInfo");
+        if (info.ValueKind == JsonValueKind.Undefined) info = Get(Get(error,"data"),"codexErrorInfo");
+        var code = info.ValueKind switch
+        {
+            JsonValueKind.Object when info.GetPropertyCount() == 1 => info.EnumerateObject().First().Name,
+            JsonValueKind.String => info.GetString(),
+            _ => null
+        };
+        return code switch
+        {
+            "usageLimitExceeded" or "serverOverloaded" or "httpConnectionFailed" or
+            "responseStreamConnectionFailed" or "internalServerError" or "unauthorized" or
+            "badRequest" or "sandboxError" or "responseStreamDisconnected" or
+            "responseTooManyFailedAttempts" => code,
+            _ => fallback
+        };
+    }
+
     private async Task<JsonElement> Call(string method, object parameters, Action? sent = null)
     {
         int id = nextId();
@@ -82,17 +103,7 @@ internal sealed class Protocol(ISimulatedTransport peer, CancellationToken token
                 if (reply.GetInt32() != id) continue;
                 if (msg.TryGetProperty("error", out var error))
                 {
-                    var info = Get(error, "codexErrorInfo");
-                    var code = info.ValueKind == JsonValueKind.Object && info.GetPropertyCount() > 0
-                        ? info.EnumerateObject().FirstOrDefault().Name : Text(error, "codexErrorInfo");
-                    throw new CodexFailure(Unavailable, code switch
-                    {
-                        "usageLimitExceeded" or "serverOverloaded" or "httpConnectionFailed" or
-                        "responseStreamConnectionFailed" or "internalServerError" or "unauthorized" or
-                        "badRequest" or "sandboxError" or "responseStreamDisconnected" or
-                        "responseTooManyFailedAttempts" => code,
-                        _ => "rpc_rejected"
-                    });
+                    throw new CodexFailure(Unavailable, ErrorCode(error, "rpc_rejected"));
                 }
                 var result = msg.GetProperty("result");
                 if (result.ValueKind != JsonValueKind.Object) throw new CodexFailure(Invalid, "invalid_rpc");
@@ -190,7 +201,7 @@ internal sealed class Protocol(ISimulatedTransport peer, CancellationToken token
             {
                 if (Text(completed, "status") != "completed" ||
                     Get(completed, "error").ValueKind is not (JsonValueKind.Null or JsonValueKind.Undefined))
-                    throw new CodexFailure(Unavailable, "turn_failed");
+                    throw new CodexFailure(Unavailable, ErrorCode(Get(completed,"error"), "turn_failed"));
                 if (final == null) throw new CodexFailure(Invalid, "missing_answer");
                 try
                 {
@@ -201,7 +212,8 @@ internal sealed class Protocol(ISimulatedTransport peer, CancellationToken token
                 catch (ContractException) { throw new CodexFailure(Invalid, "invalid_answer"); }
             }
             if (Text(p, "turnId") != turn) continue;
-            if (method is "error" or "model/rerouted") throw new CodexFailure(Unavailable, "turn_failed");
+            if (method is "error" or "model/rerouted")
+                throw new CodexFailure(Unavailable, ErrorCode(Get(p,"error"), "turn_failed"));
             if (method == "item/agentMessage/delta" && Text(p, "delta") is { Length: > 0 }) first(at);
             if (method is not ("item/started" or "item/completed")) continue;
             var item = Get(p, "item");

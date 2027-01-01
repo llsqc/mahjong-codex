@@ -1,6 +1,6 @@
 # TASK-411 联合推理失败排查与持续接收
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 -

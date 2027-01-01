@@ -1,6 +1,6 @@
 # TASK-412 练习按实际操作结束决策
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 -

@@ -75,6 +75,7 @@ public sealed partial class Tracker
             match_id = matchId, hand_id = Prefix!.HandId, seq = Prefix.Events.Length,
             actor = a, kind = move, payload
         }));
+        if (PracticeOperations) ResolveOperation(item, payload);
         if (kind == "hora") Win(item);
         else
         {
@@ -111,7 +112,7 @@ public sealed partial class Tracker
                 default: Meld(a, item.Move!, payload); break;
             }
             turn = a;
-            if (a != self && (phase == "river" || move is "ankan" or "kakan") &&
+            if (!PracticeOperations && a != self && (phase == "river" || move is "ankan" or "kakan") &&
                 MathEngine.Calculate(State.FromJson(board.ToJsonString())).Minimum == 0)
                 passed = PassedWin.Unknown;
         }

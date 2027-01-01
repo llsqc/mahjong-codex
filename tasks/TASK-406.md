@@ -1,6 +1,6 @@
 # TASK-406 练习桌完整操作窗口与规则状态
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 state
 依赖 -
@@ -21,4 +21,4 @@
 
 ## 进度
 
-待指派。
+已实现默认关闭的练习桌规则推导，GameState 48/48、Scoring 68/68。见 reports/TASK-406/verification.md 和 progress/handoffs/TASK-406.md，待 features 独立复验。

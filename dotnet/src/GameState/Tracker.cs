@@ -85,7 +85,8 @@ public sealed partial class Tracker : ITracker
             var state = State.FromJson(board.ToJsonString());
             Memory = phase is "between" or "result" or "ron" or "win" ? null :
                 StrategyMemory.Summarize(Prefix.DecisionId, state, Memory, acceptance);
-            var legal = row.Live && turn == self && kind is ("tsumo" or "chi" or "pon")
+            var legal = PracticeOperations ? PracticeDecision(state, kind, row.Live) :
+                row.Live && turn == self && kind is ("tsumo" or "chi" or "pon")
                 ? Decision(state, before == "kan") : null;
             return new(session, sequence, SyncStatus.Synchronized, row.Live, state, Prefix.Events,
                 true, legal == null ? null : Prefix.DecisionId, legal,
@@ -139,6 +140,8 @@ public sealed partial class Tracker : ITracker
         acceptance = null;
         winners.Clear();
         passed = PassedWin.Clear;
+        pendingChoices = null;
+        pendingWait = false;
         Memory = null;
         board = JsonSerializer.SerializeToNode(new
         {

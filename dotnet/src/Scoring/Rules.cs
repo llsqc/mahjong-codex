@@ -38,8 +38,20 @@ public sealed partial class Rules
     public Inspection Inspect(State state, ActionWindow window, PassedWin passed, WinEvents? events) =>
         InspectCore(state, window, passed, events, []);
 
+    // Practice only: derive choices from a tracked prefix. Never treat them as observed buttons.
+    public (Inspection Result, WinEvents Scoring) DerivePractice(State state, ActionWindow window,
+        PassedWin passed, ImmutableArray<Event> prefix)
+    {
+        if (prefix.IsDefaultOrEmpty || window.Buttons.IsDefault || !window.Buttons.IsEmpty ||
+            !Current(state, window, prefix[^1]) ||
+            passed == PassedWin.Unknown || !Enum.IsDefined(passed))
+            return (new(new([], false, ["practice_context"]), null, null, PassedWin.Unknown), new());
+        var scoring = Infer(state, prefix, window.Phase == "draw");
+        return (InspectCore(state, window, passed, scoring, prefix, derive: true), scoring);
+    }
+
     private Inspection InspectCore(State s, ActionWindow w, PassedWin? verified, WinEvents? events,
-        ImmutableArray<Event> prefix)
+        ImmutableArray<Event> prefix, bool derive = false)
     {
         static Inspection Reject(string reason) => new(new([], false, [reason]), null, null, PassedWin.Unknown);
         if (string.IsNullOrEmpty(room.Profile) || room.Profile != s.RuleProfile ||
@@ -101,9 +113,9 @@ public sealed partial class Rules
             expected.Add("pass");
             moves.Add(new("pass"));
         }
-        if (w.Buttons.IsDefault || !expected.SetEquals(buttons)) reasons.Add("buttons");
+        if (!derive && (w.Buttons.IsDefault || !expected.SetEquals(buttons))) reasons.Add("buttons");
         var actions = ImmutableArray.CreateBuilder<Action>();
-        foreach (var move in moves.Where(m => m.Kind == "discard" || buttons.Contains(m.Kind)))
+        foreach (var move in moves.Where(m => derive || m.Kind == "discard" || buttons.Contains(m.Kind)))
         {
             var action = move.Build($"a{actions.Count}");
             s.ValidateAction(action);

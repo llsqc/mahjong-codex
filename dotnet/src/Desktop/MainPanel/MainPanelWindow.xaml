@@ -120,7 +120,10 @@
                                     <TextBlock VerticalAlignment="Center" FontWeight="Bold" FontSize="{Binding BrandSize}">Mahjong <Run Foreground="#116347">Codex</Run></TextBlock>
                                 </StackPanel>
                                 <Border DockPanel.Dock="Right" Background="#E8F2EB" Padding="11,5" CornerRadius="16" VerticalAlignment="Center">
-                                    <TextBlock FontWeight="SemiBold" Foreground="#116347" FontSize="13" Text="{Binding Badge, StringFormat=●  {0}}"/>
+                                    <Grid>
+                                        <TextBlock x:Name="DemoBadge" FontWeight="SemiBold" Foreground="#116347" FontSize="13" Text="{Binding Badge, StringFormat=●  {0}}"/>
+                                        <TextBlock x:Name="SectionBadge" Visibility="Collapsed" FontWeight="SemiBold" Foreground="#116347" FontSize="13" Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Tag.Caption, StringFormat=●  {0}}"/>
+                                    </Grid>
                                 </Border>
                                 <Grid/>
                             </DockPanel>
@@ -129,16 +132,27 @@
                             </Viewbox>
                         </Grid>
                     </Border>
+                    <ContentControl Width="{Binding PageWidth}" Content="{TemplateBinding Tag}" DockPanel.Dock="Top" HorizontalContentAlignment="Stretch" Focusable="False"/>
                     <ContentControl x:Name="Playback" Width="{Binding PageWidth}" DockPanel.Dock="Top"
                                     HorizontalContentAlignment="Stretch" Focusable="False">
                         <ContentControl.Content><Binding Path="Slots.Playback"/></ContentControl.Content>
                     </ContentControl>
                     <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Grid>
+                        <ContentControl x:Name="EmbeddedPage" Visibility="Collapsed" Width="{Binding PageWidth}" HorizontalAlignment="Center" HorizontalContentAlignment="Stretch" Margin="0,0,0,28" Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Tag.Body}"/>
                         <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"
                                           Width="{Binding DataContext.PageWidth, RelativeSource={RelativeSource TemplatedParent}}" HorizontalAlignment="Center" Margin="0,0,0,28"/>
+                        </Grid>
                     </ScrollViewer>
                 </DockPanel>
                 <ControlTemplate.Triggers>
+                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag.Active, FallbackValue=False}" Value="True">
+                        <Setter TargetName="Playback" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="DemoBadge" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="SectionBadge" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="PART_SelectedContentHost" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="EmbeddedPage" Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
                     <DataTrigger Binding="{Binding Narrow}" Value="True">
                         <Setter TargetName="Nav" Property="Grid.Row" Value="1"/>
                         <Setter TargetName="Nav" Property="Margin" Value="0"/>

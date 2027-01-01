@@ -14,14 +14,16 @@ static class LocalCheck
             {
                 var type=typeof(Session).Assembly.GetType("MahjongCodex.Practice.PracticeBrowser")!;
                 if((string?)type.GetMethod("Worker")!.Invoke(null,[home])!=engine) throw new Exception("worker pin");
-                var window=new PracticeWindow(home) {ShowActivated=false,ShowInTaskbar=false};
-                window.Lobby();
+                var window=new Window {Width=960,Height=690,ShowActivated=false,ShowInTaskbar=false};
+                var pane=new PracticePane(home,window);
+                window.Content=pane;
+                pane.Lobby();
                 window.Show();
                 try
                 {
                     var content=(FrameworkElement)window.Content;
                     content.UpdateLayout();
-                    if(!window.Status.Contains("独立引擎") || window.Current!=null) throw new Exception("lobby");
+                    if(!pane.Status.Contains("独立引擎") || pane.Current!=null) throw new Exception("lobby");
                     var image=new RenderTargetBitmap((int)Math.Ceiling(content.ActualWidth),(int)Math.Ceiling(content.ActualHeight),96,96,PixelFormats.Pbgra32);
                     image.Render(content);
                     var encoder=new PngBitmapEncoder();

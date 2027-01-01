@@ -5,6 +5,7 @@ param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Name,
       [switch]$Task228,
       [switch]$History,
       [switch]$Practice,
+      [switch]$Unified,
       [string]$DotNetHome = "$env:ProgramFiles\dotnet")
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
@@ -23,6 +24,12 @@ $dotnet = Join-Path $source 'dotnet.exe'
 # Never reuse the normal build/test obj, including SDK apphost intermediate files.
 $artifacts = Join-Path $scratch ('build098-' + [guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
+if ($Unified) {
+    if ($Practice -or $History -or !$Task228) { throw 'Unified requires Task228 only' }
+    $engine = Join-Path $scratch 'AkagiCore28/akagi-worker.exe'
+    if ((Get-Item -LiteralPath $engine).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint) -or
+        (Get-FileHash -LiteralPath $engine).Hash -cne $env:MahjongAkagiCoreHash) { throw 'Verify the local worker digest first' }
+}
 if ($Practice) { $History = $true }
 if ($History -and !$Task228) { throw "History needs Task228" }
 if ($Task228) {
@@ -99,10 +106,22 @@ if ($History) {
     if ($Practice) { Add-OfflineTool Practice }
     Assert-PortableBinaries $out $root -WithHistory -WithPractice:$Practice
 }
+if ($Unified) {
+    Rename-Item -LiteralPath "$out/MahjongCodex.App.exe" -NewName 'MahjongCodex.exe'
+    Copy-Item -LiteralPath "$PSScriptRoot/Unified.txt" -Destination "$out/README.txt" -Force
+    if (@(Get-ChildItem -LiteralPath $out -File -Filter '*.exe').Count -ne 1) { throw 'Expected one user entry' }
+}
 $files = Get-ChildItem -LiteralPath $out -Force -File -Recurse | Sort-Object FullName
 $files | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName).Hash,[IO.Path]::GetRelativePath($out,$_.FullName).Replace('\','/')
 } | Set-Content -LiteralPath "$out/SHA256SUMS.txt" -Encoding ascii
 [IO.Compression.ZipFile]::CreateFromDirectory($out,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 '{0}  {1}' -f (Get-FileHash -LiteralPath $zip).Hash,"$Name.zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+# The local worker and its model stay outside the distributable archive.
+if ($Unified) {
+    Copy-VerifiedFile $engine "$out/engine/akagi-worker.exe" $env:MahjongAkagiCoreHash
+    foreach ($notice in 'NOTICE','LICENSE.txt') {
+        Copy-Item -LiteralPath "$scratch/AkagiCore28/$notice" -Destination "$out/engine/$notice"
+    }
+}
 Get-Content -LiteralPath "$zip.sha256"

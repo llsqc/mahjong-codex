@@ -204,7 +204,8 @@ public class Task201Tests
         var doc = XDocument.Load(Path.Combine(dir!.FullName, "src", "Desktop", "MainPanel", "MainPanelWindow.xaml"));
         var ns = doc.Root!.Name.Namespace;
         Assert.Equal(["对局助手", "逐巡复盘", "偏好设置"], doc.Descendants(ns + "TabItem").Select(t => t.Attribute("Header")!.Value));
-        Assert.Equal(["{Binding Slots.Comparison}", "{Binding Slots.History}", "{Binding Slots.Preferences}"],
+        Assert.Equal(["{TemplateBinding Tag}", "{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Tag.Body}",
+            "{Binding Slots.Comparison}", "{Binding Slots.History}", "{Binding Slots.Preferences}"],
             doc.Descendants(ns + "ContentControl").Where(t => t.Attribute("Content") != null).Select(t => t.Attribute("Content")!.Value));
         Assert.Equal(2, doc.Descendants(ns + "Button").Count(b => (string?)b.Attribute("Command") == "{Binding Commands.ConfirmTarget}"));
     }

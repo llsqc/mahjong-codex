@@ -91,12 +91,13 @@ public partial class App : Application
             overlay.ToggleVisibility();
             if (!overlay.Hidden) overlay.Present(IntegratedDemo.Preview.ForPanel(demo.Current, clock.Now));
         }
-        demo.HomeRequested += (_, _) => panel.ShowAssistant();
+        var client = new Unified.ClientPages(panel, AppContext.BaseDirectory, matches, overlay.Hide);
+        demo.HomeRequested += (_, _) => client.ShowDemo();
         demo.OverlayRequested += (_, _) => Toggle();
         demo.Changed += (_, _) => Paint();
         panel.PreviewKeyDown += (_, e) =>
         {
-            if (e.IsRepeat || System.Windows.Input.Keyboard.Modifiers != System.Windows.Input.ModifierKeys.None ||
+            if (client.Embedded || e.IsRepeat || System.Windows.Input.Keyboard.Modifiers != System.Windows.Input.ModifierKeys.None ||
                 e.OriginalSource is System.Windows.Controls.TextBox or System.Windows.Controls.ComboBox) return;
             var key = e.Key == System.Windows.Input.Key.Escape ? "Esc" : e.Key.ToString();
             var prefs = demo.Current.Preferences;
@@ -111,7 +112,7 @@ public partial class App : Application
             e.Handled = true;
         };
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
-        timer.Tick += (_, _) => demo.Tick();
+        timer.Tick += (_, _) => { if (!client.Embedded) demo.Tick(); };
         panel.WindowStartupLocation = WindowStartupLocation.CenterScreen;
         panel.SourceInitialized += (_, _) =>
         {
@@ -210,7 +211,9 @@ public static class StartupPolicy
     public static SettingsViewModel Settings()
     {
         var settings = new SettingsViewModel(new DesktopSettings());
-        foreach (var source in Enum.GetValues<TableSourceKind>()) settings.SetReady(source, false);
+        // The legacy selector only has two sources. Direct sessions require explicit consent in PracticePane.
+        settings.SetReady(TableSourceKind.SteamVision, false);
+        settings.SetReady(TableSourceKind.AkagiLog, false);
         return settings;
     }
 

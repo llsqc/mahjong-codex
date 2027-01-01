@@ -12,7 +12,7 @@ using static MahjongCodex.Practice.PracticeText;
 
 namespace MahjongCodex.Practice;
 
-public sealed partial class PracticeWindow : Window
+public sealed partial class PracticePane : UserControl
 {
     static SolidColorBrush Ink(string hex) => new((Color)ColorConverter.ConvertFromString(hex));
     static readonly Thickness Spacing = new(0, 3, 8, 3);
@@ -48,23 +48,26 @@ public sealed partial class PracticeWindow : Window
         MinWidth = width, Margin = Spacing, Height = 32, VerticalContentAlignment = VerticalAlignment.Center
     };
 
-    public PracticeWindow(string home)
+    readonly Window owner;
+    public bool Busy => stop!=null;
+    public event System.Action? BusyChanged;
+    public System.Action<long?>? ReviewRequested { get; init; }
+    public System.Action? HomeRequested { get; init; }
+
+    public PracticePane(string home, Window owner)
     {
         this.home = home;
-        Title = "MahjongCodex   ·   练习与复盘";
+        this.owner = owner;
+
         Background = Ink("#0A2024");
         FontFamily = new FontFamily("Microsoft YaHei UI");
         FontSize = 14;
-        WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        MinWidth = 660; MinHeight = 515;
-        Width = Math.Min(914, SystemParameters.WorkArea.Width);
-        Height = Math.Min(630, SystemParameters.WorkArea.Height);
         UseLayoutRounding = true;
         var root = new DockPanel();
         Content = new Border { Background = Background, Padding = new(16,12,16,12), Child = root };
         var header = new DockPanel { Margin = new(3,2,4,13) };
         pin.Foreground = Ink("#D0E6DF");
-        pin.Click += (_,_) => Topmost = pin.IsChecked == true;
+        pin.Click += (_,_) => owner.Topmost = pin.IsChecked == true;
         DockPanel.SetDock(pin,Dock.Right);
         header.Children.Add(pin);
         caption.Foreground = Ink("#FFE1A3");
@@ -82,13 +85,13 @@ public sealed partial class PracticeWindow : Window
         bottom.Children.Add(controls);
         root.Children.Add(bottom);
         root.Children.Add(board);
-        Closed += (_,_) => { closed = true; stop?.Cancel(); };
-        StateChanged += (_,_) => {
-            if (stop == null || WindowState != WindowState.Minimized) return;
+        owner.Closed += (_,_) => { closed = true; stop?.Cancel(); };
+        owner.StateChanged += (_,_) => {
+            if (stop == null || owner.WindowState != WindowState.Minimized) return;
             needsPaint = true;
             board.Present(PracticeFrames.Idle("同步中","更新牌面",""));
         };
-        PreviewKeyDown += OnKey;
+        owner.PreviewKeyDown += (sender,e)=> { if(IsVisible) OnKey(sender,e); };
         Reset("四人 AI 练习", "选择练习或复盘", "仅限 Akagi 四人 AI 练习桌");
     }
 
@@ -134,7 +137,7 @@ public sealed partial class PracticeWindow : Window
         void Confirm(PracticeSource? selected, string path)
         {
             var mode = format.SelectedIndex == 0 ? "east_only" : "hanchan";
-            var choice = MessageBox.Show(this, $"{Mode(mode)} AI 练习桌\n{path}\n\n只读新追加的一场，在本机记录手牌、参考、时延与点数。\n\n是：启用 Codex。将本人手牌、公开牌局、合法动作、计算事实和 Akagi 参考发给 Codex，消耗当前订阅额度。每个有效决策最多一次。\n否：仅连接 Akagi。\n取消：不连接。",
+            var choice = MessageBox.Show(owner, $"{Mode(mode)} AI 练习桌\n{path}\n\n只读新追加的一场，在本机记录手牌、参考、时延与点数。\n\n是：启用 Codex。将本人手牌、公开牌局、合法动作、计算事实和 Akagi 参考发给 Codex，消耗当前订阅额度。每个有效决策最多一次。\n否：仅连接 Akagi。\n取消：不连接。",
                 "本场是否使用 Codex 联合分析？", MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
             if (choice is MessageBoxResult.Yes or MessageBoxResult.No)
                 _ = RunAsync(selected,path,mode,choice == MessageBoxResult.Yes ? JointAnalysis.Connect : null);
@@ -142,7 +145,7 @@ public sealed partial class PracticeWindow : Window
         controls.Children.Add(format);
         if (PracticeBrowser.Enabled) controls.Children.Add(Button("独立引擎开桌",() => {
             var mode=format.SelectedIndex==0?"east_only":"hanchan";
-            var choice=MessageBox.Show(this,$"{Mode(mode)} · 仅限本人四人 AI 练习桌。将打开专用雀魂网页，临时观察牌局展示动作，使用本地 Akagi 模型。不代打，不读旧日志。停止时关闭专用窗口。\n\n是：本场启用 Codex，发送本人手牌、公开局面、合法动作、计算事实与模型参考，消耗订阅额度。\n否：仅使用本地模型。取消：不开桌。",
+            var choice=MessageBox.Show(owner,$"{Mode(mode)} · 仅限本人四人 AI 练习桌。将打开专用雀魂网页，临时观察牌局展示动作，使用本地 Akagi 模型。不代打，不读旧日志。停止时关闭专用窗口。\n\n是：本场启用 Codex，发送本人手牌、公开局面、合法动作、计算事实与模型参考，消耗订阅额度。\n否：仅使用本地模型。取消：不开桌。",
                 "独立引擎 · 本场是否启用 Codex？",MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
             if(choice is MessageBoxResult.Yes or MessageBoxResult.No)
                 _=RunAsync(null,"",mode,choice==MessageBoxResult.Yes ? JointAnalysis.Connect : null);
@@ -156,11 +159,13 @@ public sealed partial class PracticeWindow : Window
         },true));
         controls.Children.Add(Button("选文件",() => {
             var dialog = new Microsoft.Win32.OpenFileDialog { Filter = "Akagi|inspector.jsonl", CheckFileExists = true };
-            if (dialog.ShowDialog(this) == true) Confirm(null,dialog.FileName);
+            if (dialog.ShowDialog(owner) == true) Confirm(null,dialog.FileName);
         }));
-        controls.Children.Add(Button("我的复盘",() => History()));
-        controls.Children.Add(Button("文字菜单",() => { ConsoleRequested = true; Close(); }));
-        if (PracticeBrowser.Enabled)
+        controls.Children.Add(Button("我的复盘",() => { if(ReviewRequested==null) History(); else ReviewRequested(null); }));
+        if(ReviewRequested==null) controls.Children.Add(Button("文字菜单",() => { ConsoleRequested = true; owner.Close(); }));
+        if (ReviewRequested!=null)
+            info.Text="独立引擎无需选择日志。备用模式请刷新会话，或从偏好设置配置完整 Akagi。";
+        else if (PracticeBrowser.Enabled)
             info.Text="选赛制后点独立引擎开桌。使用完整 Akagi 备用时再点刷新。";
         else Refresh();
     }
@@ -168,25 +173,6 @@ public sealed partial class PracticeWindow : Window
     static bool Expected(Exception e) => e is IOException or UnauthorizedAccessException or ArgumentException
         or InvalidDataException or InvalidOperationException or FormatException or OverflowException
         or System.Text.Json.JsonException or System.ComponentModel.Win32Exception or OperationCanceledException;
-
-    public static bool Open(string home)
-    {
-        bool menu = false;
-        Exception? error = null;
-        var ui = new Thread(() => {
-            try {
-                var window = new PracticeWindow(home);
-                window.Lobby();
-                window.ShowDialog();
-                menu = window.ConsoleRequested;
-            } catch (Exception ex) { error = ex; }
-            finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
-        });
-        ui.SetApartmentState(ApartmentState.STA);
-        ui.Start(); ui.Join();
-        if (error != null) { Console.Error.WriteLine("图形窗口不可用，已返回文字菜单。"); return true; }
-        return menu;
-    }
 
     public Task MonitorAsync(PracticeSource source, string format) => RunAsync(source,source.Path,format);
 
@@ -196,6 +182,7 @@ public sealed partial class PracticeWindow : Window
         if (stop != null || closed || !IsVisible || format is not ("east_only" or "hanchan")) return;
         using var cancel = new CancellationTokenSource(TimeSpan.FromHours(2));
         stop = cancel;
+        BusyChanged?.Invoke();
         SavedSlot = null;
         Rows = Responses = 0;
         Reset(Mode(format), "正在连接", "仅读取新开的一场");
@@ -209,7 +196,7 @@ public sealed partial class PracticeWindow : Window
             e.Cancel = true;
             cancel.Cancel();
         }
-        Closing += OnClosing;
+        owner.Closing += OnClosing;
         var clock = new MonotonicClock(TimeProvider.System);
         try
         {
@@ -243,7 +230,7 @@ public sealed partial class PracticeWindow : Window
                 string? status=s.ModelStatus.Length>0 ? s.ModelStatus : joint?.Status;
                 if (previousStatus != status) needsPaint = true;
                 previousStatus = status;
-                if (WindowState == WindowState.Minimized) needsPaint = true;
+                if (owner.WindowState == WindowState.Minimized) needsPaint = true;
                 else if (s.TakeUpdate() || needsPaint)
                 {
                     needsPaint = false;
@@ -257,7 +244,7 @@ public sealed partial class PracticeWindow : Window
                     if (s.Flow.Suggestion != null && joint?.Thinking != true)
                     {
                         await Dispatcher.Yield(DispatcherPriority.Loaded);
-                        if (!needsPaint && !cancel.IsCancellationRequested && IsVisible && WindowState != WindowState.Minimized &&
+                        if (!needsPaint && !cancel.IsCancellationRequested && IsVisible && owner.WindowState != WindowState.Minimized &&
                             board.IsVisible && board.ActualWidth > 0 && board.ActualHeight > 0)
                             s.MarkDisplayed();
                     }
@@ -288,18 +275,19 @@ public sealed partial class PracticeWindow : Window
         }
         catch (Exception e) when (Expected(e))
         {
-            outcome = e is OperationCanceledException ? "已停止或超时，未完成记录请查 pending" :
-                "连接已停止，请查 pending 和原日志";
+            outcome = e is OperationCanceledException ? "已停止或超时，请在逐巡复盘中查看未完成记录" :
+                "连接已停止，请检查未完成记录和原日志";
         }
         finally
         {
-            Closing -= OnClosing;
+            owner.Closing -= OnClosing;
             stop = null;
+            BusyChanged?.Invoke();
             Current = null;
             board.Present(PracticeFrames.Idle("已停止",outcome,""));
         }
-        if (closing) { Close(); return; }
-        if (saved != null) History(saved);
+        if (closing) { owner.Close(); return; }
+        if (saved != null) { if(ReviewRequested==null) History(saved); else ReviewRequested(saved); }
         else
         {
             Reset(Mode(format),outcome,"请从下一场重新连接");

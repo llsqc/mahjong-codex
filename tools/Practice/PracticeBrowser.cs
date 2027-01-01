@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Diagnostics;
+using System.Net.Http;
 using System.Net.WebSockets;
 using System.Reflection;
 using System.Security.Cryptography;
@@ -24,10 +25,19 @@ internal sealed class PracticeBrowser : IWebTail
     static string? Pin => typeof(PracticeBrowser).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
         .SingleOrDefault(x=>x.Key=="AkagiCoreHash")?.Value;
 
+    static string EngineFolder(string home)
+    {
+#if UNIFIED
+        return Path.Combine(home,"engine");
+#else
+        return Path.GetFullPath(Path.Combine(home,"..","AkagiCore28"));
+#endif
+    }
+
     public static string Worker(string home)
     {
         string? pin=Pin;
-        string path=Path.GetFullPath(Path.Combine(home,"..","AkagiCore28","akagi-worker.exe"));
+        string path=Path.GetFullPath(Path.Combine(EngineFolder(home),"akagi-worker.exe"));
         if(pin?.Length!=64 || !File.Exists(path)) throw new IOException("core_missing");
         using var input=File.OpenRead(path);
         if(!Convert.ToHexString(SHA256.HashData(input)).Equals(pin,StringComparison.OrdinalIgnoreCase))
@@ -49,7 +59,7 @@ internal sealed class PracticeBrowser : IWebTail
 
     public static async Task<PracticeBrowser> Open(string home,CancellationToken token)
     {
-        string profile=Path.GetFullPath(Path.Combine(home,"..","AkagiCore28","direct-browser"));
+        string profile=Path.GetFullPath(Path.Combine(EngineFolder(home),"direct-browser"));
         if(Directory.Exists(profile) && (File.GetAttributes(profile)&FileAttributes.ReparsePoint)!=0)
             throw new IOException("profile");
         Directory.CreateDirectory(profile);

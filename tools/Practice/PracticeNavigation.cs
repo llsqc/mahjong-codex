@@ -6,7 +6,7 @@ using static MahjongCodex.Practice.PracticeText;
 
 namespace MahjongCodex.Practice;
 
-public sealed partial class PracticeWindow
+public sealed partial class PracticePane
 {
     PracticeGame? game;
     int[] indices = [];
@@ -20,7 +20,7 @@ public sealed partial class PracticeWindow
     {
         if (stop != null) return;
         Reset("练习复盘","我的复盘","在本机选择一场练习");
-        controls.Children.Add(Button("首页",Lobby));
+        controls.Children.Add(Button("对局助手",HomeRequested ?? Lobby));
         var games = Choice(144);
         controls.Children.Add(games);
         try

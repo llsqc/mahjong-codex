@@ -1,6 +1,6 @@
 # TASK-704 双赛制长局重连样本与负例自检
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 -

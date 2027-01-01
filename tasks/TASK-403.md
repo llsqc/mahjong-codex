@@ -1,6 +1,6 @@
 # TASK-403 练习桌本人舍牌与参考复盘
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 replay
 依赖 TASK-402

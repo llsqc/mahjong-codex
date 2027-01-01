@@ -1,6 +1,6 @@
 # TASK-410 当前与上一巡建议并存
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 -
@@ -20,4 +20,6 @@ Akagi 即显，已过操作期仅文字，Codex 迟到结果只匹配原决策�
 
 ## 进度
 
-等待分派。
+已实现两巡展示和迟到文字更新。合并 TASK-409 在独立 scratch 构建并通过离屏合成测试，详见 reports/TASK-410/check.md。提交复验，独立视觉与实机未验。
+
+路线复验通过。核心功能审核见 management/reviews/features/TASK-410/c99d74dd9348797bb91ed4a22d14762ec20538d8.md。正式实机待用户授权，本地验收不代表已同步主线。

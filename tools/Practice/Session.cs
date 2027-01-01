@@ -132,17 +132,27 @@ public sealed partial class Session : IAsyncDisposable
     }
 
     // Keep text only. A review must never be usable as a live action or model reference.
-    internal sealed record AnalysisNote(DecisionKey Key, string Akagi, string? Codex = null)
+    internal sealed record AnalysisNote(DecisionKey Key, string ActionId, string Akagi, string? Codex = null)
     {
         public string Text => "Akagi 参考 · " + Akagi + (Codex == null ? "" : "    " + Codex);
     }
     internal AnalysisNote? Note { get; private set; }
 
-    internal void RememberAnswer(Advice? answer)
+    internal AnalysisNote? PreviousNote { get; private set; }
+
+    // Only the matching text slot may receive a late answer. Never revive a live suggestion.
+    static AnalysisNote? WithAnswer(AnalysisNote? note, Advice? answer) =>
+        note is { Codex:null } && answer is { Source:AdviceSource.Cloud, Reference:{} bound } &&
+        answer.Key == note.Key && bound.Key == note.Key && bound.Value.ActionId == note.ActionId
+            ? note with { Codex = $"Codex · {PracticeText.Advice(answer.Action)}    {answer.Reason}" }
+            : note;
+
+    internal bool RememberAnswers(Advice? current, Advice? previous)
     {
-        if (Note is {} note && note.Codex == null && answer != null && answer.Key == note.Key &&
-            Flow.CurrentReference is {} bound && answer.Reference == bound)
-            Note = note with { Codex = $"Codex · {PracticeText.Advice(answer.Action)}    {answer.Reason}" };
+        var before = (Note, PreviousNote);
+        Note = WithAnswer(Note, current);
+        PreviousNote = WithAnswer(PreviousNote, previous);
+        return before != (Note, PreviousNote);
     }
 
     private void Apply(WebRow input)
@@ -158,7 +168,7 @@ public sealed partial class Session : IAsyncDisposable
                 displayedOn = null;
                 displayed = null;
                 Flow.SuspendReference();
-                Note = null;
+                Note = PreviousNote = null;
             }
             return;
         }
@@ -168,16 +178,22 @@ public sealed partial class Session : IAsyncDisposable
         bool start = row.Kind == RowKind.MjaiEvent &&
             row.Data.GetProperty("event").GetProperty("type").GetString() == "start_game";
         var candidate = replies.Candidate(row,boundary.BetweenHandsResume,Recovering);
-        int previousHands = Flow.Hands;
+        int previousHands = Flow.Hands, previousPlays = Flow.Plays.Count;
         Flow.Feed(row,candidate);
         // Observe each row: a fast discard can share a polling batch with its reaction.
         if (Recovering || !Flow.Active || Flow.Hands != previousHands || Flow.Snapshot?.Session != previous?.Session)
+            Note = PreviousNote = null;
+        else if (Flow.Plays.Count > previousPlays)
+        {
+            // Only our own accepted discard advances the two slots, even without a reference.
+            PreviousNote = Note;
             Note = null;
+        }
         if (!Recovering && Flow.Snapshot is { Key: {} key, Legal.Actions.Length: > 1 })
         {
             if (Note?.Key != key) Note = null;
-            if (Note == null && Flow.Suggestion is {} suggestion)
-                Note = new(key, PracticeText.Advice(suggestion));
+            if (Note == null && Flow.Suggestion is {} suggestion && Flow.CurrentReference is {} bound)
+                Note = new(key, bound.Value.ActionId, PracticeText.Advice(suggestion));
         }
         replies.After(row,Flow.Snapshot);
         if (row.Kind == RowKind.MjaiEvent && (Flow.Completed ||

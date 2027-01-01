@@ -287,6 +287,7 @@ public sealed partial class PracticePane : UserControl
             await using var s=reader!=null ? new Session(reader,executable!,format,clock) :
                 source==null ? new Session(path,format,home,clock) : new Session(source,format,home,clock);
             string? previousStatus = null;
+            bool previousPending = false;
             Current = s;
             needsPaint = true;
 #if UNIFIED
@@ -300,7 +301,9 @@ public sealed partial class PracticePane : UserControl
                 Responses = s.Responses;
                 if (s.Finished) break;
                 joint?.Tick(s);
-                s.RememberAnswer(joint?.Result);
+                needsPaint |= s.RememberAnswers(joint?.CurrentAnswer, joint?.PreviousResult);
+                needsPaint |= previousPending != (joint?.PreviousThinking == true);
+                previousPending = joint?.PreviousThinking == true;
                 string? status=s.ModelStatus.Length>0 ? s.ModelStatus : joint?.Status;
                 if(reader?.Waiting==true) status="正在等待页面提供可读动作记录。若进入练习桌后仍在等待，请停止分析。";
                 if (previousStatus != status) needsPaint = true;
@@ -330,13 +333,7 @@ public sealed partial class PracticePane : UserControl
 #if UNIFIED
                     if(desk!=null)
                     {
-                        if(s.Note is {} note)
-                        {
-                            if(s.Flow.Suggestion == null) ShowPrevious(s);
-                            else info.Text=note.Codex != null ? note.Text :
-                                note.Text + (joint == null ? "" : "    " + status);
-                        }
-                        else info.Text=status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志");
+                        ShowAnalysis(s,status,joint!=null,core,previousPending);
                         if(s.CheckpointFailed) info.Text="检查点写入失败 · " + info.Text;
                     }
 #endif

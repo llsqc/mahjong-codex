@@ -1,6 +1,6 @@
 # TASK-410 当前与上一巡建议并存
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 -

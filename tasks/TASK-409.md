@@ -1,6 +1,6 @@
 # TASK-409 Codex 双通道异步推理与过期控制
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 decision
 依赖 -

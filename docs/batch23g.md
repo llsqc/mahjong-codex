@@ -1,5 +1,7 @@
 # 第 23 批第六阶段 · 练习桌稳定性与复盘增强
 
+本阶段已停派。见[验收结果](../reports/batch23g/README.md)。以下记录原始约定。
+
 仅 integration-game、features，沿用 23e 流程，各二级自主拆一张卡、派一名三级、本线复验合入。scratch/l3.json 记录本次唯一代号供一级绑定。两卡无界面，一级独立装配与交叉复核。只用合成数据，不读真实日志或存档，不启动 Akagi、游戏、Steam、网络或任何推理，不动冻结卡，不发布。
 
 ## integration-game 603

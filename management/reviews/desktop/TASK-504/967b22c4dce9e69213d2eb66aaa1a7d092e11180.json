@@ -1,0 +1,9 @@
+{
+  "task": "TASK-504",
+  "sha": "967b22c4dce9e69213d2eb66aaa1a7d092e11180",
+  "reviewer": "desktop",
+  "result": "PASS",
+  "checks": "仅 M1，Batch33-Knowledge-M1.zip SHA256 7E413B809833EFC33FE6B15874C73DF3C3CF03BCABD15F87DF72267B3A64EA27，项目 DLL 各 15/15，正式组件 15/15，比较与控件 95/95，失败 0，保留 REVIEW",
+  "untested": "物理输入、实际读屏软件、独立 EXE 冷启动、全词条及整页视觉，缺标记仅展示函数",
+  "report": "management/reviews/desktop/TASK-504/967b22c4dce9e69213d2eb66aaa1a7d092e11180.md"
+}

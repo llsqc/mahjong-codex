@@ -3,7 +3,7 @@
   "sha": "595f16c94c3e838c6e81ffe3b17263dabb398ba1",
   "reviewer": "qa",
   "result": "PASS",
-  "checks": "Compare.dll --window 22+21 通过，风险正文开合 24 项通过，交付清单 523 项一致。",
+  "checks": "第二版 Batch31-Readability-2，CheckJoint.dll --library-window 20/20。Compare.dll --window 22+21 通过，风险正文开合 24 项通过，交付清单 523 项一致。",
   "untested": "未做真实对局、真实日志、实发、全测、旧版进程切换、全量 DPI 视觉签核或发布。",
   "report": "management/reviews/qa/TASK-503/595f16c94c3e838c6e81ffe3b17263dabb398ba1.md"
 }

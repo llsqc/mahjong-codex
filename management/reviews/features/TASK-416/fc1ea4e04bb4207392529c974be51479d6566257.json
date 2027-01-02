@@ -1,9 +1,0 @@
-{
-  "task": "TASK-416",
-  "sha": "fc1ea4e04bb4207392529c974be51479d6566257",
-  "reviewer": "features",
-  "result": "PASS",
-  "checks": "第二版清单523/523、运行时479/479，联合3项及独立3项通过，第42项组合9/9、恢复7/7，74词204关联、四档振听图签及查词返回通过。",
-  "untested": "第二版未重复长时 window、layout，未独立验125%、全页视觉、系统读屏、单启EXE、整包回退，未实发或全测。",
-  "report": "management/reviews/features/TASK-416/fc1ea4e04bb4207392529c974be51479d6566257.md"
-}

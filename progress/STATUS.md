@@ -1,8 +1,10 @@
-# 项目进度 · 第40批匿名候选与发布前核对
+# 项目进度 · 第41批轻量版与版权署名
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
 
-第40批 [TASK-710](../reports/TASK-710/README.md) 统一为 v0.1.0-rc.1 本地候选 2。[一级复核](../management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md)记录独立匿名源码、两次复建、签名与查词。以[本批草稿](../reports/TASK-710/RELEASE-DRAFT.md)所列匿名主包为准。未签名、未批准发布。
+第41批 [TASK-711](../reports/TASK-711/README.md) 已完成自有部分 Apache-2.0 署名和 apphost 声明。[当前候选](../reports/TASK-711/RELEASE-DRAFT.md)为 Lite v0.1.0-rc.1 本地候选 3，需另装 .NET 10 桌面运行时。[一级复验](../management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md)通过匿名重建、隔离启动与查词。未签名，未批准发布。
+
+第40批 [TASK-710](../reports/TASK-710/README.md) 统一为 v0.1.0-rc.1 本地候选 2。[一级复核](../management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md)记录独立匿名源码、两次复建、签名与查词。[当时的便携包](../reports/TASK-710/RELEASE-DRAFT.md)保留回退。未签名、未批准发布。
 
 第39批 [TASK-709](../reports/TASK-709/README.md) 使用 553544e 离线构建，独立复建逐文件一致。[一级开窗与回退记录](../management/reviews/control/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md)覆盖查词、合成练习、复盘和跨目录回退。[发行草稿](../reports/TASK-709/RELEASE-DRAFT.md)仅供本地评审。未改产品，未公开。
 

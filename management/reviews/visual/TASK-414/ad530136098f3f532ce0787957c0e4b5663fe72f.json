@@ -1,0 +1,9 @@
+{
+  "task": "TASK-414",
+  "sha": "ad530136098f3f532ce0787957c0e4b5663fe72f",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "Batch32-Layout-1，CheckJoint 五组通过。独立六档客户区与原 1120 外窗 7/7，三页对照 18/18，标题、数字单位同排和键盘查词通过，0 失败。",
+  "untested": "产品 EXE 启动、系统 125% 原生边框及跨屏、物理输入、实际输入法、全部文案组合、实机、真实推理及全测。",
+  "report": "management/reviews/visual/TASK-414/ad530136098f3f532ce0787957c0e4b5663fe72f.md"
+}

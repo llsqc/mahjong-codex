@@ -14,3 +14,4 @@
 | [TASK-707 统一日志版许可隐私与本地发行验收](../../tasks/TASK-707.md) | P0 | DONE | qa-707 | TASK-706 |
 | [TASK-708 中文项目首页与初次使用指南](../../tasks/TASK-708.md) | P0 | DONE | qa-708 | TASK-707 |
 | [TASK-709 发行候选离线复建和静态验收](../../tasks/TASK-709.md) | P0 | DONE | qa-709 | TASK-708 |
+| [TASK-710 统一版预发布版本和发行前核验](../../tasks/TASK-710.md) | P0 | READY | - | TASK-709 |

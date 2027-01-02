@@ -1,6 +1,7 @@
 <Project>
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'App'">
-    <AppHostDotNetSearch>AppLocal;AppRelative</AppHostDotNetSearch>
-    <AppHostRelativeDotNet>runtime</AppHostRelativeDotNet>
+    <AppHostDotNetSearch Condition="'$(AkagiLogClient)' == 'true'">EnvironmentVariable;Global</AppHostDotNetSearch>
+    <AppHostDotNetSearch Condition="'$(AkagiLogClient)' != 'true'">AppLocal;AppRelative</AppHostDotNetSearch>
+    <AppHostRelativeDotNet Condition="'$(AkagiLogClient)' != 'true'">runtime</AppHostRelativeDotNet>
   </PropertyGroup>
 </Project>

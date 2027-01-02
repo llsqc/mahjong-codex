@@ -1,6 +1,6 @@
 # TASK-711 轻量版预发布构建与匿名署名
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 release
 依赖 TASK-710
@@ -37,4 +37,4 @@ qa，integration/qa，control 独立复核。
 
 ## 进度
 
-待指派。
+绑定确认，核对系统框架宿主及轻量包。

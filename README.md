@@ -2,7 +2,7 @@
 
 MahjongCodex 是 Windows x64 上的日麻练习助手。你可以查麻将术语、对照自己和 Akagi 在同一巡的舍牌选择，也可以在本人获准的**雀魂网页四人 AI 练习**中查看建议。助手不操作网页，不代打，不用于真人对局。
 
-**当前统一日志版尚未公开发行。** 本页介绍这份源码对应的本地候选，旧版入口和演示流程可能不同。
+**当前首选为 Lite 轻量版，未签名，尚未公开发行。** 运行前请另装微软官方 [.NET Desktop Runtime 10.0.x](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)（Windows x64，建议最新补丁）。旧便携包自带运行时，仅保留作回退。
 
 [使用指南](docs/usage.md) · [构建说明](migration/package/Build.md) · [隐私与本机数据](PRIVACY.md) · [变更记录](CHANGELOG.md)
 
@@ -25,4 +25,4 @@ MahjongCodex 是 Windows x64 上的日麻练习助手。你可以查麻将术语
 - [常见问题](docs/usage.md#常见问题) · [报告问题](.github/ISSUE_TEMPLATE/bug_report.md) · [提出建议](.github/ISSUE_TEMPLATE/feature_request.md) · [参与贡献](CONTRIBUTING.md)
 - [架构](docs/02-architecture.md) · [接口](docs/04-contracts.md) · [工作流](docs/05-workflow.md) · [维护交接](HOME.md) · [发行检查](RELEASE.md)
 
-有权许可的自有部分采用 [Apache-2.0](LICENSE)。详见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。
+Copyright (c) 2026–2027 MahjongCodex contributors。自有代码、文档和合成截图采用 [Apache-2.0](LICENSE)。详见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。

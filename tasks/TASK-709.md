@@ -1,10 +1,10 @@
 # TASK-709 发行候选离线复建和静态验收
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 release
 依赖 TASK-708
-工作树 -
+工作树 qa-709
 
 ## 归属
 

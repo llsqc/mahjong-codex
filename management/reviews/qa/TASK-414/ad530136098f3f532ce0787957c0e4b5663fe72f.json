@@ -1,0 +1,9 @@
+{
+  "task": "TASK-414",
+  "sha": "ad530136098f3f532ce0787957c0e4b5663fe72f",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "Batch32-Layout-1，CheckJoint.dll --layout 1120 多10张同一行，标题各一次，扫宽 1350/1350。--library 49 词、--library-window 20 项、--midpoint 3 组、--window 5 组、无参 11 项通过，清单 523 项一致。",
+  "untested": "仅合成数据和模拟客户端。未实发、未读真实日志、未对局、未全测，未启动旧版用户入口或切换存档。仅实测 168 DPI，未签视觉路线的多比例逐页验收。",
+  "report": "management/reviews/qa/TASK-414/ad530136098f3f532ce0787957c0e4b5663fe72f.md"
+}

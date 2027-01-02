@@ -20,3 +20,9 @@
 ## desktop R1 独立复验
 
 当前 REVIEW 改为 5a0fb8f2bfce54a584871899a54b6999828cbdbb。旧 SHA 退回决定 e51c01d 保留。生产仅 ComparisonCopy 未立直说明一行变更。按报告命令在本线 scratch/review505r1 独立导出 R1，Release 零警告错误，off.txt 离屏 23/23，window.txt 互斥含窗 31/31。与旧 window.txt 逐行对比，只有 33 过与 33-pon 同牌碰两行变化，均说明临时振听解除前所有待牌不能荣和，已立直与未知不变。人工查看 scratch/copy/ron.png，760×720、175% 正文完整。待新包重验与跨线复核，未合入。
+
+## 第34批本线最终验收 · DONE
+
+开发 5a0fb8f2bfce54a584871899a54b6999828cbdbb，配对 TASK-416 1f1287230d2638aea6fc4b419a0ec1303a4354b2。核对 desktop、visual、qa 三份第三版 PASS 与包 SHA256 CCE68E8FD96D6E8BC6FBA0C0BD5E802AB5A3FC502BA84FDB5E73CEA734E5162A。管理 audit 和 accept 通过，仅合入 TASK-505。交接新增冲突已核实本线包含开发全文和二级追加段，保留双方记录、委托、旧版退回与复验结果。
+
+暂存候选树 d4608ba7eedd836708e2f0742a0db2de526e9a38 的 dotnet、tests、reports 与开发 SHA 无差异。git archive 至本线 scratch/merge505，按 reports/TASK-505/README.md 用离线源 Release 复跑。211 指定单例 1/1、504 离屏 81/81、505 离屏 23/23、含窗 31/31（含前 23 项），窗口输出与第三版逐行相同。该目录 211.txt、m1.txt、off.txt、window.txt 及 scratch/copy/*.png 保留。仅合成复验，实际练习房选项、物理输入与真实环境未测。未推送、发布或清理，desktop 本批停派。

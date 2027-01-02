@@ -1,6 +1,6 @@
 # TASK-505 桌面比较及顺位文案终审
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-504
@@ -19,3 +19,5 @@ desktop 二级，visual、qa 独立复核，management/orders/TASK-505.json。�
 已完成18项核对。证据及未测项见 reports/TASK-505/README.md。等待二级复验及 visual、qa 独立复核。
 
 QA 退回 dce1f4b 后，原卡 REVIEW → ACTIVE → REVIEW。仅修订第33项未立直过和说明及两项精确断言。R1 离屏 23/23 通过，待新版复核。
+
+第三版 desktop、visual、qa 已通过。按完整 R1 提交验收并复跑合并候选，结果见 progress/handoffs/TASK-505.md。本卡 DONE。

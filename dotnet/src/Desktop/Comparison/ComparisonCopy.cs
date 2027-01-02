@@ -24,7 +24,7 @@ internal static class ComparisonCopy
         var missed = !offeredRon ? "" : state.Riichi?[state.Self] switch
         {
             true => "你已立直。如果这次放弃荣和，就会进入立直振听，本局不能再荣和。",
-            false => "如果这次放弃荣和，在你下次摸牌前就不能再荣和。这段状态称为临时振听。",
+            false => "如果这次放弃荣和，你会进入临时振听。解除前，所有待牌都不能荣和。",
             null => "如果这次放弃荣和，你会进入振听。由于无法确认你是否已立直，也无法判断振听会持续多久。"
         };
         var name = move.Tile == null ? "" : TileLabel.Describe(move.Tile).Name;

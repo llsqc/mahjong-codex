@@ -90,14 +90,14 @@ static class Program
         Check(multiple.Explanation.Contains("吃、碰") && multiple.Explanation.Contains("门前"),"multi");
         var skip=Turn(Hand(true),Pass,Ron,Pon);
         var missed=Model("33",skip);
-        Check(missed.Explanation=="如果这次放弃荣和，在你下次摸牌前就不能再荣和。这段状态称为临时振听。","temporary");
+        Check(missed.Explanation=="如果这次放弃荣和，你会进入临时振听。解除前，所有待牌都不能荣和。","temporary");
         Check(!missed.Explanation.Contains("不碰") && missed.Comparison=="如果选择荣和，本局就此结束。","ron priority");
         var lockedPass=Model("33-locked",Turn(Hand(true,locked:true),Pass,Ron));
         Check(lockedPass.Explanation.Contains("立直振听，本局不能再荣和") && !lockedPass.Explanation.Contains("临时"),"riichi");
         var unknown=Model("33-unknown",Turn(Hand(true,locked:null),Pass,Ron));
         Check(unknown.Explanation.Contains("无法判断振听会持续多久") && !unknown.Explanation.Contains("临时"),"unknown");
         var ponRon=Model("33-pon",Turn(Hand(true),Pon,Ron,Pass));
-        Check(ponRon.Explanation.StartsWith("如果这次放弃荣和") && ponRon.Explanation.Contains("一副刻子"),"same tile");
+        Check(ponRon.Explanation=="如果这次放弃荣和，你会进入临时振听。解除前，所有待牌都不能荣和。碰二筒可以凑成一副刻子，但会失去门前状态。","same tile");
         var panel=new PanelModel(new(),new());
         void Score(string expected,params int?[] scores)
         {

@@ -1,0 +1,9 @@
+{
+  "task": "TASK-709",
+  "sha": "80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7",
+  "reviewer": "control",
+  "result": "PASS",
+  "checks": "干净克隆构建、整包校验、离线开窗查词、合成练习、复盘和回退",
+  "untested": "权利审核、签名、全新系统、外部客户端、真实对局和外部推理、发布",
+  "report": "management/reviews/control/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md"
+}

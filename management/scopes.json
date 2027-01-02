@@ -151,7 +151,8 @@
     "exceptions": {
       "TASK-706": ["build.cmd", ".gitignore"],
       "TASK-707": ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "PRIVACY.md", "RELEASE.md", "tests/TASK-706/verify.py"],
-      "TASK-708": ["README.md", "docs/usage.md", "docs/images/review.png", "CONTRIBUTING.md", "CHANGELOG.md", ".github/ISSUE_TEMPLATE/bug_report.md", ".github/ISSUE_TEMPLATE/feature_request.md", ".github/PULL_REQUEST_TEMPLATE.md"]
+      "TASK-708": ["README.md", "docs/usage.md", "docs/images/review.png", "CONTRIBUTING.md", "CHANGELOG.md", ".github/ISSUE_TEMPLATE/bug_report.md", ".github/ISSUE_TEMPLATE/feature_request.md", ".github/PULL_REQUEST_TEMPLATE.md"],
+      "TASK-710": ["RELEASE.md", "THIRD_PARTY_NOTICES.md", "PRIVACY.md", "NOTICE", "CHANGELOG.md"]
     },
     "enabled": true
   }

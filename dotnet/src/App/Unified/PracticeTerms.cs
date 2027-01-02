@@ -86,7 +86,7 @@ public sealed partial class PracticePane
     // Use a text flow rather than a row of buttons so words wrap with the source sentence.
     internal FrameworkElement TermText(string value)
     {
-        var host=new StackPanel();
+        var host=new QuantityPanel();
         var body=new TextBlock{TextWrapping=TextWrapping.Wrap};
         host.Children.Add(body);
         LinkWords(body,value,host,false);
@@ -125,6 +125,7 @@ public sealed partial class PracticePane
             i+=word.Length;
         }
         block.Inlines.Add(new Run(value[start..]));
+        if(host is QuantityPanel panel) panel.Track(block,value);
         if(previous!=null && !seen.Contains(previous.Id)) CloseBrief();
     }
 

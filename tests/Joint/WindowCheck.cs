@@ -9,7 +9,7 @@ using MahjongCodex.Practice;
 
 static partial class WindowCheck
 {
-    public static Task Run(string root,string[] rows,bool library=false)
+    public static Task Run(string root,string[] rows,bool library=false,bool layout=false)
     {
         var done=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread=new Thread(() =>
@@ -19,7 +19,8 @@ static partial class WindowCheck
             {
                 try
                 {
-                    if(library)
+                    if(layout) await LayoutCheck(root,rows);
+                    else if(library)
                     {
                         await ScrollChecks(root,1120,760);
                         await ScrollChecks(root,760,720);

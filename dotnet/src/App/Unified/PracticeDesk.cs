@@ -113,7 +113,7 @@ public sealed partial class PracticePane
             bar.Children.Add(controls);
             bar.Children.Add(caption);
             desk.Children.Add(bar);
-            desk.Children.Add(Column(info));
+            desk.Children.Add(new QuantityPanel { Children={info} });
             return;
         }
         desk.Children.Add(area);
@@ -250,7 +250,7 @@ public sealed partial class PracticePane
     void LiveDesk(BoardFrame frame)
     {
         caption.Text=frame.Action.Contains("已过期") ? "等待下一次决策" : frame.Status+"   ·   "+frame.Action;
-        if(frame.SuggestedIndex>=0) caption.Text="本巡建议";
+        if(frame.SuggestedIndex>=0) caption.Text="本巡概览";
         if(frame.Dora.Length>0) caption.Text+="      宝牌指示  "+string.Join("  ",frame.Dora.Select(t=>MoveText(PracticeText.TileName(t))));
     }
 
@@ -274,7 +274,7 @@ public sealed partial class PracticePane
         else
         {
             var summary=Text("");
-            var host=Column(summary);
+            var host=new QuantityPanel { Children={summary} };
             LinkWords(summary,ReviewCopy(play,detail),host,true);
             area.Children.Add(Panel(Text(ReviewTitle(play),"Heading"),host,
                 Text("匹配只表示收到了同巡参考。分歧包括不同的舍牌和同牌的不同出法，不能据此判断对错。","Caption")));

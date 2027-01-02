@@ -4,8 +4,8 @@
 
 ## 当前交接快照
 
-- 2027-01-02 17:09（本机 UTC+8），一级，第32批两处排版修正已本地交付。复核全文与 Git 证据。按用户明确授权复用四条原二级，features 组织原三级在 feat-414 独立完成 TASK-414 ad53013。四方同包 PASS，accept、合并后定向复验、管理 refresh/check/verify 和差异检查通过。features bc53b0e、desktop 61aeae2、visual e095b10、qa 3770d80 已整合到 c2c418c，业务、测试和打包源码与验收版一致。
-- [本批验收](docs/layout-review.md)对应主仓 scratch/Batch32-Layout-1。页首改为“本巡概览”，推荐卡仍为“本巡建议”。保留[第31批](docs/full-delivery-review.md) Batch31-Readability-2 可直接回退。极窄正文、超长数值仍可能折行。未实发、未读取真实日志或对局，125% 仅测 WPF 内容布局。四线停工，三级解绑，撤回本批放行，六冻结不变。本次复核 9275927、设计、源码与验收记录，业务无变化，未分发、开窗或重测。建议先审查正文完整性、词条示例与别名歧义，再评估查词覆盖及重入定位。新开发、分发、开窗和实测须按新授权执行。
+- 2027-01-02 17:34（本机 UTC+8），一级，第32批两处排版修正已本地交付。复核全文与 Git 证据。按用户明确授权复用四条原二级，features 组织原三级在 feat-414 独立完成 TASK-414 ad53013。四方同包 PASS，accept、合并后定向复验、管理 refresh/check/verify 和差异检查通过。features bc53b0e、desktop 61aeae2、visual e095b10、qa 3770d80 已整合到 c2c418c，业务、测试和打包源码与验收版一致。
+- [本批验收](docs/layout-review.md)对应主仓 scratch/Batch32-Layout-1。页首改为“本巡概览”，推荐卡仍为“本巡建议”。保留[第31批](docs/full-delivery-review.md) Batch31-Readability-2 可直接回退。极窄正文、超长数值仍可能折行。未实发、未读取真实日志或对局，125% 仅测 WPF 内容布局。四线停工，三级解绑，撤回本批放行，六冻结不变。本次按用户要求完成[第五阶段文案审查](docs/phase5-copy-audit.md)，基于 0c69d6c 核对实际交付路径、既有证据与全文。70 项建议含 5 项优先处理，本机筛选版 scratch/phase5-audit/index.html。建议先核对异常筛选和记录缺失含义，下一阶段另审词条。未改业务、未派单、未开窗。等待反馈，新开发、分发和实测须按新授权执行。
 - main、缓存 origin/main 与 origin/integration/control 仍为 PR #8 后 1ba1e4a。未刷新远端，未推送或发布。上轮 handover 返回 1，多条历史分支缺远端或有本地差异，换机前逐树核对，不重置。交接、方案、业务和报告仅在本地总控分支。首版首屏裁剪已修复，勿将中期或首版当交付版。总控按本次文件单独提交收尾，便携包、截图及复测缓存留在本机。
 - 前任已按[空间管理](docs/space-management.md)清理。本轮仅复核旧版目录清单，以下空间数值为历史证据。
 - 主仓 scratch 的 Batch30-Action-1 与 Batch30-TwoTurns-1 各 523 项清单通过。保留 Akagi、模型、历史对局、配置、截图、扩展和开发工具。51 份旧包或验证目录的重复 runtime 已移除，旧包重新运行需按清单补回。仅清理已核验的临时副本、压缩包和编译缓存。3 套独立旧 PR 恢复验证克隆已回收，不含主仓登记树。

@@ -1,5 +1,7 @@
 # 第33批 · 麻将知识库与文案 M1 中期检查
 
+> 历史记录。用户已取消后段扩充，按[第34批](copy-final-review.md)保留74词，文案专项已收尾。
+
 按[7.4计划](readability-v2-delivery-plan.md)及[本批范围](knowledge-m1-scope.md)，供用户在 Windows x64 检查。正式交付基线仍为第32批。开发卡维持 REVIEW，不合入、不发布。
 
 ## 从程序打开

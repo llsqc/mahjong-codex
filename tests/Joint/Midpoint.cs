@@ -14,6 +14,8 @@ using MahjongCodex.Replay;
 
 static partial class Midpoint
 {
+    internal static bool FinalCopy=>typeof(PracticePane).GetMethod("LogConsent",BindingFlags.Static|BindingFlags.NonPublic)!=null;
+    internal static string OneTurn=>FinalCopy?"本局第1次舍牌 · 全场第1次，共1次。":"1 / 1";
     const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
     static T Field<T>(object o,string name)=>(T)o.GetType().GetField(name,Hidden)!.GetValue(o)!;
     static object? Call(object o,string name,params object?[] args)=>o.GetType().GetMethod(name,Hidden)!.Invoke(o,args);
@@ -174,6 +176,12 @@ static partial class Midpoint
         Check(Visible().Contains("只读"),"log mode");
         Call(pane,"ShowAnalysis",session,null,false,true,false,null,false);
         Check(Visible().Contains("本地 Akagi"),"local mode");
+        const string pause="本场联合分析已暂停。接下来只显示 Akagi 的建议。（原因：adapter_failure）";
+        if(FinalCopy)
+        {
+            Call(pane,"ShowAnalysis",session,"本场 Codex 暂停（adapter_failure）· 仅显示 Akagi",true,false,false,null,false);
+            Check(Visible()==pause,"paused without suggestion "+Visible());
+        }
         await Push(rows.Take(3));
         Check(joint.Requests==0,"unexpected request");
         await Push([rows[3]]);
@@ -184,7 +192,7 @@ static partial class Midpoint
         foreach(var (code,copy) in new[]{
             ("Codex 未返回有效建议（timeout）· 仅显示 Akagi","Codex 未能及时返回结果（timeout），本巡仍显示 Akagi 的建议。"),
             ("Codex 未返回有效建议（busy）· 仅显示 Akagi","Codex 未返回有效建议（busy）。本巡仍显示 Akagi 的建议。"),
-            ("本场 Codex 暂停（adapter_failure）· 仅显示 Akagi","本场 Codex 暂停（adapter_failure）。本场仅显示 Akagi 的建议。")})
+            ("本场 Codex 暂停（adapter_failure）· 仅显示 Akagi",FinalCopy?pause:"本场 Codex 暂停（adapter_failure）。本场仅显示 Akagi 的建议。")})
         {
             Call(pane,"ShowAnalysis",session,code,true,false,false,null,false);
             Check(Visible()==Version("Akagi 建议摸切五万。"+(code.Contains("timeout")?"Codex 未能在本巡时限内返回结果，当前仍显示 Akagi 的建议。（错误码：timeout）":copy),"本巡 Akagi 建议摸切五万。"+copy),"diagnostic "+Visible());
@@ -305,7 +313,8 @@ static partial class Midpoint
         hands.SelectedIndex=1;
         filter.SelectedIndex=1;
         Check(Copy().Contains("出牌方式不同"),"same tile");
-        Click(pane,"下一巡");
+        Click(pane,FinalCopy?"下一条":"下一巡");
+        if(FinalCopy) Check(pane.Status=="第1局 · 本局第3次舍牌 · 第2条分歧，共2条。","disagreement "+pane.Status);
         var before=Copy();
         Lookup(Walk<TextBlock>(pane).Single(t=>Contents(t).StartsWith("你手切东")),"手切");
         Layout();

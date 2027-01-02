@@ -26,11 +26,23 @@ static partial class Midpoint
         Act("保存设置","刷新");
         Check(AkagiSetup.Load(home).Discover,"saved discovery");
         discovery.IsChecked=false;
-        Check(!Act("保存设置","选文件").Contains("刷新") && !AkagiSetup.Load(home).Discover,"manual");
+        Check(!Act("保存设置",FinalCopy?"选择日志文件":"选文件").Contains("刷新") && !AkagiSetup.Load(home).Discover,"manual");
         // Invalid local path is rejected before any process check or launch.
         Walk<TextBox>(settings).First().Text="invalid";
         Act("保存设置","未能保存");
-        Act("启动完整 Akagi","未能启动");
+        Act(FinalCopy?"启动原版 Akagi":"启动完整 Akagi","未能启动");
+        if(FinalCopy)
+        {
+            var method=typeof(PracticePane).GetMethod("LogConsent",BindingFlags.Static|BindingFlags.NonPublic)!;
+            foreach(bool cloud in new[]{true,false})
+            {
+                string mode=cloud?"联合分析":"仅本地 Akagi";
+                var consent=(string)method.Invoke(null,["hanchan","synthetic",mode,cloud])!;
+                Check(new[]{mode,"synthetic","新追加的一场练习","在本机记录手牌、参考、时延与点数","不会代替你操作网页",
+                    cloud?"手牌、公开局面、合法动作、本地计算结果和 Akagi 的建议发送给 Codex。每次有效决策最多请求一次，会消耗当前订阅额度。":
+                    "不调用 Codex，也不消耗 Codex 订阅额度。"}.All(consent.Contains),"consent "+consent);
+            }
+        }
         var journal=new JournalCommands(home,new Dictionary<string,DemoMatch>());
         using var output=new StringWriter();
         var existing=Path.Combine(home,"match-1.mcj");
@@ -50,8 +62,13 @@ static partial class Midpoint
         string Copy()=>string.Join(" ",Walk<TextBlock>(area).Select(x=>x.Text));
         string Info()=>Field<TextBlock>(pane,"info").Text;
         filter.SelectedIndex=1;
-        Check(Copy().Contains("本次筛选没有结果") && !Copy().Contains("无法读取"),"no match");
+        Check(Copy().Contains(FinalCopy?"本场没有符合条件的舍牌":"本次筛选没有结果") && !Copy().Contains("无法读取"),"no match");
         Console.WriteLine(Copy());
+        if(FinalCopy)
+        {
+            Field<ComboBox>(pane,"hands").SelectedIndex=1;
+            Check(Copy().Contains("本局没有符合条件的舍牌"),"no match in selected hand");
+        }
         Call(pane,"LoadGame",999L);
         Check(Copy().Contains("无法读取") && !Copy().Contains("筛选"),"unreadable");
         Console.WriteLine(Copy());
@@ -78,7 +95,7 @@ static partial class Midpoint
         Game(game);
         Check(Field<int[]>(pane,"indices").Length==6,"all turns");
         Call(pane,"Step",5);
-        Check(Info().Contains("根据日志重建") && !Copy().Contains("首次显示时间"),"rebuilt evidence");
+        Check(Info().Contains(FinalCopy?"本巡由日志重建，无法确认建议当时的首次显示时间。":"根据日志重建") && !Copy().Contains("首次显示时间"),"rebuilt evidence");
         filter.SelectedIndex=2;
         Check(Field<int[]>(pane,"indices") is [0,2,3,4] && Info().Contains("仅检查实时"),"issue turns");
         string Report(PracticeGame item,bool issues)
@@ -91,9 +108,34 @@ static partial class Midpoint
         var all=Report(game,false);
         foreach(int i in Enumerable.Range(1,6))
             Check(issue.Contains("· 舍牌 "+i+" ")==(i is 1 or 3 or 4 or 5) && all.Contains("· 舍牌 "+i+" "),"issue details "+i);
-        Check(all.Contains("日志重建 · 普通") && all.Contains("无法确认当时的显示时间"),"rebuilt timing");
+        Check(all.Contains("日志重建 · 普通") && all.Contains(FinalCopy?"无法确认建议当时的首次显示时间。":"无法确认当时的显示时间"),"rebuilt timing");
         Check(!Report(game with {LivePlays=0},true).Contains("· 舍牌 "),"all rebuilt");
         Console.WriteLine("40 both 1,3,4,5 / 6; 249 included, 250 excluded, all-rebuilt issues 0");
+        if(FinalCopy)
+        {
+            Check(Info().Contains("缺少局末点数 · 本局第1次舍牌 · 第1条提示异常，共4条。"),"issue position "+Info());
+            Check(issue.Contains("重建部分无法确认当时的显示时间") && all.Contains("全场共舍牌6次，其中1次没有同巡参考，0次与参考不同。") &&
+                all.Contains("5/6") && all.Contains("2/5次") && all.Contains("1次在首次显示后不足250毫秒") &&
+                all.Contains("第95百分位为751毫秒") && all.Contains("记录到首次显示时间3次"),"statistics "+all);
+            var rebuilt=Report(game with {LivePlays=0},false);
+            Check(rebuilt.Contains("没有实时舍牌记录") && !rebuilt.Contains("未记录首次显示时间") &&
+                !rebuilt.Contains("记录到首次显示时间0次") && !rebuilt.Contains("百分位"),"rebuilt denominator");
+            var misses=Report(game with {
+                Plays=[new(1,1,"5m",true,null,null),new(1,2,"5m",true,null,null)],
+                Rounds=[new("E",1,0,[25000,25000,25000,25000],[26000,24000,25000,25000],"win")],
+                LivePlays=null,LiveOperations=null,
+                Details=[Detail(null,false,null) with {MissReason="repeated_early"},Detail(null,false,null) with {MissReason="no_window"}]
+            },false);
+            Check(misses.Contains("同牌重复时建议提前到达 1") && misses.Contains("未将它用于这一巡") &&
+                misses.Contains("未能确定这一巡的决策时点") && misses.Contains("没有可用的首次显示时间记录") &&
+                misses.Contains($"{25000:N0} → {26000:N0}") && !misses.Contains("百分位"),"misses "+misses);
+            var id=Guid.NewGuid();
+            PracticeJournal.SaveCheckpoint(home,id,new("hanchan",1,[new(1,1,"5m",true,null,null)]));
+            var recovery=(Border)Call(app,"Recovery")!;
+            var record=Walk<TextBox>(recovery).Single(x=>x.IsReadOnly).Text;
+            Check(record.Contains("未完成的练习记录 · "+id.ToString("N")[..8]) && !record.Contains("#0"),"checkpoint "+record);
+            Console.WriteLine("consent both; filters; checkpoint short id; rebuilt, no sample, P95, 249/250; miss reasons PASS");
+        }
         var describe=typeof(ClientPages).GetMethod("OperationText",BindingFlags.Static|BindingFlags.NonPublic)!;
         string Show(string scope,string outcome,string? suggested=null,string? actual=null,int? match=null,int? display=null)
         {

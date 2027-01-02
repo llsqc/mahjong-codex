@@ -169,7 +169,7 @@ static partial class WindowCheck
             await Task.Delay(750);
             CheckPosition("review",review);
             if(modern && !word.IsKeyboardFocused) throw new Exception("lost review focus");
-            if(!pane.Status.Contains("1 / 1") || tabs.SelectedIndex!=1) throw new Exception("lost turn");
+            if(!pane.Status.Contains(Midpoint.OneTurn) || tabs.SelectedIndex!=1) throw new Exception("lost turn");
         }
         finally { window.Close(); }
     }

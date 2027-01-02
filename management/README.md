@@ -18,7 +18,7 @@ python -B scripts/manage.py handover
 
 ## 空间交接
 
-验收与换机前按[本机空间管理](../docs/space-management.md)核对空间预算、可用双版本和待回收目录。管理检查通过不代表可删除。
+验收与换机前按[本机空间管理](../docs/space-management.md)核对空间预算、可用双版本和待回收目录。管理检查通过不代表可删除。完成批次按[集中归档与回收](../docs/space-management.md#三级任务集中归档与回收)建立主仓 scratch/archives/ 本地索引，先验证资料与 Git 备份可恢复，再按授权逐项回收。scripts/integrate.py 的 archive 命令仅覆盖单树 Git 备份和移除，不能代替独有资料归档、分支删除授权及完整性复核。
 
 ## 本机绑定
 

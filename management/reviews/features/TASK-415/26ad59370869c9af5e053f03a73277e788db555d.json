@@ -1,0 +1,9 @@
+{
+  "task": "TASK-415",
+  "sha": "26ad59370869c9af5e053f03a73277e788db555d",
+  "reviewer": "features",
+  "result": "FAIL",
+  "checks": "原包四档实窗复测，三档选中现物位于可视区外。退回原卡修复与回归。",
+  "untested": "新版本及并发焦点稳定性待重验",
+  "report": "management/reviews/features/TASK-415/26ad59370869c9af5e053f03a73277e788db555d.md"
+}

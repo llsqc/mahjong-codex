@@ -10,6 +10,7 @@ using MahjongCodex.App.Unified;
 using MahjongCodex.Desktop.Comparison;
 using MahjongCodex.Domain;
 using MahjongCodex.Practice;
+using MahjongCodex.Replay;
 
 static partial class WindowCheck
 {
@@ -76,6 +77,33 @@ static partial class WindowCheck
         {
             await Task.Delay(150);
             var content=(FrameworkElement)window.Content;
+            if(Midpoint.ReviewFix)
+            {
+                PracticeJournal.Save(root,new("hanchan",1,[new(1,5,"5m",true,"5m",true),
+                    new(1,10,"5m",false,"5m",true),new(1,15,"1z",false,"5m",true),new(1,20,"2s",false,null,null)]));
+                var tabs=(TabControl)window.FindName("Surface");
+                tabs.SelectedIndex=1;
+                await Task.Delay(120);
+                var info=(TextBlock)typeof(PracticePane).GetField("info",hidden)!.GetValue(pane)!;
+                ((ComboBox)typeof(PracticePane).GetField("hands",hidden)!.GetValue(pane)!).SelectedIndex=1;
+                ((ComboBox)typeof(PracticePane).GetField("filter",hidden)!.GetValue(pane)!).SelectedIndex=1;
+                Press((Button)typeof(PracticePane).GetField("next",hidden)!.GetValue(pane)!);
+                const string title="逐巡复盘     /     记录 #1 · 全场4次舍牌中，3次有同巡参考，2次与参考不同";
+                const string position="第1局 · 本局第3次舍牌 · 第2条分歧，共2条。";
+                foreach(var (w,h) in new[]{(580,740),(760,720),(1120,760),(1440,900)})
+                {
+                    window.Width+=w-content.ActualWidth;
+                    window.Height+=h-content.ActualHeight;
+                    await Task.Delay(180);
+                    content.UpdateLayout();
+                    Check(Math.Round(content.ActualWidth)==w && Math.Round(content.ActualHeight)==h,"review viewport");
+                    Console.WriteLine($"43 review {content.RenderSize} DPI {VisualTreeHelper.GetDpi(content).PixelsPerInchX}");
+                    foreach(string token in new[]{"4次","3次","2次"}) Positions(caption,title,token);
+                    foreach(string token in new[]{"1局","3次","2条","共2条"}) Positions(info,position,token);
+                }
+                tabs.SelectedIndex=0;
+                await Task.Delay(120);
+            }
             window.Width=1120;
             window.Height=760;
             await Task.Delay(250);
@@ -88,16 +116,27 @@ static partial class WindowCheck
             await Until(()=>fake.Count==1 && pane.Status.Contains("Codex 分析中"));
             Titles("pending");
             gate.SetResult();
-            await Until(()=>compare.DataContext is ComparisonModel {Comparison:var text} && text.Contains("多10张"));
+            await Until(()=>compare.DataContext is ComparisonModel pair && (pair.Comparison.Contains("多10张") || pair.Explanation.Contains("多10张")));
             Press((ToggleButton)compare.FindName("Versus"));
             await Task.Delay(200);
             Titles("split");
-            var host=(ContentControl)compare.FindName("DifferenceBody");
-            var body=Descendants(host).OfType<TextBlock>().Single(t=>t.IsVisible && t.Text.Contains("多10张"));
             var model=(ComparisonModel)compare.DataContext;
-            Console.WriteLine(model.Comparison);
+            bool revised=model.Explanation.Contains("多10张");
+            var expected=revised ? model.Explanation : model.Comparison;
+            var host=(ContentControl)compare.FindName(revised?"ExplanationBody":"DifferenceBody");
+            var body=Descendants(host).OfType<TextBlock>().Single(t=>t.IsVisible && t.Text.Contains("多10张"));
+            var difference=(ContentControl)compare.FindName("DifferenceBody");
+            void MeasureBodies()
+            {
+                Positions(body,expected,"多10张。");
+                if(!revised) return;
+                var expanded=Descendants(difference).OfType<TextBlock>().Single(t=>t.IsVisible && t.Text==model.Comparison);
+                foreach(string token in new[]{"24种","86张","21种","76张"})
+                    Positions(expanded,model.Comparison,token);
+            }
+            Console.WriteLine(expected+" / "+model.Comparison);
             Console.WriteLine($"outer={window.Width}x{window.Height} client={content.RenderSize}");
-            Positions(body,model.Comparison,"多10张。");
+            MeasureBodies();
             body.BringIntoView();
             await Task.Delay(150);
             var dpi=VisualTreeHelper.GetDpi(content);
@@ -114,7 +153,7 @@ static partial class WindowCheck
                 window.Width+=width-content.ActualWidth;
                 await Task.Delay(120);
                 Console.WriteLine($"viewport={content.RenderSize}");
-                Positions(body,model.Comparison,"多10张。");
+                MeasureBodies();
             }
             var originalSize=body.RenderSize;
             var term=body.Inlines.OfType<Hyperlink>().Single(l=>new TextRange(l.ContentStart,l.ContentEnd).Text=="进张上限");
@@ -122,7 +161,7 @@ static partial class WindowCheck
             typeof(Hyperlink).GetMethod("OnClick",hidden)!.Invoke(term,null);
             Check(brief.Children.Count==1,"click");
             await Task.Delay(120);
-            Positions(body,model.Comparison,"多10张。");
+            MeasureBodies();
             Check(originalSize==body.RenderSize,"resized on click");
             Press(Descendants(brief).OfType<Button>().Single(b=>Equals(b.Content,"收起")));
             Check(brief.Children.Count==0,"close");
@@ -134,7 +173,7 @@ static partial class WindowCheck
                 {RoutedEvent=Keyboard.PreviewKeyDownEvent});
             Check(brief.Children.Count==0 && term.IsKeyboardFocused,"Escape focus");
             await Task.Delay(120);
-            Positions(body,model.Comparison,"多10张。");
+            MeasureBodies();
             Check(originalSize==body.RenderSize,"resized on Escape");
             var sample=(Func<string,FrameworkElement>)window.FindResource("MahjongCodex.TermText");
             var desk=(StackPanel)pane.Content;

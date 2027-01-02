@@ -33,15 +33,22 @@ static partial class Midpoint
         TextBox Search()=>Field<TextBox>(pane,"search");
         StackPanel Detail()=>Field<StackPanel>(pane,"detail");
         bool Article(string name)=>Walk<TextBlock>(Detail()).Any(x=>x.Text==name);
+        bool modern=Results().Items.Count==74;
         void LookupName(string input,string name)
         {
             Search().Text=input;
+            if(modern) Call(pane,"OpenSelection");
             Check(Article(name),"lookup "+input);
         }
         var entries=Results().Items.Cast<ListBoxItem>().Select(x=>x.Tag!).ToArray();
         string Read(object x,string name)=>(string)x.GetType().GetProperty(name)!.GetValue(x)!;
         var ids=entries.Select(x=>Read(x,"Id")).ToHashSet();
-        Check(entries.Length==49 && ids.Count==49,"49 distinct ids");
+        Check(entries.Length==(modern?74:49) && ids.Count==entries.Length,"distinct ids");
+        var graph=entries.ToDictionary(x=>Read(x,"Id"),x=>Read(x,"Related").Split(' '));
+        var seen=new HashSet<string>();
+        void Visit(string id) { if(seen.Add(id)) foreach(string next in graph[id]) Visit(next); }
+        Visit("genbutsu");
+        Check(seen.Count==(modern?74:26) && graph.Values.Sum(x=>x.Distinct().Count())==(modern?204:100),"graph");
         foreach(var entry in entries)
         {
             var name=Read(entry,"Name");
@@ -51,19 +58,53 @@ static partial class Midpoint
             LookupName(name,name);
             LookupName(Read(entry,"Id"),name);
             foreach(string alias in Read(entry,"Names").Split('|')) LookupName(alias,name);
+            if(modern)
+            {
+                Check(Walk<Button>(Detail()).Count(b=>b.Tag is string id && links.Contains(id))==links.Length,"link buttons "+name);
+                Check(Read(entry,"Definition").Length>8 && Read(entry,"Example").Length>7 && Read(entry,"Source").Length>6,"body "+name);
+                continue;
+            }
             Check(Walk<Button>(Detail()).Count(b=>b.Content is string s && s.StartsWith("相关术语"))==links.Length,"link buttons");
             Check(Read(entry,"Definition").Length>8 && Read(entry,"Limit").Length>6 && Read(entry,"Example").Length>7 &&
                 Read(entry,"Usage").Length>8,"body "+name);
         }
         Click(pane,"清除条件");
         var group=Field<ComboBox>(pane,"categories");
-        int[] sizes=[6,7,7,6,9,9,5];
+        int[] sizes=modern?[11,13,6,12,9,8,4,5,3,3]:[6,7,7,6,9,9,5];
         for(int i=0;i<sizes.Length;i++)
         {
             group.SelectedIndex=i+1;
             Check(Results().Items.Count==sizes[i],"category "+i);
         }
         Click(pane,"清除条件");
+        if(modern)
+        {
+            LookupName("对子","对子");
+            LookupName("トイツ","对子");
+            LookupName("toitsu","对子");
+            Search().Text="役种";
+            Check(Results().Items.Count==4,"category keyword");
+            LookupName("riichi","立直");
+            Click(pane,"什么时候适合默听？");
+            Click(pane,"不立直也能荣和吗？");
+            Click(pane,"役牌");
+            Click(pane,"返回「有役」");
+            Click(pane,"返回「默听」");
+            Click(pane,"返回「立直」");
+            Check(Article("立直") && Search().Text=="riichi","reading trail");
+            LookupName("现物","现物");
+            Click(pane,"为什么四万对他安全？");
+            Click(pane,"牌河");
+            Click(pane,"可见牌");
+            Click(pane,"返回「牌河」");
+            Click(pane,"返回「舍牌振听」");
+            Click(pane,"返回「现物」");
+            Lookup(Walk<TextBlock>(Detail()).Single(x=>x.Text.StartsWith("某家打过")),"舍牌振听");
+            Click(pane,"查看完整词条");
+            Check(Article("舍牌振听"),"article inline");
+            Click(pane,"返回「现物」");
+            Check(Words(Walk<TextBlock>(factory(@"隔壁、符合、一番话。玩家名：立直。C:\牌河\现物.txt")).Single())=="","context");
+        }
         LookupName("  GeN  butsu  ","现物");
         LookupName("現物","现物");
         LookupName("げんぶつ","现物");
@@ -76,16 +117,30 @@ static partial class Midpoint
         Search().Text="现物";
         Search().RaiseEvent(new TextCompositionEventArgs(Keyboard.PrimaryDevice,composition)
             {RoutedEvent=TextCompositionManager.TextInputEvent,Handled=true});
+        if(modern)
+        {
+            Check(Article("立直振听") && Results().Items.Count==1,"IME commit list only");
+            Call(pane,"OpenSelection");
+            Call(pane,"DirectoryView");
+        }
         Check(Article("现物"),"IME commit");
+        if(modern)
+        {
+            foreach(double w in new[]{819d,820d,821d})
+            {
+                Call(pane,"FitBook",w);
+                Check((Detail().Visibility==Visibility.Visible)==(w>=820) && Article("现物") && Search().Text=="现物","breakpoint");
+            }
+        }
         Call(pane,"FitBook",720d);
         Check(Detail().Visibility==Visibility.Collapsed,"narrow directory");
         Call(pane,"OpenSelection");
         Check(Field<Border>(pane,"directory").Visibility==Visibility.Collapsed && Article("现物"),"narrow detail");
-        Click(pane,"相关术语　筋");
-        Click(pane,"相关术语　两面");
-        Click(pane,"返回上一词");
+        Click(pane,modern?"没有现物时怎么看筋？":"相关术语　筋");
+        Click(pane,modern?"两面":"相关术语　两面");
+        Click(pane,modern?"返回「筋」":"返回上一词");
         Check(Article("筋"),"related history");
-        Click(pane,"返回上一词");
+        Click(pane,modern?"返回「现物」":"返回上一词");
         Check(Article("现物"),"related origin");
         Click(pane,"返回目录");
         Check(Search().Text=="现物" && Results().Items.Count==1,"query history");
@@ -94,10 +149,10 @@ static partial class Midpoint
         Search().Text="not-a-word";
         void Empty()
         {
-            Check(Results().Items.Count==0 && Detail().Children.Count==0,"stale article");
+            Check(Results().Items.Count==0 && (modern?Article("现物") && Field<TextBlock>(pane,"outside").Visibility==Visibility.Visible:Detail().Children.Count==0),"stale article");
             Click(pane,"返回对局助手");
             Click(pane,"麻将知识库");
-            Check(Results().Items.Count==0 && Detail().Children.Count==0,"stale on re-entry");
+            Check(Results().Items.Count==0 && (modern?Article("现物") && Field<TextBlock>(pane,"outside").Visibility==Visibility.Visible:Detail().Children.Count==0),"stale on re-entry");
         }
         Empty();
         Click(pane,"清除条件");
@@ -123,10 +178,11 @@ static partial class Midpoint
             Click(unavailable,"麻将知识库");
             Click(unavailable,"收藏词条");
             Check(Field<TextBlock>(unavailable,"notice").Visibility==Visibility.Visible,"storage warning");
-            Click(unavailable,"相关术语　筋");
-            Check(Field<ListBox>(unavailable,"results").Items.Count==49,"storage blocked reading");
+            Click(unavailable,modern?"没有现物时怎么看筋？":"相关术语　筋");
+            Check(Field<ListBox>(unavailable,"results").Items.Count==entries.Length,"storage blocked reading");
             if(malformed) Check(File.ReadAllText(path)=="unknown","overwrote corrupt file");
         }
-        Console.WriteLine("PASS 49 entries, 7 categories, aliases, links, IME, narrow/back, empty re-entry, favorites and faults");
+        if(modern) KnowledgeBranches(root);
+        Console.WriteLine(modern?"PASS 74 entries, 10 categories, 204 edges, all reachable, aliases, links, IME, narrow/back, empty re-entry, favorites and faults":"PASS 49 entries, 7 categories, aliases, links, IME, narrow/back, empty re-entry, favorites and faults");
     }
 }

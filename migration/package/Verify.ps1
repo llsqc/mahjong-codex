@@ -24,12 +24,8 @@ if ($expected['LICENSE'] -ne 'CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB
 }
 $expected.Add('portable.flag',[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData(
     [Text.Encoding]::ASCII.GetBytes('offline-demo-v1'))))
-$runtime = Get-Content -LiteralPath $documents['runtime-10.0.16.sha256']
-if ($runtime.Count -ne 479) { throw 'Runtime inventory' }
-foreach ($line in $runtime) {
-    $hash,$rel = $line -split '  ',2
-    $expected.Add("runtime/$rel",$hash)
-}
+$expected.Add('ThirdPartyNotices.txt',$noticeHash)
+. "$PSScriptRoot/CheckBinaries.ps1"
 $demos = Get-Content -Raw -LiteralPath "$repo/reports/TASK-121/demo-v1-hashes.json" | ConvertFrom-Json -AsHashtable
 if ($demos.Count -ne 20) { throw 'Demo inventory' }
 foreach ($demo in $demos.GetEnumerator()) { $expected.Add("demo-v1/$($demo.Key)",$demo.Value.ToUpperInvariant()) }
@@ -43,20 +39,25 @@ foreach ($app in $apps) {
     if ($rel -match '\.(dll|exe)$') {
         $info = [Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path -LiteralPath $source).Path)
         if ($rel -eq 'MahjongCodex.exe') {
-            $image = [IO.File]::ReadAllBytes($info.FileName)
-            $raw = [Text.Encoding]::Latin1.GetString($image)
-            if ([BitConverter]::ToUInt16($image,[BitConverter]::ToInt32($image,60)+4) -ne 0x8664 -or
-                !$raw.Contains('MahjongCodex.App.dll' + [char]0) -or
-                !$raw.Contains(([string][char]3 + [char]0 + 'runtime' + [char]0))) {
-                throw 'Unified apphost mismatch'
-            }
+            Assert-LiteHost ([IO.File]::ReadAllBytes($info.FileName))
         } elseif ([Reflection.AssemblyName]::GetAssemblyName($info.FileName).Name -cne [IO.Path]::GetFileNameWithoutExtension($rel)) {
             throw "Unified assembly mismatch: $rel"
         }
+        if ($info.CompanyName -cne $publisher -or $info.LegalCopyright -cne $copyright -or
+            $info.ProductName -cne 'MahjongCodex Lite') { throw "Lite attribution mismatch: $rel" }
         $numeric = "$($info.FileMajorPart).$($info.FileMinorPart).$($info.FileBuildPart).$($info.FilePrivatePart)"
         if ($info.ProductVersion -cne "v$release+$SourceCommit" -or
             $info.FileVersion -cne $fileVersion -or $numeric -cne $fileVersion) {
             throw "Unified version mismatch: $rel"
+        }
+    }
+    if ($rel -eq 'MahjongCodex.App.runtimeconfig.json') {
+        $config = (Get-Content -Raw -LiteralPath $source | ConvertFrom-Json -AsHashtable).runtimeOptions
+        if ($config.tfm -cne 'net10.0' -or $config.frameworks.Count -ne 2 -or
+            ($config.frameworks.name | Sort-Object) -join ',' -cne 'Microsoft.NETCore.App,Microsoft.WindowsDesktop.App' -or
+            @($config.frameworks | Where-Object version -cne '10.0.0').Count -or
+            $config.ContainsKey('includedFrameworks') -or $config.ContainsKey('rollForward')) {
+            throw 'Lite framework mismatch'
         }
     }
     $expected.Add($rel,(Get-FileHash -LiteralPath $source).Hash)
@@ -68,7 +69,7 @@ foreach ($line in Get-Content -LiteralPath "$Folder/SHA256SUMS.txt") {
         throw "Manifest mismatch: $rel"
     }
 }
-if ($seen.Count -ne 525 -or $expected.Count -ne 525) { throw 'Incomplete manifest' }
+if ($seen.Count -ne 46 -or $expected.Count -ne 46) { throw 'Incomplete manifest' }
 $expected.Add('SHA256SUMS.txt',(Get-FileHash -LiteralPath "$Folder/SHA256SUMS.txt").Hash)
 $zip = [IO.Compression.ZipFile]::OpenRead("$Folder.zip")
 try {
@@ -99,4 +100,4 @@ if (!$name.StartsWith($packagePrefix,[StringComparison]::Ordinal) -or
 if (!$AppSource -and !$TrustedZipHash) {
     Write-Warning 'Consistency only. Application origin NOT verified. Supply -TrustedZipHash from an independent source.'
 }
-'Checked 526 files in folder and ZIP (479 runtime, 20 demo, 15 assemblies, one root EXE)'
+'Checked 47 Lite files in folder and ZIP (system runtime, 20 demo, 15 assemblies, one root EXE)'

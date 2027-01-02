@@ -1,6 +1,8 @@
-# 项目进度 · 第38批项目首页与使用文档
+# 项目进度 · 第39批本地发行包验收
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
+
+第39批 [TASK-709](../reports/TASK-709/README.md) 使用 553544e 离线构建，独立复建逐文件一致。[一级开窗与回退记录](../management/reviews/control/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md)覆盖查词、合成练习、复盘和跨目录回退。[发行草稿](../reports/TASK-709/RELEASE-DRAFT.md)仅供本地评审。未改产品，未公开。
 
 第38批 [TASK-708](../management/reviews/control/TASK-708/DEV38.md) 本地验收通过。[首页](../README.md)和[使用指南](../docs/usage.md)以本人四人 AI 练习为范围，补充合成复盘图、贡献与反馈模板、未发布变更记录。未改应用或候选包，未向 GitHub 推送。
 

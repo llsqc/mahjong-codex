@@ -1,0 +1,9 @@
+{
+  "task": "TASK-413",
+  "sha": "13ce902cf448e5c98326aae04c77eb40110ace59",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "第二版联合交付包。CheckJoint 四组、冷开 4/4、窗口位置 20/20、知识库和复盘六档通过，0 失败。",
+  "untested": "125% 系统边框及跨屏、实际输入法、实机、真实推理、独立悬浮窗及全测。",
+  "report": "management/reviews/visual/TASK-413/13ce902cf448e5c98326aae04c77eb40110ace59.md"
+}

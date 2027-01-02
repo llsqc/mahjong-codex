@@ -106,6 +106,12 @@ public sealed partial class PracticePane
         results=new ListBox{MaxHeight=390,BorderThickness=new(0),HorizontalContentAlignment=HorizontalAlignment.Stretch};
         ScrollViewer.SetHorizontalScrollBarVisibility(results,ScrollBarVisibility.Disabled);
         AutomationProperties.SetName(results,"检索结果");
+        // Keep automatic selection inside the list. Its inner ScrollViewer has already
+        // revealed the row; only keyboard navigation should also pan the page.
+        results.RequestBringIntoView+=(sender,e)=>
+        {
+            if(sender is ListBox {IsKeyboardFocusWithin:false}) e.Handled=true;
+        };
         directory=Panel(Text("查找术语","Heading"),Text("输入中文、日文或罗马字","Caption"),
             search,categories,favoriteFilter,Button("清除条件",ClearQuery),count,results);
         directory.VerticalAlignment=VerticalAlignment.Top;
@@ -120,6 +126,14 @@ public sealed partial class PracticePane
         heading.Children.Add(Button(fromReview?"返回复盘":"返回对局助手",ReturnToSource));
         heading.Children.Add(Text("麻将知识库","Title"));
         heading.Children.Add(Text("四人日麻","Caption"));
+        // Content is not attached yet. Focus once on entry, never on later resizes or queries.
+        void FocusSearch(object sender,RoutedEventArgs e)
+        {
+            var box=(TextBox)sender;
+            box.Loaded-=FocusSearch;
+            if(reading && box==search && box.IsVisible && !IsKeyboardFocusWithin) box.Focus();
+        }
+        if(requested==null) search.Loaded+=FocusSearch;
         Content=Column(heading,notice,book);
         FitBook(ActualWidth>0 ? ActualWidth : 1000);
         TextCompositionManager.AddPreviewTextInputStartHandler(search,(_,_)=>composing=true);
@@ -154,7 +168,6 @@ public sealed partial class PracticePane
         };
         RefreshResults(false);
         if(article!=null && results.Items.Count>0) RenderArticle(article,0);
-        if(!showDetail || !narrow) search.Focus();
         PageScroll()?.ScrollToTop();
     }
 

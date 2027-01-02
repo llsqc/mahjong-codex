@@ -29,3 +29,8 @@
   - scratch/joint-daf339c5c93f4efabdd678e1847048d9
   - scratch/joint-eb25e3ee27cf439ea866468bc911f047
 - 原有 Action-1、TwoTurns-1 均未触碰。仅上报候选，待 features、visual、qa 和一级按共同候选复核，勿提前合并。无未提交业务改动或新派单。
+
+## 视觉退回 · 冷开与查询滚动
+
+- 从 2b3680a 原卡继续，状态 REVIEW。只修改 PracticeLibrary 的目录滚动与首次焦点、tests/Joint 的探针和本卡记录。详见 reports/TASK-413/full.md 末节。实际窗口和离屏检查均通过，等待按新候选复核。
+- 同一隔离构建目录。旧偏移复现 scratch/joint-07929d99d2114ec7bddb5fa74db24a92。两次迭代 scratch/joint-b29ba656f3e44b0682162ca600a61b7c、scratch/joint-8e8114c3a05c44ebbe23ae72093263b0。末次 --library-window、--window、--library、--midpoint 依次使用 scratch/joint-53b2ac647a5d4bd7a542d10dad5f4321、scratch/joint-17a99ea90a22433eaeb41d0f2de65db9、scratch/joint-121b95bad6ed4563b6a26ff534996117、scratch/joint-0afcb39556814599a9b5082328e933b1。均保留。未清理或合并。

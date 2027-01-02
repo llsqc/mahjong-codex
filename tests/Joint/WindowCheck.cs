@@ -7,9 +7,9 @@ using System.Windows.Input;
 using MahjongCodex.Domain;
 using MahjongCodex.Practice;
 
-static class WindowCheck
+static partial class WindowCheck
 {
-    public static Task Run(string root,string[] rows)
+    public static Task Run(string root,string[] rows,bool library=false)
     {
         var done=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread=new Thread(() =>
@@ -17,7 +17,16 @@ static class WindowCheck
             var dispatcher=Dispatcher.CurrentDispatcher;
             dispatcher.InvokeAsync(async () =>
             {
-                try { await Show(root,rows); done.SetResult(); }
+                try
+                {
+                    if(library)
+                    {
+                        await ScrollChecks(root,1120,760);
+                        await ScrollChecks(root,760,720);
+                    }
+                    else await Show(root,rows);
+                    done.SetResult();
+                }
                 catch(Exception e) { done.SetException(e); }
                 finally { dispatcher.InvokeShutdown(); }
             });

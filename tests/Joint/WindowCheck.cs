@@ -14,6 +14,24 @@ static partial class WindowCheck
         var done=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread=new Thread(() =>
         {
+            // WPF keyboard focus is shared by windows in the interactive session.
+            // Serialize only synthetic window probes, including copies of another build.
+            using var focus=new Mutex(false,@"Local\MahjongCodex.CheckJoint.WindowFocus");
+            try
+            {
+                if(!focus.WaitOne(TimeSpan.FromMinutes(2)))
+                {
+                    done.SetException(new TimeoutException("Timed out waiting for the WPF probe focus lock."));
+                    return;
+                }
+            }
+            catch(AbandonedMutexException) { /* The OS transferred ownership to this thread. */ }
+            try { RunDispatcher(); }
+            finally { focus.ReleaseMutex(); }
+        });
+
+        void RunDispatcher()
+        {
             var dispatcher=Dispatcher.CurrentDispatcher;
             dispatcher.InvokeAsync(async () =>
             {
@@ -37,7 +55,7 @@ static partial class WindowCheck
                 finally { dispatcher.InvokeShutdown(); }
             });
             Dispatcher.Run();
-        });
+        }
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         return done.Task;

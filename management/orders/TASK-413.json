@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "第四阶段步骤0–1，三词入口与双巡、复盘联通，离屏合成验证，待独立跨线复核",
+  "paths": ["dotnet/src/App/Unified/", "tools/Practice/", "tests/Joint/"],
+  "ui": true,
+  "reviews": ["visual", "qa"]
+}

@@ -3,7 +3,7 @@ using MahjongCodex.Domain;
 using MahjongCodex.Practice;
 using MahjongCodex.Codex;
 
-if (args is not ([] or ["--library-window"] or ["--library"] or ["--midpoint"] or ["--window"] or ["--warm"] or ["--one-synthetic-turn"])) return 2;
+if (args is not ([] or ["--layout"] or ["--library-window"] or ["--library"] or ["--midpoint"] or ["--window"] or ["--warm"] or ["--one-synthetic-turn"])) return 2;
 bool real=args is ["--warm"] or ["--one-synthetic-turn"];
 var clock=new MonotonicClock(TimeProvider.System);
 var mock=new Probe();
@@ -28,6 +28,11 @@ string[] rows=[
 if(args is ["--midpoint"] or ["--library"])
 {
     try { await Midpoint.Run(root,rows,args is ["--library"]); return 0; }
+    catch(Exception e) { Console.Error.WriteLine(e); return 1; }
+}
+if(args is ["--layout"])
+{
+    try { await WindowCheck.Run(root,rows,layout:true); Console.WriteLine("PASS layout "+root); return 0; }
     catch(Exception e) { Console.Error.WriteLine(e); return 1; }
 }
 if(args is ["--library-window"])

@@ -55,7 +55,8 @@ static partial class Midpoint
         }
 
         var pane=Field<PracticePane>(app,"practice");
-        PracticeJournal.Save(home,new("hanchan",1,[new(1,1,"5m",true,"5m",true)]));
+        bool scoped=typeof(PracticeReview).GetMethod("NoMatch",BindingFlags.Static|BindingFlags.NonPublic)?.GetParameters().Length==3;
+        PracticeJournal.Save(home,new("hanchan",scoped?2:1,[new(1,1,"5m",true,"5m",true)]));
         ((TabControl)app.Window.FindName("Surface")).SelectedIndex=1;
         var filter=Field<ComboBox>(pane,"filter");
         var area=Field<StackPanel>(pane,"area");
@@ -68,6 +69,39 @@ static partial class Midpoint
         {
             Field<ComboBox>(pane,"hands").SelectedIndex=1;
             Check(Copy().Contains("本局没有符合条件的舍牌"),"no match in selected hand");
+        }
+        if(scoped)
+        {
+            var hands=Field<ComboBox>(pane,"hands");
+            Check(Equals(hands.Items[0],"全部局次") && Equals(filter.Items[0],"全部舍牌"),"filter names");
+            void Expect(int hand,int choice,string body)
+            {
+                hands.SelectedIndex=hand;
+                filter.SelectedIndex=choice;
+                string hint=choice==2 ? " 仅检查实时记录。重建的舍牌无法确认当时的显示情况，仍可在全部舍牌中查看。" : "";
+                Check(Copy()==filter.Items[choice]+" "+body+hint,"42 "+Copy());
+                Console.WriteLine($"42 hand={hand} "+Copy());
+            }
+            void Restored()
+            {
+                Check(Field<int[]>(pane,"indices") is [0] && Copy().Contains("你摸切五万"),"42 recovery "+Copy());
+            }
+            foreach(int choice in new[]{1,2})
+            {
+                Expect(0,choice,"本场没有符合条件的舍牌。请切换到“全部舍牌”。");
+                filter.SelectedIndex=0;
+                Restored();
+                Expect(1,choice,"本局没有符合条件的舍牌。请切换到“全部舍牌”。");
+                filter.SelectedIndex=0;
+                Restored();
+                Expect(2,choice,"本局没有你的舍牌。请选择“全部局次”和“全部舍牌”。");
+                hands.SelectedIndex=0;
+                filter.SelectedIndex=0;
+                Restored();
+            }
+            Expect(2,0,"本局没有你的舍牌。请选择“全部局次”。");
+            hands.SelectedIndex=0;
+            Restored();
         }
         Call(pane,"LoadGame",999L);
         Check(Copy().Contains("无法读取") && !Copy().Contains("筛选"),"unreadable");

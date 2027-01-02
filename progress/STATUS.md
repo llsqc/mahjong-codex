@@ -2,9 +2,11 @@
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
 
-[原仓库](https://github.com/llsqc/mahjong-codex) 统一接收第36–41批开发记录及后续发行。RC1 继续使用构建时的独立源码标签和原始附件，保留 main 的完整历史。
+[原仓库](https://github.com/llsqc/mahjong-codex) 已通过 [PR #10](https://github.com/llsqc/mahjong-codex/pull/10) 合入第36–41批开发记录（80a4b0c），[RC1 下载](https://github.com/llsqc/mahjong-codex/releases/tag/v0.1.0-rc.1)已匿名复核。RC1 继续使用构建时的独立源码标签和原始附件，保留 main 的完整历史。
 
-临时仓 [llsqc/MahjongCodex](https://github.com/llsqc/MahjongCodex) 已公开发布 [Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/MahjongCodex/releases/tag/v0.1.0-rc.1)。标签固定在独立匿名根 b6b5641，公开 main 92f421e 仅追加下载文档。GitHub 识别 Apache-2.0。匿名访问下载 ZIP 和摘要文件均与本地一致，未签名。
+临时仓已归档。历史首发记录如下。
+
+[llsqc/MahjongCodex](https://github.com/llsqc/MahjongCodex) 已公开发布 [Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/MahjongCodex/releases/tag/v0.1.0-rc.1)。标签固定在独立匿名根 b6b5641，公开 main 92f421e 仅追加下载文档。GitHub 识别 Apache-2.0。匿名访问下载 ZIP 和摘要文件均与本地一致，未签名。
 
 第41批 [TASK-711](../reports/TASK-711/README.md) 已完成自有部分 Apache-2.0 署名和 apphost 声明。[本次构建记录](../reports/TASK-711/RELEASE-DRAFT.md)为 Lite v0.1.0-rc.1 本地候选 3，需另装 .NET 10 桌面运行时。[一级复验](../management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md)通过匿名重建、隔离启动与查词。当时未签名、待授权。
 

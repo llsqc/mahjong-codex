@@ -4,9 +4,10 @@
 
 ## 当前交接快照
 
-- 2027-01-03 03:56（本机 UTC+8），一级复核全文。用户授权本人直接将第36–41批合回原仓，保留历史，不分发。旧 main 为 6cbdde7，原有本地成果截至 7ffa315。项目级身份已核对。RC1 原始 ZIP 的 47 项、20 份演示、SDK 及 309 项标签源码复验一致。按 PR 检查、合并、原仓预发布、匿名下载校验、归档临时仓的顺序执行。以远端状态和后续记录核实结果，不继承操作授权。
-- 以下为临时发行仓的历史记录。2027-01-03 03:29（本机 UTC+8），一级复核全文，按本次明确授权直接完成首发，无分发。[llsqc/MahjongCodex](https://github.com/llsqc/MahjongCodex) 已公开发布 [Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/MahjongCodex/releases/tag/v0.1.0-rc.1)。标签固定在独立匿名根 b6b5641，公开 main 92f421e 仅追加下载文档。GitHub 识别 Apache-2.0。匿名访问下载 ZIP 和摘要文件均与本地一致，未签名。 GitHub Release ID 507989506，公开接口核对 prerelease=true、draft=false，git ls-remote 核对标签及 main。原 llsqc/mahjong-codex 和内部远端配置未改，内部未同步项同下。本次推送和发布授权已结束。未新增实测，等待安排。
-- 第41批发布前记录，[第41批](docs/batch41.md) TASK-711 本地验收通过。复用 QA 与原三级，内部源码 36de4b9、材料 097713d、QA edcd0a9、整合 88a3f25。三级已停工解绑，收回派单，六冻结不变。本轮分发与离线启动查词授权结束。main 与上次确认的 GitHub 仍为 [PR #9](https://github.com/llsqc/mahjong-codex/pull/9) 6cbdde7，未刷新远端。总控、QA 和 dev/task-706 至 711 未同步。未推送、开 PR、打标签或发布。
+- 2027-01-03 04:02（本机 UTC+8），一级复核全文。直接执行，无分发。[PR #10](https://github.com/llsqc/mahjong-codex/pull/10) 将第36–41批 75 条既有提交和 ac82514 合入原仓 main 80a4b0c，原历史保留。总控、QA 及 dev/task-706 至 711 已推送。停派、六冻结不变，未清理。此次推送、合并、发布和归档授权到此结束。未开窗、未实测对局。等待安排。
+- [原仓预发布版](https://github.com/llsqc/mahjong-codex/releases/tag/v0.1.0-rc.1) ID 508018929，标签 v0.1.0-rc.1 固定在独立构建根 b6b5641。已匿名下载 ZIP 和校验文件，摘要与原件相同，首页链接通过。临时仓 [llsqc/MahjongCodex](https://github.com/llsqc/MahjongCodex) 于 e43d85e 添加迁移指引后只读归档。两处发行页均返回 200，首发 ID 507989506 的附件保留。
+- 管理 check、verify、git diff --check 通过。TASK-711 包与 SDK、20 份演示及独立导出 309 个文件均复验通过。历史 TASK-708 禁止所有外链，定向复核仅放行微软运行时和原仓 RC1 地址，40 个内部引用、截图和模板通过。GitHub 无 CI 检查。在线合并拒绝指定隐私邮箱，已按现有保护规则使用项目身份提交与 GitHub 预合并树和双亲一致的合并，GitHub 确认 merged。以后不要回退到账号默认邮箱或更改保护规则。
+- [第41批](docs/batch41.md) TASK-711 内部源码 36de4b9、材料 097713d、QA edcd0a9、整合 88a3f25。三级已停工解绑。
 - [一级验收](management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md)与[本地发行草稿](reports/TASK-711/RELEASE-DRAFT.md)。本次实际发布 ZIP 与留存源码只认总控树 scratch/p41/dist/MahjongCodex-Lite-v0.1.0-rc.1-local3-20270103-031129-5b8d4ba406.zip 与 scratch/MahjongCodex-v0.1.0-rc.1-Lite-source.bundle。独立匿名根 b6b5641，309 项源码，离线复建两次包内 47 项一致。隔离启动查词、退出及系统运行时来源已验。旧 TASK-708 禁外链，与新增官方运行时入口冲突，按本批引用检查复验。项目未签名。未验净机、Lite 完整练习回退、真实对局或推理。管理 check、verify 和差异检查通过。等待用户安排。
 - 第40批 [TASK-710](management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md) 内部源码 e1a1b9c、材料 1efc612、QA e8db5ff、整合 a0650ad。匿名根 8d35cbe 对应 scratch/p40/dist/ 旧便携包和 scratch/MahjongCodex-v0.1.0-rc.1-source.bundle 保留回退，摘要已核，不沿用 Lite 的分发结论。
 - 第39批 [TASK-709](docs/batch39.md) 核验 80fdbca、QA 44ba81f、整合 b12b2ef。[当时的一级验收](management/reviews/control/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md)记录原工程 553544e 旧包，限内部回退。合成日志练习、复盘与第37批隔离切换已验。其来源、版本和摘要不代表第40批。

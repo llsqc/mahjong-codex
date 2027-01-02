@@ -1,6 +1,8 @@
-# 项目进度 · 第35批本地交付
+# 项目进度 · 第36批本地构建验收
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
+
+第36批 [TASK-706](../reports/TASK-706/README.md) 在本地完成 [Windows x64 一键构建](../migration/package/Build.md)。构建入口、依赖缓存、dist 和历史归档分离。未改产品功能，尚未推送。线上空缓存及离线复建范围见[一级验收](../management/reviews/control/TASK-706/b9842189d9ea024be64d1c3838df482721e2dee6.md)。
 
 第35批 [TASK-417](../reports/TASK-417/README.md) 已完成。当前本地版本为 Batch35-ReviewTitle-1。1120宽复盘标题按完整末句换行，保留原统计和字号。[视觉](../management/reviews/visual/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md)及[质量](../management/reviews/qa/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md)复验通过。ZIP SHA-256 `D336DECE6D34A95C79A02D52C2D5B24A2369A4889837A64D89FC09188025C4BD`。
 

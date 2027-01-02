@@ -116,7 +116,7 @@ public sealed partial class PracticePane
         if (game == null || indices.Length == 0)
         {
             string title=game==null ? "无法打开练习记录" : game.Plays.Length==0 ? "没有本人舍牌" : filter.SelectedIndex==2 ? "提示异常" : filter.SelectedIndex==1 ? "仅看分歧" : "全部舍牌";
-            string explanation=game==null ? PracticeReview.ReadError : game.Plays.Length==0 ? PracticeReview.Empty : PracticeReview.NoMatch(hands.SelectedIndex==0)+hint;
+            string explanation=game==null ? PracticeReview.ReadError : game.Plays.Length==0 ? PracticeReview.Empty : PracticeReview.NoMatch(game,hands.SelectedIndex,filter.SelectedIndex>0)+hint;
             var empty=PracticeFrames.Idle("复盘",title,explanation);
 #if UNIFIED
             if(desk!=null) { ReviewDesk(empty); info.Text=""; }

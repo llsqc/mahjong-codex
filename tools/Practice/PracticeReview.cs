@@ -49,7 +49,14 @@ public static class PracticeReview
     internal const string IssueScope="仅检查实时记录。重建的舍牌无法确认当时的显示情况，仍可在全部舍牌中查看。";
     internal const string ReadError="无法读取这份练习记录。请重新选择记录，或检查存档目录的访问权限。";
     internal const string Empty="这份练习记录没有本人舍牌。";
-    internal static string NoMatch(bool allHands)=> (allHands?"本场":"本局")+"没有符合条件的舍牌。请选择其他局次，或切换到“全部舍牌”。";
+    internal static string NoMatch(PracticeGame game,int hand,bool filtered)
+    {
+        if(hand==0) return "本场没有符合条件的舍牌。请切换到“全部舍牌”。";
+        if(game.Plays.Any(p=>p.Hand==hand))
+            return "本局没有符合条件的舍牌。请切换到“全部舍牌”。";
+        return filtered ? "本局没有你的舍牌。请选择“全部局次”和“全部舍牌”。" :
+            "本局没有你的舍牌。请选择“全部局次”。";
+    }
 
     internal static bool LiveIssue(PracticeGame game,int i)=>
         i<(game.LivePlays??game.Plays.Length) && PracticeFrames.Issue(game.Plays[i],game.Details?[i]);

@@ -11,18 +11,19 @@ param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Name,
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
 $scratch = Join-Path $root 'scratch'
+$outputName = $Name
 $versionArgs = @()
 if ($Unified) {
     if ($Practice -or $History -or !$Task228) { throw 'Unified requires Task228 only' }
     . "$PSScriptRoot/UnifiedVersion.ps1"
     if (!$SourceCommit) { $SourceCommit = Get-UnifiedCommit $root }
-    $Name = "$packagePrefix$Name"
+    $outputName = "$packagePrefix$Name"
     $versionArgs = @("-p:FileVersion=$fileVersion",
         "-p:InformationalVersion=v$release+$SourceCommit","-p:SourceRevisionId=$SourceCommit",
         "-p:IncludeSourceRevisionInInformationalVersion=false","-p:PublishRepositoryUrl=false",
         "-p:EnableSourceControlManagerQueries=false","-p:RepositoryUrl=")
 }
-$out = Join-Path $scratch $Name
+$out = Join-Path $scratch $outputName
 $zip = "$out.zip"
 if ((Test-Path -LiteralPath $out) -or (Test-Path -LiteralPath $zip) -or (Test-Path -LiteralPath "$zip.sha256")) { throw 'Choose a fresh output name' }
 if ($Feed -notmatch '^[a-zA-Z]:[\\/]' -or !(Test-Path -LiteralPath $Feed -PathType Container)) { throw 'Local package folder required' }
@@ -134,7 +135,7 @@ $files | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName).Hash,[IO.Path]::GetRelativePath($out,$_.FullName).Replace('\','/')
 } | Set-Content -LiteralPath "$out/SHA256SUMS.txt" -Encoding ascii
 [IO.Compression.ZipFile]::CreateFromDirectory($out,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
-'{0}  {1}' -f (Get-FileHash -LiteralPath $zip).Hash,"$Name.zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+'{0}  {1}' -f (Get-FileHash -LiteralPath $zip).Hash,"$outputName.zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
 if ($Unified) {
     & "$PSScriptRoot/Verify.ps1" -Folder $out -Extract "$artifacts/check" -AppSource "$artifacts/bin/App/release" -SourceCommit $SourceCommit
 }

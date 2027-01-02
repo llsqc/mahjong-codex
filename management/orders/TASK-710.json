@@ -1,0 +1,20 @@
+{
+  "route": "qa",
+  "goal": "统一版 v0.1.0-rc.1 第二份本地候选版本、隐私、条款和签名核验",
+  "paths": [
+    "migration/package/Bootstrap.ps1",
+    "migration/package/Build.ps1",
+    "migration/package/Build.md",
+    "migration/package/Unified.txt",
+    "migration/package/UnifiedManifest.ps1",
+    "migration/package/UnifiedVersion.ps1",
+    "migration/package/Verify.ps1",
+    "RELEASE.md",
+    "THIRD_PARTY_NOTICES.md",
+    "PRIVACY.md",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "ui": false,
+  "reviews": ["control"]
+}

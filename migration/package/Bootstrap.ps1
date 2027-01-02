@@ -23,7 +23,9 @@ foreach ($folder in $cache,"$cache/tools","$cache/feed",$dist) {
 }
 $id = [guid]::NewGuid().ToString('N').Substring(0,10)
 $job = "$cache/$id"
-$name = "MahjongCodex-$(Get-Date -Format yyyyMMdd-HHmmss)-$id"
+. "$PSScriptRoot/UnifiedVersion.ps1"
+$suffix = "$(Get-Date -Format yyyyMMdd-HHmmss)-$id"
+$name = "$packagePrefix$suffix"
 $stage = "$job/src"
 New-Item -ItemType Directory -Path $job | Out-Null
 [void][IO.Directory]::CreateDirectory("$job/feed")
@@ -70,7 +72,7 @@ Set-Location -LiteralPath "$stage/dotnet"
 if ((& "$job/sdk/dotnet.exe" --version) -ne '10.0.405' -or $LASTEXITCODE) { throw 'Expected SDK 10.0.405' }
 & "$job/python/python.exe" -B "$stage/scripts/export_demo_v1.py"
 if ($LASTEXITCODE) { throw 'Demo export failed' }
-& "$stage/migration/package/Build.ps1" -Task228 -Unified -Name $name -Feed "$job/feed" -DotNetHome "$job/sdk"
+& "$stage/migration/package/Build.ps1" -Task228 -Unified -Name $suffix -SourceCommit $commit -Feed "$job/feed" -DotNetHome "$job/sdk"
 [IO.Directory]::Move("$stage/scratch/$name","$dist/$name")
 foreach ($suffix in '.zip','.zip.sha256') { [IO.File]::Move("$stage/scratch/$name$suffix","$dist/$name$suffix") }
 "Verified: $dist/$name/MahjongCodex.exe"

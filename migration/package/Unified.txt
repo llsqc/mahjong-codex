@@ -1,4 +1,5 @@
-MahjongCodex  ·  Windows x64
+MahjongCodex v0.1.0-rc.1 · Windows x64 · 本地候选 2
+本项目程序未签名。可从主程序属性的产品版本核对来源提交，另请对照可信的 ZIP SHA-256。
 
 打开 MahjongCodex.exe，保留整个目录。程序默认不连接、不读日志、不发送请求。
 使用原版 Akagi 已在记录的本人四人 AI 练习桌。普通网页单独打开不会自动产生记录。

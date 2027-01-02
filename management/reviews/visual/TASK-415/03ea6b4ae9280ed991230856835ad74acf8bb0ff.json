@@ -1,0 +1,9 @@
+{
+  "task": "TASK-415",
+  "sha": "03ea6b4ae9280ed991230856835ad74acf8bb0ff",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "M1-2 原阻断解除。首开、搜索、清空各 4/4，窄窗目录返回 2/2，宽窗关联返回 2/2，联合探针最终 5/5。",
+  "untested": "未独立启动产品 EXE，未测系统125%原生窗、跨屏、物理输入与实际输入法、系统读屏、独立悬浮窗、完整播放控制、全部词条逐屏、真实对局、推理或全测。",
+  "report": "management/reviews/visual/TASK-415/03ea6b4ae9280ed991230856835ad74acf8bb0ff.md"
+}

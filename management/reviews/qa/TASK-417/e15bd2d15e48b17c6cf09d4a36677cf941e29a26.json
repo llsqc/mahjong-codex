@@ -1,0 +1,9 @@
+{
+  "task": "TASK-417",
+  "sha": "e15bd2d15e48b17c6cf09d4a36677cf941e29a26",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "同包 CheckJoint --layout 20组末句、截图尺寸与独立5组对照通过，--midpoint 筛选返回通过。新旧清单各523项通过。",
+  "untested": "仅做合成定向测试。125%为离屏，外窗按实测内容区复现。独立解压 EXE 启动由一级负责，本线验证包内 DLL 与回退完整性，未重启旧包。未用真实日志、对局、推理、全测或发布。视觉逐页结论由 visual 独立出具。",
+  "report": "management/reviews/qa/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md"
+}

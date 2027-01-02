@@ -78,5 +78,5 @@ foreach ($suffix in '.zip','.zip.sha256') { [IO.File]::Move("$stage/scratch/$nam
 Set-Location -LiteralPath $root
 $full = [IO.Path]::GetFullPath($job)
 if ($full -eq "$root\.build-cache\$id" -and $id -match '^[a-f0-9]{10}$') {
-    try { [IO.Directory]::Delete($full,$true) } catch { Write-Warning "Retained temporary directory: $full" }
+    try { [IO.Directory]::Delete($full,$true) } catch { throw "Could not release temporary directory: $full" }
 }

@@ -47,5 +47,5 @@ if (!$pwsh) {
 & $pwsh -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PSScriptRoot\Bootstrap.ps1"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 if ($work -and [IO.Path]::GetFullPath($work) -eq "$root\.build-cache\$id" -and $id -match '^ps-[a-f0-9]{10}$') {
-    try { [IO.Directory]::Delete($work,$true) } catch { Write-Warning "Retained temporary directory: $work" }
+    try { [IO.Directory]::Delete($work,$true) } catch { throw "Could not release temporary directory: $work" }
 }

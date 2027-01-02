@@ -1,10 +1,10 @@
 # TASK-710 统一版预发布版本和发行前核验
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 release
 依赖 TASK-709
-工作树 -
+工作树 qa-710
 
 ## 归属
 

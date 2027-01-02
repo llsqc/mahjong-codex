@@ -1,6 +1,6 @@
 # TASK-709 发行候选离线复建和静态验收
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 release
 依赖 TASK-708

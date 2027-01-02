@@ -1,6 +1,6 @@
 # TASK-710 统一版预发布版本和发行前核验
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 release
 依赖 TASK-709
@@ -38,4 +38,4 @@ qa，integration/qa，control 独立复核。
 
 ## 进度
 
-待指派。
+统一版源 e1a1b9c，离线复建、签名状态、许可与隐私核验、隔离导出定向检查完成。详见 reports/TASK-710/README.md。QA db8dd9e、control 807df19 通过。accept 核对 1efc61275e9fa3361b44f0ae8c14c4b819e9bc60。预合并复验匿名主候选 8d35cbe 的 526 件、29 个依赖节点与 47 条依赖边、47 件非运行时文件、310 项导出与 42 处相对引用通过。仅本地验收，项目未签名，未发布。

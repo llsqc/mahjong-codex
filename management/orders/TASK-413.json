@@ -1,6 +1,6 @@
 {
   "route": "features",
-  "goal": "第四阶段步骤0–1，三词入口与双巡、复盘联通，离屏合成验证，待独立跨线复核",
+  "goal": "第四阶段完整交付，七类49项知识库与原位查词、查词工厂、全路径文案及复盘往返，保留合成时序与安全探针，候选交回独立跨线复核",
   "paths": ["dotnet/src/App/Unified/", "tools/Practice/", "tests/Joint/"],
   "ui": true,
   "reviews": ["visual", "qa"]

@@ -14,7 +14,7 @@
 
 确认联合分析后，助手从 %LOCALAPPDATA%\OpenAI\Codex\bin 下寻找 codex.exe，通过标准输入输出启动 app-server。即使尚未发牌，也会预检账号、订阅额度、可用模型和工具隔离，可能联网。符合条件的决策会把决策标识、模式与打法、本人手牌、公开牌局、合法动作、计算事实及 Akagi 参考交给 Codex，经 OpenAI 服务分析，消耗订阅额度。请求按字段构造，不直接上传整份日志。失败时不切换到付费 API。
 
-客户端请求临时只读会话并限制工具。此设置不能保证服务端不保留数据。外部客户端可能使用自身登录状态、缓存和日志。请核对账号设置及 [OpenAI 隐私政策](https://openai.com/policies/privacy-policy/)。使用 Microsoft 组件还请查看 runtime/LICENSE.txt 第 2 节。
+客户端请求临时只读会话并限制工具。此设置不能保证服务端不保留数据。外部客户端可能使用自身登录状态、缓存和日志。请核对账号设置及 [OpenAI 隐私政策](https://openai.com/policies/privacy-policy/)。随包 runtime/LICENSE.txt 第 2 节说明 Microsoft 组件可能收集并发送使用信息。Windows 错误报告可能包含 .NET 运行时的附加崩溃遥测，具体取决于系统及组件设置。使用前请核对[微软隐私声明](https://go.microsoft.com/fwlink/?LinkId=528096)与[组件说明](THIRD_PARTY_NOTICES.md)。
 
 ## 存放与删除
 

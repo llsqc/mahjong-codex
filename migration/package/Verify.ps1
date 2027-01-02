@@ -1,8 +1,11 @@
 #requires -Version 7.2
 param([Parameter(Mandatory)][string]$Folder,[Parameter(Mandatory)][string]$Extract,
+      [ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit,
       [string]$AppSource,[ValidatePattern('^[0-9a-fA-F]{64}$')][string]$TrustedZipHash)
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/UnifiedManifest.ps1"
+. "$PSScriptRoot/UnifiedVersion.ps1"
+if (!$SourceCommit) { $SourceCommit = Get-UnifiedCommit $repo }
 $Folder = (Resolve-Path -LiteralPath $Folder).Path
 $Extract = [IO.Path]::GetFullPath($Extract,$PWD.Path)
 $name = Split-Path -Leaf $Folder
@@ -37,6 +40,25 @@ foreach ($app in $apps) {
     $rel = if ($app -eq 'MahjongCodex.App.exe') { 'MahjongCodex.exe' } else { $app }
     # At build time compare to the compiler output before renaming. Later use a trusted ZIP digest.
     $source = if ($AppSource) { "$AppSource/$app" } else { "$Folder/$rel" }
+    if ($rel -match '\.(dll|exe)$') {
+        $info = [Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path -LiteralPath $source).Path)
+        if ($rel -eq 'MahjongCodex.exe') {
+            $image = [IO.File]::ReadAllBytes($info.FileName)
+            $raw = [Text.Encoding]::Latin1.GetString($image)
+            if ([BitConverter]::ToUInt16($image,[BitConverter]::ToInt32($image,60)+4) -ne 0x8664 -or
+                !$raw.Contains('MahjongCodex.App.dll' + [char]0) -or
+                !$raw.Contains(([string][char]3 + [char]0 + 'runtime' + [char]0))) {
+                throw 'Unified apphost mismatch'
+            }
+        } elseif ([Reflection.AssemblyName]::GetAssemblyName($info.FileName).Name -cne [IO.Path]::GetFileNameWithoutExtension($rel)) {
+            throw "Unified assembly mismatch: $rel"
+        }
+        $numeric = "$($info.FileMajorPart).$($info.FileMinorPart).$($info.FileBuildPart).$($info.FilePrivatePart)"
+        if ($info.ProductVersion -cne "v$release+$SourceCommit" -or
+            $info.FileVersion -cne $fileVersion -or $numeric -cne $fileVersion) {
+            throw "Unified version mismatch: $rel"
+        }
+    }
     $expected.Add($rel,(Get-FileHash -LiteralPath $source).Hash)
 }
 $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
@@ -69,6 +91,10 @@ foreach ($base in $Folder,"$Extract/$name") {
             (Get-FileHash -LiteralPath $file.FullName).Hash -cne $expected[$rel]) { throw "Hash mismatch: $rel" }
     }
     if ($seen.Count -ne $expected.Count) { throw "Unexpected file count: $base" }
+}
+if (!$name.StartsWith($packagePrefix,[StringComparison]::Ordinal) -or
+    $name.Substring($packagePrefix.Length) -cnotmatch '^[A-Za-z0-9_-]+$') {
+    throw 'Unified package name mismatch'
 }
 if (!$AppSource -and !$TrustedZipHash) {
     Write-Warning 'Consistency only. Application origin NOT verified. Supply -TrustedZipHash from an independent source.'

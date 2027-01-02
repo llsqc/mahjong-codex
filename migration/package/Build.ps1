@@ -6,10 +6,22 @@ param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Name,
       [switch]$History,
       [switch]$Practice,
       [switch]$Unified,
+      [ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit,
       [string]$DotNetHome = "$env:ProgramFiles\dotnet")
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
 $scratch = Join-Path $root 'scratch'
+$versionArgs = @()
+if ($Unified) {
+    if ($Practice -or $History -or !$Task228) { throw 'Unified requires Task228 only' }
+    . "$PSScriptRoot/UnifiedVersion.ps1"
+    if (!$SourceCommit) { $SourceCommit = Get-UnifiedCommit $root }
+    $Name = "$packagePrefix$Name"
+    $versionArgs = @("-p:FileVersion=$fileVersion",
+        "-p:InformationalVersion=v$release+$SourceCommit","-p:SourceRevisionId=$SourceCommit",
+        "-p:IncludeSourceRevisionInInformationalVersion=false","-p:PublishRepositoryUrl=false",
+        "-p:EnableSourceControlManagerQueries=false","-p:RepositoryUrl=")
+}
 $out = Join-Path $scratch $Name
 $zip = "$out.zip"
 if ((Test-Path -LiteralPath $out) -or (Test-Path -LiteralPath $zip) -or (Test-Path -LiteralPath "$zip.sha256")) { throw 'Choose a fresh output name' }
@@ -24,9 +36,6 @@ $dotnet = Join-Path $source 'dotnet.exe'
 # Never reuse the normal build/test obj, including SDK apphost intermediate files.
 $artifacts = Join-Path $scratch ('build098-' + [guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
-if ($Unified) {
-    if ($Practice -or $History -or !$Task228) { throw 'Unified requires Task228 only' }
-}
 if ($Practice) { $History = $true }
 if ($History -and !$Task228) { throw "History needs Task228" }
 if ($Task228) {
@@ -37,7 +46,7 @@ if ($Task228) {
         $env:ArtifactsPath = $artifacts
         & $dotnet restore dotnet/tests/App.Tests/App.Tests.csproj --locked-mode --source $Feed -p:NuGetAudit=false
         if ($LASTEXITCODE) { throw 'Locked test graph restore failed' }
-        & $dotnet build dotnet/src/App -c Release --no-restore --artifacts-path $artifacts -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:AkagiLogClient=$($Unified.IsPresent)" "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Task228.targets" -v:q
+        & $dotnet build dotnet/src/App @versionArgs -c Release --no-restore --artifacts-path $artifacts -p:DebugType=None -p:DebugSymbols=false -p:PlatformTarget=x64 -p:UseAppHost=true "-p:AkagiLogClient=$($Unified.IsPresent)" "-p:CustomAfterMicrosoftCommonTargets=$PSScriptRoot/Task228.targets" -v:q
         if ($LASTEXITCODE) { throw 'Portable build failed' }
         Copy-Item -LiteralPath "$artifacts/bin/App/release" -Destination $out -Recurse
     } finally {
@@ -59,8 +68,10 @@ if (Compare-Object $allowed @(Get-ChildItem -LiteralPath $out -Force -Name)) { t
 . "$PSScriptRoot/CheckBinaries.ps1"
 Assert-PortableBinaries $out $root
 $deps = Get-Content -LiteralPath "$out/MahjongCodex.App.deps.json" -Raw | ConvertFrom-Json -AsHashtable
+# Keep locked internal project references independent of the public PE version.
+$depVersion = if ($Unified) { [regex]::Escape("1.0.0") } else { '[0-9.]+' }
 foreach ($item in $deps.libraries.GetEnumerator()) {
-    if ($item.Value.type -notin 'project','reference' -or $item.Key -notmatch '^MahjongCodex\.([A-Za-z]+)(\.Reference)?/[0-9.]+$' -or $Matches[1] -notin $modules) { throw "Unexpected dependency $($item.Key)" }
+    if ($item.Value.type -notin 'project','reference' -or $item.Key -notmatch ('^MahjongCodex\.([A-Za-z]+)(\.Reference)?/' + $depVersion + '$') -or $Matches[1] -notin $modules) { throw "Unexpected dependency $($item.Key)" }
 }
 $pe = [IO.File]::ReadAllBytes("$out/MahjongCodex.App.exe")
 if ([BitConverter]::ToUInt16($pe,[BitConverter]::ToInt32($pe,60)+4) -ne 0x8664) { throw 'Expected AMD64 apphost' }
@@ -123,6 +134,6 @@ $files | ForEach-Object {
 [IO.Compression.ZipFile]::CreateFromDirectory($out,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 '{0}  {1}' -f (Get-FileHash -LiteralPath $zip).Hash,"$Name.zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
 if ($Unified) {
-    & "$PSScriptRoot/Verify.ps1" -Folder $out -Extract "$artifacts/check" -AppSource "$artifacts/bin/App/release"
+    & "$PSScriptRoot/Verify.ps1" -Folder $out -Extract "$artifacts/check" -AppSource "$artifacts/bin/App/release" -SourceCommit $SourceCommit
 }
 Get-Content -LiteralPath "$zip.sha256"

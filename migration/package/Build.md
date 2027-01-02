@@ -10,6 +10,12 @@
 
 入口在 PATH 中优先使用可信的 x64 PowerShell 7.2+。找不到可用版本时，系统 PowerShell 从 [PowerShell 官方发行页](https://github.com/PowerShell/PowerShell/releases/tag/v7.7.1) 获取 PowerShell-7.7.1-win-x64.zip，SHA-256 固定在 Prepare.ps1。其余依赖按 [dependencies.json](dependencies.json) 从 Microsoft、Python.org 与 NuGet.org 获取，包括 .NET SDK 10.0.405、Python 3.13.9 嵌入版和 13 个锁定包。所有归档首次放入缓存前以及复用时均校验 SHA-256。
 
+## 统一版版本
+
+[Unified.txt](Unified.txt) 首行是构建版本唯一来源。当前为 v0.1.0-rc.1 第 2 份本地候选，目录和 ZIP 使用 MahjongCodex-v0.1.0-rc.1-local2- 前缀。产品版本由 v 开头的版本号、加号和完整提交 SHA 组成。数字文件版本末段取 rc 序号，本版为 0.1.0.1。local2 区分重建批次，不改变 rc 序号。deps.json 内的 1.0.0 是锁定还原使用的项目依赖标识，用户版本见 PE 产品版本和随包说明。
+
+优先运行 build.cmd。维护者从干净检出直接运行 Build.ps1 -Task228 -Unified 时，-Name 只填本次唯一后缀，仍需准备锁定 SDK、本地源与演示。归档构建由引导脚本传入实际源提交。复核用同一提交的 Verify.ps1，默认核对该检出的 HEAD。独立取得的 ZIP 摘要不能用待验文件自算的值替代。
+
 ## 离线构建
 
 在可信联网机器按 dependencies.json 的 url 下载原始文件，按 path 保存，并补齐 tools/pwsh.zip（上面的官方 ZIP 原样更名）。也可从成功使用便携 PowerShell 构建的机器复制 .build-cache 下的 tools 和 feed 两个目录。离线目录形如 D:\deps\tools\sdk.zip、D:\deps\tools\python.zip、D:\deps\tools\pwsh.zip、D:\deps\feed\*.nupkg。已安装可用 PowerShell 7 时可省去 pwsh.zip。
@@ -25,6 +31,6 @@ $env:MAHJONG_OFFLINE = 'D:\deps'
 
 - 入口显示 Git 提交号。只打包 HEAD 的指定源码，已跟踪构建输入有改动时停止。通过 git archive 导出到本轮独占的 .build-cache 子目录；未跟踪文件、工作树旧 scratch、历史包和用户配置不作为输入。
 - 从合成样本重建演示，复用 Build.ps1 -Task228 -Unified，以独立本地源执行 --locked-mode 还原。逐项检查 479 个运行时文件、20 份演示、15 个项目程序集、根目录唯一入口及解压后的 526 个文件（含 SHA256SUMS.txt）。运行时内的 createdump.exe 属于锁定组件。
-- 仅使用返回码 0 的输出。dist 下新增 MahjongCodex-时间-随机号 目录、同名 .zip 和 .zip.sha256。完整保留解压目录，入口为 MahjongCodex.exe。可用 Get-FileHash 对照 .zip.sha256。回退时直接选之前的完整目录，旧包不会被覆盖。这里只生成本地候选，不启动程序、不发布。
+- 仅使用返回码 0 的输出。dist 下新增 MahjongCodex-版本-local候选序号-时间-随机号 目录、同名 .zip 和 .zip.sha256。完整保留解压目录，入口为 MahjongCodex.exe。可用 Get-FileHash 对照 .zip.sha256。回退时直接选之前的完整目录，旧包不会被覆盖。这里只生成本地候选，不启动程序、不发布。
 - 失败时看第一条错误。缺依赖请补齐离线目录或检查官方源；校验不符时停止使用可疑文件，核实来源后换用新克隆和可信离线目录，不放宽校验。还原失败请核对 Git 版本、锁定包、SDK 目录读取权限和可用空间。避免同一克隆并发构建。
 - 成功后只释放本次解压的临时目录。失败或文件占用时可能保留 .build-cache 下的随机目录供排查；下次使用新目录。确认无任务在运行后，可将整个 .build-cache 改名保留，再运行同一命令重建。不要用上述方法处理 dist、scratch 或历史资料。

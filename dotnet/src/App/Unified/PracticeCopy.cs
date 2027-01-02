@@ -26,8 +26,8 @@ public sealed partial class PracticePane
         if(match.Groups["tile"].Value is {Length:>0} tile &&
             !choice.EndsWith(MoveText(PracticeText.TileName(tile)),StringComparison.Ordinal)) return reason;
         int distance=match.Groups[1].Value[0]-'0';
-        string shape=distance==0 ? "听牌" : $"为{"一二三四五六七八"[distance-1]}向听";
-        return $"{choice}后{shape}，最多还有{match.Groups[2].Value}张有效进张。"+reason[match.Length..];
+        string shape=distance==0 ? "听牌" : $"是{"一二三四五六七八"[distance-1]}向听";
+        return $"若{choice}，手牌会{shape}，未见的有效进张最多有{match.Groups[2].Value}张。"+reason[match.Length..];
     }
 
     static string AdviceText(Session.AnalysisNote note,bool review)
@@ -39,7 +39,7 @@ public sealed partial class PracticePane
         var parts=note.Codex[prefix.Length..].Split("    ",2);
         string choice=MoveText(parts[0]);
         string summary=choice==local ? $"Akagi 和 Codex 都建议{choice}。" :
-            $"Codex 建议{choice}。Akagi 建议{local}。";
+            $"Codex 建议{choice}，Akagi 建议{local}。";
         return review && parts.Length==2 ? summary+ReviewReason(choice,parts[1]) : summary;
     }
 
@@ -49,26 +49,28 @@ public sealed partial class PracticePane
         if(session.Note is {} note)
         {
             bool review=expired || session.Flow.Suggestion==null;
-            line=(review ? "本巡建议已失效，仅供回看。":"本巡 ")+AdviceText(note,review);
+            line=(review ? "本巡建议已失效，仅供回看。当时 " : session.PreviousNote!=null ? "本巡 " : "")+AdviceText(note,review);
             if(!review && joint && note.Codex==null)
-                line+=status switch
+            {
+                if(status=="Codex 分析中") line=line.TrimEnd('。')+"，Codex 还在分析。";
+                else line+=status switch
                 {
-                    "Codex 分析中"=>"Codex 正在分析本巡局面。",
-                    "Codex 未返回有效建议（timeout）· 仅显示 Akagi"=>"Codex 未能及时返回结果（timeout），本巡仍显示 Akagi 的建议。",
+                    "Codex 未返回有效建议（timeout）· 仅显示 Akagi"=>"Codex 未能在本巡时限内返回结果，当前仍显示 Akagi 的建议。（错误码：timeout）",
                     { } failureText when failureText.StartsWith("Codex 未返回有效建议（",StringComparison.Ordinal) =>
                         failureText.Replace("· 仅显示 Akagi","。本巡仍显示 Akagi 的建议。"),
                     { } paused when paused.StartsWith("本场 Codex 暂停",StringComparison.Ordinal) =>
                         paused.Replace("· 仅显示 Akagi","。本场仅显示 Akagi 的建议。"),
                     _=>status
                 };
+            }
         }
         else line=expired ? "本巡建议已失效。" : pending || status=="等待本巡 Akagi 参考"
             ? "正在等待本巡的 Akagi 参考。" : status??(core ? "正在使用本地 Akagi。" : "当前以只读方式读取原版 Akagi 日志。");
         if(session.PreviousNote is {} previous)
         {
-            line+="\n上一巡仅供回看。"+AdviceText(previous,true);
+            line+="\n"+(pending && previous.Codex==null ? "上一巡 " : "上一巡仅供回看。当时 ")+AdviceText(previous,true);
             if(previous.Codex==null)
-                line+=pending ? "Codex 仍在分析上一巡。" :
+                line+=pending ? "Codex 对上一巡的分析尚未完成，结果仅供回看。" :
                     failure!=null ? $"Codex 未返回上一巡的有效建议（{failure}）。" : "";
         }
         return line;
@@ -80,7 +82,7 @@ public sealed partial class PracticePane
         p.SuggestedDrawn==null ? "舍牌相同，出牌方式未知" :
         p.Drawn!=p.SuggestedDrawn ? "舍牌相同，出牌方式不同" : "舍牌和出牌方式一致";
 
-    static string ReviewCopy(PracticeDiscard p,PracticeDetail? detail)
+    static string ReviewCopy(PracticeDiscard p,PracticeDetail? detail,bool rebuilt)
     {
         string actual=MoveText(PracticeText.Discard(p.Played,p.Drawn));
         string reference=MoveText(PracticeText.Discard(p.Suggested,p.SuggestedDrawn));
@@ -89,7 +91,8 @@ public sealed partial class PracticePane
             p.SuggestedDrawn==null ? $"你{actual}。Akagi 也选择了这张牌，记录中缺少出牌方式，无法比较。" :
             p.SuggestedDrawn==p.Drawn ? $"你{actual}，与 Akagi 当时的建议一致。" :
             $"你{actual}，Akagi 建议{reference}。两方选择了同种牌，但出牌方式不同。";
-        if(detail==null) return text+"旧档没有记录当时的手牌。";
+        if(detail==null || detail.Tiles.Length==0) text+="这份记录没有保存手牌，无法比较两种打法的进张。";
+        if(detail==null || rebuilt) return text;
         if(detail.Expired) return text+"出牌时建议已过期。";
         if(p.Suggested!=null && detail.DisplayMs==null) return text+"记录中没有首次显示时间。";
         return text;

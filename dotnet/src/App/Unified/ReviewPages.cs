@@ -14,6 +14,44 @@ public sealed partial class ClientPages
         Background=System.Windows.Media.Brushes.WhiteSmoke
     };
 
+    static string OperationText(PracticeOperation op)
+    {
+        static string Describe(string code)
+        {
+            var parts=code.Split(':');
+            string Tile(string value)=>PracticeText.TileName(value[..2]);
+            string Used(string tiles)=>string.Join("、",Enumerable.Range(0,tiles.Length/2).Select(i=>Tile(tiles[(2*i)..])));
+            return parts switch
+            {
+                ["pass"]=>"过牌",
+                ["nine_terminals"]=>"九种九牌",
+                ["riichi" or "discard",var tile,var how] =>
+                    (parts[0]=="riichi"?"宣告立直，":"")+PracticeText.Discard(tile,how=="draw"),
+                ["tsumo",var tile,_]=>"自摸"+Tile(tile),
+                ["ron",var tile,_]=>"荣和"+Tile(tile),
+                ["ankan",var tiles]=>"暗杠"+Tile(tiles),
+                ["kakan",var tile,_]=>"加杠"+Tile(tile),
+                ["pon" or "chi" or "daiminkan",var tile,_,var used] =>
+                    (parts[0]=="pon"?"碰":parts[0]=="chi"?"吃":"大明杠")+Tile(tile)+"（使用"+Used(used)+"）",
+                _=>"无法确认"
+            };
+        }
+        string scope=op.Scope switch
+        {
+            "choice"=>"可选操作","forced"=>"被动操作","result"=>"流局结果","recovery"=>"恢复记录",_=>"操作范围不明"
+        };
+        string suggested=op.Suggested==null ? "未记录建议" : "建议"+Describe(op.Suggested);
+        string actual=op.Actual!=null ? "实际"+Describe(op.Actual) : op.Outcome switch
+        {
+            "unclaimed"=>"未观察到响应","interrupted"=>"操作中断","exhaustive"=>"荒牌流局",
+            "nine_terminals"=>"九种九牌流局","four_winds"=>"四风连打流局","four_riichi"=>"四家立直流局",
+            "four_kans"=>"四杠散了","triple_ron"=>"三家荣和流局",
+            _=>op.Scope=="result"?"流局原因未确认":"无法确认实际操作"
+        };
+        string Time(int? ms)=>ms is int value ? value+"毫秒" : "未记录";
+        return $"第{op.Hand}局 · 事件{op.Seq} · {scope}。{suggested}，{actual}。匹配耗时{Time(op.MatchMs)}，首次显示时间{Time(op.DisplayMs)}。";
+    }
+
     Border Recovery()
     {
         var kind=Choices(145,"未完成检查点","离线重建","完整练习明细");
@@ -49,7 +87,7 @@ public sealed partial class ClientPages
                 }
                 if(items.Count>0)select.SelectedIndex=0;
                 else result.Text="本目录还没有此类记录。";
-            });
+            },PracticeReview.ReadError);
         }
         void Show(bool diff=false,bool issues=false)
         {
@@ -58,15 +96,17 @@ public sealed partial class ClientPages
             Try(status,()=>{
                 var item=items[select.SelectedIndex];
                 var game=item.Read()??throw new InvalidDataException();
+                // Standalone rebuilt archives predate mixed archives and carry no live prefix.
+                if(kind.SelectedIndex==1) game=game with {LivePlays=0};
                 using var text=new StringWriter();
                 text.WriteLine(kind.SelectedIndex switch {0=>"未完成检查点",1=>"本场根据日志重建。时延来自日志，无法确认当时的首次显示时间。",_=>"完整练习"});
                 PracticeReview.Write(item.Slot,game,diff,text,issues);
                 if(!diff && !issues)
                     foreach(var op in game.Operations??[])
-                        text.WriteLine($"第{op.Hand}局 #{op.Seq}  {op.Scope}  建议 {op.Suggested??"—"}  实际 {op.Actual??op.Outcome}  匹配 {op.MatchMs?.ToString()??"—"} ms  首显 {op.DisplayMs?.ToString()??"—"} ms");
+                        text.WriteLine(OperationText(op));
                 result.Text=text.ToString();
                 result.ScrollToHome();
-            });
+            },PracticeReview.ReadError);
         }
         async void Import()
         {

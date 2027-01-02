@@ -9,3 +9,7 @@
 ## 退回后交接
 
 26ad593 原证据保留。当前 REVIEW，生产修正 7561e575af6dd69669a2da582d3852f68dab52c5，探针 2e3a5ac8b23b6fc22dfff3dd2d6219dc8a8a01fd。仅 PracticeLibrary、LibraryWindow、WindowCheck 和本卡证据。四档坐标、并发双份结果见 reports/TASK-415/README.md 末节。scratch 更新为 31,290,695 字节、24 个 joint-* 目录，未清理。下一步由 features 复测，等新版同包复核，不沿用旧决定。交回后停工。
+
+## 路线 DONE
+
+第34批授权收妥 M1。03ea6b4ae9280ed991230856835ad74acf8bb0ff 通过 features、visual、qa 三线同包复核及 accept。合入后单线离线 Release 构建成功，--library、--midpoint、--library-window 三项均通过，见本树 scratch/m1415/accepted415-*.txt。保留旧证据，后续文案另卡。

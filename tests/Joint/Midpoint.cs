@@ -94,11 +94,12 @@ static partial class Midpoint
         var scroll=(ScrollViewer)tabs.Template.FindName("Scroll",tabs);
         var lobby=pane.Content;
         Click(pane,"麻将知识库");
-        Click(pane,"相关术语　筋");
-        Click(pane,"相关术语　两面");
-        Click(pane,"返回上一词");
+        bool modern=Field<ListBox>(pane,"results").Items.Count==74;
+        Click(pane,modern?"没有现物时怎么看筋？":"相关术语　筋");
+        Click(pane,modern?"两面":"相关术语　两面");
+        Click(pane,modern?"返回「筋」":"返回上一词");
         Check(Walk<TextBlock>(pane).Any(t=>t.Text=="筋"),"back to 筋");
-        Click(pane,"返回上一词");
+        Click(pane,modern?"返回「现物」":"返回上一词");
         Check(Walk<TextBlock>(pane).Any(t=>t.Text=="现物"),"back to 现物");
         Click(pane,"返回对局助手");
         Check(ReferenceEquals(lobby,pane.Content),"lobby recreated");
@@ -177,7 +178,8 @@ static partial class Midpoint
         Check(joint.Requests==0,"unexpected request");
         await Push([rows[3]]);
         Check(PracticeFrames.Live(session,joint).SuggestedIndex==13 && snapshot.Turn is {Primary:not null} turn && turn.Primary==turn.Akagi && joint.Result==null,"first suggestion");
-        Check(Visible()=="本巡 Akagi 建议摸切五万。Codex 正在分析本巡局面。","initial copy");
+        string Version(string current,string legacy)=>modern?current:legacy;
+        Check(Visible()==Version("Akagi 建议摸切五万，Codex 还在分析。","本巡 Akagi 建议摸切五万。Codex 正在分析本巡局面。"),"initial copy");
         Print("Akagi");
         foreach(var (code,copy) in new[]{
             ("Codex 未返回有效建议（timeout）· 仅显示 Akagi","Codex 未能及时返回结果（timeout），本巡仍显示 Akagi 的建议。"),
@@ -185,7 +187,7 @@ static partial class Midpoint
             ("本场 Codex 暂停（adapter_failure）· 仅显示 Akagi","本场 Codex 暂停（adapter_failure）。本场仅显示 Akagi 的建议。")})
         {
             Call(pane,"ShowAnalysis",session,code,true,false,false,null,false);
-            Check(Visible()=="本巡 Akagi 建议摸切五万。"+copy,"diagnostic "+Visible());
+            Check(Visible()==Version("Akagi 建议摸切五万。"+(code.Contains("timeout")?"Codex 未能在本巡时限内返回结果，当前仍显示 Akagi 的建议。（错误码：timeout）":copy),"本巡 Akagi 建议摸切五万。"+copy),"diagnostic "+Visible());
         }
         Paint();
         Check(!Walk<TextBlock>(pane).Any(t=>t.Text=="常用术语"),"fixed term row");
@@ -201,7 +203,7 @@ static partial class Midpoint
             Check(!panel.HasTrial && comparison.DataContext==null,"trial after discard");
             Print("discard");
         }
-        const string previous="上一巡仅供回看。Codex 建议手切东。Akagi 建议摸切五万。手切东后为五向听，最多还有86张有效进张。";
+        string previous=Version("上一巡仅供回看。当时 Codex 建议手切东，Akagi 建议摸切五万。若手切东，手牌会是五向听，未见的有效进张最多有86张。","上一巡仅供回看。Codex 建议手切东。Akagi 建议摸切五万。手切东后为五向听，最多还有86张有效进张。");
         if(mode=="overlap")
         {
             string Event(int ts,string kind,int actor,string tile)=>System.Text.Json.JsonSerializer.Serialize(new {
@@ -226,12 +228,12 @@ static partial class Midpoint
             Print("overlap");
             Check(Model().Trial && Model().Focus?.Tile?.Code=="2m","late previous trial");
             Check(quick.Count==1 && probe.Count==1 && joint.Requests==2 && joint.Result==decision &&
-                active=="本巡 Codex 建议手切东。Akagi 建议摸切四筒。" && Current()==active && brief.Children.Count>0 &&
+                active==Version("本巡 Codex 建议手切东，Akagi 建议摸切四筒。","本巡 Codex 建议手切东。Akagi 建议摸切四筒。") && Current()==active && brief.Children.Count>0 &&
                 Visible().Split('\n')[1]==previous,"late cross-turn");
             Call(pane,"ClearExpired");
             Check(!panel.HasTrial && !panel.HasTurn && comparison.DataContext==null,"expired trial");
             Call(pane,"ShowAnalysis",session,null,false,false,false,null,true);
-            Check(brief.Children.Count==0 && Current()=="本巡建议已失效，仅供回看。Codex 建议手切东。Akagi 建议摸切四筒。手切东后为四向听，最多还有35张有效进张。","expired");
+            Check(brief.Children.Count==0 && Current()==Version("本巡建议已失效，仅供回看。当时 Codex 建议手切东，Akagi 建议摸切四筒。若手切东，手牌会是四向听，未见的有效进张最多有35张。","本巡建议已失效，仅供回看。Codex 建议手切东。Akagi 建议摸切四筒。手切东后为四向听，最多还有35张有效进张。"),"expired");
             // Inject display notes only, after completing the two real synthetic decisions.
             var prop=typeof(Session).GetProperty("Note",Hidden)!;
             var note=prop.GetValue(session)!;
@@ -240,12 +242,12 @@ static partial class Midpoint
             {
                 codex.SetValue(note,"Codex · 手切 东    "+reason);
                 Call(pane,"ShowAnalysis",session,null,false,false,false,null,true);
-                Check(Current()=="本巡建议已失效，仅供回看。Codex 建议手切东。Akagi 建议摸切四筒。"+expected,"review reason "+Current());
+                Check(Current()==Version("本巡建议已失效，仅供回看。当时 Codex 建议手切东，Akagi 建议摸切四筒。","本巡建议已失效，仅供回看。Codex 建议手切东。Akagi 建议摸切四筒。")+expected,"review reason "+Current());
             }
             const string defense="对家未确认现物，仍需防范荣和。";
             Review(defense,defense);
             Review("打出1z后向听数为4，改善牌中未见35张（含他家暗手等）。"+defense,
-                "手切东后为四向听，最多还有35张有效进张。"+defense);
+                Version("若手切东，手牌会是四向听，未见的有效进张最多有35张。","手切东后为四向听，最多还有35张有效进张。")+defense);
             const string unknown="舍牌后向听数为未知，另有依据。";
             Review(unknown,unknown);
             Busy(null);
@@ -256,12 +258,12 @@ static partial class Midpoint
         Print(late?"late":"both");
         if(!late)
         {
-            Check(Visible().StartsWith("本巡 Codex 建议手切东。") && Visible().Contains("Akagi 建议摸切五万。"),"split copy");
+            Check(Visible().StartsWith(Version("Codex 建议手切东，","本巡 Codex 建议手切东。")) && Visible().Contains("Akagi 建议摸切五万。"),"split copy");
             await Until(()=>snapshot.Turn?.Candidates!=null);
             Check(Model().Trial && Model().Focus?.Tile?.Code=="2m" && Model().Split,"same-turn update");
             Console.WriteLine(Model().ActionText+" / Trial="+Model().Trial);
             await Return();
-            const string summary="本巡 Codex 建议手切东。Akagi 建议摸切五万。";
+            string summary=Version("Codex 建议手切东，Akagi 建议摸切五万。","本巡 Codex 建议手切东。Akagi 建议摸切五万。");
             Check(Visible()==summary && Model().Focus?.Facts?.UnseenUpper==86,"primary evidence");
             string recommendation=panel.Recommendation;
             await Select("5m");

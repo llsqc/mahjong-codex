@@ -1,201 +1,57 @@
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace MahjongCodex.Practice;
 
-// Embedded data only. A malformed record must not prevent the assistant from starting.
-internal static class MahjongTerms
+internal static partial class MahjongTerms
 {
-    internal sealed record Entry(string Id,int Group,string Name,string Names,string Definition,
-        string Limit,string Cards,string Example,string Usage,string Related,string Rule="")
+    internal sealed record Role(string Label,string[] Codes,int[] Marks);
+    internal sealed record Illustration(string Title,Role[] Groups,string Caption);
+    internal sealed record Table(string Title,string[] Headers,string[][] Rows);
+    internal sealed record Question(string Target,string Prompt);
+    internal sealed record Entry(int Number,int Group,string Id,string Name,string Names,string Definition,
+        string Example,string Related,string Source,string Rule="",string Topic="",Illustration? Diagram=null,
+        Table? Points=null,Question[]? Questions=null)
     {
-        public string[] Aliases => Names.Split('|').Append(Id).ToArray();
-        public string[] Tiles => Cards.Replace("*","").Split(' ');
-        public int Key => Array.FindIndex(Cards.Split(' '),x=>x.StartsWith('*'));
-        public string[] Links => Related.Split(' ');
+        public string[] Aliases => Names.Split('|',StringSplitOptions.RemoveEmptyEntries);
+        public string[] Links => Related.Split(' ',StringSplitOptions.RemoveEmptyEntries);
     }
 
-    internal static readonly string[] Categories=["牌效","牌形与待牌","防守","立直与振听","操作与副露","役种与计分","局面与策略"];
-    internal static readonly string[] Basis=["向听数与可见牌计数","顺子、刻子与雀头的组合","公开牌数量与振听限制",
-        "立直条件、舍牌记录与过和限制","动作来源、消耗牌与门前状态","役种成立条件和四麻结算","四麻点差、手牌价值与公开信息"];
-
-    internal static readonly Entry[] All=[
-        new("shanten",0,"向听数","向聴数|シャンテン数|シャンテンスウ|shantensuu|向听",
-            "向听数表示手牌距离听牌还差几步。零向听就是听牌。","同样的向听数，能让手牌前进的牌种和张数可能不同。",
-            "2m *3m 4m","局部搭子。二四万补进三万，组成顺子。","比较舍牌时先看整手牌的向听数，再比较进张。单看这个搭子，无法确定整手牌还差几步。","iishanten tenpai"),
-        new("iishanten",0,"一向听","一向聴|イーシャンテン|一向聽|ishanten",
-            "手牌再前进一步就能听牌，称为一向听。","下一摸未必是有效进张。",
-            "1m 2m 3m 4p 5p 6p 7s 8s 9s 2s *3s 5z 1z","完整手牌。已有三组面子、二三索和两张不同的字牌。","摸到白后打出东，白成为雀头，二三索听一索和四索。","tenpai ukeire"),
-        new("tenpai",0,"听牌","聴牌|テンパイ|聽牌|零向听",
-            "再得到一张合适的牌就能组成和牌牌形，称为听牌。","听牌后还要核对役种和振听状态，才能判断能否荣和。",
-            "1m 2m 3m 4p 5p 6p 7s 8s 9s 2s *3s 5z 5z","完整手牌。二三索是最后一个搭子。","一索或四索都可以补成顺子。如果自己打过其中一张，这两个待牌都会受舍牌振听限制。","ryanmen furiten"),
-        new("ukeire",0,"有效进张","受け入れ|ウケイレ|有効牌|进张|有效牌|yuukouhai",
-            "摸入后能让整手牌向听数下降的牌，是当前的有效进张。","改善牌形但没有降低向听数的牌，要另看改良价值。",
-            "4p *5p 6p","局部搭子。四筒和六筒中间缺五筒。","若补成这组顺子能让整手牌前进一步，五筒就是有效进张。普通五筒和赤五筒都能补这里。","upper kaizen"),
-        new("upper",0,"未见进张上限","未見牌の上限|受け入れ枚数|进张上限|未见上限|ukeire maisuu|mikenhai",
-            "从有效牌的总张数中扣掉已知的牌，得到未见进张的张数上限。","未见牌还可能在他家手中或王牌里，不能当作牌山余量。",
-            "5s *0s","可见牌节选。已看到普通五索和赤五索各一张。","若只需要五索，四张中已有两张可见，最多还有两张。计算时同一张公开牌只扣一次。","ukeire akadora"),
-        new("kaizen",0,"改良","手変わり|良形変化|改良|てがわり|tegawari|kairyou",
-            "在向听数不变的情况下，让待牌、进张或打点更好，称为改良。","等待改良会消耗巡目，还要考虑对手的速度。",
-            "2m 4m *5m","局部搭子。二四万旁摸到五万。","打出二万后留下四五万，就能用三万或六万组成顺子。若整手向听数没变，这就是把嵌张改成两面。","ryanmen ukeire"),
-
-        new("taatsu",1,"搭子","搭子|ターツ|搭子牌|tatsu",
-            "两张再添一张可组成顺子的数牌，通常称为搭子。","搭子相互重叠时，同一张牌不能同时分给两组面子。",
-            "3s *4s 6s","局部手牌。三四索和四六索共用四索。","若保留三四索，可以用二索或五索补成顺子。选四六索则需要五索。","ryanmen kanchan"),
-        new("jantou",1,"雀头","雀頭|ジャントウ|将牌|对子|jantō",
-            "普通和牌形中，四组面子以外的那一对相同牌叫雀头。","七对子和国士无双另有成牌结构。",
-            "2m 3m 4m *6p 6p","局部手牌。六筒对子可以作雀头。","如果六筒是唯一的对子，碰掉后就要为普通和牌形再找一个雀头。","tanki shanpon"),
-        new("ryanmen",1,"两面","両面|リャンメン|兩面|两面听|两面搭子|りゃんめん",
-            "两张连续的同花色数牌，左右两端都能补成顺子，称为两面搭子。","一二万只能靠三万补成顺子，属于边张。两端也未必都有余牌。",
-            "*3m 4m 5m 6m","局部搭子。四五万的两端是三万和六万。","摸到三万可组成三四五万，摸到六万可组成四五六万。数进张时要扣除已见牌。","suji penchan"),
-        new("kanchan",1,"嵌张","嵌張|カンチャン|坎张|嵌张听|kanchan machi",
-            "同花色数牌相差二，中间缺一张，形成嵌张。","单看嵌张只有一种补牌，整手牌还可能有其他拆法。",
-            "3p *4p 5p","局部搭子。三五筒等待四筒。","四筒补齐中间的空位。即使四筒是某家的筋，也不能凭筋排除这种等待。","suji penchan"),
-        new("penchan",1,"边张","辺張|ペンチャン|邊張|边张听",
-            "一二等三，或八九等七，这两种靠近花色边缘的搭子称为边张。","三四等二五属于两面。",
-            "*7s 8s 9s","局部搭子。八九索只有七索能直接补成顺子。","如果七索已经可见三张，这个搭子最多还剩一张直接进张。","ryanmen kanchan"),
-        new("tanki",1,"单骑","単騎|タンキ|單騎|单吊|单骑听",
-            "和牌时用待牌补齐雀头，叫单骑。","即使某张牌是筋，也不能据此排除单骑。",
-            "3m 4m 5m *7z","局部手牌。假设其余三组面子都已完成，剩一张中。","再来一张中可以组成雀头。若自己打过中，振听期间只能自摸和牌。","jantou furiten"),
-        new("shanpon",1,"双碰","双碰|シャンポン|双碰听|對倒|对倒|shampōn|shanpon machi",
-            "手中有两对，任意一对补成刻子，另一对作雀头，称为双碰听。","每种待牌已有两张在手，两种合计最多还剩四张。",
-            "3m 3m *5z 5z","局部手牌。另有三组面子时听三万和白。","和白可组成白的刻子，和三万时白只作雀头。两种和法的役种可能不同。","jantou yaku"),
-
-        new("genbutsu",2,"现物","現物|げんぶつ|ゲンブツ|现物牌",
-            "某家自己打过的牌，对这家就是现物。受舍牌振听限制，对方不能荣和这张牌。","现物只针对特定一家，另外两家仍可能荣和。",
-            "2p *4m 7s","对家牌河节选。四万是对家的现物。","如果你也有四万，打出它可以避开对家的荣和。决定之前，还要分别检查上家和下家的牌河。","suji sutehai"),
-        new("suji",2,"筋","筋|すじ|スジ|筋牌",
-            "同一花色中相差三的两张数牌可能是同一两面搭子的两端。利用这种关系判断待牌，叫作看筋。","筋只能排除对应的两面荣和，不能排除嵌张、单骑等其他待牌。",
-            "1m *4m 7m","筋的示意。假设对家打过四万。","若对家用二三万听一四万，或用五六万听四七万，都会因打过四万而振听。但对家仍可能单骑一万。","ryanmen musuji"),
-        new("musuji",2,"无筋","無筋|ムスジ|无筋牌",
-            "对某家而言，牌河中缺少能用筋排除相应两面等待的线索，这张牌就可能是无筋牌。","无筋只说明缺少这类防守依据，不能确认对方正在等这张牌。",
-            "2s 5m 8p *1p","前三张是对家牌河节选。最后的一筒是自己准备打出的牌。","假设对家没打过一筒或四筒，八筒无法排除二三筒听一四筒。还应查看对家的其他舍牌和公开牌。","suji genbutsu"),
-        new("kabe",2,"壁","壁|カベ|牌壁",
-            "某种数牌四张都已可见时，对手无法再用未公开的同种牌组成搭子，这种阻断称为壁。","壁只阻断依赖这些牌的组合，仍要考虑对子和单骑。",
-            "3p 3p 3p *3p","可见牌合计。四张三筒都能确认位置。","对手手中不可能再藏有二三筒来听一四筒。但一筒仍可能被双碰荣和。","nochance onechance"),
-        new("onechance",2,"One Chance","ワンチャンス|wan chansu",
-            "构成某种搭子所需的牌已有三张可见，只剩最后一张位置未知。","剩下的一张仍可能恰好在对手手中。",
-            "3s 3s *3s","可见牌合计。三索已经出现三张。","要用二三索听一四索，必须持有最后一张三索。不能因此认定一索安全。","nochance kabe"),
-        new("nochance",2,"No Chance","ノーチャンス|no chansu",
-            "构成某种搭子所需的牌四张全见，依赖这种搭子的等待已经不可能。","这个结论只适用于指定搭子，不能保证舍牌不会放铳。",
-            "7m 7m 7m *7m","可见牌合计。四张七万都已出现。","七八万听六九万的可能已经排除。九万仍可能是某家的单骑待牌。","kabe onechance"),
-        new("houjuu",2,"放铳","放銃|ホウジュウ|点炮|放炮|houju|hōjū",
-            "打出的牌被对手荣和，自己承担相应的点数支付，称为放铳。","对手自摸时你的支付不计为放铳。",
-            "6p 7p *8p","对手局部搭子与我方舍牌。对手用六七筒等五八筒。","若对方有役且没有振听，你打出的八筒就可能让对方荣和。","genbutsu betaori"),
-
-        new("riichi",3,"立直","立直|リーチ|リーチ宣言|立直宣言|reach|riichi",
-            "门前听牌且满足点数和余牌等条件时，可以宣告立直。立直成立后提供一番。","宣告后通常只能摸切，和牌或规则允许的暗杠等操作除外。",
-            "3p *4p 9s","局部手牌。假设打出九索后门前听二五筒。","宣告立直要支付1,000点供托。若还想换待牌，可以先比较默听的收益和限制。","dama riichifuriten","立直所需点数、牌山余量和立直后暗杠限制依房间规则而定。"),
-        new("dama",3,"默听","黙聴|ダマテン|默聽|暗听|damaten",
-            "门前听牌后不宣告立直，称为默听。","默听本身没有番数，荣和还需要其他役。",
-            "5z 5z 5z 4m *5m","局部手牌。门前已有白的暗刻，最后一组是四五万。","白的刻子提供役。若两面听牌，可以比较默听的隐蔽性和立直增加的打点。","riichi yaku"),
-        new("sutehai",3,"舍牌振听","捨て牌振聴|捨て牌フリテン|舍牌振聽|自舍振听|sutehai furiten",
-            "自己的舍牌里有当前待牌之一，就会进入舍牌振听，全部待牌都不能荣和。","即使某张舍牌已被他家吃碰，也要计入自己的舍牌记录。",
-            "2m 3m *4m","局部搭子与自己打过的牌。二三万听一四万，自己打过四万。","一万也不能荣和。若合法换听后新待牌与自己的舍牌不再重合，这项限制可解除。","furiten genbutsu"),
-        new("doujun",3,"临时振听","同巡内振聴|同巡フリテン|同巡振听|临时振聽|doujun furiten|doujun nai furiten",
-            "未立直时放过可以荣和的牌，会暂时失去荣和资格。","限制涉及全部待牌，不能只避开刚放过的那张。",
-            "6p 7p *8p","局部搭子与他家舍牌。听五八筒时放过了可荣和的八筒。","在限制解除之前，别人再打五筒也不能荣和。通常到自己下一次摸牌时解除。","riichifuriten furiten","中途发生鸣牌时的解除时点，以本桌规则为准。"),
-        new("riichifuriten",3,"立直振听","立直後の振聴|リーチ後フリテン|立直振聽|立直后振听|riichi furiten",
-            "立直后放过可以荣和的牌，本局余下时间都不能再荣和。","之后仍可自摸和牌，下一次摸牌不会解除这项限制。",
-            "4s 5s *6s","局部搭子与他家舍牌。立直后听三六索，放过了六索。","即使下一巡对家打出三索，也不能荣和。决定是否放过前，要考虑剩余的自摸机会。","doujun riichi"),
-        new("furiten",3,"振听","振聴|フリテン|振聽",
-            "因自己的舍牌或放过和牌机会而无法荣和的状态称为振听。","振听限制荣和，仍可在满足其他条件时自摸和牌。",
-            "3s 4s *2s","局部搭子与自己打过的牌。三四索听二五索，自己打过二索。","先对照所有待牌与自己的牌河，再检查是否放过荣和机会以及当时有无立直。","sutehai doujun riichifuriten"),
-
-        new("tsumogiri",4,"摸切","ツモ切り|自摸切り|摸打|ツモぎり",
-            "把刚摸到的那一张牌直接打出，称为摸切。","手中有同种牌时，仅凭最终舍牌牌种无法区分摸切和手切。",
-            "4m 5m *5m","局部手牌。最右侧的五万是刚摸到的牌。","打出最右侧那张五万就是摸切。复盘时以记录里的出牌标记为准。","tedashi riichi"),
-        new("tedashi",4,"手切","手出し|テダシ|手出",
-            "从原有手牌中选一张打出，称为手切。","手切只能说明牌的来源，不能据此确定对手调整了哪组搭子。",
-            "4m *5m 5m","局部手牌。最右侧是新摸到的五万，中间是原有的五万。","打出中间这张五万属于手切。两张都是普通五万时，最后留下的牌种可能完全一样。","tsumogiri akadora"),
-        new("menzen",4,"门前","門前|門前清|メンゼン|门清|门前清|menzenchin",
-            "未吃、碰或明杠的手牌保持门前状态。","暗杠保留门前状态，门前本身不保证有役。",
-            "3s 3s 3s *3s","局部手牌。四张三索都由自己取得。","合法暗杠后，若没有其他公开副露，仍能在满足条件时立直。","ankan fuuro"),
-        new("fuuro",4,"副露","副露|フーロ|鸣牌|鳴き|furo|naki",
-            "用他家打出的牌吃、碰或大明杠，形成公开组合，称为副露。","副露会失去门前状态，部分役不能成立或番数会降低。",
-            "2p 3p *4p","局部手牌与上家舍牌。用二三筒吃四筒。","鸣牌能加快成牌，也会减少可调整的手牌。行动前先确认副露后的役种。","chii pon daiminkan"),
-        new("chii",4,"吃","チー|吃牌|chi",
-            "用两张手牌和上家打出的数牌组成顺子，称为吃。","只能吃上家的牌，字牌不能组成顺子。",
-            "3m *4m 5m","局部手牌与上家舍牌。用三五万吃四万。","吃牌后需要再打出一张牌。先确认余下手牌能否有役，再检查允许的舍牌。","fuuro pon","食替限制按房间规则执行。"),
-        new("pon",4,"碰","ポン|碰牌",
-            "用手中一对相同牌和任意一家打出的同种牌组成刻子，称为碰。","碰牌会失去门前状态，普通数牌的刻子本身没有役。",
-            "6z 6z *6z","局部手牌与对家舍牌。手中有两张发，对家又打出一张发。","碰发可以取得役牌的一番，同时要评估余下牌形和防守余地。","fuuro kakan"),
-        new("ankan",4,"暗杠","暗槓|アンカン|暗槓子",
-            "四张同种牌都来自自己的手牌和摸牌，宣告后组成暗杠。","暗杠保留门前，立直后还要满足额外限制。",
-            "4s 4s 4s *4s","局部手牌。摸到第四张四索。","若允许暗杠，宣告后从岭上补摸一张。还应考虑增加杠宝牌对各家的影响。","menzen kakan","立直后是否允许暗杠、如何检查待牌变化，按房间规则执行。"),
-        new("kakan",4,"加杠","加槓|カカン|小明杠|shouminkan",
-            "在已经碰出的刻子上加上第四张同种牌，称为加杠。","加杠时可能被其他玩家抢杠。",
-            "8p 8p 8p *8p","公开碰组与手牌。已碰八筒，又摸到第四张八筒。","考虑加杠前先看是否有对手立直，再判断多一次补摸和新增宝牌的收益。","pon daiminkan"),
-        new("daiminkan",4,"大明杠","大明槓|ダイミンカン|大明杠牌",
-            "手中已有三张同种牌，再用别人打出的第四张开杠，称为大明杠。","大明杠会失去门前状态，不能当作暗杠。",
-            "7z 7z 7z *7z","局部手牌与他家舍牌。手中有三张中，他家打出第四张。","大明杠后需要补摸，再决定舍牌。已有中的暗刻时，也可以选择保留门前。","ankan kakan"),
-
-        new("yaku",5,"有役","役あり|役有り|ヤクあり|役种|yaku ari",
-            "和牌形满足至少一种有效役的条件，称为有役。","仅靠宝牌或赤宝牌不能满足起和要求。",
-            "5z 5z *5z","局部手牌。白组成刻子。","白属于三元牌，刻子能提供役。若只有一对白作雀头，就需要另找役种。","tanyao dora","起和所需番数按本桌规则执行。"),
-        new("tanyao",5,"断幺九","断么九|断幺九|タンヤオ|断幺|断么|tanyaochuu",
-            "整手和牌都由二到八的数牌组成，称为断幺九，通常计一番。","任何一张一、九或字牌都会破坏断幺九。",
-            "2m 3m *4m 4p 5p 6p 3s 4s 5s 6s 7s 8s 8p 8p","完整和牌。四组顺子和雀头都只含中张。","打算吃碰做断幺九时，还要检查最后的待牌是否可能带入一或九。","yaku fuuro","副露后能否做断幺九取决于食断规则。"),
-        new("pinfu",5,"平和","平和|ピンフ|平胡",
-            "门前以四组顺子、无符雀头和两面等待和牌，平和计一番。","役牌雀头、嵌张、边张和单骑都会影响平和成立。",
-            "1m 2m 3m 4p 5p 6p 6s 7s 8s 5m 5m 3p 4p *2p","完整和牌。假设门前，最后以二筒补齐三四筒。","三四筒可以等二筒或五筒，五万雀头不加符。若最后是单骑补齐五万，就不能按这种拆法计平和。","ryanmen fu"),
-        new("dora",5,"宝牌","ドラ|寶牌|悬赏牌",
-            "根据宝牌指示牌确定宝牌。通常每持有一张对应宝牌，和牌时增加一番。","宝牌只增加价值，不能单独充当役。",
-            "9m *1m","指示牌与对应宝牌。九万指示一万。","数牌按同花色从一到九循环，风牌按东南西北循环，三元牌按白发中循环。","akadora yaku"),
-        new("akadora",5,"赤宝牌","赤ドラ|赤五|红五|赤寶牌|aka dora",
-            "规则指定的红色五万、五筒或五索称为赤宝牌，通常每张多一番。","赤五与普通五在组牌时视为同种，计算四张上限时不能重复增加。",
-            "4p *0p 6p","局部顺子。赤五筒与四筒、六筒组成顺子。","如果宝牌指示牌还是四筒，这张赤五筒既是赤宝牌，也是指示牌对应的宝牌。","dora han","是否使用赤五以及各花色的赤五数量按本桌设置。"),
-        new("han",5,"番","翻|飜|ハン|番数|翻数",
-            "番是计算和牌价值的单位，由成立的役和宝牌等共同贡献。","支付点数还受符数、亲子、和牌方式和满贯等上限影响。",
-            "5z 5z 5z *0m","局部手牌。白刻子与一张赤五万。","白刻子提供一番役，赤五万再加一番。其他役和宝牌仍需按完整和牌核对。","fu dora"),
-        new("fu",5,"符","符|フ|符数|符計算",
-            "符是常规计分中反映面子、雀头、待牌及和牌方式的计分单位。","七对子通常固定为25符，不能套用普通四面子一雀头的加符法。",
-            "3p *4p 5p","局部待牌。用四筒补齐三五筒的嵌张。","按嵌张和牌时，等待形加2符。整手符数还要结合其他面子及和牌方式计算。","han pinfu"),
-        new("honba",5,"本场","本場|ホンバ|连庄棒|本場数",
-            "本场是牌桌上的累计计数，会影响和牌时的额外支付。","本场与立直供托分别计算。",
-            "*1z 2z","座风示意。东家为庄，假设南家荣和东家，当前为一本场。","按常见四麻规则，东家在原支付额上多付300点。若南家自摸，其余三家各多付100点。","kyoutaku daten","连庄、流局后的累计方式及每本场加点以房间规则为准。"),
-        new("kyoutaku",5,"供托","供託|キョウタク|立直棒|kyotaku",
-            "立直成立后交到桌上的点棒成为供托，通常由之后的和牌者获得。","计算点差时，供托与本场加点需要分开。",
-            "*1z 2z 3z","座风示意。假设东家和南家各立直一次，西家随后独自和牌。","若此前没有供托，桌上的两根立直棒共2,000点，通常归西家。","riichi honba","多人荣和或终局剩余供托的分配按房间规则处理。"),
-
-        new("daten",6,"打点","打点|ダテン|和牌点数",
-            "打点表示手牌和牌后能获得的点数价值。","只看番数不能准确确定最终得点。",
-            "7z 7z 7z *0s","局部手牌。中的刻子和赤五索都能增加手牌价值。","若需要追分，先估计不同和法能否达到目标点差，再衡量为提高打点要付出的速度代价。","han juni"),
-        new("juni",6,"顺位","順位|ジュンイ|jun'i",
-            "顺位指玩家按点数等规则排列的名次。","与上一名的点差不一定等于需要和出的点数。",
-            "*1z 2z","座风示意。假设东家领先南家3,000点，忽略本场与供托。","南家若从东家荣和2,000点，一增一减会让两人的相对点差变化4,000点。","daten oshihiki","同点排序、终局条件和顺位奖励按房间规则执行。"),
-        new("oshihiki",6,"押引","押し引き|オシヒキ|攻守判断|攻守选择",
-            "面对对手的进攻，在继续争取和牌与转向防守之间作出选择，称为押引。","单一危险度指标无法决定是否值得继续进攻。",
-            "3m 4m *1s","局部手牌。假设保留三四万搭子需要打出一索。","先检查一索对各家的安全性，再比较自己的向听数、打点和剩余巡目。","betaori daten"),
-        new("betaori",6,"弃和","ベタ降り|ベタオリ|弃胡|弃和防守|降り",
-            "放弃本局和牌目标，优先减少放铳风险，称为弃和。","对一家安全的牌，面对另两家时仍需重新判断。",
-            "*4m 4m 7p","局部手牌。假设两家已立直，而且两家都打过四万。","四万对这两家都是现物。即使拆掉对子会让牌形变差，防守时也可以优先考虑四万。","genbutsu oshihiki"),
-        new("somete",6,"染手","染め手|ソメテ|染牌|一色手",
-            "把手牌集中在一种数牌花色，争取混一色或清一色等役，称为染手。","舍牌集中排出其他花色只是线索，不能断定对手一定在染手。",
-            "2p 3p 4p 7p 8p *5z","局部手牌。筒子较多，同时保留白。","保留字牌可以考虑混一色，若最终只用筒子则可争取清一色。还要衡量放弃其他花色会损失多少进张。","daten fuuro")
-    ];
+    internal static readonly string[] Categories=["牌与牌桌","牌形与待牌","向听与牌效","和牌与振听","舍牌与副露","立直与防守","役种","宝牌与计分","牌局与结算","实战策略"];
 
     static bool Valid(Entry x)
     {
-        var tiles=x.Tiles;
-        return x.Group>=0 && x.Group<Categories.Length && x.Cards.Count(c=>c=='*')==1 &&
-            x.Key>=0 && tiles.Length is >0 and <=14 &&
-            tiles.All(t=>Regex.IsMatch(t,"^([0-9][mps]|[1-7]z)$")) &&
-            tiles.GroupBy(t=>t.Replace('0','5')).All(g=>g.Count()<=4);
+        if(x.Group<0 || x.Group>=Categories.Length || new[]{x.Id,x.Name,x.Definition,x.Example,x.Source}.Any(string.IsNullOrWhiteSpace)) return false;
+        if(x.Points is {} p && (p.Headers.Length==0 || p.Rows.Length==0 || p.Rows.Any(row=>row.Length!=p.Headers.Length))) return false;
+        if(x.Diagram is not {} diagram) return true;
+        // Before/after and alternative groups may show the same physical tile again.
+        return diagram.Groups.Length>0 && diagram.Groups.All(g=>
+            !string.IsNullOrWhiteSpace(g.Label) && g.Codes.Length is >0 and <=14 &&
+            g.Marks.All(i=>i>=0 && i<g.Codes.Length) &&
+            g.Codes.All(code=>Regex.IsMatch(code,"^([0-9][mps]|[1-7]z)$")) &&
+            g.Codes.GroupBy(code=>code.Replace('0','5')).All(group=>group.Count()<=4));
     }
 
-    internal static readonly Dictionary<string,Entry> ById=All.Where(Valid)
+    internal static readonly Dictionary<string,Entry> ById=Catalog().Where(Valid)
         .GroupBy(t=>t.Id).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>g.Single());
 
-    internal static string Normalize(string text)=>new(text.Where(c=>!char.IsWhiteSpace(c))
-        .Select(c=>c is >= 'ぁ' and <= 'ゖ' ? (char)(c+96) : char.ToLowerInvariant(c)).ToArray());
+    internal static string Normalize(string text)
+    {
+        try { text=text.Normalize(NormalizationForm.FormKC); }
+        catch(ArgumentException) { return text; }
+        return new(text.Where(c=>!char.IsWhiteSpace(c) && c is not ('·' or '_' or '-'))
+            .Select(c=>c is >= 'ぁ' and <= 'ゖ' ? (char)(c+96) : char.ToLowerInvariant(c)).ToArray());
+    }
 
     internal static Entry[] Search(string query,int group,ISet<string>? favorites)
     {
         string key=Normalize(query);
+        int category=Array.FindIndex(Categories,c=>Normalize(c)==key);
         int Rank(Entry term)
         {
             if(key.Length==0 || key==Normalize(term.Name)) return 0;
-            var words=term.Aliases.Prepend(term.Name).Select(Normalize).ToArray();
+            if(category>=0) return term.Group==category ? 1 : 4;
+            var words=term.Aliases.Prepend(term.Name).Append(term.Id).Select(Normalize).ToArray();
             if(words.Contains(key)) return 1;
             if(words.Any(x=>x.StartsWith(key,StringComparison.Ordinal))) return 2;
             return words.Any(x=>x.Contains(key,StringComparison.Ordinal)) ? 3 : 4;

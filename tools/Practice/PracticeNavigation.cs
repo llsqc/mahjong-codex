@@ -19,6 +19,8 @@ public sealed partial class PracticePane
     public void History(long? slot = null)
     {
         if (stop != null) return;
+        game=null;
+        indices=[];
         Reset("练习复盘","我的复盘","在本机选择一场练习");
         if(HomeRequested==null) controls.Children.Add(Button("对局助手",Lobby));
         var games = Choice(144);
@@ -50,7 +52,14 @@ public sealed partial class PracticePane
             games.SelectedIndex = slot == null ? 0 : Array.FindIndex(entries,x => x.Slot == slot);
             if (games.SelectedIndex < 0) info.Text = "未找到指定记录，请检查存档。";
         }
-        catch (Exception e) when (Expected(e)) { info.Text = "无法读取练习记录。请检查本机存档目录及其读取权限。"; }
+        catch (Exception e) when (Expected(e))
+        {
+#if UNIFIED
+            if(desk!=null) ReviewDesk(PracticeFrames.Idle("复盘","无法打开练习记录",PracticeReview.ReadError));
+            else
+#endif
+            info.Text=PracticeReview.ReadError;
+        }
     }
 
     void LoadGame(long slot)
@@ -85,7 +94,7 @@ public sealed partial class PracticePane
             return (hands.SelectedIndex == 0 || hands.SelectedIndex == p.Hand) &&
                 (filter.SelectedIndex switch {
                     1 => PracticeFrames.Different(p),
-                    2 => PracticeFrames.Issue(p,selected.Details?[i]),
+                    2 => PracticeReview.LiveIssue(selected,i),
                     _ => true
                 });
         }).ToArray();
@@ -101,14 +110,17 @@ public sealed partial class PracticePane
         progress.Maximum = Math.Max(1,indices.Length);
         progress.Value = indices.Length == 0 ? 0 : position+1;
         caption.Text = $"逐巡复盘     /     {(game == null ? "无法打开" : summary)}";
+        string hint=filter.SelectedIndex==2 ? " "+PracticeReview.IssueScope : "";
         if (game == null || indices.Length == 0)
         {
+            string title=game==null ? "无法打开练习记录" : game.Plays.Length==0 ? "没有本人舍牌" : "没有匹配的舍牌";
+            string explanation=game==null ? PracticeReview.ReadError : game.Plays.Length==0 ? PracticeReview.Empty : PracticeReview.NoMatch+hint;
+            var empty=PracticeFrames.Idle("复盘",title,explanation);
 #if UNIFIED
-            if(desk!=null) ReviewDesk(PracticeFrames.Idle("复盘","没有可显示的舍牌","请切换筛选或对局"));
+            if(desk!=null) { ReviewDesk(empty); info.Text=""; }
             else
 #endif
-            board.Present(PracticeFrames.Idle("复盘","没有可显示的舍牌","请切换筛选或对局"));
-            info.Text = game == null ? "无法读取这份存档。请重新选择练习记录。" : "本次筛选没有结果。请选择其他局次或切换到全部舍牌。";
+            { board.Present(empty); info.Text=explanation; }
             return;
         }
         int i = indices[position];
@@ -116,7 +128,7 @@ public sealed partial class PracticePane
         int turn = i - Array.FindIndex(game.Plays,x => x.Hand == p.Hand) + 1;
         var r = game.Rounds?[p.Hand-1];
 #if UNIFIED
-        if(desk!=null) ReviewDesk(PracticeFrames.Review(game,i),p,game.Details?[i]);
+        if(desk!=null) ReviewDesk(PracticeFrames.Review(game,i),p,game.Details?[i],i>=game.LivePlays);
         else
 #endif
         board.Present(PracticeFrames.Review(game,i));
@@ -124,7 +136,7 @@ public sealed partial class PracticePane
 #if UNIFIED
         if(desk!=null)
         {
-            info.Text=$"{position+1} / {indices.Length}    ·    本局第 {turn} 次舍牌     {result}";
+            info.Text=$"{position+1} / {indices.Length}    ·    本局第 {turn} 次舍牌     {result}"+hint;
             if(game.LivePlays is int live && i>=live) info.Text+="。本巡根据日志重建，无法确认当时的显示时间。";
             return;
         }

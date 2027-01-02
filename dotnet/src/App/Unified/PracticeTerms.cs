@@ -10,8 +10,10 @@ namespace MahjongCodex.Practice;
 
 public sealed partial class PracticePane
 {
-    readonly StackPanel brief=new();
-    Hyperlink? anchor;
+    readonly StackPanel brief=new(),bookBrief=new();
+    StackPanel CurrentBrief=>reading ? bookBrief : brief;
+    Hyperlink? anchor,sourceAnchor;
+    ContentControl? briefSlot;
     IInputElement? origin;
     double originOffset;
     MahjongCodex.Domain.DecisionKey? termTurn;
@@ -34,8 +36,9 @@ public sealed partial class PracticePane
 
     void CloseBrief(bool focus=false)
     {
-        brief.Children.Clear();
-        if(brief.Parent is StackPanel parent) parent.Children.Remove(brief);
+        briefSlot=null;
+        CurrentBrief.Children.Clear();
+        if(CurrentBrief.Parent is StackPanel parent) parent.Children.Remove(CurrentBrief);
         if(focus) anchor?.Focus();
         anchor=null;
     }
@@ -43,10 +46,13 @@ public sealed partial class PracticePane
     void ResetReading()
     {
         CloseBrief();
+        reading=false;
+        anchor=sourceAnchor;
+        sourceAnchor=null;
+        CloseBrief();
         termTurn=null;
         trail.Clear();
         origin=null;
-        reading=false;
         Content=desk;
     }
 
@@ -56,6 +62,7 @@ public sealed partial class PracticePane
         if(reading)
         {
             if(composing || categories.IsDropDownOpen) return;
+            if(anchor!=null) { CloseBrief(true); e.Handled=true; return; }
             Back();
         }
         else if(anchor!=null) CloseBrief(true);
@@ -74,13 +81,18 @@ public sealed partial class PracticePane
     {
         bool toggle=anchor==link;
         CloseBrief();
-        if(toggle || reading) return;
+        if(toggle) return;
         anchor=link;
+        briefSlot=host.Parent as ContentControl;
         var actions=new WrapPanel();
         actions.Children.Add(Button("收起",()=>CloseBrief(true)));
-        if(review && !Busy) actions.Children.Add(Button("查看完整词条",()=>OpenLibrary(link,term,true)));
-        brief.Children.Add(Panel(Text(term.Name,"Heading"),Text(term.Definition+term.Limit),actions));
-        host.Children.Add(brief);
+        if((reading || review) && !Busy) actions.Children.Add(Button("查看完整词条",()=>
+        {
+            if(reading) Follow(term,link);
+            else OpenLibrary(link,term,true);
+        }));
+        CurrentBrief.Children.Add(Panel(Text(term.Name,"Heading"),Text(term.Definition),actions));
+        host.Children.Add(CurrentBrief);
     }
 
     // Use a text flow rather than a row of buttons so words wrap with the source sentence.
@@ -90,23 +102,43 @@ public sealed partial class PracticePane
         var body=new TextBlock{TextWrapping=TextWrapping.Wrap};
         host.Children.Add(body);
         LinkWords(body,value,host,false);
+        // ComparisonView replaces the text host as a whole when evidence changes.
+        // Recover an open definition only in the same slot and decision.
+        host.Unloaded+=(_,_) =>
+        {
+            if(reading || brief.Parent!=host || anchor?.Tag is not Entry current) return;
+            var slot=briefSlot;
+            var turn=termTurn;
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,()=>
+            {
+                if(reading || host.IsLoaded || brief.Parent!=host || !ReferenceEquals(anchor?.Tag,current)) return;
+                CloseBrief();
+                if(!Equals(termTurn,turn) || slot?.Content is not QuantityPanel replacement ||
+                    !replacement.IsLoaded || replacement.Children[0] is not TextBlock text) return;
+                var next=text.Inlines.OfType<Hyperlink>().FirstOrDefault(l=>ReferenceEquals(l.Tag,current));
+                if(next!=null) ToggleBrief(replacement,next,current,false);
+            });
+        };
         return host;
     }
 
-    void LinkWords(TextBlock block,string value,StackPanel host,bool review)
+    void LinkWords(TextBlock block,string value,StackPanel host,bool review,Entry? current=null)
     {
-        var previous=brief.Parent==host ? anchor?.Tag as Entry : null;
+        var previous=CurrentBrief.Parent==host ? anchor?.Tag as Entry : null;
         block.Text=value;
         block.Inlines.Clear();
         var seen=new HashSet<string>();
         int start=0;
+        var excluded=System.Text.RegularExpressions.Regex.Matches(value,
+            @"(?:[A-Za-z]:)?[^，。\s]*[\\/][^，。\s]*|[^，。\s]+\.[A-Za-z]+|(?:错误码|诊断码|玩家名|昵称)[：: ]*[^，。\s）]+");
         for(int i=0;i<value.Length;)
         {
+            if(excluded.FirstOrDefault(x=>x.Index==i) is {} skip) { i+=skip.Length; continue; }
             var (word,term)=vocabulary.FirstOrDefault(pair=>value.AsSpan(i).StartsWith(pair.Word,StringComparison.OrdinalIgnoreCase));
             if(term==null) { i++; continue; }
             // Single-character terms are ambiguous in prose. Require a move or counting context.
             if(word.Length==1 && !SingleWord(value,i,word[0])) { i++; continue; }
-            if(seen.Add(term.Id))
+            if(term!=current && (current==null || seen.Count<2) && seen.Add(term.Id))
             {
                 // A leading empty run keeps the first hyperlink inside WPF text ranges.
                 if(i>start || i==0) block.Inlines.Add(new Run(value[start..i]));
@@ -138,7 +170,7 @@ public sealed partial class PracticePane
         {
             '吃' or '碰'=>char.IsWhiteSpace(next) || char.IsPunctuation(next) ||
                 "一二三四五六七八九东南西北白发中赤牌碰杠".Contains(next) || char.IsDigit(next),
-            '番' or '符'=>char.IsDigit(prior) || "一二三四五六七八九十几".Contains(prior) || next=='数',
+            '番' or '符'=>next!='话' && (char.IsDigit(prior) || "一二三四五六七八九十几".Contains(prior) || next=='数'),
             '壁'=>prior!='隔' && next!='纸',
             _=>true
         };
@@ -149,6 +181,8 @@ public sealed partial class PracticePane
         if(Busy || reading || desk==null) return;
         origin=source;
         originOffset=PageScroll()?.VerticalOffset??0;
+        sourceAnchor=anchor;
+        anchor=null;
         reading=true;
         fromReview=review;
         BuildLibrary(term);
@@ -156,12 +190,25 @@ public sealed partial class PracticePane
 
     void ReturnToSource()
     {
+        CloseBrief();
+        if(sourceAnchor!=null)
+        {
+            // Restore the source explanation and its trigger when returning to review.
+            anchor=sourceAnchor;
+            sourceAnchor=null;
+        }
         trail.Clear();
         Content=desk;
         reading=false;
-        if(origin is Hyperlink link) link.Focus();
-        else if(origin is Button button) button.Focus();
+        var target=origin;
+        var offset=originOffset;
         origin=null;
-        PageScroll()?.ScrollToVerticalOffset(originOffset);
+        PageScroll()?.ScrollToVerticalOffset(offset);
+        // The original visual tree is not attached until WPF processes Content.
+        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,()=>
+        {
+            if(reading || Content!=desk || target==null) return;
+            if(target.Focus()) PageScroll()?.ScrollToVerticalOffset(offset);
+        });
     }
 }

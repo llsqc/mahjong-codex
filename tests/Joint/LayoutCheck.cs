@@ -5,6 +5,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using MahjongCodex.App.Unified;
 using MahjongCodex.Desktop.Comparison;
 using MahjongCodex.Domain;
@@ -41,6 +42,7 @@ static partial class WindowCheck
             int advice=visible.Count(t=>t.Text.StartsWith("本巡建议"));
             Console.WriteLine($"{stage} overview={overview} advice={advice} header={caption.Text}");
             Check(overview==1 && advice==(trial?0:1),stage+" headings");
+            if(trial) Check(visible.Count(t=>t.Text=="候选分析")==1,"trial heading");
         }
         void Positions(TextBlock block,string expected,string token,bool verbose=true)
         {
@@ -96,17 +98,32 @@ static partial class WindowCheck
             Console.WriteLine(model.Comparison);
             Console.WriteLine($"outer={window.Width}x{window.Height} client={content.RenderSize}");
             Positions(body,model.Comparison,"多10张。");
-            foreach(int width in new[]{1120,1100,1088,1076,1064,1056,1120})
+            body.BringIntoView();
+            await Task.Delay(150);
+            var dpi=VisualTreeHelper.GetDpi(content);
+            int px=(int)Math.Round(content.ActualWidth*dpi.DpiScaleX);
+            int py=(int)Math.Round(content.ActualHeight*dpi.DpiScaleY);
+            var bitmap=new RenderTargetBitmap(px,py,dpi.PixelsPerInchX,dpi.PixelsPerInchY,PixelFormats.Pbgra32);
+            bitmap.Render(content);
+            var png=new PngBitmapEncoder();
+            png.Frames.Add(BitmapFrame.Create(bitmap));
+            using(var output=File.Create(Path.Combine(root,"outer1120.png"))) png.Save(output);
+            Console.WriteLine($"client pixels={px}x{py}");
+            foreach(int width in new[]{1120,1100,1088,1076,1064,1056})
             {
                 window.Width+=width-content.ActualWidth;
                 await Task.Delay(120);
                 Console.WriteLine($"viewport={content.RenderSize}");
                 Positions(body,model.Comparison,"多10张。");
             }
+            var originalSize=body.RenderSize;
             var term=body.Inlines.OfType<Hyperlink>().Single(l=>new TextRange(l.ContentStart,l.ContentEnd).Text=="进张上限");
             var brief=(StackPanel)typeof(PracticePane).GetField("brief",hidden)!.GetValue(pane)!;
             typeof(Hyperlink).GetMethod("OnClick",hidden)!.Invoke(term,null);
             Check(brief.Children.Count==1,"click");
+            await Task.Delay(120);
+            Positions(body,model.Comparison,"多10张。");
+            Check(originalSize==body.RenderSize,"resized on click");
             Press(Descendants(brief).OfType<Button>().Single(b=>Equals(b.Content,"收起")));
             Check(brief.Children.Count==0,"close");
             term.Focus();
@@ -116,6 +133,9 @@ static partial class WindowCheck
             term.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice,PresentationSource.FromVisual(body)!,0,Key.Escape)
                 {RoutedEvent=Keyboard.PreviewKeyDownEvent});
             Check(brief.Children.Count==0 && term.IsKeyboardFocused,"Escape focus");
+            await Task.Delay(120);
+            Positions(body,model.Comparison,"多10张。");
+            Check(originalSize==body.RenderSize,"resized on Escape");
             var sample=(Func<string,FrameworkElement>)window.FindResource("MahjongCodex.TermText");
             var desk=(StackPanel)pane.Content;
             foreach(string token in new[]{"86张","21种","5,200点","12番","30符","10巡","3次","2局","3秒","250ms","45.5%"})

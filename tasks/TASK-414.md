@@ -1,6 +1,6 @@
 # TASK-414 第32批分析正文排版与本巡标题
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-413 TASK-503
@@ -17,4 +17,4 @@ features 子总控负责本线复验。按 docs/layout-scope.md 和 management/o
 
 ## 进度
 
-待指派。
+已由 ASSIGNED 转 ACTIVE，在 c15ff93 完成标题与正文排版。已补正式比较原文、实窗行坐标、焦点与多值扫宽断言，五项定向探针通过。详见 reports/TASK-414/layout.md 及 progress/handoffs/TASK-414.md。转 REVIEW，等同包复核，未合并。

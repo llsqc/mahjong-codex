@@ -1,0 +1,9 @@
+{
+  "task": "TASK-414",
+  "sha": "ad530136098f3f532ce0787957c0e4b5663fe72f",
+  "reviewer": "features",
+  "result": "PASS",
+  "checks": "Batch32-Layout-1.zip SHA256 A5DA9ADD40A9ADBC7BEBA3EE18D6B35257FB28B09BB295364297778BCC44CCE8。三个探针目录各15/15 DLL 一致，五个入口及两类独立探针通过，失败0。外窗1120×760的多10张纵差18.62降至0 DIP，查词前后同一行，概览与建议各一次，试打返回与焦点通过。",
+  "untested": "120 DPI、系统输入法、跨屏、逐页视觉对照、极窄及异常长值、便携 exe 启动与回退、真实对局和推理。",
+  "report": "management/reviews/features/TASK-414/ad530136098f3f532ce0787957c0e4b5663fe72f.md"
+}

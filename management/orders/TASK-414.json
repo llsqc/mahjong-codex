@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "第32批分析正文数值及单位整体换行和本巡标题区分，验证正式比较行坐标、可读性、查词与交互",
+  "paths": ["dotnet/src/App/Unified/", "tests/Joint/"],
+  "ui": true,
+  "reviews": ["desktop", "visual", "qa"]
+}

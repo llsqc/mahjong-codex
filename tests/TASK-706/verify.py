@@ -22,7 +22,9 @@ def verify(path):
     for name, h in demos.items():
         if expected["demo-v1/" + name] != h.upper():
             raise ValueError(name)
-    if len(expected) != 524 or len(demos) != 20:
+    if len(expected) != 526 or len(demos) != 20 or len(manifest.read_text().splitlines()) != 525:
+        raise ValueError("inventory")
+    if set(expected) != {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}:
         raise ValueError("inventory")
     # Ignore upstream runtime strings, whose files are pinned separately.
     markers = ["TASK706_PRIVATE_SENTINEL", str(path.resolve().parents[1]), ".worktrees\\"]

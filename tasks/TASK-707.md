@@ -1,6 +1,6 @@
 # TASK-707 统一日志版许可隐私与本地发行验收
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 release
 依赖 TASK-706
@@ -38,4 +38,4 @@ qa，integration/qa，QA 二级复验后交 control 独立复核。仅 docs/batc
 
 ## 进度
 
-待指派。
+绑定已核实，开发与定向核验中。

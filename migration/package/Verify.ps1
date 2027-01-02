@@ -1,38 +1,71 @@
 #requires -Version 7.2
-param([Parameter(Mandatory)][string]$Folder,[Parameter(Mandatory)][string]$Extract)
+param([Parameter(Mandatory)][string]$Folder,[Parameter(Mandatory)][string]$Extract,
+      [string]$AppSource,[ValidatePattern('^[0-9a-fA-F]{64}$')][string]$TrustedZipHash)
 $ErrorActionPreference = 'Stop'
+. "$PSScriptRoot/UnifiedManifest.ps1"
 $name = Split-Path -Leaf $Folder
 $zipHash = (Get-FileHash -LiteralPath "$Folder.zip").Hash
-if ((Get-Content -Raw -LiteralPath "$Folder.zip.sha256").Trim() -cne "$zipHash  $name.zip") {
+if (($TrustedZipHash -and $TrustedZipHash -ne $zipHash) -or
+    (Get-Content -Raw -LiteralPath "$Folder.zip.sha256").Trim() -cne "$zipHash  $name.zip") {
     throw 'ZIP SHA256 mismatch'
 }
 if (Test-Path -LiteralPath $Extract) { throw 'Use a fresh extraction directory' }
-[IO.Compression.ZipFile]::ExtractToDirectory("$Folder.zip",$Extract)
-$expected = @{}
+$expected = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+foreach ($doc in $documents.GetEnumerator()) {
+    $expected.Add($doc.Key,(Get-FileHash -LiteralPath $doc.Value).Hash)
+}
+if ($expected['LICENSE'] -ne 'CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30') {
+    throw 'Unexpected Apache-2.0 text'
+}
+$expected.Add('portable.flag',[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData(
+    [Text.Encoding]::ASCII.GetBytes('offline-demo-v1'))))
+$runtime = Get-Content -LiteralPath $documents['runtime-10.0.16.sha256']
+if ($runtime.Count -ne 479) { throw 'Runtime inventory' }
+foreach ($line in $runtime) {
+    $hash,$rel = $line -split '  ',2
+    $expected.Add("runtime/$rel",$hash)
+}
+$demos = Get-Content -Raw -LiteralPath "$repo/reports/TASK-121/demo-v1-hashes.json" | ConvertFrom-Json -AsHashtable
+if ($demos.Count -ne 20) { throw 'Demo inventory' }
+foreach ($demo in $demos.GetEnumerator()) { $expected.Add("demo-v1/$($demo.Key)",$demo.Value.ToUpperInvariant()) }
+$modules = 'Akagi App Codex Decision Desktop Domain GameState Replay Scoring Strategy Tiles Vision WebFlow WebMatch WebStream'.Split(' ')
+$apps = @($modules | ForEach-Object { "MahjongCodex.$_.dll" }) + @(
+    'MahjongCodex.App.exe','MahjongCodex.App.deps.json','MahjongCodex.App.runtimeconfig.json')
+foreach ($app in $apps) {
+    $rel = if ($app -eq 'MahjongCodex.App.exe') { 'MahjongCodex.exe' } else { $app }
+    # At build time compare to the compiler output before renaming. Later use a trusted ZIP digest.
+    $source = if ($AppSource) { "$AppSource/$app" } else { "$Folder/$rel" }
+    $expected.Add($rel,(Get-FileHash -LiteralPath $source).Hash)
+}
+$seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($line in Get-Content -LiteralPath "$Folder/SHA256SUMS.txt") {
     $hash,$rel = $line -split '  ',2
-    $expected.Add($rel,$hash)
-}
-if ($expected.Count -ne 523 -or @($expected.Keys -like 'runtime/*').Count -ne 479 -or
-    @($expected.Keys -like 'demo-v1/*').Count -ne 20 -or @($expected.Keys -like 'MahjongCodex.*.dll').Count -ne 15 -or
-    @($expected.Keys -match '^[^/]+\.exe$').Count -ne 1 -or !$expected.ContainsKey('MahjongCodex.exe')) {
-    throw 'Unexpected Unified inventory'
-}
-foreach ($line in Get-Content -LiteralPath "$PSScriptRoot/runtime-10.0.16.sha256") {
-    $hash,$rel = $line -split '  ',2
-    if ($expected["runtime/$rel"] -ne $hash) { throw "Runtime mismatch: $rel" }
-}
-$expected.Add('SHA256SUMS.txt',(Get-FileHash -LiteralPath "$Folder/SHA256SUMS.txt").Hash)
-foreach ($base in $Folder,$Extract) {
-    $files = @(Get-ChildItem -LiteralPath $base -File -Force -Recurse)
-    if ($files.Count -ne $expected.Count) { throw "Unexpected file count: $base" }
-    foreach ($file in $files) {
-        $rel = [IO.Path]::GetRelativePath($base,$file.FullName).Replace('\','/')
-        if ($base -eq $Extract) {
-            if (!$rel.StartsWith("$name/")) { throw 'Unexpected ZIP root' }
-            $rel = $rel.Substring($name.Length+1)
-        }
-        if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne $expected[$rel]) { throw "Hash mismatch: $rel" }
+    if (!$seen.Add($rel) -or !$expected.ContainsKey($rel) -or $expected[$rel] -cne $hash) {
+        throw "Manifest mismatch: $rel"
     }
 }
-'Verified 524 files in folder and ZIP (479 runtime, 20 demo, 15 assemblies, one root EXE)'
+if ($seen.Count -ne 525 -or $expected.Count -ne 525) { throw 'Incomplete manifest' }
+$expected.Add('SHA256SUMS.txt',(Get-FileHash -LiteralPath "$Folder/SHA256SUMS.txt").Hash)
+$zip = [IO.Compression.ZipFile]::OpenRead("$Folder.zip")
+try {
+    $seen.Clear()
+    foreach ($entry in $zip.Entries) {
+        $key = $entry.FullName
+        if (!$key.StartsWith("$name/",[StringComparison]::Ordinal) -or !$seen.Add($key) -or
+            !$expected.ContainsKey($key.Substring($name.Length+1))) { throw "Unexpected ZIP entry: $key" }
+    }
+    if ($seen.Count -ne $expected.Count) { throw 'Incomplete ZIP' }
+} finally { $zip.Dispose() }
+[IO.Compression.ZipFile]::ExtractToDirectory("$Folder.zip",$Extract)
+foreach ($base in $Folder,"$Extract/$name") {
+    $seen.Clear()
+    foreach ($file in Get-ChildItem -LiteralPath $base -Force -Recurse) {
+        if ($file.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected link' }
+        if ($file.PSIsContainer) { continue }
+        $rel = [IO.Path]::GetRelativePath($base,$file.FullName).Replace('\','/')
+        if (!$seen.Add($rel) -or !$expected.ContainsKey($rel) -or
+            (Get-FileHash -LiteralPath $file.FullName).Hash -cne $expected[$rel]) { throw "Hash mismatch: $rel" }
+    }
+    if ($seen.Count -ne $expected.Count) { throw "Unexpected file count: $base" }
+}
+'Verified 526 files in folder and ZIP (479 runtime, 20 demo, 15 assemblies, one root EXE)'

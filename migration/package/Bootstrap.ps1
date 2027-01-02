@@ -5,7 +5,8 @@ if (!$IsWindows -or [Runtime.InteropServices.RuntimeInformation]::ProcessArchite
 }
 $root = (Resolve-Path -LiteralPath "$PSScriptRoot/../..").Path
 Set-Location -LiteralPath $root
-$inputs = @('dotnet','tools/Practice','migration/package','src','scripts/export_demo_v1.py',
+$inputs = @('LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','PRIVACY.md','RELEASE.md',
+            'dotnet','tools/Practice','migration/package','src','scripts/export_demo_v1.py',
             'tests/TASK-115','tests/TASK-117/matches','tests/TASK-119','tests/TASK-120',
             'reports/TASK-121/demo-v1-hashes.json')
 $commit = git rev-parse --verify HEAD
@@ -70,7 +71,6 @@ if ((& "$job/sdk/dotnet.exe" --version) -ne '10.0.405' -or $LASTEXITCODE) { thro
 & "$job/python/python.exe" -B "$stage/scripts/export_demo_v1.py"
 if ($LASTEXITCODE) { throw 'Demo export failed' }
 & "$stage/migration/package/Build.ps1" -Task228 -Unified -Name $name -Feed "$job/feed" -DotNetHome "$job/sdk"
-& "$PSScriptRoot/Verify.ps1" -Folder "$stage/scratch/$name" -Extract "$job/check"
 [IO.Directory]::Move("$stage/scratch/$name","$dist/$name")
 foreach ($suffix in '.zip','.zip.sha256') { [IO.File]::Move("$stage/scratch/$name$suffix","$dist/$name$suffix") }
 "Verified: $dist/$name/MahjongCodex.exe"

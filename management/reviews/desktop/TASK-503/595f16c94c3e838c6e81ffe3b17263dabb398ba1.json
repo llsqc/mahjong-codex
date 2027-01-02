@@ -1,0 +1,9 @@
+{
+  "checks": "联合树 1e25e4f462924e347eb092a6dc63b9ca27c7972e，zip A91DB46B69D0B0673D33B3AD28E7CA3E7A9F19759DCC087C628E8CD46237D752，15 DLL 一致，4/4 探针，5/5 正文查词，试打返回和撤销通过，失败 0",
+  "task": "TASK-503",
+  "sha": "595f16c94c3e838c6e81ffe3b17263dabb398ba1",
+  "report": "management/reviews/desktop/TASK-503/595f16c94c3e838c6e81ffe3b17263dabb398ba1.md",
+  "reviewer": "desktop",
+  "result": "PASS",
+  "untested": "物理键鼠、系统 125% 缩放、全页视觉基准、实机、真实推理与独立交付 QA"
+}

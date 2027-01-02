@@ -41,6 +41,8 @@ public sealed record ComparisonRow(TrialSelection Selection, string Label, bool 
         ("", "") => "未知", ("", var total) => total, (var kinds, "") => kinds,
         (var kinds, var total) => $"{kinds} · {total}"
     };
+    public string Kinds => Facts?.Improvements is { IsDefault: false } ? $"{Outs.Length}种" : "";
+    public string Upper => Facts?.UnseenUpper is int n ? $"{n}张" : Kinds.Length == 0 ? "未知" : "";
     public string CompactCount => Count.Replace(" · ", " ");
     public TileMark Mark => Primary ? TileMark.Primary : TileMark.Candidate;
     public Tile? Tile => Selection.Action.Move.Tile;
@@ -203,7 +205,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
                 ? risks.First(r => r.Seat == seat) : null;
             var riichi = state.Riichi?[index] ?? risk?.Riichi;
             var river = state.Discards[index];
-            var (safety, basis) = ComparisonCopy.Risk(SeatNames[offset], riichi, action, risk);
+            var (safety, basis) = ComparisonCopy.Risk(SeatNames[offset], riichi, action, risk, state, index);
             var estimate = string.IsNullOrWhiteSpace(risk?.Estimate) ? "" : $"（估计 {risk.Estimate}）";
             result.Add(new(SeatNames[offset], riichi, Text(risk?.Text) + estimate,
                 $"依据 {Text(risk?.RiverEvidence)}", river.IsEmpty ? "牌河为空" :

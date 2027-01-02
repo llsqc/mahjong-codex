@@ -100,8 +100,11 @@ public sealed partial class PanelModel
             if (current.Position is not { } p || p.Scores.Any(s => s == null)) return "顺位未知";
             var mine = p.Scores[p.Self]!.Value;
             var above = p.Scores.Where(s => s > mine).ToArray();
-            if (p.Scores.Count(s => s == mine) > 1) return "同分 · 顺位未知";
-            return above.Length == 0 ? "暂列第 1" : $"暂列第 {above.Length + 1} · 落后 {above.Min() - (long)mine:N0} 点";
+            if (p.Scores.Count(s => s == mine) > 1) return "同分，顺位待定";
+            if (above.Length == 0) return "暂列第1";
+            var target = above.Distinct().Count() == above.Length ? "上一名" : "上一档分数";
+            var gap = (above.Min()!.Value - (long)mine).ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+            return $"暂列第{above.Length + 1}，距{target}还差{gap}点";
         }
     }
     public string Points => HasTrial ? "" : Other ? "对手回合" : Primary is { } best && Turn?.Candidates is { IsDefault: false } rows &&

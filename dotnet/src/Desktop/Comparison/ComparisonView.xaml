@@ -296,7 +296,11 @@
                                         <TextBlock Text="{Binding Play}" TextWrapping="Wrap"/>
                                     </DockPanel>
                                     <TextBlock Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="1" Text="{Binding Distance}"/>
-                                    <TextBlock Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="2" Text="{Binding CompactCount}"/>
+                                    <WrapPanel Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="2"
+                                               VerticalAlignment="Center" AutomationProperties.Name="{Binding CompactCount}">
+                                        <TextBlock Text="{Binding Kinds}" Margin="0,0,6,0" TextWrapping="NoWrap"/>
+                                        <TextBlock Text="{Binding Upper}" TextWrapping="NoWrap"/>
+                                    </WrapPanel>
                                     <ContentControl Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="3" Content="{Binding Risks[0]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
                                     <ContentControl Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="4" Content="{Binding Risks[1]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
                                     <ContentControl Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="5" Content="{Binding Risks[2]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
@@ -306,7 +310,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <DockPanel Margin="0,15,0,10" Visibility="{Binding ShowRiver, Converter={StaticResource Visible}}">
-                    <ToggleButton x:Name="Evidence" Style="{StaticResource Link}" DockPanel.Dock="Right" Click="ToggleText" Content="判断依据 ＋"/>
+                    <ToggleButton x:Name="Evidence" Style="{StaticResource Link}" DockPanel.Dock="Right" Click="ToggleText" Content="查看风险依据 ＋"/>
                     <Border Background="#E6EBE5" CornerRadius="10" Padding="3" HorizontalAlignment="Left">
                         <WrapPanel>
                             <RadioButton x:Name="Upper" Content="上家牌河" Click="ChangeSeat"/>

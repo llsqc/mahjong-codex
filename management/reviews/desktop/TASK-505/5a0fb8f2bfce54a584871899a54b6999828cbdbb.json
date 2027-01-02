@@ -1,0 +1,9 @@
+{
+  "task": "TASK-505",
+  "sha": "5a0fb8f2bfce54a584871899a54b6999828cbdbb",
+  "reviewer": "desktop",
+  "result": "PASS",
+  "checks": "Batch34-Copy-Final-3.zip CCE68E8FD96D6E8BC6FBA0C0BD5E802AB5A3FC502BA84FDB5E73CEA734E5162A，清单523/523，文案31/31，第33项过牌、碰、失效及回看，第42项7/7，第43项四档28/28，查词5/5，等锁重试后均通过",
+  "untested": "练习房实际选项、真实对局与推理、物理输入、实际读屏、独立 EXE 启动与全页视觉",
+  "report": "management/reviews/desktop/TASK-505/5a0fb8f2bfce54a584871899a54b6999828cbdbb.md"
+}

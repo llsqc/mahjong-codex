@@ -2,8 +2,8 @@
   "task": "TASK-413",
   "sha": "2b3680a64384477c2fb2364de660efe21c9fcca1",
   "reviewer": "features",
-  "result": "PASS",
-  "checks": "联合树 1e25e4f462924e347eb092a6dc63b9ca27c7972e，Batch31-Readability-1.zip SHA256 A91DB46B69D0B0673D33B3AD28E7CA3E7A9F19759DCC087C628E8CD46237D752。15/15 DLL 匹配，三个 Joint 入口和两项独立探针通过，49/49 链接与查询，3/3 正文宿主简释与出牌清除，失败 0。",
+  "result": "FAIL",
+  "checks": "退回。视觉线发现冷启动返回按钮被卷走，本线独立复现两档均失败。先前阶段检查保留在报告，但未覆盖冷启动布局稳定后的按钮位置。",
   "untested": "系统输入法、125%、完整视觉对照、便携 exe 启动与回退、真实对局和真实推理。仅本卡功能复核。",
   "report": "management/reviews/features/TASK-413/2b3680a64384477c2fb2364de660efe21c9fcca1.md"
 }

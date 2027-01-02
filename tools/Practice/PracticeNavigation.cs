@@ -113,7 +113,7 @@ public sealed partial class PracticePane
         progress.Value = indices.Length == 0 ? 0 : position+1;
         caption.Text = $"逐巡复盘     /     {(game == null ? "无法打开" : summary)}";
 #if UNIFIED
-        if(caption.Parent is QuantityPanel header) header.Track(caption,caption.Text);
+        if(caption.Parent is QuantityPanel header) header.TrackReviewTitle(caption);
 #endif
         string hint=filter.SelectedIndex==2 ? " "+PracticeReview.IssueScope : "";
         if (game == null || indices.Length == 0)

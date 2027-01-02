@@ -1,6 +1,6 @@
 # TASK-417 第35批 逐巡复盘标题尾部短语换行
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 ui
 依赖 TASK-416
@@ -19,3 +19,5 @@ features，遵循 docs/review-title-scope.md 和 management/orders/TASK-417.json
 ## 进度
 
 依赖已验收，按第35批授权登记。
+
+本树 scratch/base 保留改前，scratch/art 为候选，scratch/sdk、tmp、packages、local.config 隔离工具配置，scratch/joint-* 保留合成验证与定向图。

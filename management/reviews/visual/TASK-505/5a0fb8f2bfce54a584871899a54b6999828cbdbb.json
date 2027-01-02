@@ -1,0 +1,9 @@
+{
+  "task": "TASK-505",
+  "sha": "5a0fb8f2bfce54a584871899a54b6999828cbdbb",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "第三版同包视觉通过。33过和分支与词条24一致，组件95/95、文案31/31、流程8/8，阻断0。",
+  "untested": "未独立启动产品 EXE，未测系统125%原生边框、跨屏、物理输入、真实输入法与读屏、所有词条逐屏和全部文案排列。未访问真实日志、真实对局或推理，未全测。",
+  "report": "management/reviews/visual/TASK-505/5a0fb8f2bfce54a584871899a54b6999828cbdbb.md"
+}

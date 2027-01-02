@@ -1,0 +1,9 @@
+{
+  "task": "TASK-416",
+  "sha": "1f1287230d2638aea6fc4b419a0ec1303a4354b2",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "第三版同包视觉通过。33回看、42七组恢复及43八档标题通过，联合5/5，三页24组，图表48组，阻断0。",
+  "untested": "未独立启动产品 EXE，未测系统125%原生边框、跨屏、物理输入、真实输入法与读屏、所有词条逐屏和全部文案排列。未访问真实日志、真实对局或推理，未全测。",
+  "report": "management/reviews/visual/TASK-416/1f1287230d2638aea6fc4b419a0ec1303a4354b2.md"
+}

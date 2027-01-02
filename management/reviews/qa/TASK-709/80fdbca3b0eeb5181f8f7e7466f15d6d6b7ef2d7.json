@@ -1,0 +1,9 @@
+{
+  "task": "TASK-709",
+  "sha": "80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "主候选与固定提交独立复建 ZIP 内 526/526 同名同摘要，回退原包单独校验通过。目录、组件、许可材料、演示、文档、异常、静态筛查和本地草稿通过本轮复核。",
+  "untested": "仅本地离线静态复验。窗口、启动和实际回退交一级另验。未验真实日志、游戏、账号、推理、联网、全新系统、全测、历史权利和条款履行。未签名、未批准发布。",
+  "report": "management/reviews/qa/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md"
+}

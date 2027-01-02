@@ -117,6 +117,28 @@ static partial class WindowCheck
             KeyPress(favorite,Key.Escape);
             await Task.Delay(100);
             if(!search.IsVisible || search.Text!="genbutsu") throw new Exception("lost query");
+            if(typeof(PracticePane).GetField("outside",BindingFlags.NonPublic|BindingFlags.Instance)!=null)
+            {
+                foreach(var (word,key) in new[]{("立直","riichi"),("有效进张","ukeire"),("振听","furiten"),("顺位","juni"),("平和","pinfu")})
+                {
+                    search.Text=word;
+                    KeyPress(search,Key.Enter);
+                    await Task.Delay(150);
+                    if(!Descendants(pane).OfType<System.Windows.Controls.TextBlock>().Any(x=>x.IsVisible && x.Text==word))
+                        throw new Exception("not open "+word);
+                    Capture("dictionary-"+key);
+                    if(word=="平和")
+                    {
+                        pane.LayoutTransform=new ScaleTransform(1.25,1.25);
+                        await Task.Delay(180);
+                        Capture("dictionary-pinfu-125");
+                        pane.LayoutTransform=Transform.Identity;
+                        await Task.Delay(100);
+                    }
+                    KeyPress(Descendants(pane).OfType<System.Windows.Controls.Button>().Single(b=>Equals(b.Content,"收藏词条")),Key.Escape);
+                    await Task.Delay(120);
+                }
+            }
             KeyPress(search,Key.Escape);
             await Resize(1440,900);
             if(!picker.IsVisible || picker.SelectedItem==null) throw new Exception("lost session");

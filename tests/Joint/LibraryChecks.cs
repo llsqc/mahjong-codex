@@ -124,6 +124,14 @@ static partial class Midpoint
             Call(pane,"DirectoryView");
         }
         Check(Article("现物"),"IME commit");
+        if(modern)
+        {
+            foreach(double w in new[]{819d,820d,821d})
+            {
+                Call(pane,"FitBook",w);
+                Check((Detail().Visibility==Visibility.Visible)==(w>=820) && Article("现物") && Search().Text=="现物","breakpoint");
+            }
+        }
         Call(pane,"FitBook",720d);
         Check(Detail().Visibility==Visibility.Collapsed,"narrow directory");
         Call(pane,"OpenSelection");
@@ -174,6 +182,7 @@ static partial class Midpoint
             Check(Field<ListBox>(unavailable,"results").Items.Count==entries.Length,"storage blocked reading");
             if(malformed) Check(File.ReadAllText(path)=="unknown","overwrote corrupt file");
         }
+        if(modern) KnowledgeBranches(root);
         Console.WriteLine(modern?"PASS 74 entries, 10 categories, 204 edges, all reachable, aliases, links, IME, narrow/back, empty re-entry, favorites and faults":"PASS 49 entries, 7 categories, aliases, links, IME, narrow/back, empty re-entry, favorites and faults");
     }
 }

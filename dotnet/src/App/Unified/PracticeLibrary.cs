@@ -63,6 +63,7 @@ public sealed partial class PracticePane
 
     void Favorite(Entry term)
     {
+        var offset=ListScroll()?.VerticalOffset??0;
         if(!favorites.Add(term.Id)) favorites.Remove(term.Id);
         if(!broken)
         {
@@ -81,6 +82,7 @@ public sealed partial class PracticePane
             }
         }
         RefreshResults(false);
+        ListScroll()?.ScrollToVerticalOffset(offset);
         favoriteAction.Content=favorites.Contains(term.Id)?"取消收藏":"收藏词条";
     }
 
@@ -233,7 +235,6 @@ public sealed partial class PracticePane
             var label=Text(term.Name+(favorites.Contains(term.Id)?"    ★":""));
             label.FontSize=15;
             label.Margin=new(0);
-            label.FontWeight=term==article ? FontWeights.Bold : FontWeights.Normal;
             var lines=Column(label);
             if(last!=term.Group)
             {
@@ -258,7 +259,7 @@ public sealed partial class PracticePane
         bool found=false;
         foreach(ListBoxItem item in results.Items)
         {
-            bool active=Equals(item.Tag,article);
+            bool active=ReferenceEquals(item.Tag,article);
             found|=active;
             item.BorderBrush=active ? Ink("#116347") : Brushes.Transparent;
             item.Background=active ? Ink("#E3F2E9") : Brushes.Transparent;
@@ -316,6 +317,7 @@ public sealed partial class PracticePane
         CloseBrief();
         trail.Clear();
         showDetail=false;
+        if(triggers.ContainsKey("back") && article!=null) RenderArticle(article,0);
         FitBook(book.ActualWidth>0?book.ActualWidth:720);
         search.Focus();
         PageScroll()?.ScrollToVerticalOffset(directoryOffset);
@@ -379,7 +381,7 @@ public sealed partial class PracticePane
         }
         var links=new WrapPanel();
         var questions=term.Questions??[];
-        foreach(string id in term.Links.Distinct().OrderByDescending(id=>questions.Any(q=>q.Target==id)))
+        foreach(string id in questions.Select(q=>q.Target).Where(term.Links.Contains).Concat(term.Links).Distinct())
         {
             if(id==term.Id || !ById.TryGetValue(id,out var related)) continue;
             var label=questions.FirstOrDefault(q=>q.Target==id)?.Prompt??related.Name;

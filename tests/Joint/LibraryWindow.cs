@@ -101,6 +101,7 @@ static partial class WindowCheck
             await Task.Delay(750);
             CheckPosition("back",first);
             if(modern && Descendants(pane).OfType<Expander>().Any(e=>e.IsVisible && !e.IsExpanded)) throw new Exception("lost expander");
+            if(modern && !Find("没有现物时怎么看筋？").IsKeyboardFocused) throw new Exception("lost link focus");
             if(search.Text!="现") throw new Exception("lost query");
             Press("返回对局助手");
             await Task.Delay(300);
@@ -123,6 +124,7 @@ static partial class WindowCheck
             Press("返回复盘");
             await Task.Delay(750);
             CheckPosition("review",review);
+            if(modern && !word.IsKeyboardFocused) throw new Exception("lost review focus");
             if(!pane.Status.Contains("1 / 1") || tabs.SelectedIndex!=1) throw new Exception("lost turn");
         }
         finally { window.Close(); }

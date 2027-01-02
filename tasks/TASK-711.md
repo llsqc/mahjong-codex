@@ -1,10 +1,10 @@
 # TASK-711 轻量版预发布构建与匿名署名
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 release
 依赖 TASK-710
-工作树 -
+工作树 qa-711
 
 ## 归属
 

@@ -1,10 +1,10 @@
 # TASK-708 中文项目首页与初次使用指南
 
-状态 TODO
+状态 ASSIGNED
 优先级 P0
 模块 release
 依赖 TASK-707
-工作树 -
+工作树 qa-708
 
 ## 归属
 

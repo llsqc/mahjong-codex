@@ -1,8 +1,8 @@
 # 变更记录
 
-## 未发布 · v0.1.0-rc.1 Lite 第 3 份本地候选
+## v0.1.0-rc.1 Lite · 首个公开预发布版
 
-以下内容对应当前 Windows x64 统一日志版本地候选，尚无本版公开发行包。
+[下载 Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/mahjong-codex/releases/tag/v0.1.0-rc.1)。适用于 Windows x64。
 
 - 首选 Lite 轻量包。运行前另装 .NET Desktop Runtime 10.0.x（Windows x64）。上一份便携候选仅作历史回退。
 - Copyright (c) 2026–2027 MahjongCodex contributors。补充 apphost 的 MIT 许可及上游声明。

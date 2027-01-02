@@ -4,7 +4,8 @@
 
 ## 当前交接快照
 
-- 2027-01-03 03:29（本机 UTC+8），一级复核全文，按本次明确授权直接完成首发，无分发。[llsqc/MahjongCodex](https://github.com/llsqc/MahjongCodex) 已公开发布 [Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/MahjongCodex/releases/tag/v0.1.0-rc.1)。标签固定在独立匿名根 b6b5641，公开 main 92f421e 仅追加下载文档。GitHub 识别 Apache-2.0。匿名访问下载 ZIP 和摘要文件均与本地一致，未签名。 GitHub Release ID 507989506，公开接口核对 prerelease=true、draft=false，git ls-remote 核对标签及 main。原 llsqc/mahjong-codex 和内部远端配置未改，内部未同步项同下。本次推送和发布授权已结束。未新增实测，等待安排。
+- 2027-01-03 03:56（本机 UTC+8），一级复核全文。用户授权本人直接将第36–41批合回原仓，保留历史，不分发。旧 main 为 6cbdde7，原有本地成果截至 7ffa315。项目级身份已核对。RC1 原始 ZIP 的 47 项、20 份演示、SDK 及 309 项标签源码复验一致。按 PR 检查、合并、原仓预发布、匿名下载校验、归档临时仓的顺序执行。以远端状态和后续记录核实结果，不继承操作授权。
+- 以下为临时发行仓的历史记录。2027-01-03 03:29（本机 UTC+8），一级复核全文，按本次明确授权直接完成首发，无分发。[llsqc/MahjongCodex](https://github.com/llsqc/MahjongCodex) 已公开发布 [Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/MahjongCodex/releases/tag/v0.1.0-rc.1)。标签固定在独立匿名根 b6b5641，公开 main 92f421e 仅追加下载文档。GitHub 识别 Apache-2.0。匿名访问下载 ZIP 和摘要文件均与本地一致，未签名。 GitHub Release ID 507989506，公开接口核对 prerelease=true、draft=false，git ls-remote 核对标签及 main。原 llsqc/mahjong-codex 和内部远端配置未改，内部未同步项同下。本次推送和发布授权已结束。未新增实测，等待安排。
 - 第41批发布前记录，[第41批](docs/batch41.md) TASK-711 本地验收通过。复用 QA 与原三级，内部源码 36de4b9、材料 097713d、QA edcd0a9、整合 88a3f25。三级已停工解绑，收回派单，六冻结不变。本轮分发与离线启动查词授权结束。main 与上次确认的 GitHub 仍为 [PR #9](https://github.com/llsqc/mahjong-codex/pull/9) 6cbdde7，未刷新远端。总控、QA 和 dev/task-706 至 711 未同步。未推送、开 PR、打标签或发布。
 - [一级验收](management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md)与[本地发行草稿](reports/TASK-711/RELEASE-DRAFT.md)。本次实际发布 ZIP 与留存源码只认总控树 scratch/p41/dist/MahjongCodex-Lite-v0.1.0-rc.1-local3-20270103-031129-5b8d4ba406.zip 与 scratch/MahjongCodex-v0.1.0-rc.1-Lite-source.bundle。独立匿名根 b6b5641，309 项源码，离线复建两次包内 47 项一致。隔离启动查词、退出及系统运行时来源已验。旧 TASK-708 禁外链，与新增官方运行时入口冲突，按本批引用检查复验。项目未签名。未验净机、Lite 完整练习回退、真实对局或推理。管理 check、verify 和差异检查通过。等待用户安排。
 - 第40批 [TASK-710](management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md) 内部源码 e1a1b9c、材料 1efc612、QA e8db5ff、整合 a0650ad。匿名根 8d35cbe 对应 scratch/p40/dist/ 旧便携包和 scratch/MahjongCodex-v0.1.0-rc.1-source.bundle 保留回退，摘要已核，不沿用 Lite 的分发结论。
@@ -76,7 +77,7 @@ git diff --stat main...HEAD
 
 验收时固定源码提交和主包摘要，独立复建按去除顶层目录后的文件集合逐件比对。只在解压副本开窗，切回旧版后再回到新包核对记录哈希。切勿用测试过的目录制作发行包。复用三级时核对宿主线程标识，不能只看显示名或文字报告。
 
-用户希望尽可能匿名，首个预发布版以简便为先。用户确认有权将自有代码、文档与合成截图按 Apache-2.0 发布，公开署名 MahjongCodex contributors。首选完整 Lite ZIP，用户另装 Windows x64 .NET 10 桌面运行时。保留 apphost 的 MIT 原文和上游声明，新增依赖或换包须重核。新提交使用进程级匿名作者与提交者，避免旧配置带出个人值，不改历史或全局设置。对外候选采用白名单、独立无父提交，保持必要署名。仅匿名新提交或增加映射不能隐藏旧身份。用户选用本人 llsqc 账号公开发行，账号资料可见。公开仓 MahjongCodex 与原开发仓 mahjong-codex 分离，后续更新先核对完整仓库名和标签，不覆盖已发布附件。原 main 含既有地址，勿把内部历史或旧远端带入匿名仓。匿名快照只对应固定构建，不是内部仓库备份。换机前另行备份未跟踪的 bundle、摘要、ZIP 和证据，不能只复制工作树的 .git 指针。
+用户选择 [llsqc/mahjong-codex](https://github.com/llsqc/mahjong-codex) 统一开发、PR 和发行，保留历史签名及管理证据，不重写既有身份。所有新提交用 llsqc 和该账号的 GitHub noreply 地址，使用项目级配置，换机后核对作者及提交者，禁止回退到私人邮箱。临时仓 llsqc/MahjongCodex 仅作首发存档，勿继续开发或覆盖旧附件。RC1 标签保留独立源码根以匹配文件版本，后续版本从经核验的原仓提交构建。自有代码、文档及合成截图使用 Apache-2.0，版权署名 MahjongCodex contributors。首选完整 Lite ZIP，用户另装 Windows x64 .NET 10 桌面运行时。保留 apphost 的 MIT 原文和上游声明，新增依赖或换包须重核。换机另备份未跟踪的 bundle、摘要、ZIP 和证据。
 
 ## 一级收工要求
 

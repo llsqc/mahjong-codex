@@ -2,7 +2,7 @@
 
 Copyright (c) 2026–2027 MahjongCodex contributors。项目自有代码、文档及合成截图按 Apache-2.0 许可。Lite 第 3 份候选不含系统运行时，请另装 [.NET Desktop Runtime 10.0.x](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)（Windows x64）。
 
-当前仅为本地候选，未签名，未批准公开。程序入口 MahjongCodex.exe。随包 README.txt 首行对应统一版版本与本地候选序号。文件名含两者，时间和随机号只区分产物。核对主程序和 15 个自有 DLL 的产品版本（版本号加完整提交 SHA）及数字文件版本（末段为 rc 序号）。历史候选仅供回退。
+[下载 Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/mahjong-codex/releases/tag/v0.1.0-rc.1)。RC1 沿用已验收的第 3 份候选，未签名。标签 v0.1.0-rc.1 指向该 ZIP 的实际构建源码 b6b564168ed53aebb303331f3af249382afa8a37，独立于 main 的开发历史。包内文档保留构建时状态。程序入口 MahjongCodex.exe。随包 README.txt 首行对应统一版版本与本地候选序号。文件名含两者，时间和随机号只区分产物。核对主程序和 15 个自有 DLL 的产品版本（版本号加完整提交 SHA）及数字文件版本（末段为 rc 序号）。历史候选仅供回退。
 
 1. 在本地草稿记录拟用版本 v主.次.修订、候选序号、完整提交 SHA、改动、兼容性、已知限制、回退版本及复核人。候选变更须另编号并重验，不覆盖旧包。
 2. 从可信干净克隆运行 build.cmd。离线目录与工具版本见仓库 migration/package/Build.md。记录命令、返回码及 dist 下 ZIP 的 SHA-256，独立保存摘要。只用返回码 0 的新目录、ZIP 和同名 .zip.sha256。不要重压运行过的目录。

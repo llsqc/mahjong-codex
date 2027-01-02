@@ -1,6 +1,6 @@
 # 第一次使用 MahjongCodex
 
-适用于 Windows x64 统一日志版 Lite。本地候选未签名，尚未公开发行。可以只查词，也可以连接本人获准的雀魂网页四人 AI 练习。请先阅读[隐私说明](../PRIVACY.md)。
+适用于 Windows x64 统一日志版 Lite。[下载 Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/mahjong-codex/releases/tag/v0.1.0-rc.1)。程序未签名。可以只查词，也可以连接本人获准的雀魂网页四人 AI 练习。请先阅读[隐私说明](../PRIVACY.md)。
 
 ## 构建与启动
 

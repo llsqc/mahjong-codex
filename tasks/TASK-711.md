@@ -1,6 +1,6 @@
 # TASK-711 轻量版预发布构建与匿名署名
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 release
 依赖 TASK-710

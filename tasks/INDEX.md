@@ -176,6 +176,7 @@
 | [TASK-411 联合推理失败排查与持续接收](TASK-411.md) | P0 | DONE | feat-411 | - |
 | [TASK-412 练习按实际操作结束决策](TASK-412.md) | P0 | DONE | feat-412 | - |
 | [TASK-413 第四阶段中期三词查阅与双巡联通](TASK-413.md) | P0 | DONE | feat-413 | TASK-412 |
+| [TASK-414 第32批分析正文排版与本巡标题](TASK-414.md) | P0 | DONE | feat-414 | TASK-413 TASK-503 |
 | [TASK-500 离线整场播放与复盘](TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
 | [TASK-501 独立中文验证中心与合成宿主](TASK-501.md) | P0 | DONE | desktop501 | - |
 | [TASK-502 图形练习牌面与复盘标记](TASK-502.md) | P0 | DONE | desktop502 | - |

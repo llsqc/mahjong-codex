@@ -1,6 +1,6 @@
 # TASK-416 第34批 文案收尾及现有知识库复审
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-415
@@ -20,3 +20,15 @@ features。遵守 docs/copy-final-scope.md、copy-v2.md、readability-v2-deliver
 ## 进度
 
 第34批放行后建卡。
+
+已完成32项收尾、20项复审、74词逐条核对及振听图签修正。生产 56f25a7，探针 3cbf438，五项定向合成通过。证据见 reports/TASK-416/，交接见 progress/handoffs/TASK-416.md。等待路线独立复测和联合包 visual、qa 复核。
+
+原卡退回，仅修正第42项筛选无结果时的操作指引及定向验证，保留原证据。
+
+第42项修正 7a0cb43，探针 35a0c81。--library 离屏验证正式控件七种空结果和恢复，已更新对照与交接，待复验。
+
+原卡再次退回，限第33项旧依据回看展示和第43项复盘数字单位换行，保留前版证据。
+
+第33、43项展示修正 3c66908，探针 656dd38，三项定向通过。报告附回看逐句对照和四档复盘行坐标，待同包复验。
+
+功能线验收完成。开发 1f1287230d2638aea6fc4b419a0ec1303a4354b2，第三版 features、visual、qa 同包 PASS，accept 通过。合入后离线构建零警告零错误，library、midpoint、library-window、layout 4/4，另验回看24/24、筛选9/9与74词逐条对照。证据见本卡交接和 management/reviews/features/TASK-416/ 下同 SHA 报告。

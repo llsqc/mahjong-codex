@@ -14,6 +14,9 @@ using MahjongCodex.Replay;
 
 static partial class Midpoint
 {
+    internal static bool ReviewFix=>typeof(PracticePane).GetMethod("ReviewFuriten",BindingFlags.Static|BindingFlags.NonPublic)!=null;
+    internal static bool FinalCopy=>typeof(PracticePane).GetMethod("LogConsent",BindingFlags.Static|BindingFlags.NonPublic)!=null;
+    internal static string OneTurn=>FinalCopy?"本局第1次舍牌 · 全场第1次，共1次。":"1 / 1";
     const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
     static T Field<T>(object o,string name)=>(T)o.GetType().GetField(name,Hidden)!.GetValue(o)!;
     static object? Call(object o,string name,params object?[] args)=>o.GetType().GetMethod(name,Hidden)!.Invoke(o,args);
@@ -174,6 +177,12 @@ static partial class Midpoint
         Check(Visible().Contains("只读"),"log mode");
         Call(pane,"ShowAnalysis",session,null,false,true,false,null,false);
         Check(Visible().Contains("本地 Akagi"),"local mode");
+        const string pause="本场联合分析已暂停。接下来只显示 Akagi 的建议。（原因：adapter_failure）";
+        if(FinalCopy)
+        {
+            Call(pane,"ShowAnalysis",session,"本场 Codex 暂停（adapter_failure）· 仅显示 Akagi",true,false,false,null,false);
+            Check(Visible()==pause,"paused without suggestion "+Visible());
+        }
         await Push(rows.Take(3));
         Check(joint.Requests==0,"unexpected request");
         await Push([rows[3]]);
@@ -184,7 +193,7 @@ static partial class Midpoint
         foreach(var (code,copy) in new[]{
             ("Codex 未返回有效建议（timeout）· 仅显示 Akagi","Codex 未能及时返回结果（timeout），本巡仍显示 Akagi 的建议。"),
             ("Codex 未返回有效建议（busy）· 仅显示 Akagi","Codex 未返回有效建议（busy）。本巡仍显示 Akagi 的建议。"),
-            ("本场 Codex 暂停（adapter_failure）· 仅显示 Akagi","本场 Codex 暂停（adapter_failure）。本场仅显示 Akagi 的建议。")})
+            ("本场 Codex 暂停（adapter_failure）· 仅显示 Akagi",FinalCopy?pause:"本场 Codex 暂停（adapter_failure）。本场仅显示 Akagi 的建议。")})
         {
             Call(pane,"ShowAnalysis",session,code,true,false,false,null,false);
             Check(Visible()==Version("Akagi 建议摸切五万。"+(code.Contains("timeout")?"Codex 未能在本巡时限内返回结果，当前仍显示 Akagi 的建议。（错误码：timeout）":copy),"本巡 Akagi 建议摸切五万。"+copy),"diagnostic "+Visible());
@@ -250,6 +259,40 @@ static partial class Midpoint
                 Version("若手切东，手牌会是四向听，未见的有效进张最多有35张。","手切东后为四向听，最多还有35张有效进张。")+defense);
             const string unknown="舍牌后向听数为未知，另有依据。";
             Review(unknown,unknown);
+            if(ReviewFix)
+            {
+                var prev=typeof(Session).GetProperty("PreviousNote",Hidden)!.GetValue(session)!;
+                void Missed(string action,string reason,string expected)
+                {
+                    string raw=$"Codex · {action}    {reason}";
+                    codex.SetValue(note,raw);
+                    codex.SetValue(prev,raw);
+                    Call(pane,"ShowAnalysis",session,null,false,false,false,null,true);
+                    string shown=action.Replace("5万","五万");
+                    Check(Visible()==$"本巡建议已失效，仅供回看。当时 Codex 建议{shown}，Akagi 建议摸切四筒。{expected}\n"+
+                        $"上一巡仅供回看。当时 Codex 建议{shown}，Akagi 建议摸切五万。{expected}","33 "+Visible());
+                    Check(Equals(codex.GetValue(note),raw) && Equals(codex.GetValue(prev),raw) && pane.Status.Contains(raw),"33 raw");
+                }
+                const string old="放弃荣和后临时振听，自己下次摸牌前不能荣和。";
+                const string now="放弃这次荣和会进入临时振听。解除前，所有待牌都不能荣和。";
+                const string pon="用5m、5m碰座位2的5m，失去门前状态。";
+                const string action="碰 5万  使用 5万 5万";
+                const string future="过牌后能否再和、是否失位及最终顺位未知。";
+                foreach(var (source,duration,result) in new[]{
+                    (old,"临时振听至下次自摸牌",now),
+                    ("放弃荣和后立直振听，本局不能再荣和。","立直振听至本局结束","放弃这次荣和会进入立直振听，本局不能再荣和。"),
+                    ("放弃本次荣和，振听期限未确认。","振听持续时间未知","放弃这次荣和会进入振听，持续时间尚未确认。振听期间不能荣和。")})
+                {
+                    Missed("过","过牌。"+source+defense,result+defense);
+                    Missed("过",$"过荣后{duration}，振听限制荣和，不限制自摸。"+future,result+"振听不影响自摸。"+future);
+                }
+                Missed(action,pon+old+defense,pon+now+defense);
+                Missed("过","过牌。未确认。","过牌。未确认。");
+                Missed("过",pon+old,pon+old);
+                Missed(action,"过牌。"+old,"过牌。"+old);
+                Missed("过",defense+old,defense+old);
+                Console.WriteLine("33 expired + previous: pass, pon, endgame, unknown, original notes PASS");
+            }
             Busy(null);
             return;
         }
@@ -305,7 +348,8 @@ static partial class Midpoint
         hands.SelectedIndex=1;
         filter.SelectedIndex=1;
         Check(Copy().Contains("出牌方式不同"),"same tile");
-        Click(pane,"下一巡");
+        Click(pane,FinalCopy?"下一条":"下一巡");
+        if(FinalCopy) Check(pane.Status=="第1局 · 本局第3次舍牌 · 第2条分歧，共2条。","disagreement "+pane.Status);
         var before=Copy();
         Lookup(Walk<TextBlock>(pane).Single(t=>Contents(t).StartsWith("你手切东")),"手切");
         Layout();

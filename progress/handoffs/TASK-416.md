@@ -12,3 +12,11 @@ REVIEW。保留 0fb7c78 原始证据。生产修正 7a0cb435f21943244695b8d011be
 ## 再退回后交接
 
 REVIEW。限第33项旧依据回看和第43项复盘换行。生产 3c66908ca082b0dd91b7dacb464dcb41f571cea5，探针 656dd380c185ef333035f1a48200ce7667deaada。原始依据、策略与输入不变。scratch/art43/bin/App/release/MahjongCodex.App.exe，--midpoint、--library、--layout 三项通过。对照与四档实窗坐标见报告和 copy.md 末节。scratch 共53,294,652字节、9个 joint-* 目录，前版保留。下一条命令 git status -sb。待路线及同包 visual、qa 复验，三级停工。
+
+## 功能线本地验收 DONE
+
+- features、visual、qa 三方决定均为 PASS，对应开发 1f1287230d2638aea6fc4b419a0ec1303a4354b2，联合树 03ef0e50a73548c21a051d6e696c3aa50d371fbd，Batch34-Copy-Final-3.zip SHA256 CCE68E8FD96D6E8BC6FBA0C0BD5E802AB5A3FC502BA84FDB5E73CEA734E5162A。原委托和前两版证据保留。
+- 本线执行 manage.py accept TASK-416 --sha 1f1287230d2638aea6fc4b419a0ec1303a4354b2，通过后以 --no-ff --no-commit 合入该 SHA，无冲突。合并结果的 dotnet、tools/Practice、tests/Joint 和 reports/TASK-416 与已审开发一致。未合入桌面或其他路线。
+- 暂存合并后按本线正式报告相同离线参数重建本树 dotnet/src/App、tests/Joint，使用 scratch/copy416/merge416 作为 artifacts-path，零警告零错误。CheckJoint 的 --library、--midpoint、--library-window、--layout 分段运行，4/4 通过。证据 scratch/copy416/merge416-*.txt，窗口目录 scratch/copy416/scratch/joint-4b566a80fb2b4a1c86fe421913ef9a3a 和 joint-6885367e4f364af4a3a9b62dd6af8fb3。168 DPI 四档标题与进度同行，知识库冷开偏移均为0。
+- 独立 r3343 失效和上一巡回看24/24，p42 两局筛选九组通过、两入口异常均为第1、3、4、5条。frozen.py merge416 核对74词、10类、204关联和21组牌例，checkterms.py 两版74词各零差异。仅合成定向，未全测、实发、读取真实日志、对局、推送、发布或清理。单线不含桌面新实现，整包与跨线结论以第三版审核为准。
+- 本线停工，交一级本地整合。下一步先 git status -sb 并核对路线合并双亲。无需继续派单。

@@ -86,7 +86,7 @@ public sealed partial class PracticePane
             var library=LibraryButton(review);
             DockPanel.SetDock(library,Dock.Right);
             heading.Children.Add(library);
-            heading.Children.Add(caption);
+            heading.Children.Add(review ? new QuantityPanel { Children={caption} } : caption);
             desk.Children.Add(heading);
         }
         progress.Visibility=Visibility.Collapsed;
@@ -98,7 +98,7 @@ public sealed partial class PracticePane
             desk.Children.Add(area);
             area.Children.Add(Panel(Text("还没有完整的练习记录","Heading"),
                 Text("完成练习后，可以在这里逐巡查看自己的舍牌和 Akagi 的建议。中途退出的对局可在下方查找临时记录。","Caption")));
-            desk.Children.Add(info);
+            desk.Children.Add(new QuantityPanel { Children={info} });
             if(RecoveryTools!=null) desk.Children.Add(RecoveryTools());
             return;
         }
@@ -152,7 +152,7 @@ public sealed partial class PracticePane
         pin.Margin=new(20,0,0,16);
         if(pin.Parent is System.Windows.Controls.Panel parent) parent.Children.Remove(pin);
         return Panel(Text("练习偏好","Heading"),Inputs(f,a,pin),
-            Text("这些偏好只在本次运行期间生效。每场练习开始前都会请你确认设置。选择仅本地 Akagi 时不会调用 Codex。","Caption"));
+            Text("赛制、分析方式和窗口置顶仅在本次运行期间有效。每场开始前仍需确认。选择“仅本地 Akagi”时不会调用 Codex。","Caption"));
     }
 
     void LobbyDesk(ComboBox format,ComboBox analysis,ComboBox source,System.Action refresh,System.Action connect,System.Action file)
@@ -166,7 +166,7 @@ public sealed partial class PracticePane
         DockPanel.SetDock(art,Dock.Right);
         hero.Children.Add(art);
         hero.SizeChanged+=(_,_)=>art.Visibility=hero.ActualWidth<650?Visibility.Collapsed:Visibility.Visible;
-        var copy=Column(Light("雀魂  ·  四人 AI 练习","Caption"),Light("准备开始对局","Title"),
+        var copy=Column(Light("雀魂  ·  四人 AI 练习","Caption"),Light("准备连接练习桌","Title"),
             Light("连接后，你可以在这里查看手牌、建议和判断依据。"));
         copy.VerticalAlignment=VerticalAlignment.Center;
         hero.Children.Add(copy);
@@ -176,13 +176,13 @@ public sealed partial class PracticePane
         source.VerticalAlignment=VerticalAlignment.Center;
         row.Children.Add(source);
         row.Children.Add(Button("刷新会话",refresh));
-        row.Children.Add(Button("选文件",file));
+        row.Children.Add(Button("选择日志文件",file));
         var start=Button("开始分析   →",connect,true);
         start.MinHeight=42;
         area.Children.Add(Panel(Text("原版 Akagi 会话","Heading"),
-            Text("请确认 Akagi 正在记录本次四人 AI 练习，再刷新并选择会话。也可以手动选择 inspector.jsonl。"),
+            Text("请确认 Akagi 正在记录本次练习，再刷新并选择会话。也可手动选择 inspector.jsonl，核对路径后确认开始分析。"),
             row,Inputs(format,analysis,start),
-            Text("看到“已连接”并提示等待开局后再发牌。助手只读取新增记录，不操作网页。","Caption")));
+            Text("请等到助手显示“已连接”和“等待开局”后再发牌。助手只读取所选日志中新追加的一场练习，不会操作网页。","Caption")));
         info.Text="";
     }
 
@@ -277,7 +277,7 @@ public sealed partial class PracticePane
             var host=new QuantityPanel { Children={summary} };
             LinkWords(summary,ReviewCopy(play,detail,rebuilt),host,true);
             area.Children.Add(Panel(Text(ReviewTitle(play),"Heading"),host,
-                Text("匹配只表示收到了同巡参考。分歧包括不同的舍牌和同牌的不同出法，不能据此判断对错。","Caption")));
+                Text("同巡参考是 Akagi 在这一巡给出的建议。舍牌不同，或同种牌的手切、摸切方式不同，都算分歧。分歧本身不能说明谁打错了。","Caption")));
         }
     }
 }

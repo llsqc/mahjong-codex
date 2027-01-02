@@ -149,6 +149,24 @@ static partial class WindowCheck
                     await Task.Delay(150);
                     if(!Descendants(pane).OfType<System.Windows.Controls.TextBlock>().Any(x=>x.IsVisible && x.Text==word))
                         throw new Exception("not open "+word);
+                    if(word=="振听" && Midpoint.FinalCopy)
+                    {
+                        const string label="你打的二索被碰";
+                        var tag=Descendants(pane).OfType<System.Windows.Controls.TextBlock>()
+                            .Single(x=>x.IsVisible && x.Text.StartsWith(label,StringComparison.Ordinal));
+                        if(tag.Text==label && tag.ActualHeight>=30) throw new Exception("wrapped furiten "+tag.ActualHeight);
+                        double Measure(string text)
+                        {
+                            var sample=new System.Windows.Controls.TextBlock { Text=text,FontSize=15,
+                                FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap };
+                            sample.Measure(new Size(130.29,double.PositiveInfinity));
+                            return sample.DesiredSize.Height;
+                        }
+                        var before=Measure("你打出的二索被碰走");
+                        var after=Measure(label);
+                        if(before<=after || after!=Measure("走")) throw new Exception("furiten line count");
+                        Console.WriteLine($"furiten 130.29 DIP {before}->{after}, rendered {tag.Text} {tag.ActualHeight}");
+                    }
                     Capture("dictionary-"+key);
                     if(word=="平和")
                     {
@@ -256,7 +274,7 @@ static partial class WindowCheck
             {
                 tabs.SelectedIndex=i;
                 await Task.Delay(80);
-                if(i==1 && !pane.Status.Contains("1 / 1")) throw new Exception("review "+pane.Status);
+                if(i==1 && !pane.Status.Contains(Midpoint.OneTurn)) throw new Exception("review "+pane.Status);
                 Capture("tab"+i);
                 if(i!=0)
                 {

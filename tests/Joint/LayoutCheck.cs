@@ -10,6 +10,7 @@ using MahjongCodex.App.Unified;
 using MahjongCodex.Desktop.Comparison;
 using MahjongCodex.Domain;
 using MahjongCodex.Practice;
+using MahjongCodex.Replay;
 
 static partial class WindowCheck
 {
@@ -76,6 +77,33 @@ static partial class WindowCheck
         {
             await Task.Delay(150);
             var content=(FrameworkElement)window.Content;
+            if(Midpoint.ReviewFix)
+            {
+                PracticeJournal.Save(root,new("hanchan",1,[new(1,5,"5m",true,"5m",true),
+                    new(1,10,"5m",false,"5m",true),new(1,15,"1z",false,"5m",true),new(1,20,"2s",false,null,null)]));
+                var tabs=(TabControl)window.FindName("Surface");
+                tabs.SelectedIndex=1;
+                await Task.Delay(120);
+                var info=(TextBlock)typeof(PracticePane).GetField("info",hidden)!.GetValue(pane)!;
+                ((ComboBox)typeof(PracticePane).GetField("hands",hidden)!.GetValue(pane)!).SelectedIndex=1;
+                ((ComboBox)typeof(PracticePane).GetField("filter",hidden)!.GetValue(pane)!).SelectedIndex=1;
+                Press((Button)typeof(PracticePane).GetField("next",hidden)!.GetValue(pane)!);
+                const string title="逐巡复盘     /     记录 #1 · 全场4次舍牌中，3次有同巡参考，2次与参考不同";
+                const string position="第1局 · 本局第3次舍牌 · 第2条分歧，共2条。";
+                foreach(var (w,h) in new[]{(580,740),(760,720),(1120,760),(1440,900)})
+                {
+                    window.Width+=w-content.ActualWidth;
+                    window.Height+=h-content.ActualHeight;
+                    await Task.Delay(180);
+                    content.UpdateLayout();
+                    Check(Math.Round(content.ActualWidth)==w && Math.Round(content.ActualHeight)==h,"review viewport");
+                    Console.WriteLine($"43 review {content.RenderSize} DPI {VisualTreeHelper.GetDpi(content).PixelsPerInchX}");
+                    foreach(string token in new[]{"4次","3次","2次"}) Positions(caption,title,token);
+                    foreach(string token in new[]{"1局","3次","2条","共2条"}) Positions(info,position,token);
+                }
+                tabs.SelectedIndex=0;
+                await Task.Delay(120);
+            }
             window.Width=1120;
             window.Height=760;
             await Task.Delay(250);

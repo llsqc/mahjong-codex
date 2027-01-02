@@ -78,7 +78,7 @@ public sealed partial class PracticePane
             }
             hands.SelectedIndex = 0; filter.SelectedIndex = 0;
             int count = game.Plays.Length;
-            summary = $"#{slot}   ·   已匹配 {game.Plays.Count(p => p.Suggested != null)}/{count} 次   ·   分歧 {game.Plays.Count(PracticeFrames.Different)} 次";
+            summary = $"记录 #{slot} · 全场{count}次舍牌中，{game.Plays.Count(p=>p.Suggested!=null)}次有同巡参考，{game.Plays.Count(PracticeFrames.Different)}次与参考不同";
         }
         catch (Exception e) when (Expected(e)) { game = null; }
         finally { updating = false; }
@@ -105,16 +105,21 @@ public sealed partial class PracticePane
     void Step(int offset)
     {
         position = Math.Clamp(position + offset,0,Math.Max(0,indices.Length - 1));
+        previous.Content=filter.SelectedIndex>0 ? "上一条" : "上一巡";
+        next.Content=filter.SelectedIndex>0 ? "下一条" : "下一巡";
         previous.IsEnabled = position > 0;
         next.IsEnabled = position + 1 < indices.Length;
         progress.Maximum = Math.Max(1,indices.Length);
         progress.Value = indices.Length == 0 ? 0 : position+1;
         caption.Text = $"逐巡复盘     /     {(game == null ? "无法打开" : summary)}";
+#if UNIFIED
+        if(caption.Parent is QuantityPanel header) header.Track(caption,caption.Text);
+#endif
         string hint=filter.SelectedIndex==2 ? " "+PracticeReview.IssueScope : "";
         if (game == null || indices.Length == 0)
         {
-            string title=game==null ? "无法打开练习记录" : game.Plays.Length==0 ? "没有本人舍牌" : "没有匹配的舍牌";
-            string explanation=game==null ? PracticeReview.ReadError : game.Plays.Length==0 ? PracticeReview.Empty : PracticeReview.NoMatch+hint;
+            string title=game==null ? "无法打开练习记录" : game.Plays.Length==0 ? "没有本人舍牌" : filter.SelectedIndex==2 ? "提示异常" : filter.SelectedIndex==1 ? "仅看分歧" : "全部舍牌";
+            string explanation=game==null ? PracticeReview.ReadError : game.Plays.Length==0 ? PracticeReview.Empty : PracticeReview.NoMatch(game,hands.SelectedIndex,filter.SelectedIndex>0)+hint;
             var empty=PracticeFrames.Idle("复盘",title,explanation);
 #if UNIFIED
             if(desk!=null) { ReviewDesk(empty); info.Text=""; }
@@ -132,12 +137,19 @@ public sealed partial class PracticePane
         else
 #endif
         board.Present(PracticeFrames.Review(game,i));
-        string result = r == null ? $"第 {p.Hand} 局" : PracticeReview.Round(r,game.Self);
+        string result = r == null ? $"第{p.Hand}局" : PracticeReview.Round(r,game.Self).TrimEnd('。');
 #if UNIFIED
         if(desk!=null)
         {
-            info.Text=$"{position+1} / {indices.Length}    ·    本局第 {turn} 次舍牌     {result}"+hint;
-            if(game.LivePlays is int live && i>=live) info.Text+="。本巡根据日志重建，无法确认当时的显示时间。";
+            string progressText=filter.SelectedIndex switch
+            {
+                1=>$"第{position+1}条分歧，共{indices.Length}条",
+                2=>$"第{position+1}条提示异常，共{indices.Length}条",
+                _=>hands.SelectedIndex==0 ? $"全场第{position+1}次，共{indices.Length}次" : $"本局共{indices.Length}次"
+            };
+            info.Text=$"{result} · 本局第{turn}次舍牌 · {progressText}。"+hint;
+            if(game.LivePlays is int live && i>=live) info.Text+="本巡由日志重建，无法确认建议当时的首次显示时间。";
+            if(info.Parent is QuantityPanel location) location.Track(info,info.Text);
             return;
         }
 #endif

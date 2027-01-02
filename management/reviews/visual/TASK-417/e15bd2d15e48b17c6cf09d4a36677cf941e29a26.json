@@ -1,0 +1,9 @@
+{
+  "task": "TASK-417",
+  "sha": "e15bd2d15e48b17c6cf09d4a36677cf941e29a26",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "第35批同包视觉通过。20/20 组一位数与两位数布局、10/10 组查词返回、5/5 组离屏零分歧恢复通过，0 个阻断。",
+  "untested": "125% 为离屏内容布局，未测原生125%边框、跨屏或全部可能数字组合。以包内 DLL 驱动正式页面，未独立启动产品 EXE。未测真实输入、对局、日志或推理，未全测。",
+  "report": "management/reviews/visual/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md"
+}

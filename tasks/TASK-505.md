@@ -17,3 +17,5 @@ desktop 二级，visual、qa 独立复核，management/orders/TASK-505.json。�
 ## 进度
 
 已完成18项核对。证据及未测项见 reports/TASK-505/README.md。等待二级复验及 visual、qa 独立复核。
+
+QA 退回 dce1f4b 后，原卡 REVIEW → ACTIVE → REVIEW。仅修订第33项未立直过和说明及两项精确断言。R1 离屏 23/23 通过，待新版复核。

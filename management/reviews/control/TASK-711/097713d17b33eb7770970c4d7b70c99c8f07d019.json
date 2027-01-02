@@ -1,0 +1,9 @@
+{
+  "task": "TASK-711",
+  "sha": "097713d17b33eb7770970c4d7b70c99c8f07d019",
+  "reviewer": "control",
+  "result": "PASS",
+  "checks": "匿名根复建两次、版权与许可、47 项清单、系统加载和隔离查词",
+  "untested": "缺运行时环境、签名、全新系统、完整练习和回退、真实对局和外部推理、发布",
+  "report": "management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md"
+}

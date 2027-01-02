@@ -45,6 +45,11 @@ public sealed partial class PracticePane
 
     static string AnalysisCopy(Session session,string? status,bool joint,bool core,bool pending,string? failure,bool expired)
     {
+        const string pausedPrefix="本场 Codex 暂停（";
+        const string pausedSuffix="）· 仅显示 Akagi";
+        string? pause=status!=null && status.StartsWith(pausedPrefix,StringComparison.Ordinal) &&
+            status.EndsWith(pausedSuffix,StringComparison.Ordinal) ?
+            $"本场联合分析已暂停。接下来只显示 Akagi 的建议。（原因：{status[pausedPrefix.Length..^pausedSuffix.Length]}）" : null;
         string line;
         if(session.Note is {} note)
         {
@@ -53,17 +58,16 @@ public sealed partial class PracticePane
             if(!review && joint && note.Codex==null)
             {
                 if(status=="Codex 分析中") line=line.TrimEnd('。')+"，Codex 还在分析。";
-                else line+=status switch
+                else line+=pause??status switch
                 {
                     "Codex 未返回有效建议（timeout）· 仅显示 Akagi"=>"Codex 未能在本巡时限内返回结果，当前仍显示 Akagi 的建议。（错误码：timeout）",
                     { } failureText when failureText.StartsWith("Codex 未返回有效建议（",StringComparison.Ordinal) =>
                         failureText.Replace("· 仅显示 Akagi","。本巡仍显示 Akagi 的建议。"),
-                    { } paused when paused.StartsWith("本场 Codex 暂停",StringComparison.Ordinal) =>
-                        paused.Replace("· 仅显示 Akagi","。本场仅显示 Akagi 的建议。"),
                     _=>status
                 };
             }
         }
+        else if(pause!=null) line=pause;
         else line=expired ? "本巡建议已失效。" : pending || status=="等待本巡 Akagi 参考"
             ? "正在等待本巡的 Akagi 参考。" : status??(core ? "正在使用本地 Akagi。" : "当前以只读方式读取原版 Akagi 日志。");
         if(session.PreviousNote is {} previous)

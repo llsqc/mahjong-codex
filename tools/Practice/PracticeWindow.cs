@@ -135,6 +135,14 @@ public sealed partial class PracticePane : UserControl
         info.Text = "";
     }
 
+    static string LogConsent(string mode,string path,string? analysis,bool cloud)
+    {
+        string consent=cloud ?
+            "联合分析会将你的手牌、公开局面、合法动作、本地计算结果和 Akagi 的建议发送给 Codex。每次有效决策最多请求一次，会消耗当前订阅额度。" :
+            "本场只显示原版 Akagi 的建议，不调用 Codex，也不消耗 Codex 订阅额度。";
+        return $"{Mode(mode)} AI 练习桌 · {analysis}\n{path}\n\n助手只读取所选文件中新追加的一场练习，在本机记录手牌、参考、时延与点数。助手不会代替你操作网页。\n{consent}";
+    }
+
     public void Lobby()
     {
         if (stop != null) return;
@@ -158,7 +166,7 @@ public sealed partial class PracticePane : UserControl
             try
             {
                 var setup = AkagiSetup.Load(home);
-                if (!setup.Discover) { info.Text = "自动发现已关闭。请手动选择本次练习的日志文件。"; return; }
+                if (!setup.Discover) { info.Text = "已关闭会话查找。请手动选择本次练习的日志文件。"; return; }
                 candidates.AddRange(setup.Sessions(home).Take(10));
                 foreach (var c in candidates)
                     source.Items.Add(new ComboBoxItem { Content =
@@ -166,9 +174,9 @@ public sealed partial class PracticePane : UserControl
                 if (candidates.Count > 0 && (candidates.Count == 1 || candidates[0].LastWriteUtc > candidates[1].LastWriteUtc))
                     source.SelectedIndex = 0;
                 info.Text = candidates.Count == 0 ? "未发现会话。请确认 Akagi 正在记录本次练习，再刷新会话。也可以手动选择日志文件。" :
-                    "会话按最近写入时间排列。请核对练习桌，连接后再发牌。";
+                    "最近写入的会话排在最前面。请核对目录和时间，确认是本次练习后再开始分析。";
             }
-            catch (Exception ex) when (Expected(ex)) { info.Text = "无法自动发现。请手动选文件或检查 Akagi 路径。"; }
+            catch (Exception ex) when (Expected(ex)) { info.Text = "未能查找练习会话。请手动选择 inspector.jsonl，或到“偏好设置”检查日志目录。"; }
         }
         void Confirm(PracticeSource? selected, string path)
         {
@@ -186,10 +194,7 @@ public sealed partial class PracticePane : UserControl
             {
                 var mode=format.SelectedIndex==0?"east_only":"hanchan";
                 bool cloud=analysis.SelectedIndex==0;
-                string consent=cloud ?
-                    "助手会把你的手牌、公开局面、合法动作、计算事实和 Akagi 参考发送给 Codex。每个有效决策最多请求一次，消耗当前订阅额度。" :
-                    "本场只显示原版 Akagi 的建议，不调用 Codex，也不消耗 Codex 订阅额度。";
-                if(MessageBox.Show(owner,$"{Mode(mode)} AI 练习桌 · {analysis.SelectedItem}\n{path}\n\n助手只读取所选文件中新追加的一场练习，在本机记录手牌、参考、时延与点数。助手不会代替你操作网页。\n{consent}",
+                if(MessageBox.Show(owner,LogConsent(mode,path,analysis.SelectedItem?.ToString(),cloud),
                     "确认开始分析",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)
                     _=RunAsync(selected,path,mode,cloud ? JointAnalysis.Connect : null);
             }
@@ -255,7 +260,7 @@ public sealed partial class PracticePane : UserControl
             cancel.Cancel();
         }));
         long? saved = null;
-        string outcome = "本场结束，无本人舍牌";
+        string outcome = "本场练习已结束，记录中没有你的舍牌。";
         bool closing = false;
         void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
         {
@@ -275,7 +280,7 @@ public sealed partial class PracticePane : UserControl
             using var joint = analyze?.Invoke(clock);
             if (joint != null)
             {
-                info.Text = "正在检查 Codex 订阅与隔离环境，请等待就绪后再发牌。";
+                info.Text = "正在检查 Codex 订阅和隔离环境。请等到助手显示“已连接”和“等待开局”后再发牌。";
                 await joint.WarmAsync(cancel.Token);
                 caption.Text = $"MahjongCodex     /     {Mode(format)} · Codex 联合分析";
             }
@@ -386,12 +391,12 @@ public sealed partial class PracticePane : UserControl
         }
         catch (MahjongCodex.Codex.CodexFailure e)
         {
-            outcome = $"Codex 预检失败（{e.Code}）。本场未开始联合分析，请检查客户端或选择仅本地 Akagi。";
+            outcome = $"联合分析未能启动。请检查 Codex 客户端后重试，或选择“仅本地 Akagi”。（预检错误码：{e.Code}）";
         }
         catch (Exception e) when (Expected(e))
         {
-            outcome = e is OperationCanceledException ? "本场已停止或超时。请在逐巡复盘的“记录恢复与明细”中查看未完成记录。" :
-                "连接已停止。请核对原日志，并在逐巡复盘中查看未完成记录。";
+            outcome = e is OperationCanceledException ? "本场分析已停止。如需查找临时记录，请打开“逐巡复盘”中的“记录恢复与明细”。" :
+                "连接已停止。请核对所选日志，并到“逐巡复盘”的“记录恢复与明细”查找临时记录。";
         }
         finally
         {

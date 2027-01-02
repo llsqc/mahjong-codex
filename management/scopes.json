@@ -148,7 +148,10 @@
       "qa/",
       "migration/package/"
     ],
-    "exceptions": { "TASK-706": ["build.cmd", ".gitignore"] },
+    "exceptions": {
+      "TASK-706": ["build.cmd", ".gitignore"],
+      "TASK-707": ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "PRIVACY.md", "RELEASE.md", "tests/TASK-706/verify.py"]
+    },
     "enabled": true
   }
 }

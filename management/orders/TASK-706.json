@@ -1,0 +1,7 @@
+{
+  "route": "qa",
+  "goal": "第36批第一阶段，Windows x64 纯净克隆一键生成统一日志版本地候选，固定可信依赖、隔离缓存、保留旧输出并验证完整性。不修改产品和历史换机流程。",
+  "paths": ["build.cmd", ".gitignore", "migration/package/Build.ps1", "migration/package/Bootstrap.ps1", "migration/package/Build.md", "migration/package/dependencies.json", "migration/package/Prepare.ps1", "migration/package/Verify.ps1"],
+  "ui": false,
+  "reviews": ["control"]
+}

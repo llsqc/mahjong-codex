@@ -4,11 +4,12 @@
 
 ## 当前交接快照
 
-- 2027-01-03 00:35（本机 UTC+8），一级复核交接、版本及读取边界。0aab7ee 上只读核对 Unified.txt、Projection 与 PracticeBoundary，未读实际日志、未开窗、未派单。当前只对本人四人 AI 练习设计，其他三家起手和摸牌投影为未知。未验证真人桌兼容性或平台许可，不以可解析推断可用于真人实时辅助。第35批[TASK-417](reports/TASK-417/README.md)已本地交付主仓 scratch/Batch35-ReviewTitle-1。1120宽复盘标题末尾“不同”孤行已解决。原文、字号与统计不变。上版[第34批](docs/copy-final-review.md) Batch34-Copy-Final-3 保留回退。70项文案和74词复审已结项，不续扩。
+- 2027-01-03 00:37（本机 UTC+8），一级在 2a0b677 接任，已复核全文、总表、会话与交付记录。接任时 46 棵登记树均干净，control 比本地缓存的上游多 173 个提交（未计本次交接）。无在派任务，保留原绑定。本次仅更新交接，未改业务、未开窗、未读实际日志或实发推理。第35批 ZIP 的 SHA-256 与[进度](progress/STATUS.md)一致，仅核对包身份，实窗结论沿用原验收。
+- 当前只对本人四人 AI 练习设计，其他三家起手和摸牌投影为未知。未验证真人桌兼容性或平台许可，不以可解析推断可用于真人实时辅助。第35批[TASK-417](reports/TASK-417/README.md)已本地交付主仓 scratch/Batch35-ReviewTitle-1。1120宽复盘标题末尾“不同”孤行已解决。原文、字号与统计不变。上版[第34批](docs/copy-final-review.md) Batch34-Copy-Final-3 保留回退。70项文案和74词复审已结项，不续扩。
 - 复用原 features、visual、qa 与原三级。开发 e15bd2d，features e2c3bbc、visual ca20bd7、qa 7af9168 已整合至 21c939e，业务及定向测试与验收来源一致。总控独立解压运行 EXE，使用合成记录打开逐巡复盘，定向截图见总控树 scratch/title-e15bd2d15e/client.png、outer.png。交付包 CheckJoint --layout 20组通过，175%原窗、125%离屏。未测跨屏，未实发、未读真实日志或对局。管理 refresh/check/verify 及差异检查通过。
 - TASK-417 DONE。三级解绑，三线停工停派，六冻结不变。本次授权结束，等待用户安排。main、缓存 origin/main 与 origin/integration/control 仍为 PR #8 后 1ba1e4a。未刷新远端、推送或发布。handover 提示历史分支缺远端或有本地差异，换机前逐树核对，不重置。包、截图与未同步提交仅本机保留。
 - [总表](tasks/INDEX.md)178张 DONE，另5张 BLOCKED、12张 WAIT、1张 READY，六冻结包含099。按[迁移衔接](docs/migration/README.md#旧任务衔接)区分历史验收、Steam补缺与可选扩展。建议优先确认当前网页日志版完整练习和联合分析证据。真实验证需另获授权，不启动封存的070。
-- 前任已按[空间管理](docs/space-management.md)清理。本轮仅复核旧版目录清单，以下空间数值为历史证据。
+- 前任已按[空间管理](docs/space-management.md)清理。以下清单及空间数值为历史证据。
 - 主仓 scratch 的 Batch30-Action-1 与 Batch30-TwoTurns-1 各 523 项清单通过。保留 Akagi、模型、历史对局、配置、截图、扩展和开发工具。51 份旧包或验证目录的重复 runtime 已移除，旧包重新运行需按清单补回。仅清理已核验的临时副本、压缩包和编译缓存。3 套独立旧 PR 恢复验证克隆已回收，不含主仓登记树。
 - 可测目录按同一范围逻辑大小从 18.88 降至 5.23 GiB（含内嵌引擎）。另排除内嵌引擎后逻辑约 5.00 GiB，硬链接去重与标准 NTFS 压缩后估算约 4.00 GiB。D 盘可用空间增加约 14.58 GiB。21 个访问受限的临时目录未统计，跳过 4 个链接，未修改权限。不能保证全量达标。
 - 1709 个工具和缓存文件压缩前后哈希相同，.NET 10.0.405、Rust 1.101.0、Python 3.13.9 和 3.13.17 版本检查通过。按[待办](progress/NEXT.md)等待用户安排，未经新授权不继续清理。

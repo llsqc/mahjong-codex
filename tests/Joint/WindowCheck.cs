@@ -24,6 +24,11 @@ static partial class WindowCheck
                     {
                         await ScrollChecks(root,1120,760);
                         await ScrollChecks(root,760,720);
+                        if(typeof(PracticePane).GetMethod("RevealResult",BindingFlags.Instance|BindingFlags.NonPublic)!=null)
+                        {
+                            await ScrollChecks(root,580,740);
+                            await ScrollChecks(root,1440,900);
+                        }
                     }
                     else await Show(root,rows);
                     done.SetResult();

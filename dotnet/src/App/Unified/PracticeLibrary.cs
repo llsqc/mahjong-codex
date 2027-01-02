@@ -115,6 +115,10 @@ public sealed partial class PracticePane
         count=Text("","Caption");
         results=new ListBox{MaxHeight=390,BorderThickness=new(0),HorizontalContentAlignment=HorizontalAlignment.Stretch};
         ScrollViewer.SetHorizontalScrollBarVisibility(results,ScrollBarVisibility.Disabled);
+        // Pixel offsets let a partly visible row move just enough without changing the page.
+        ScrollViewer.SetCanContentScroll(results,false);
+        results.Loaded+=(_,_)=>RevealResult();
+        results.IsVisibleChanged+=(_,e)=>{ if(e.NewValue is true) RevealResult(); };
         AutomationProperties.SetName(results,"检索结果");
         // Keep automatic selection inside the list. Its inner ScrollViewer has already
         // revealed the row; only keyboard navigation should also pan the page.
@@ -132,7 +136,21 @@ public sealed partial class PracticePane
         book.ColumnDefinitions.Add(new());
         book.Children.Add(directory);
         book.Children.Add(detail);
-        book.SizeChanged+=(_,_)=>FitBook(book.ActualWidth);
+        book.SizeChanged+=(_,e)=>
+        {
+            FitBook(book.ActualWidth);
+            if(e.WidthChanged) RevealResult();
+        };
+        void Resize(object sender,SizeChangedEventArgs e)
+        {
+            if(e.HeightChanged) RevealResult();
+        }
+        var viewport=PageScroll();
+        if(viewport!=null)
+        {
+            book.Loaded+=(_,_)=>viewport.SizeChanged+=Resize;
+            book.Unloaded+=(_,_)=>viewport.SizeChanged-=Resize;
+        }
         var heading=new WrapPanel{Margin=new(0,20,0,10)};
         heading.Children.Add(Button(fromReview?"返回复盘":"返回对局助手",ReturnToSource));
         toDirectory=Button("返回目录",DirectoryView);
@@ -245,13 +263,44 @@ public sealed partial class PracticePane
             var item=new ListBoxItem{Content=lines,Tag=term,Padding=new(9,7,6,7),BorderThickness=new(3,0,0,0)};
             AutomationProperties.SetName(item,term.Name);
             results.Items.Add(item);
-            if(!changed && term==article) results.SelectedItem=item;
+            if((!changed || string.IsNullOrWhiteSpace(query)) && term==article) results.SelectedItem=item;
         }
         count.Text=matches.Length==0 ? favoritesOnly && favorites.Count==0 ?
             "你还没有收藏词条。选择“清除条件”可查看全部词条。" : "当前条件下没有匹配的词条。可以换个关键词，或选择“清除条件”重新查找。" : $"共 {matches.Length} 条";
         if(results.SelectedIndex<0 && matches.Length>0) results.SelectedIndex=0;
-        if(results.SelectedItem!=null) results.ScrollIntoView(results.SelectedItem);
         MarkArticle();
+        RevealResult();
+    }
+
+    bool revealPending;
+
+    // The list is nested inside the page scroll viewer. A row visible to the
+    // former can be below the latter. Restrict the list to the space below its
+    // controls at page origin, then move only its own scroll position.
+    void RevealResult()
+    {
+        if(revealPending || !reading) return;
+        revealPending=true;
+        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,()=>
+        {
+            revealPending=false;
+            if(!reading || !results.IsVisible || PageScroll() is not {} page || !page.IsAncestorOf(results)) return;
+            page.UpdateLayout();
+            var transform=results.TransformToAncestor(page);
+            double top=transform.Transform(new Point()).Y;
+            double scale=transform.Transform(new Point(0,1)).Y-top;
+            if(scale<=0) return;
+            double limit=(page.ViewportHeight-top-page.VerticalOffset)/scale;
+            results.MaxHeight=Math.Clamp(Math.Floor(limit)-12,80,390);
+            page.UpdateLayout();
+            if(results.SelectedItem is not ListBoxItem row || ListScroll() is not {} list ||
+                !list.IsAncestorOf(row)) return;
+            double y=row.TranslatePoint(new Point(),list).Y;
+            double bottom=y+row.ActualHeight;
+            if(y<0) list.ScrollToVerticalOffset(list.VerticalOffset+Math.Floor(y));
+            else if(bottom>list.ViewportHeight)
+                list.ScrollToVerticalOffset(list.VerticalOffset+Math.Ceiling(bottom-list.ViewportHeight));
+        });
     }
 
     void MarkArticle()
@@ -321,12 +370,16 @@ public sealed partial class PracticePane
         FitBook(book.ActualWidth>0?book.ActualWidth:720);
         search.Focus();
         PageScroll()?.ScrollToVerticalOffset(directoryOffset);
+        RevealResult();
     }
 
     void RenderArticle(Entry term,double offset)
     {
         CloseBrief();
         article=term;
+        if(results.Items.Cast<ListBoxItem>().FirstOrDefault(i=>ReferenceEquals(i.Tag,term)) is {} match)
+            results.SelectedItem=match;
+        RevealResult();
         triggers.Clear();
         rules=aliases=null;
         outside=Text("","Caption");

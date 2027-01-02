@@ -4,15 +4,17 @@
 
 ## 当前交接快照
 
-- 2027-01-02 03:10（本机 UTC+8），一级，integration/control 第30批。复核 35164f8 交接与全文。本轮按明确授权由一级直接落实[空间管理](docs/space-management.md)并清理，无分发。业务仍为 3f542e8，TASK-411、412 已完成，用户反馈暂未发现问题。继续停派，六卡冻结不变。后续授权不继承。
-- [PR #8](https://github.com/llsqc/mahjong-codex/pull/8) 已合入 1ba1e4a。本机 main、缓存 origin/main 和 origin/integration/control 均在该节点。control 另含本地交接与规则，本轮未刷新远端、未推送。保留主仓及所有 38 棵登记工作树，不从旧路线快照恢复派单。
+- 2027-01-02 12:17（本机 UTC+8），一级接任第30批，复核 ca4d024 及全文。前任会话未加载，未改绑定。check、board --all、sessions 核实无在派任务，六卡冻结，099 虽 READY 仍停派。仅更新交接，等待用户安排，不继承授权。
+- [PR #8](https://github.com/llsqc/mahjong-codex/pull/8) 已合入 1ba1e4a，本机 main、六条二级路线、缓存 origin/main 和 origin/integration/control 均在此节点。业务仍为 3f542e8，已核对 TASK-411、412 离线复核及源码目录差异。用户试用暂未发现问题，日志版完整对局和真实联合分析仍缺验收证据。本轮未构建、实测或实发。
+- handover 返回 1，含主仓共 38 棵树均干净。六条路线领先各自缓存引用，23 条开发分支无同名缓存引用，但这些提交均已进 main。未合入 main 的五条冻结开发分支与各自缓存一致。按 git rev-list 核实，仅总控三笔管理提交及本次交接待同步。未刷新远端或推送，换机前另核。
+- 前任已按[空间管理](docs/space-management.md)清理，以下为上轮证据，本轮未重验。
 - 主仓 scratch 的 Batch30-Action-1 与 Batch30-TwoTurns-1 各 523 项清单通过。保留 Akagi、模型、历史对局、配置、截图、扩展和开发工具。51 份旧包或验证目录的重复 runtime 已移除，旧包重新运行需按清单补回。仅清理已核验的临时副本、压缩包和编译缓存。3 套独立旧 PR 恢复验证克隆已回收，不含主仓登记树。
 - 可测目录按同一范围逻辑大小从 18.88 降至 5.23 GiB（含内嵌引擎）。另排除内嵌引擎后逻辑约 5.00 GiB，硬链接去重与标准 NTFS 压缩后估算约 4.00 GiB。D 盘可用空间增加约 14.58 GiB。21 个访问受限的临时目录未统计，跳过 4 个链接，未修改权限。不能保证全量达标。
-- 1709 个工具和缓存文件压缩前后哈希相同，.NET 10.0.405、Rust 1.101.0、Python 3.13.9 和 3.13.17 版本检查通过。管理 check、verify 与差异检查通过。未重新构建、未验实局、未追加推理。按[待办](progress/NEXT.md)等待用户安排，未经新授权不继续清理。
+- 1709 个工具和缓存文件压缩前后哈希相同，.NET 10.0.405、Rust 1.101.0、Python 3.13.9 和 3.13.17 版本检查通过。按[待办](progress/NEXT.md)等待用户安排，未经新授权不继续清理。
 
 ## 新会话先做什么
 
-1. 先读[长期规则](AGENTS.md)。主仓 main 进入时优先核对 .worktrees/control/CONTROL.md。只允许一台机器、一个一级写入。确认旧总控停工和在途改动归属前只读，不接管绑定。缺环境或换机看 [HOME.md](HOME.md)，获准后才恢复。Git 不迁移旧聊天、私有数据或一次性授权。
+1. 先读[长期规则](AGENTS.md)。主仓 main 进入时优先核对 .worktrees/control/CONTROL.md。只允许一台机器、一个一级写入。确认旧总控停工和在途改动归属前只读，不接管绑定。缺环境或换机看 [HOME.md](HOME.md)，获准后才恢复。若 python 不在 PATH，本机可从总控树使用 ../../scratch/tools/python/python.exe（3.13.9）执行管理命令。Git 不迁移旧聊天、私有数据或一次性授权。
 2. 在 .worktrees/control 核对 integration/control。先读[治理](docs/14-governance.md)、[管理](management/README.md)，再核对[进度](progress/STATUS.md)、[待办](progress/NEXT.md)、[流程](docs/05-workflow.md)、[集成](docs/15-integration.md)和[验收](docs/16-acceptance.md)。
 
 ~~~powershell

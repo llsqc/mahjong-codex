@@ -7,3 +7,25 @@
 - 待 features 复测及 visual、qa 跨线独立复核。后续需在获准环境核验真实布局、焦点和首显。请勿提前合入、签视觉通过或扩词。
 - 原卡退回后在 1813ffa 上整改，当前有效摘要只写双方动作，上一巡和失效时转换已核验牌效并保留其他依据。常用术语改名。原命令复跑通过，新增五万试打 76 张与手切东 86 张隔离、过期回看及未知格式检查。仍待独立复验。
 - 二次退回补齐 ClientPages 的试打和返回首选命令，PracticeDesk 传递单调时钟。tests/Joint/Midpoint.cs 从正式 PublishTimed 经 ButtonBase.OnClick 验证候选与返回，时钟缺失时不执行试打。仅本树 scratch/joint-f0c7eea177b4482d99436437450947bf 为联通迭代，scratch/joint-c60370ef7b0e415d83234a2c59fc39a1 为末次定向离屏。两构建均零警告零错误，--midpoint 通过。待跨线复验。
+
+
+## 第四阶段完整开发复交
+
+- REVIEW，dev/task-413，.worktrees/feat-413。保留中期记录。046da90 的放行取代中期停点，委托见 245f329。起点 f863d43，范围 013a41d，完整实现 4eea45e，最后代码 ac0fb5e9c484a6d4aa712955140a75b956b2fa1f。原树未合入管理树。
+- App/Unified 内新增 MahjongTerms 和 PracticeLibrary，更新 ClientPages、PracticeTerms、PracticeDesk、PracticeCopy、ReviewPages。tools/Practice 更新 PracticeNavigation 与 PracticeWindow。tests/Joint 更新 Program、Midpoint、WindowCheck，新增 LibraryChecks。正式窗口提供 MahjongCodex.TermText 资源。无共享工程或依赖变更。
+- 回到任务根后先 git status -sb，再按 AGENTS 核验。详见 reports/TASK-413/full.md 的构建、测试和校对记录。--library、--midpoint、--window 均通过。自建合成窗口采用 168 DPI，未验实际输入法与 125%。首尾正文范围、空目录残留、无筋牌例、牌面间距及非超时分支均已修正。
+- 原构建缓存继续使用，仅本卡树。最终样例分别为 scratch/joint-70931f2e98cd4104a611f7d3ee3340b6、scratch/joint-f2ede94fc84546ff8199956e3f2ec43d、scratch/joint-909d69abeb18492fa61ecec5f14ad492。以下列出其余本阶段合成迭代目录，全部保留，没有清理。
+  - scratch/joint-0b52d0c1a28e4f98a905987efcb75f1a
+  - scratch/joint-449558d31ef24ecbb225eb1b3471e948
+  - scratch/joint-48e6cde2a38f4f7e89d447d32b8f2749
+  - scratch/joint-a93ff0d1b2d4493494fbbde70df12494
+  - scratch/joint-aadaf243fbfc415da818ad8f8b2fa781
+  - scratch/joint-b343b9f3a6bb4902898e97913670724c
+  - scratch/joint-bacbc02bc85b430086c027a521d1d3c7
+  - scratch/joint-c687830cc80c44978541ed21983d7ad0
+  - scratch/joint-c74e802a5b0c45b3aa9e5cc6a8fa9bd9
+  - scratch/joint-c9649de744db451fa715e8ed14e0790d
+  - scratch/joint-d14aae27e8644db2b99d6f1a756ab1f8
+  - scratch/joint-daf339c5c93f4efabdd678e1847048d9
+  - scratch/joint-eb25e3ee27cf439ea866468bc911f047
+- 原有 Action-1、TwoTurns-1 均未触碰。仅上报候选，待 features、visual、qa 和一级按共同候选复核，勿提前合并。无未提交业务改动或新派单。

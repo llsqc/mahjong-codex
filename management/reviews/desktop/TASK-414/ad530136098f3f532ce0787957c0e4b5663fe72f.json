@@ -1,0 +1,9 @@
+{
+  "task": "TASK-414",
+  "sha": "ad530136098f3f532ce0787957c0e4b5663fe72f",
+  "reviewer": "desktop",
+  "result": "PASS",
+  "report": "management/reviews/desktop/TASK-414/ad530136098f3f532ce0787957c0e4b5663fe72f.md",
+  "checks": "Batch32-Layout-1 SHA256 A5DA9ADD40A9ADBC7BEBA3EE18D6B35257FB28B09BB295364297778BCC44CCE8，15/15 DLL，2/2 合成探针，1120 多10张同排，标题与试打返回、查词 5/5，宽度组合 375/375，失败 0",
+  "untested": "物理输入、其他系统 DPI、逐页视觉、回看及延迟过期专门场景、实机与真实推理、全测"
+}

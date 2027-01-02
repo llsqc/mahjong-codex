@@ -1,0 +1,29 @@
+{
+  "route": "qa",
+  "goal": "统一版 Lite 本地候选 3、匿名署名、系统框架与许可验收",
+  "paths": [
+    "migration/package/Bootstrap.ps1",
+    "migration/package/Build.ps1",
+    "migration/package/Build.md",
+    "migration/package/Unified.txt",
+    "migration/package/UnifiedManifest.ps1",
+    "migration/package/UnifiedVersion.ps1",
+    "migration/package/Verify.ps1",
+    "RELEASE.md",
+    "THIRD_PARTY_NOTICES.md",
+    "PRIVACY.md",
+    "NOTICE",
+    "CHANGELOG.md",
+    "migration/package/Portable.targets",
+    "migration/package/Task228.targets",
+    "migration/package/CheckBinaries.ps1",
+    "migration/package/ThirdPartyNotices.txt",
+    "README.md",
+    "docs/usage.md",
+    "CONTRIBUTING.md"
+  ],
+  "ui": false,
+  "reviews": [
+    "control"
+  ]
+}

@@ -18,7 +18,8 @@ if ($Unified) {
     . "$PSScriptRoot/UnifiedVersion.ps1"
     if (!$SourceCommit) { $SourceCommit = Get-UnifiedCommit $root }
     $outputName = "$packagePrefix$Name"
-    $versionArgs = @("-p:FileVersion=$fileVersion",
+    $versionArgs = @("-p:FileVersion=$fileVersion","-p:Company=$publisher","-p:Authors=$publisher",
+        "-p:Copyright=$copyright","-p:Product=MahjongCodex Lite",
         "-p:InformationalVersion=v$release+$SourceCommit","-p:SourceRevisionId=$SourceCommit",
         "-p:IncludeSourceRevisionInInformationalVersion=false","-p:PublishRepositoryUrl=false",
         "-p:EnableSourceControlManagerQueries=false","-p:RepositoryUrl=")
@@ -34,6 +35,12 @@ $env:NUGET_PACKAGES = "$scratch/packages"
 $env:DOTNET_NOLOGO = '1'
 $source = (Resolve-Path -LiteralPath $DotNetHome).Path
 $dotnet = Join-Path $source 'dotnet.exe'
+if ($Unified) {
+    $hostTemplate = "$source/packs/Microsoft.NETCore.App.Host.win-x64/10.0.16/runtimes/win-x64/native/apphost.exe"
+    if ((Get-FileHash -LiteralPath $hostTemplate).Hash -ne 'AE8F9F4DEAF8CCBCAC32D7513062D3847D14A7B46CBD883BD2EDD6AFA5D49796') {
+        throw 'Unexpected Lite apphost template'
+    }
+}
 # Never reuse the normal build/test obj, including SDK apphost intermediate files.
 $artifacts = Join-Path $scratch ('build098-' + [guid]::NewGuid().ToString('N'))
 if (Test-Path -LiteralPath $artifacts) { throw 'Artifacts path must be new' }
@@ -67,7 +74,7 @@ $modules = 'Akagi App Codex Decision Desktop Domain GameState Replay Scoring Str
 $allowed = @($modules | ForEach-Object { "MahjongCodex.$_.dll" }) + @('MahjongCodex.App.exe','MahjongCodex.App.deps.json','MahjongCodex.App.runtimeconfig.json')
 if (Compare-Object $allowed @(Get-ChildItem -LiteralPath $out -Force -Name)) { throw 'Unexpected app output' }
 . "$PSScriptRoot/CheckBinaries.ps1"
-Assert-PortableBinaries $out $root
+Assert-PortableBinaries $out $root -Lite:$Unified
 $deps = Get-Content -LiteralPath "$out/MahjongCodex.App.deps.json" -Raw | ConvertFrom-Json -AsHashtable
 # Keep locked internal project references independent of the public PE version.
 foreach ($item in $deps.libraries.GetEnumerator()) {
@@ -85,12 +92,14 @@ function Copy-VerifiedFile([string]$From,[string]$To,[string]$Digest) {
     [IO.File]::Copy($file.FullName,$To,$false)
     if ((Get-FileHash -LiteralPath $To).Hash -ne $Digest) { throw "Unexpected hash $From" }
 }
-$runtime = Get-Content -LiteralPath "$PSScriptRoot/runtime-10.0.16.sha256"
-if ($runtime.Count -ne 479) { throw 'Runtime inventory incomplete' }
-foreach ($line in $runtime) {
-    $digest,$rel = $line -split '  ',2
-    if ($rel -notmatch '^(LICENSE\.txt|ThirdPartyNotices\.txt|host/fxr/10\.0\.16/hostfxr\.dll|shared/Microsoft\.(NETCore|WindowsDesktop)\.App/10\.0\.16/([a-zA-Z-]+/)?[A-Za-z0-9_.-]+)$' -or $rel.Contains('..')) { throw "Unexpected runtime item $rel" }
-    Copy-VerifiedFile "$source/$rel" "$out/runtime/$rel" $digest
+if (!$Unified) {
+    $runtime = Get-Content -LiteralPath "$PSScriptRoot/runtime-10.0.16.sha256"
+    if ($runtime.Count -ne 479) { throw 'Runtime inventory incomplete' }
+    foreach ($line in $runtime) {
+        $digest,$rel = $line -split '  ',2
+        if ($rel -notmatch '^(LICENSE\.txt|ThirdPartyNotices\.txt|host/fxr/10\.0\.16/hostfxr\.dll|shared/Microsoft\.(NETCore|WindowsDesktop)\.App/10\.0\.16/([a-zA-Z-]+/)?[A-Za-z0-9_.-]+)$' -or $rel.Contains('..')) { throw "Unexpected runtime item $rel" }
+        Copy-VerifiedFile "$source/$rel" "$out/runtime/$rel" $digest
+    }
 }
 $manifest = Get-Content -LiteralPath "$root/dotnet/src/App/DemoLibrary/Manifest.cs" -Raw
 $hashes = [regex]::Matches($manifest,'"[0-9A-F]{64}"')
@@ -101,6 +110,7 @@ foreach ($i in 1..20) {
 }
 if ($Unified) {
     . "$PSScriptRoot/UnifiedManifest.ps1"
+    Copy-VerifiedFile "$source/ThirdPartyNotices.txt" "$out/ThirdPartyNotices.txt" $noticeHash
     foreach ($doc in $documents.GetEnumerator()) {
         Copy-Item -LiteralPath $doc.Value -Destination "$out/$($doc.Key)"
     }

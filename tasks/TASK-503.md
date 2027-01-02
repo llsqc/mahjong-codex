@@ -1,6 +1,6 @@
 # TASK-503 中期对比区建议、分歧、试打与风险说明
 
-状态 REVIEW
+状态 ACTIVE
 优先级 P0
 模块 ui
 依赖 -
@@ -21,3 +21,8 @@ desktop 子总控 integration/desktop 复验，management/orders/TASK-503.json�
 ## 进度
 
 控件级中期候选已提交复验。22 项合成离屏检查通过。基线、文本、复现步骤见 reports/TASK-503/README.md。待 desktop、visual 和 qa 复核，未实窗验收，不合入。
+
+## 第四阶段完整交付续派
+
+按 046da90 的 docs/full-delivery-scope.md 取代中期停点，原记录保留。原三级在原开发基线继续，先同步本卡说明单独提交，不合入管理树。以 integration/desktop 的 management/orders/TASK-503.json 为新委托。既有范围增补 dotnet/src/Desktop/MainPanel/，其他路径不扩大。沿用 C# WPF/MVVM 和现有依赖。允许合成自建候选窗口及仅该窗口定向截图。其余禁令不变。
+覆盖本巡理由、分歧取舍、试打、三家风险、鸣牌与立直、缺证据、长文换行。去除底部重复试打区与重复标题，保留全部合法候选和返回首选。推荐理由、展开比较和风险依据等正文用宿主 TryFindResource 查找 MahjongCodex.TermText，类型 Func<string, FrameworkElement>，挂入视觉树后可发现，缺失回落原文，换巡撤销简释。无额外推理。保留中期和合成探针，适配新界面，覆盖离线回退、换巡、重复更新、主要视口和证据边界。按完整计划与文案规范交回 REVIEW，联合候选由一级组织 visual 和 qa 独立审核，未获协调不得合并。

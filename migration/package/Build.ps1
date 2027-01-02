@@ -69,8 +69,10 @@ if (Compare-Object $allowed @(Get-ChildItem -LiteralPath $out -Force -Name)) { t
 Assert-PortableBinaries $out $root
 $deps = Get-Content -LiteralPath "$out/MahjongCodex.App.deps.json" -Raw | ConvertFrom-Json -AsHashtable
 # Keep locked internal project references independent of the public PE version.
-$depVersion = if ($Unified) { [regex]::Escape("1.0.0") } else { '[0-9.]+' }
 foreach ($item in $deps.libraries.GetEnumerator()) {
+    $depVersion = if (!$Unified) { '[0-9.]+' } elseif ($item.Value.type -eq 'project') {
+        [regex]::Escape("1.0.0")
+    } else { [regex]::Escape("1.0.0.0") }
     if ($item.Value.type -notin 'project','reference' -or $item.Key -notmatch ('^MahjongCodex\.([A-Za-z]+)(\.Reference)?/' + $depVersion + '$') -or $Matches[1] -notin $modules) { throw "Unexpected dependency $($item.Key)" }
 }
 $pe = [IO.File]::ReadAllBytes("$out/MahjongCodex.App.exe")

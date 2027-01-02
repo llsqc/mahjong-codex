@@ -3,6 +3,8 @@ param([Parameter(Mandatory)][string]$Folder,[Parameter(Mandatory)][string]$Extra
       [string]$AppSource,[ValidatePattern('^[0-9a-fA-F]{64}$')][string]$TrustedZipHash)
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/UnifiedManifest.ps1"
+$Folder = (Resolve-Path -LiteralPath $Folder).Path
+$Extract = [IO.Path]::GetFullPath($Extract,$PWD.Path)
 $name = Split-Path -Leaf $Folder
 $zipHash = (Get-FileHash -LiteralPath "$Folder.zip").Hash
 if (($TrustedZipHash -and $TrustedZipHash -ne $zipHash) -or
@@ -68,4 +70,7 @@ foreach ($base in $Folder,"$Extract/$name") {
     }
     if ($seen.Count -ne $expected.Count) { throw "Unexpected file count: $base" }
 }
-'Verified 526 files in folder and ZIP (479 runtime, 20 demo, 15 assemblies, one root EXE)'
+if (!$AppSource -and !$TrustedZipHash) {
+    Write-Warning 'Consistency only. Application origin NOT verified. Supply -TrustedZipHash from an independent source.'
+}
+'Checked 526 files in folder and ZIP (479 runtime, 20 demo, 15 assemblies, one root EXE)'

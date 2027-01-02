@@ -1,0 +1,164 @@
+<Window x:Class="MahjongCodex.App.Demo.DemoWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:theme="clr-namespace:MahjongCodex.Desktop.Theme;assembly=MahjongCodex.Desktop"
+    Title="MahjongCodex  ·  合成演示" Width="1120" Height="810" MinWidth="320" MinHeight="320"
+    Background="{DynamicResource V31.Canvas}" FontFamily="{DynamicResource V31.Font}"
+    Foreground="{DynamicResource V31.Ink}" FontSize="15" UseLayoutRounding="True">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/MahjongCodex.Desktop;component/Theme/V31.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="Button" BasedOn="{StaticResource V31.Button}">
+                <Setter Property="Margin" Value="0,0,6,0"/>
+            </Style>
+            <Style TargetType="ComboBox">
+                <Setter Property="Padding" Value="10,8"/>
+                <Setter Property="IsSynchronizedWithCurrentItem" Value="False"/>
+            </Style>
+            <ItemsPanelTemplate x:Key="Row">
+                <WrapPanel/>
+            </ItemsPanelTemplate>
+        </ResourceDictionary>
+    </Window.Resources>
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="22,16" MinWidth="800" MaxWidth="1280">
+            <DockPanel Margin="0,0,0,14">
+                <Button DockPanel.Dock="Right" Click="OpenAssistant" Content="进入 V3.1 助手  →"
+                        ToolTip="对局助手、逐巡复盘、偏好设置"/>
+                <TextBlock Style="{StaticResource V31.Title}" VerticalAlignment="Center" Text="牌谱演示"/>
+                <TextBlock VerticalAlignment="Center" Margin="20,0" Style="{StaticResource V31.Caption}"
+                           Text="合成牌局   /   离线播放   /   建议均为模拟"/>
+            </DockPanel>
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="Matches" AutomationProperties.Name="选择场次" SelectionChanged="MatchChanged" Margin="0,0,12,0"/>
+                <ComboBox x:Name="Hands" Grid.Column="1" AutomationProperties.Name="选择局次" SelectionChanged="HandChanged"/>
+            </Grid>
+            <Border Style="{StaticResource V31.Panel}" Background="{StaticResource V31.Felt}" Padding="22,16">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Progress}" Foreground="White"/>
+                        <TextBlock Text="{Binding Caption}" Foreground="White" FontWeight="Bold"/>
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding Tiles}" ItemsPanel="{StaticResource Row}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="0,0,0,3" Padding="0,0,0,3">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Margin" Value="0,0,4,0"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Draw}" Value="True">
+                                                    <Setter Property="Margin" Value="16,0,0,0"/>
+                                                    <Setter Property="BorderBrush" Value="{StaticResource V31.Gold}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <theme:TileFace Tile="{Binding Tile}"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <DockPanel Margin="0,12">
+                <Button x:Name="Previous" Content="上一巡" Click="Back"/>
+                <Button x:Name="Play" Width="96" Click="Toggle" Background="{StaticResource V31.Gold}"
+                        Foreground="{StaticResource V31.Ink}" FontWeight="Bold"/>
+                <Button x:Name="Next" Content="下一巡" Click="Forward"/>
+                <Slider x:Name="Timeline" AutomationProperties.Name="本局巡目" Margin="14,0,0,0"
+                        VerticalAlignment="Center" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+                        TickFrequency="1" PreviewMouseLeftButtonDown="Scrub" ValueChanged="Seek"/>
+            </DockPanel>
+            <Border Style="{StaticResource V31.Panel}">
+                <StackPanel>
+                    <UniformGrid Columns="3">
+                        <StackPanel>
+                            <TextBlock Text="本人实际动作" Style="{StaticResource V31.Caption}"/>
+                            <TextBlock Text="{Binding Played}" Style="{StaticResource V31.Heading}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Akagi  ·  模拟建议" Style="{StaticResource V31.Caption}"/>
+                            <TextBlock Text="{Binding Akagi}" Style="{StaticResource V31.Heading}" Foreground="{StaticResource V31.Blue}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Codex  ·  模拟建议" Style="{StaticResource V31.Caption}"/>
+                            <TextBlock Text="{Binding Codex}" Style="{StaticResource V31.Heading}" Foreground="{StaticResource V31.Blue}"/>
+                        </StackPanel>
+                    </UniformGrid>
+                    <TextBlock Margin="0,10,0,0" Style="{StaticResource V31.Body}">本巡注释　<Run Text="{Binding Comment, Mode=OneWay}"/></TextBlock>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="四家点数、牌河与副露" Style="{StaticResource V31.Heading}" Margin="0,14,0,8"/>
+            <ItemsControl ItemsSource="{Binding Seats}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource V31.Panel}" Margin="0,0,0,6" Padding="16,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="220"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource V31.Caption}"/>
+                                    <TextBlock Text="{Binding Points}" Style="{StaticResource V31.Heading}"/>
+                                </StackPanel>
+                                <ItemsControl Grid.Column="1" ItemsSource="{Binding River}" ItemsPanel="{StaticResource Row}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Viewbox Width="30" Margin="0,0,2,2">
+                                                <theme:TileFace Tile="{Binding Tile}"/>
+                                            </Viewbox>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <ItemsControl Grid.Column="2" ItemsSource="{Binding Melds}" VerticalAlignment="Center">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="8,1,0,1">
+                                                <TextBlock Text="{Binding Name}" Width="56" VerticalAlignment="Center"/>
+                                                <ItemsControl ItemsSource="{Binding Tiles}" ItemsPanel="{StaticResource Row}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Viewbox Width="30" Margin="0,0,2,0">
+                                                                <theme:TileFace Tile="{Binding}"/>
+                                                            </Viewbox>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Border Style="{StaticResource V31.Panel}" Margin="0,8,0,0">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource V31.Heading}">本局结算　<Run Text="{Binding Settlement, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Text="{Binding After}" Style="{StaticResource V31.Body}" Margin="0,6,0,14"/>
+                    <TextBlock Text="最终结算" Style="{StaticResource V31.Heading}"/>
+                    <TextBlock Text="{Binding Final}" Style="{StaticResource V31.Body}" Margin="0,6,0,12"/>
+                    <Expander Header="本局全部注释  ·  合成演示">
+                        <ItemsControl ItemsSource="{Binding Highlights}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource V31.Body}" Margin="0,8,0,0"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Expander>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Domain/Domain.csproj" />
+    <ProjectReference Include="../WebStream/WebStream.csproj" />
+    <ProjectReference Include="../WebMatch/WebMatch.csproj" />
+    <ProjectReference Include="../GameState/GameState.csproj" />
+    <ProjectReference Include="../Decision/Decision.csproj" />
+  </ItemGroup>
+</Project>

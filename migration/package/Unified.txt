@@ -1,0 +1,16 @@
+MahjongCodex Lite v0.1.0-rc.1 · Windows x64 · 本地候选 3
+Copyright (c) 2026–2027 MahjongCodex contributors
+本版不含运行时。启动前请另装官方 .NET Desktop Runtime 10.0.x（Windows x64，建议最新补丁）。
+https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+本项目程序未签名。可从主程序属性的产品版本核对来源提交，另请对照可信的 ZIP SHA-256。
+
+打开 MahjongCodex.exe，保留整个目录。程序默认不连接、不读日志、不发送请求。
+使用原版 Akagi 已在记录的本人四人 AI 练习桌。普通网页单独打开不会自动产生记录。
+在对局助手中刷新会话，选定本次日志、赛制和分析方式，点击「开始分析」。也可选定赛制和分析方式后直接选择 inspector.jsonl。
+未发现会话时，在偏好设置中指定原版 Akagi 程序或 logs 目录。程序默认查找同级 Akagi 目录。
+确认日志路径，看到「已连接 · 等待开局」后再发牌。仅分析新追加的一场。停止或退出助手不会操作网页或关闭 Akagi。
+联合分析使用已有订阅，将本人手牌、公开牌局、合法动作、计算事实与 Akagi 参考交给 Codex。仅本地模式不调用 Codex。
+逐巡复盘展示本目录已保存的练习，旧记录保留在原目录。无需 Chrome 扩展。
+
+使用前请阅读 PRIVACY.md。许可与组件见 LICENSE、NOTICE、THIRD_PARTY_NOTICES.md 和 ThirdPartyNotices.txt。
+本地候选，未批准公开。校验与回退见 RELEASE.md。不要分享使用过的程序目录。

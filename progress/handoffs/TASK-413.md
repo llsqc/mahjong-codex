@@ -34,3 +34,10 @@
 
 - 从 2b3680a 原卡继续，状态 REVIEW。只修改 PracticeLibrary 的目录滚动与首次焦点、tests/Joint 的探针和本卡记录。详见 reports/TASK-413/full.md 末节。实际窗口和离屏检查均通过，等待按新候选复核。
 - 同一隔离构建目录。旧偏移复现 scratch/joint-07929d99d2114ec7bddb5fa74db24a92。两次迭代 scratch/joint-b29ba656f3e44b0682162ca600a61b7c、scratch/joint-8e8114c3a05c44ebbe23ae72093263b0。末次 --library-window、--window、--library、--midpoint 依次使用 scratch/joint-53b2ac647a5d4bd7a542d10dad5f4321、scratch/joint-17a99ea90a22433eaeb41d0f2de65db9、scratch/joint-121b95bad6ed4563b6a26ff534996117、scratch/joint-0afcb39556814599a9b5082328e933b1。均保留。未清理或合并。
+
+## features 路线验收完成
+
+- DONE，仅指 integration/features。开发提交 13ce902cf448e5c98326aae04c77eb40110ace59。三方 features、visual、qa 的同 SHA 决定与报告已核对，均为第二版 Batch31-Readability-2，联合树 ebf9e59498d618147e97873950e5b4c77dcfe026，ZIP SHA256 F1146616E10F444F5A16D666503F05A399A40E16F3F229CDEE98A3040E2F8CA0。管理 accept TASK-413 --sha 13ce902cf448e5c98326aae04c77eb40110ace59 成功。
+- 本地 git merge --no-ff --no-commit 指向上述开发提交。仅任务卡进度段冲突，保留全部追加记录。合并工作树的业务、探针及报告与开发 SHA 相同。未引入其他路线代码。
+- 在本树按 reports/TASK-413/full.md 的离线锁定参数构建 Release 日志版 App 和 CheckJoint，指定独立 --artifacts-path scratch/full413/merged，CandidateDir 指向该 App 构建输出。两工程零警告零错误。以该产物目录为工作目录，dotnet bin/CheckJoint/release/CheckJoint.dll 分别带 --library、--midpoint、--library-window、--window，4/4 通过。七类 49 词、单巡及跨巡回填、正式试打、复盘 45 → 45、冷开位置 20/20、两档复盘 95 → 95、原会话选择、出牌撤销与同批响应通过。冷开 1120×760 和 760×720 均为 168 DPI，偏移 0、返回按钮顶端 22.86 DIP。
+- 保留本树 scratch/full413/merged/merge-*.txt 及 scratch/ 合成样例与定向截图，其中窗口证据在 scratch/joint-f60afd3acb734a2fb04cf4d9b8e762a4。bin、obj 为本轮构建缓存，未清理。Action-1、TwoTurns-1 未触碰。系统输入法、跨屏、真实推理、真实对局均未测。未推送或发布，后续总线整合由一级负责。

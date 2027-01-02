@@ -1,6 +1,6 @@
 # TASK-416 第34批 文案收尾及现有知识库复审
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-415
@@ -24,3 +24,5 @@ features。遵守 docs/copy-final-scope.md、copy-v2.md、readability-v2-deliver
 已完成32项收尾、20项复审、74词逐条核对及振听图签修正。生产 56f25a7，探针 3cbf438，五项定向合成通过。证据见 reports/TASK-416/，交接见 progress/handoffs/TASK-416.md。等待路线独立复测和联合包 visual、qa 复核。
 
 原卡退回，仅修正第42项筛选无结果时的操作指引及定向验证，保留原证据。
+
+第42项修正 7a0cb43，探针 35a0c81。--library 离屏验证正式控件七种空结果和恢复，已更新对照与交接，待复验。

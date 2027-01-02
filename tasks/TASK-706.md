@@ -1,6 +1,6 @@
 # TASK-706 纯净克隆一键构建本地统一日志版候选
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 release
 依赖 -
@@ -38,4 +38,4 @@ qa，integration/qa。QA 二级复验后交 control 独立复核。只做 docs/b
 
 ## 进度
 
-待指派。
+已实现一键构建、隔离缓存、离线复建和校验。见 reports/TASK-706/README.md，QA 与 control 已分别通过 b9842189d9ea024be64d1c3838df482721e2dee6，accept 成功。路线合并时已核对构建输入与开发 SHA 无差异。使用 tests/TASK-706/verify.py 和 migration/package/Verify.ps1 对冷、热两个独立输出复测，均通过524项，详见 management/reviews/qa/TASK-706/ 下同 SHA 报告。仅完成本地构建第一阶段，未发布。

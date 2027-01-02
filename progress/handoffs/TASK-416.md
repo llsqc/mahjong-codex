@@ -8,3 +8,7 @@
 ## 第42项退回后交接
 
 REVIEW。保留 0fb7c78 原始证据。生产修正 7a0cb435f21943244695b8d011be897719f2a4bb，探针 35a0c81db537baf7f5ec99bc665a62b8e1b1f2c1。只调整逐巡空结果指引，筛选谓词和恢复明细不变。 新候选 scratch/art42/bin/App/release/MahjongCodex.App.exe，--library 七种空结果和恢复通过，见同报告末节。原证据保留，scratch 共37,101,443字节、6个 joint-* 目录。未再开窗，等同包复验。下一步 git status -sb，三级停工。
+
+## 再退回后交接
+
+REVIEW。限第33项旧依据回看和第43项复盘换行。生产 3c66908ca082b0dd91b7dacb464dcb41f571cea5，探针 656dd380c185ef333035f1a48200ce7667deaada。原始依据、策略与输入不变。scratch/art43/bin/App/release/MahjongCodex.App.exe，--midpoint、--library、--layout 三项通过。对照与四档实窗坐标见报告和 copy.md 末节。scratch 共53,294,652字节、9个 joint-* 目录，前版保留。下一条命令 git status -sb。待路线及同包 visual、qa 复验，三级停工。

@@ -27,3 +27,4 @@ target/
 /dotnet/**/obj/
 /dotnet/**/bin/
 /dotnet/.vs/
+/.build-cache/

@@ -1,6 +1,6 @@
 # TASK-706 纯净克隆一键构建本地统一日志版候选
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 release
 依赖 -
@@ -38,4 +38,4 @@ qa，integration/qa。QA 二级复验后交 control 独立复核。只做 docs/b
 
 ## 进度
 
-待指派。
+已绑定，开发并验证纯净克隆构建。

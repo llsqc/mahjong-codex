@@ -3,7 +3,7 @@ using MahjongCodex.Domain;
 using MahjongCodex.Practice;
 using MahjongCodex.Codex;
 
-if (args is not ([] or ["--midpoint"] or ["--window"] or ["--warm"] or ["--one-synthetic-turn"])) return 2;
+if (args is not ([] or ["--library"] or ["--midpoint"] or ["--window"] or ["--warm"] or ["--one-synthetic-turn"])) return 2;
 bool real=args is ["--warm"] or ["--one-synthetic-turn"];
 var clock=new MonotonicClock(TimeProvider.System);
 var mock=new Probe();
@@ -25,7 +25,11 @@ string[] rows=[
     """{"action":{"actor":0,"pai":"5m","tsumogiri":true,"type":"dahai"},"actor_id":0,"kind":"bot_reaction","trigger":{"actor":0,"pai":"5m","type":"tsumo"},"ts_ms":1135}""",
     """{"event":{"actor":0,"pai":"5m","tsumogiri":true,"type":"dahai"},"kind":"mjai_event","ts_ms":1195}"""
 ];
-if(args is ["--midpoint"]) { await Midpoint.Run(root,rows); return 0; }
+if(args is ["--midpoint"] or ["--library"])
+{
+    try { await Midpoint.Run(root,rows,args is ["--library"]); return 0; }
+    catch(Exception e) { Console.Error.WriteLine(e); return 1; }
+}
 if(args is ["--window"])
 {
     await WindowCheck.Run(root,rows);

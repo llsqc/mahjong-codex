@@ -59,7 +59,7 @@ public sealed partial class ClientPages
                 var item=items[select.SelectedIndex];
                 var game=item.Read()??throw new InvalidDataException();
                 using var text=new StringWriter();
-                text.WriteLine(kind.SelectedIndex switch {0=>"未完成检查点",1=>"重建时延来自日志，无实机首显",_=>"完整练习"});
+                text.WriteLine(kind.SelectedIndex switch {0=>"未完成检查点",1=>"本场根据日志重建。时延来自日志，无法确认当时的首次显示时间。",_=>"完整练习"});
                 PracticeReview.Write(item.Slot,game,diff,text,issues);
                 if(!diff && !issues)
                     foreach(var op in game.Operations??[])
@@ -70,11 +70,11 @@ public sealed partial class ClientPages
         }
         async void Import()
         {
-            if(!int.TryParse(number.Text,out int n)||n<1) {status.Text="场次从 1 开始。";return;}
+            if(!int.TryParse(number.Text,out int n)||n<1) {status.Text="请输入要读取的场次，首场请填 1。";return;}
             var file=new Microsoft.Win32.OpenFileDialog{Filter="Akagi|inspector.jsonl"};
             if(file.ShowDialog(window)!=true)return;
             string mode=format.SelectedIndex==0?"east_only":"hanchan";
-            if(MessageBox.Show(window,$"{file.FileName}\n{PracticeText.Mode(mode)} · 第 {n} 场\n确认只读取本人授权的 AI 练习日志？同源验证通过会合档并清理对应检查点，无对应记录时保存重建档。",
+            if(MessageBox.Show(window,$"{file.FileName}\n{PracticeText.Mode(mode)} · 第 {n} 场\n请确认这是你授权读取的 AI 练习日志。核实来源一致后，助手会合并记录并清理对应检查点。若没有对应记录，将另存为重建档。",
                 "确认本次读取",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
             Lock(true);
             using var stop=new CancellationTokenSource();
@@ -90,7 +90,7 @@ public sealed partial class ClientPages
                 status.Text=saved.Recovered?$"已恢复完整记录 #{saved.Slot}":$"已保存重建档 #{saved.Slot}";
             }
             catch(Exception e) when(Expected(e)||e is OperationCanceledException)
-            { status.Text="重建未完成，请核对完整日志、场次与检查点。"; }
+            { status.Text="重建未完成。请确认日志包含完整对局，并核对场次和检查点。"; }
             finally {window.Closed-=Cancel;Lock(false);}
         }
         kind.SelectionChanged+=(_,_)=>Reload();

@@ -51,7 +51,16 @@ public sealed partial class PracticePane
             bool review=expired || session.Flow.Suggestion==null;
             line=(review ? "本巡建议已失效，仅供回看。":"本巡 ")+AdviceText(note,review);
             if(!review && joint && note.Codex==null)
-                line+=status=="Codex 分析中" ? "Codex 正在分析本巡局面。" : status;
+                line+=status switch
+                {
+                    "Codex 分析中"=>"Codex 正在分析本巡局面。",
+                    "Codex 未返回有效建议（timeout）· 仅显示 Akagi"=>"Codex 未能及时返回结果（timeout），本巡仍显示 Akagi 的建议。",
+                    { } failureText when failureText.StartsWith("Codex 未返回有效建议（",StringComparison.Ordinal) =>
+                        failureText.Replace(" · 仅显示 Akagi","。本巡仍显示 Akagi 的建议。"),
+                    { } paused when paused.StartsWith("本场 Codex 暂停",StringComparison.Ordinal) =>
+                        paused.Replace(" · 仅显示 Akagi","。本场仅显示 Akagi 的建议。"),
+                    _=>status
+                };
         }
         else line=expired ? "本巡建议已失效。" : pending || status=="等待本巡 Akagi 参考"
             ? "正在等待本巡的 Akagi 参考。" : status??(core ? "正在使用本地 Akagi。" : "当前以只读方式读取原版 Akagi 日志。");
@@ -76,7 +85,10 @@ public sealed partial class PracticePane
         string actual=MoveText(PracticeText.Discard(p.Played,p.Drawn));
         string reference=MoveText(PracticeText.Discard(p.Suggested,p.SuggestedDrawn));
         string text=p.Suggested==null ? $"你{actual}。本巡未匹配到 Akagi 的建议，无法比较。" :
-            $"你{actual}，Akagi 当时建议{reference}。";
+            p.Played!=p.Suggested ? $"你{actual}，Akagi 当时建议{reference}。" :
+            p.SuggestedDrawn==null ? $"你{actual}。Akagi 也选择了这张牌，记录中缺少出牌方式，无法比较。" :
+            p.SuggestedDrawn==p.Drawn ? $"你{actual}，与 Akagi 当时的建议一致。" :
+            $"你{actual}，Akagi 建议{reference}。两方选择了同种牌，但出牌方式不同。";
         if(detail==null) return text+"旧档没有记录当时的手牌。";
         if(detail.Expired) return text+"出牌时建议已过期。";
         if(p.Suggested!=null && detail.DisplayMs==null) return text+"记录中没有首次显示时间。";

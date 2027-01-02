@@ -72,7 +72,7 @@ public sealed partial class PracticePane
         ResetReading();
         analysisStatus=null;
         area.Children.Clear();
-        foreach(var child in new FrameworkElement[]{caption,controls})
+        foreach(var child in new FrameworkElement[]{caption,controls,info})
             if(child.Parent is System.Windows.Controls.Panel parent) parent.Children.Remove(child);
         desk!.Children.Clear();
         var review=title=="练习复盘";
@@ -96,11 +96,9 @@ public sealed partial class PracticePane
             progress.Margin=new(0,12,0,16);
             desk.Children.Add(progress);
             desk.Children.Add(area);
-            area.Children.Add(Panel(Text("暂无完整练习记录","Heading"),
-                Text("这里显示本目录内已保存的练习。","Caption")));
+            area.Children.Add(Panel(Text("还没有完整的练习记录","Heading"),
+                Text("完成练习后，可以在这里逐巡查看自己的舍牌和 Akagi 的建议。中途退出的对局可在下方查找临时记录。","Caption")));
             desk.Children.Add(info);
-            desk.Children.Add(TermRow(true));
-            desk.Children.Add(brief);
             if(RecoveryTools!=null) desk.Children.Add(RecoveryTools());
             return;
         }
@@ -115,9 +113,7 @@ public sealed partial class PracticePane
             bar.Children.Add(controls);
             bar.Children.Add(caption);
             desk.Children.Add(bar);
-            desk.Children.Add(info);
-            desk.Children.Add(TermRow(false));
-            desk.Children.Add(brief);
+            desk.Children.Add(Column(info));
             return;
         }
         desk.Children.Add(area);
@@ -156,7 +152,7 @@ public sealed partial class PracticePane
         pin.Margin=new(20,0,0,16);
         if(pin.Parent is System.Windows.Controls.Panel parent) parent.Children.Remove(pin);
         return Panel(Text("练习偏好","Heading"),Inputs(f,a,pin),
-            Text("本次运行有效。开始分析前仍需确认，选择本地模式不会调用 Codex。","Caption"));
+            Text("这些偏好只在本次运行期间生效。每场练习开始前都会请你确认设置。选择仅本地 Akagi 时不会调用 Codex。","Caption"));
     }
 
     void LobbyDesk(ComboBox format,ComboBox analysis,ComboBox source,System.Action refresh,System.Action connect,System.Action file)
@@ -171,7 +167,7 @@ public sealed partial class PracticePane
         hero.Children.Add(art);
         hero.SizeChanged+=(_,_)=>art.Visibility=hero.ActualWidth<650?Visibility.Collapsed:Visibility.Visible;
         var copy=Column(Light("雀魂  ·  四人 AI 练习","Caption"),Light("准备开始对局","Title"),
-            Light("连接后在这里查看手牌、推荐操作和判断依据。"));
+            Light("连接后，你可以在这里查看手牌、建议和判断依据。"));
         copy.VerticalAlignment=VerticalAlignment.Center;
         hero.Children.Add(copy);
         area.Children.Add(Felt(hero));
@@ -184,9 +180,9 @@ public sealed partial class PracticePane
         var start=Button("开始分析   →",connect,true);
         start.MinHeight=42;
         area.Children.Add(Panel(Text("原版 Akagi 会话","Heading"),
-            Text("先确认 Akagi 已在记录本次练习桌，再刷新并选择会话。也可以直接选择 inspector.jsonl。"),
+            Text("请确认 Akagi 正在记录本次四人 AI 练习，再刷新并选择会话。也可以手动选择 inspector.jsonl。"),
             row,Inputs(format,analysis,start),
-            Text("看到「已连接 · 等待开局」后再发牌。助手只读新增记录，不操作网页。","Caption")));
+            Text("看到“已连接”并提示等待开局后再发牌。助手只读取新增记录，不操作网页。","Caption")));
         info.Text="";
     }
 
@@ -245,16 +241,17 @@ public sealed partial class PracticePane
         {
             const string warning="检查点写入失败 · ";
             analysisStatus=warning+analysisStatus;
-            copy=warning+copy;
+            copy="当前对局的临时记录保存失败。若程序意外退出，部分进度可能无法恢复。\n"+copy;
         }
-        info.Text=copy;
+        if(info.Parent is StackPanel host) LinkWords(info,copy,host,false);
+        else info.Text=copy;
     }
 
     void LiveDesk(BoardFrame frame)
     {
         caption.Text=frame.Action.Contains("已过期") ? "等待下一次决策" : frame.Status+"   ·   "+frame.Action;
-        if(frame.SuggestedIndex>=0) caption.Text=frame.Round+"   ·   "+frame.Score;
-        if(frame.Dora.Length>0) caption.Text+="      宝牌指示  "+string.Join("  ",frame.Dora.Select(PracticeText.TileName));
+        if(frame.SuggestedIndex>=0) caption.Text="本巡建议";
+        if(frame.Dora.Length>0) caption.Text+="      宝牌指示  "+string.Join("  ",frame.Dora.Select(t=>MoveText(PracticeText.TileName(t))));
     }
 
     void ReviewDesk(BoardFrame frame,PracticeDiscard? play=null,PracticeDetail? detail=null)
@@ -271,9 +268,16 @@ public sealed partial class PracticePane
                     Margin=new(i==frame.DrawIndex?16:2,9,2,5)});
             area.Children.Add(Felt(Column(Light(frame.Round+"     "+frame.Score,"Heading"),
                 new Viewbox{Child=faces,StretchDirection=StretchDirection.DownOnly},
-                Light("宝牌指示   "+string.Join("  ",frame.Dora.Select(PracticeText.TileName)),"Caption"))));
+                Light(frame.Dora.Length==0 ? "未记录宝牌指示牌" : "宝牌指示   "+string.Join("  ",frame.Dora.Select(t=>MoveText(PracticeText.TileName(t)))),"Caption"))));
         }
         if(play==null) area.Children.Add(Panel(Text(frame.Action,"Heading"),Text(frame.Detail)));
-        else area.Children.Add(Panel(Text(ReviewTitle(play),"Heading"),Text(ReviewCopy(play,detail))));
+        else
+        {
+            var summary=Text("");
+            var host=Column(summary);
+            LinkWords(summary,ReviewCopy(play,detail),host,true);
+            area.Children.Add(Panel(Text(ReviewTitle(play),"Heading"),host,
+                Text("匹配只表示收到了同巡参考。分歧包括不同的舍牌和同牌的不同出法，不能据此判断对错。","Caption")));
+        }
     }
 }

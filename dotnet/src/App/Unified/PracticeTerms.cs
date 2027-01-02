@@ -1,40 +1,30 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
-using MahjongCodex.Desktop.Theme;
+using System.Windows.Media;
+using Entry=MahjongCodex.Practice.MahjongTerms.Entry;
+using static MahjongCodex.Practice.MahjongTerms;
 
 namespace MahjongCodex.Practice;
 
 public sealed partial class PracticePane
 {
-    sealed record Term(string Name,string Category,string Alias,string Definition,string Limit,
-        string[] Tiles,int Key,string Example,string Reading,int Related);
-
-    static readonly Term[] terms=[
-        new("现物","防守","現物 · げんぶつ",
-            "某家自己打过的牌，对这家就是现物。对方受舍牌振听限制，不能荣和这张牌。",
-            "现物只针对特定一家，另外两家仍可能荣和。",
-            ["2p","4m","7s"],1,"对家牌河节选　二筒、四万、七索。标出的四万是对家的现物。",
-            "如果你也有四万，打出它可以避开对家的荣和。决定之前，还要分别检查上家和下家的牌河。",1),
-        new("筋","防守","筋 · すじ",
-            "同一花色中相差三的两张数牌，可能是同一个两面搭子的两端。利用这种关系判断待牌，叫作看筋。",
-            "筋只能排除对应的两面荣和，不能排除嵌张、单骑等其他待牌。",
-            ["1m","4m","7m"],1,"筋的示意　一万、四万、七万。假设对家打过标出的四万。",
-            "对家若用二三万听一四万，或用五六万听四七万，都会因打过四万而振听。但对家仍可能单骑一万。",2),
-        new("两面","牌形与待牌","両面 · りゃんめん",
-            "同一花色的两张连续数牌，如果两端都能补成顺子，就构成两面搭子。",
-            "一二万只能靠三万补成顺子，属于边张。两面也不保证两端都还有牌可摸。",
-            ["3m","4m","5m","6m"],0,"局部搭子　四五万。标出的三万和右侧的六万分别是两端的进张。",
-            "摸到三万可以组成三四五万，摸到六万可以组成四五六万。判断进张时还要扣除已经看见的牌。",0)
-    ];
     readonly StackPanel brief=new();
-    readonly Stack<(int Index,double Offset)> trail=new();
-    Button? anchor;
-    Button? origin;
-    int article;
+    Hyperlink? anchor;
+    IInputElement? origin;
     double originOffset;
     MahjongCodex.Domain.DecisionKey? termTurn;
     bool reading,fromReview;
+    static readonly (string Word,Entry Term)[] vocabulary=ById.Values.SelectMany(t=>
+        t.Name switch
+        {
+            "赤宝牌"=>new[]{t.Name,"赤五"},
+            "向听数"=>new[]{t.Name,"向听"},
+            "副露"=>new[]{t.Name,"鸣牌"},
+            "未见进张上限"=>new[]{t.Name,"进张上限"},
+            _=>new[]{t.Name}
+        },(term,word)=>(Word:word,Term:term)).OrderByDescending(x=>x.Word.Length).ToArray();
 
     ScrollViewer? PageScroll()
     {
@@ -45,6 +35,7 @@ public sealed partial class PracticePane
     void CloseBrief(bool focus=false)
     {
         brief.Children.Clear();
+        if(brief.Parent is StackPanel parent) parent.Children.Remove(brief);
         if(focus) anchor?.Focus();
         anchor=null;
     }
@@ -57,13 +48,16 @@ public sealed partial class PracticePane
         origin=null;
         reading=false;
         Content=desk;
-        if(brief.Parent is StackPanel parent) parent.Children.Remove(brief);
     }
 
     void TermKey(KeyEventArgs e)
     {
         if(e.Key!=Key.Escape) return;
-        if(reading) Back();
+        if(reading)
+        {
+            if(composing || categories.IsDropDownOpen) return;
+            Back();
+        }
         else if(anchor!=null) CloseBrief(true);
         else return;
         e.Handled=true;
@@ -72,53 +66,91 @@ public sealed partial class PracticePane
     Button LibraryButton(bool review)
     {
         var button=Button("麻将知识库",()=>{});
-        button.Click+=(_,_)=>OpenLibrary(button,article,review);
+        button.Click+=(_,_)=>OpenLibrary(button,null,review);
         return button;
     }
 
-    WrapPanel TermRow(bool review)
+    void ToggleBrief(StackPanel host,Hyperlink link,Entry term,bool review)
     {
-        var row=new WrapPanel();
-        row.Children.Add(Text("常用术语","Caption"));
-        foreach(var i in Enumerable.Range(0,terms.Length))
-        {
-            var term=terms[i];
-            var button=Button(term.Name,()=>{});
-            button.Click+=(_,_)=>
-            {
-                bool toggle=anchor==button;
-                CloseBrief();
-                if(toggle) return;
-                anchor=button;
-                var actions=new WrapPanel();
-                actions.Children.Add(Button("收起",()=>CloseBrief(true)));
-                if(review) actions.Children.Add(Button("查看完整词条",()=>OpenLibrary(button,i,true)));
-                brief.Children.Add(Text(term.Definition+term.Limit));
-                brief.Children.Add(actions);
-            };
-            row.Children.Add(button);
-        }
-        return row;
+        bool toggle=anchor==link;
+        CloseBrief();
+        if(toggle || reading) return;
+        anchor=link;
+        var actions=new WrapPanel();
+        actions.Children.Add(Button("收起",()=>CloseBrief(true)));
+        if(review && !Busy) actions.Children.Add(Button("查看完整词条",()=>OpenLibrary(link,term,true)));
+        brief.Children.Add(Panel(Text(term.Name,"Heading"),Text(term.Definition+term.Limit),actions));
+        host.Children.Add(brief);
     }
 
-    void OpenLibrary(Button source,int index,bool review)
+    // Use a text flow rather than a row of buttons so words wrap with the source sentence.
+    internal FrameworkElement TermText(string value)
+    {
+        var host=new StackPanel();
+        var body=new TextBlock{TextWrapping=TextWrapping.Wrap};
+        host.Children.Add(body);
+        LinkWords(body,value,host,false);
+        return host;
+    }
+
+    void LinkWords(TextBlock block,string value,StackPanel host,bool review)
+    {
+        var previous=brief.Parent==host ? anchor?.Tag as Entry : null;
+        block.Text=value;
+        block.Inlines.Clear();
+        var seen=new HashSet<string>();
+        int start=0;
+        for(int i=0;i<value.Length;)
+        {
+            var (word,term)=vocabulary.FirstOrDefault(pair=>value.AsSpan(i).StartsWith(pair.Word,StringComparison.OrdinalIgnoreCase));
+            if(term==null) { i++; continue; }
+            // Single-character terms are ambiguous in prose. Require a move or counting context.
+            if(word.Length==1 && !SingleWord(value,i,word[0])) { i++; continue; }
+            if(seen.Add(term.Id))
+            {
+                // A leading empty run keeps the first hyperlink inside WPF text ranges.
+                if(i>start || i==0) block.Inlines.Add(new Run(value[start..i]));
+                var line=new TextDecoration{Location=TextDecorationLocation.Underline,
+                    Pen=new Pen(Ink("#639784"),1){DashStyle=DashStyles.Dot},
+                    PenThicknessUnit=TextDecorationUnit.Pixel};
+                var link=new Hyperlink(){
+                    Tag=term,Focusable=true,Foreground=Ink("#116347"),TextDecorations=new(){line},
+                    ToolTip="查看“"+term.Name+"”的简释"};
+                link.Click+=(_,_)=>ToggleBrief(host,link,term,review);
+                if(previous==term) anchor=link;
+                block.Inlines.Add(link);
+                link.Inlines.Add(new Run(value.Substring(i,word.Length)));
+                start=i+word.Length;
+            }
+            i+=word.Length;
+        }
+        block.Inlines.Add(new Run(value[start..]));
+        if(previous!=null && !seen.Contains(previous.Id)) CloseBrief();
+    }
+
+    static bool SingleWord(string text,int i,char word)
+    {
+        if(text.Length==1) return true;
+        char next=i+1<text.Length ? text[i+1] : ' ';
+        char prior=i>0 ? text[i-1] : ' ';
+        return word switch
+        {
+            '吃' or '碰'=>char.IsWhiteSpace(next) || char.IsPunctuation(next) ||
+                "一二三四五六七八九东南西北白发中赤牌碰杠".Contains(next) || char.IsDigit(next),
+            '番' or '符'=>char.IsDigit(prior) || "一二三四五六七八九十几".Contains(prior) || next=='数',
+            '壁'=>prior!='隔' && next!='纸',
+            _=>true
+        };
+    }
+
+    void OpenLibrary(IInputElement source,Entry? term,bool review)
     {
         if(Busy || reading || desk==null) return;
         origin=source;
         originOffset=PageScroll()?.VerticalOffset??0;
         reading=true;
         fromReview=review;
-        RenderArticle(index,0);
-    }
-
-    void Back()
-    {
-        if(trail.TryPop(out var previous))
-        {
-            RenderArticle(previous.Index,previous.Offset);
-            return;
-        }
-        ReturnToSource();
+        BuildLibrary(term);
     }
 
     void ReturnToSource()
@@ -126,49 +158,9 @@ public sealed partial class PracticePane
         trail.Clear();
         Content=desk;
         reading=false;
-        origin?.Focus();
+        if(origin is Hyperlink link) link.Focus();
+        else if(origin is Button button) button.Focus();
         origin=null;
         PageScroll()?.ScrollToVerticalOffset(originOffset);
-    }
-
-    void RenderArticle(int index,double offset)
-    {
-        article=index;
-        var term=terms[index];
-        var top=new WrapPanel();
-        top.Children.Add(Button(fromReview?"返回复盘":"返回对局助手",ReturnToSource));
-        top.Children.Add(Text("麻将知识库","Title"));
-        top.Children.Add(Text("四人日麻","Caption"));
-        var menu=new WrapPanel();
-        void Follow(int next)
-        {
-            if(next==article) return;
-            trail.Push((article,PageScroll()?.VerticalOffset??0));
-            RenderArticle(next,0);
-        }
-        if(trail.Count>0) menu.Children.Add(Button("返回上一词",Back));
-        foreach(var i in Enumerable.Range(0,terms.Length))
-            menu.Children.Add(Button(terms[i].Name,()=>Follow(i),i==index));
-        var faces=new StackPanel{Orientation=Orientation.Horizontal};
-        for(int i=0;i<term.Tiles.Length;i++)
-            faces.Children.Add(new TileFace{Tile=new(term.Tiles[i]),Margin=new(3,9,3,6),
-                Mark=i==term.Key?TileMark.Primary:TileMark.None});
-        TextBlock Paragraph(string value)
-        {
-            var block=Text(value);
-            block.FontSize=16;
-            block.LineHeight=27;
-            return block;
-        }
-        var page=Column(top,menu,Panel(Text(term.Category+"   ·   "+term.Alias,"Caption"),
-            Text(term.Name,"Heading"),Paragraph(term.Definition)),
-            Felt(Column(new Viewbox{Child=faces,HorizontalAlignment=HorizontalAlignment.Left,
-                StretchDirection=StretchDirection.DownOnly},Light(term.Example))),
-            Panel(Text("实战用法","Heading"),Paragraph(term.Reading),Text("容易混淆","Heading"),
-                Paragraph(term.Limit),Button("相关术语　"+terms[term.Related].Name,()=>Follow(term.Related))));
-        page.Margin=new(0,20,0,0);
-        Content=page;
-        top.Children[0].Focus();
-        PageScroll()?.ScrollToVerticalOffset(offset);
     }
 }

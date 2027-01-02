@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Threading;
 using MahjongCodex.App.Unified;
@@ -11,14 +12,14 @@ using MahjongCodex.Domain;
 using MahjongCodex.Practice;
 using MahjongCodex.Replay;
 
-static class Midpoint
+static partial class Midpoint
 {
     const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
     static T Field<T>(object o,string name)=>(T)o.GetType().GetField(name,Hidden)!.GetValue(o)!;
     static object? Call(object o,string name,params object?[] args)=>o.GetType().GetMethod(name,Hidden)!.Invoke(o,args);
     static void Check(bool ok,string message) { if(!ok) throw new Exception(message); }
 
-    public static Task Run(string root,string[] rows)
+    public static Task Run(string root,string[] rows,bool library)
     {
         var done=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread=new Thread(()=>
@@ -28,7 +29,8 @@ static class Midpoint
             {
                 try
                 {
-                    foreach(string mode in new[]{"early","late","overlap"})
+                    if(library) Library(root);
+                    else foreach(string mode in new[]{"early","late","overlap"})
                         await Exercise(Path.Combine(root,mode),rows,mode);
                     Console.WriteLine("PASS offscreen "+root);
                     done.SetResult();
@@ -65,6 +67,12 @@ static class Midpoint
     {
         Check(button.IsEnabled && button.Visibility==Visibility.Visible,"button not available");
         typeof(ButtonBase).GetMethod("OnClick",Hidden)!.Invoke(button,null);
+    }
+
+    static void Lookup(TextBlock block,string word)
+    {
+        var link=block.Inlines.OfType<Hyperlink>().Single(l=>new TextRange(l.ContentStart,l.ContentEnd).Text==word);
+        typeof(Hyperlink).GetMethod("OnClick",Hidden)!.Invoke(link,null);
     }
 
     static async Task Exercise(string root,string[] rows,string mode)
@@ -171,8 +179,8 @@ static class Midpoint
         Check(PracticeFrames.Live(session,joint).SuggestedIndex==13 && snapshot.Turn is {Primary:not null} turn && turn.Primary==turn.Akagi && joint.Result==null,"first suggestion");
         Check(Visible()=="本巡 Akagi 建议摸切五万。Codex 正在分析本巡局面。","initial copy");
         Print("Akagi");
-        Check(Walk<TextBlock>(pane).Any(t=>t.Text=="常用术语"),"term label");
-        Click(pane,"现物");
+        Check(!Walk<TextBlock>(pane).Any(t=>t.Text=="常用术语"),"fixed term row");
+        Lookup(Field<TextBlock>(pane,"info"),"摸切");
         Check(brief.Children.Count>0 && pane.Busy && !((TabItem)tabs.Items[1]).IsEnabled,"inline");
         await Until(()=>probe.Count==1);
         await Select("2m");
@@ -203,7 +211,7 @@ static class Midpoint
             await Select("2m");
             var active=Current();
             var decision=joint.Result;
-            Click(pane,"筋");
+            Lookup(Field<TextBlock>(pane,"info"),"手切");
             gate.SetResult();
             await Until(()=>joint.PreviousResult!=null);
             Print("overlap");
@@ -271,14 +279,16 @@ static class Midpoint
         await (Task)writer.GetType().GetMethod("Drain")!.Invoke(writer,null)!;
         writer.GetType().GetField("Failed")!.SetValue(writer,true);
         Paint();
-        Check(Visible().StartsWith("检查点写入失败") && pane.Status.StartsWith("检查点写入失败"),"checkpoint warning");
+        Check(Visible().StartsWith("当前对局的临时记录保存失败") && pane.Status.StartsWith("检查点写入失败"),"checkpoint warning");
         Busy(null);
         PracticeJournal.Save(root,new("hanchan",1,[saved.Plays[0],
             new(1,10,"5m",false,"5m",true),new(1,15,"1z",false,"5m",true),new(1,20,"2s",false,null,null)]));
         tabs.SelectedIndex=1;
         var filter=Field<ComboBox>(pane,"filter");
         var hands=Field<ComboBox>(pane,"hands");
-        string Copy()=>string.Join(" ",Walk<TextBlock>(Field<StackPanel>(pane,"area")).Select(x=>x.Text));
+        string Contents(TextBlock text)=>new TextRange(text.ContentStart,text.ContentEnd).Text;
+        string Copy()=>string.Join(" ",Walk<TextBlock>(Field<StackPanel>(pane,"area"))
+            .Where(x=>!brief.IsAncestorOf(x)).Select(Contents));
         Console.WriteLine(Copy());
         Check(Copy().Contains("你摸切五万") && !Copy().Contains("Codex"),"review");
         hands.SelectedIndex=1;
@@ -286,14 +296,14 @@ static class Midpoint
         Check(Copy().Contains("出牌方式不同"),"same tile");
         Click(pane,"下一巡");
         var before=Copy();
-        Click(pane,"两面");
+        Lookup(Walk<TextBlock>(pane).Single(t=>Contents(t).StartsWith("你手切东")),"手切");
         Layout();
         scroll.ScrollToVerticalOffset(45);
         Layout();
         var y=scroll.VerticalOffset;
         Click(pane,"查看完整词条");
         Layout();
-        Check(Walk<TextBlock>(pane).Any(x=>x.Text=="两面"),"review link");
+        Check(Walk<TextBlock>(pane).Any(x=>x.Text=="手切"),"review link");
         Click(pane,"返回复盘");
         Layout();
         Console.WriteLine($"review return {y}->{scroll.VerticalOffset} {pane.Status} {Copy()}");

@@ -1,0 +1,7 @@
+{
+  "route": "qa",
+  "goal": "第37批第二阶段，按授权范围补齐许可、第三方声明、隐私与发行流程，校验现行统一日志版目录及 ZIP。保留历史构建，不改产品或发布。",
+  "paths": ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "PRIVACY.md", "RELEASE.md", "tests/TASK-706/verify.py", "migration/package/Build.ps1", "migration/package/Bootstrap.ps1", "migration/package/Build.md", "migration/package/Verify.ps1", "migration/package/Unified.txt", "migration/package/UnifiedManifest.ps1"],
+  "ui": false,
+  "reviews": ["control"]
+}

@@ -1,0 +1,9 @@
+{
+  "task": "TASK-413",
+  "sha": "13ce902cf448e5c98326aae04c77eb40110ace59",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "第二版 Batch31-Readability-2，CheckJoint.dll --library-window 20/20。CheckJoint.dll --library 49 词、--midpoint 3 组、--window 5 组及无参 11 项通过，交付清单 523 项一致。",
+  "untested": "未做真实对局、真实日志、实发、全测、旧版进程切换、全量 DPI 视觉签核或发布。未破坏交付 DLL 或修改系统 ACL，使用收藏损坏、路径占位与模拟输入法测试。",
+  "report": "management/reviews/qa/TASK-413/13ce902cf448e5c98326aae04c77eb40110ace59.md"
+}

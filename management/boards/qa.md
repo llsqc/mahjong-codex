@@ -10,4 +10,4 @@
 | [TASK-703 双赛制练习桌操作样本与离线回归](../../tasks/TASK-703.md) | P0 | DONE | qa-703 | - |
 | [TASK-704 双赛制长局重连样本与负例自检](../../tasks/TASK-704.md) | P0 | DONE | qa-704 | - |
 | [TASK-705 双赛制局间恢复与提前建议样本](../../tasks/TASK-705.md) | P0 | DONE | qa-705 | - |
-| [TASK-706 纯净克隆一键构建本地统一日志版候选](../../tasks/TASK-706.md) | P0 | ASSIGNED | qa-706 | - |
+| [TASK-706 纯净克隆一键构建本地统一日志版候选](../../tasks/TASK-706.md) | P0 | REVIEW | qa-706 | - |

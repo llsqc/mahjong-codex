@@ -1,6 +1,6 @@
 # TASK-706 纯净克隆一键构建本地统一日志版候选
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 release
 依赖 -

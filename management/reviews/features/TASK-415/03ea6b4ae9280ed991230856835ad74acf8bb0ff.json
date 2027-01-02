@@ -1,0 +1,9 @@
+{
+  "task": "TASK-415",
+  "sha": "03ea6b4ae9280ed991230856835ad74acf8bb0ff",
+  "reviewer": "features",
+  "result": "PASS",
+  "checks": "M1-2 五项定向联合探针及三项独立探针均通过，目录20/20可见，74词204边，7条混合记录双入口异常各4条，旧版退回项已复验。",
+  "untested": "未单独启动EXE、测系统读屏与真实输入法、120 DPI、整包回退、真实服务或全测。",
+  "report": "management/reviews/features/TASK-415/03ea6b4ae9280ed991230856835ad74acf8bb0ff.md"
+}

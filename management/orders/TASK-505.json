@@ -1,0 +1,1 @@
+{"route":"desktop","goal":"第34批文案收尾30–33、38–39并复审22–29、34–37，仅文案及必要展示，禁止策略及功能扩项","paths":["dotnet/src/Desktop/Comparison/","dotnet/src/Desktop/MainPanel/","dotnet/tests/Desktop.Tests/"],"ui":true,"reviews":["visual","qa"]}

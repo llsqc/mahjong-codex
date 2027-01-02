@@ -20,4 +20,4 @@
 | [TASK-413 第四阶段中期三词查阅与双巡联通](../../tasks/TASK-413.md) | P0 | DONE | feat-413 | TASK-412 |
 | [TASK-414 第32批分析正文排版与本巡标题](../../tasks/TASK-414.md) | P0 | DONE | feat-414 | TASK-413 TASK-503 |
 | [TASK-415 第33批 M1 麻将知识库与复盘文案](../../tasks/TASK-415.md) | P0 | DONE | feat-415 | TASK-414 |
-| [TASK-416 第34批 文案收尾及现有知识库复审](../../tasks/TASK-416.md) | P0 | READY | - | TASK-415 |
+| [TASK-416 第34批 文案收尾及现有知识库复审](../../tasks/TASK-416.md) | P0 | ASSIGNED | feat-416 | TASK-415 |

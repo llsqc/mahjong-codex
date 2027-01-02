@@ -1,6 +1,6 @@
 # TASK-413 第四阶段中期三词查阅与双巡联通
 
-状态 ACTIVE
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-412

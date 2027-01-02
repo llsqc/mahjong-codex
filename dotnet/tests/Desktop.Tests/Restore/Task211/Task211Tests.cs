@@ -42,8 +42,9 @@ public class Task211Tests
         Assert.Equal("北", panel.Wind);
         Assert.Equal("南二局", panel.Round);
         Assert.Equal("26,100", panel.Score);
-        Assert.StartsWith("暂列第 2", panel.Placement);
-        Assert.Equal("打点未知", panel.Points);
+        Assert.Equal("暂列第2，距上一名还差2,900点", panel.Placement);
+        Assert.True(panel.HasTrial);
+        Assert.Empty(panel.Points);
         Assert.Equal(TileMark.Primary, panel.Tiles[^1].Mark);
         Assert.Equal(TileMark.Candidate, panel.Tiles[0].Mark);
         Assert.Equal("one", panel.TileSelection(panel.Tiles[^1])!.Action.Id);

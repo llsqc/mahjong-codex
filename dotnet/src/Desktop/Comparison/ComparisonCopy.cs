@@ -23,9 +23,9 @@ internal static class ComparisonCopy
             (action.Kind == "pass" || (a.Move.Tile == move.Tile && a.Move.Target == move.Target)));
         var missed = !offeredRon ? "" : state.Riichi?[state.Self] switch
         {
-            true => "若放弃这次荣和，你将进入立直振听，本局无法再荣和。",
-            false => "若放弃这次荣和，你将进入临时振听，自己下次摸牌前无法荣和。",
-            null => "若放弃这次荣和，你将进入振听，持续时间尚未确认。"
+            true => "你已立直。如果这次放弃荣和，就会进入立直振听，本局不能再荣和。",
+            false => "如果这次放弃荣和，在你下次摸牌前就不能再荣和。这段状态称为临时振听。",
+            null => "如果这次放弃荣和，你会进入振听。由于无法确认你是否已立直，也无法判断振听会持续多久。"
         };
         var name = move.Tile == null ? "" : TileLabel.Describe(move.Tile).Name;
         switch (action.Kind)
@@ -37,18 +37,22 @@ internal static class ComparisonCopy
                     "chi" => "吃", "pon" => "碰", "daiminkan" => "大明杠", _ => null
                 }).Where(label => label != null).Distinct().ToArray();
                 if (calls.Length == 0) return "";
-                return $"过牌将放弃本次{string.Join("、", calls)}的机会，" +
-                    (closed ? "保留门前状态。" : "不再增加明副露。");
+                if (calls is ["碰"] && closed) return "如果这次不碰，就能保留门前状态。";
+                return $"过牌就放弃了这次{string.Join("、", calls)}的机会" +
+                    (closed ? "，手牌仍保持门前状态。" : "。");
             case "chi" or "pon" or "daiminkan":
                 var call = action.Kind switch { "chi" => "吃", "pon" => "碰", _ => "大明杠" };
-                return $"{call}{name}后，" + (closed ? "手牌将失去门前状态。" : "手牌将增加一组明副露。") + missed;
+                if (action.Kind == "pon")
+                    return missed + $"碰{name}可以凑成一副刻子" + (closed ? "，但会失去门前状态。" : "。");
+                return missed + $"{call}{name}后，" + (closed ? "手牌将失去门前状态。" : "手牌将增加一组明副露。");
             case "ankan": return "暗杠不会改变手牌的门前状态。";
             case "kakan": return $"加杠会把已经碰出的{name}补成杠。";
-            case "riichi": return "宣告立直后，换牌会受到限制。";
+            case "riichi" when closed && (state.Riichi?[state.Self]) != true && facts?.Shanten is null or 0:
+                return "立直后通常要摸切，不能再随意调整手牌。";
             case "discard" when facts?.Shanten == 0 && closed && (state.Riichi?[state.Self]) == false &&
                 legal.Actions.Any(a => a.Kind == "riichi" && a.Move.Tile == move.Tile &&
                     a.Move.Tsumogiri == move.Tsumogiri):
-                return "选择默听可以保留换牌空间。";
+                return "如果想保留调整手牌的余地，可以选择默听。";
             default: return "";
         }
     }
@@ -67,7 +71,8 @@ internal static class ComparisonCopy
         {
             0 => "能听牌", >= 1 and int n => $"是{Shape(n)}", _ => ""
         };
-        var count = row.Facts?.UnseenUpper is >= 0 and int upper ? $"未见的有效进张最多有{upper}张" : "";
+        var kind = row.Facts?.Shanten == 0 ? "待牌" : "有效进张";
+        var count = row.Facts?.UnseenUpper is >= 0 and int upper ? $"未见的{kind}最多有{upper}张" : "";
         if (shape == "" && count == "") return "";
         var prefix = trial ? $"如果改为{row.Play}，" + (shape.Length == 0 ? "" : "手牌") : $"{row.Play}后";
         return prefix + shape + (shape.Length > 0 && count.Length > 0 ? "，" : "") + count + "。";
@@ -168,6 +173,11 @@ internal static class ComparisonCopy
         {
             if (row.Tile == other.Tile && row.Selection.Action.Kind == other.Selection.Action.Kind)
                 return SameTile(row.ShortLabel, row.Selection.Action.Move.Tsumogiri, other.Selection.Action.Move.Tsumogiri);
+            // The same discard may be offered with or without a declaration.
+            // In that case the consequence is more useful than duplicate counts.
+            if (row.Tile == other.Tile && row.Selection.Action.Move.Tsumogiri == other.Selection.Action.Move.Tsumogiri)
+                return row.Effect.Length > 0 && other.Effect.Length > 0 ? other.Effect :
+                    "现有信息不足以比较立直和默听。";
             if (row.Facts?.Shanten is >= 0 and int x && other.Facts?.Shanten is >= 0 and int y)
             {
                 string description;
@@ -182,6 +192,8 @@ internal static class ComparisonCopy
             if (row.Facts?.Shanten != null || other.Facts?.Shanten != null)
                 return $"缺少{(row.Facts?.Shanten == null ? row : other).Play}后的向听数，无法比较两种打法的进张上限。";
         }
+        if (other.Selection.Action.Kind == "ron" && row.Effect.Length > 0)
+            return "如果选择荣和，本局就此结束。";
         if (other.Effect.Length > 0 && !model.Explanation.Contains(other.Effect)) return other.Effect;
         return model.Explanation.StartsWith("目前只能确认") ? "" : "现有数据不足以判断哪种打法更合适。";
     }

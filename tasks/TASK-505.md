@@ -1,6 +1,6 @@
 # TASK-505 桌面比较及顺位文案终审
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 ui
 依赖 TASK-504

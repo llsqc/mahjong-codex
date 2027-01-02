@@ -1,6 +1,6 @@
 # TASK-503 中期对比区建议、分歧、试打与风险说明
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 -
@@ -20,4 +20,4 @@ desktop 子总控 integration/desktop 复验，management/orders/TASK-503.json�
 
 ## 进度
 
-待指派。
+控件级中期候选已提交复验。22 项合成离屏检查通过。基线、文本、复现步骤见 reports/TASK-503/README.md。待 desktop、visual 和 qa 复核，未实窗验收，不合入。

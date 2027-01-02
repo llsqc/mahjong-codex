@@ -1,0 +1,9 @@
+{
+  "task": "TASK-503",
+  "sha": "595f16c94c3e838c6e81ffe3b17263dabb398ba1",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "第二版联合交付包。Compare --window 43/43，正文查词、试打与返回 6/6，0 失败。",
+  "untested": "125% 系统边框及跨屏、实际输入法、实机、真实推理、独立悬浮窗及全测。",
+  "report": "management/reviews/visual/TASK-503/595f16c94c3e838c6e81ffe3b17263dabb398ba1.md"
+}

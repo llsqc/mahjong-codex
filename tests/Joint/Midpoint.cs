@@ -1,6 +1,8 @@
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using System.Windows.Threading;
 using MahjongCodex.App.Unified;
 using MahjongCodex.Desktop.Comparison;
@@ -51,6 +53,20 @@ static class Midpoint
     static void Click(PracticePane pane,string title)=>Walk<Button>(pane).Single(x=>Equals(x.Content,title))
         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
+    static IEnumerable<Button> Buttons(DependencyObject node)
+    {
+        if(node is Button button) yield return button;
+        for(int i=0;i<VisualTreeHelper.GetChildrenCount(node);i++)
+            foreach(var child in Buttons(VisualTreeHelper.GetChild(node,i))) yield return child;
+    }
+
+    // Raising ClickEvent alone bypasses ButtonBase's bound ICommand execution.
+    static void Press(ButtonBase button)
+    {
+        Check(button.IsEnabled && button.Visibility==Visibility.Visible,"button not available");
+        typeof(ButtonBase).GetMethod("OnClick",Hidden)!.Invoke(button,null);
+    }
+
     static async Task Exercise(string root,string[] rows,string mode)
     {
         bool late=mode!="early";
@@ -95,7 +111,34 @@ static class Midpoint
         using var joint=new JointAnalysis(probe,quick,clock);
         await using var session=new Session(path,"hanchan",root,clock);
         DisplaySnapshot snapshot=new();
-        using var live=new LivePanel(x=>{snapshot=x; pane.Publish!(x);},clock);
+        using var live=new LivePanel(x=>{snapshot=x; Call(pane,"PublishTimed",x,clock);},clock);
+        var comparison=Field<ComparisonView>(app,"comparison");
+        var panel=(MahjongCodex.Desktop.MainPanel.PanelModel)app.Window.DataContext;
+        ComparisonModel Model()=>(ComparisonModel)comparison.DataContext!;
+        async Task View()
+        {
+            Layout();
+            await Dispatcher.Yield(DispatcherPriority.Background);
+            Layout();
+        }
+        async Task Select(string code)
+        {
+            await View();
+            var all=(ToggleButton)comparison.FindName("AllRows");
+            if(all.IsChecked!=true) { Press(all); await View(); }
+            var row=Buttons(comparison).Single(b=>b.DataContext is ComparisonRow r &&
+                r.Tile?.Code==code && r.Selection.Action.Kind=="discard" && b.CommandParameter is TrialSelection);
+            Check(row.Command!=null,"missing trial binding");
+            Press(row);
+            await View();
+            Check(panel.HasTrial && Model().Trial && Model().Focus?.Tile?.Code==code,"trial button "+code);
+        }
+        async Task Return()
+        {
+            Press(Buttons(comparison).Single(b=>Equals(b.Content,"返回首选")));
+            await View();
+            Check(!panel.HasTrial && !Model().Trial && Model().Focus?.Primary==true,"reset button");
+        }
         void Paint()
         {
             joint.Tick(session);
@@ -132,7 +175,15 @@ static class Midpoint
         Click(pane,"现物");
         Check(brief.Children.Count>0 && pane.Busy && !((TabItem)tabs.Items[1]).IsEnabled,"inline");
         await Until(()=>probe.Count==1);
-        if(late) { await Push([rows[4]]); Print("discard"); }
+        await Select("2m");
+        var firstSelection=Model().Focus!.Selection;
+        var firstDraw=Model().Rows.Single(r=>r.Primary).Selection.Action;
+        if(late)
+        {
+            await Push([rows[4]]);
+            Check(!panel.HasTrial && comparison.DataContext==null,"trial after discard");
+            Print("discard");
+        }
         const string previous="上一巡仅供回看。Codex 建议手切东。Akagi 建议摸切五万。手切东后为五向听，最多还有86张有效进张。";
         if(mode=="overlap")
         {
@@ -144,15 +195,24 @@ static class Midpoint
                 Event(1800,"dahai",3,"9s"),Event(1900,"tsumo",0,"4p"),rows[3].Replace("5m","4p").Replace("1135","1950")]);
             await Until(()=>joint.Result!=null);
             string Current()=>Field<TextBlock>(pane,"info").Text.Split('\n')[0];
+            Check(!panel.HasTrial,"trial leaked to next turn");
+            Model().Commands.SelectTrial!.Execute(firstSelection);
+            Check(!panel.HasTrial,"stale selection");
+            Model().Commands.SelectTrial!.Execute(new TrialSelection(Model().Key,firstDraw));
+            Check(!panel.HasTrial,"illegal five in next hand");
+            await Select("2m");
             var active=Current();
             var decision=joint.Result;
             Click(pane,"筋");
             gate.SetResult();
             await Until(()=>joint.PreviousResult!=null);
             Print("overlap");
+            Check(Model().Trial && Model().Focus?.Tile?.Code=="2m","late previous trial");
             Check(quick.Count==1 && probe.Count==1 && joint.Requests==2 && joint.Result==decision &&
                 active=="本巡 Codex 建议手切东。Akagi 建议摸切四筒。" && Current()==active && brief.Children.Count>0 &&
                 Visible().Split('\n')[1]==previous,"late cross-turn");
+            Call(pane,"ClearExpired");
+            Check(!panel.HasTrial && !panel.HasTurn && comparison.DataContext==null,"expired trial");
             Call(pane,"ShowAnalysis",session,null,false,false,false,null,true);
             Check(brief.Children.Count==0 && Current()=="本巡建议已失效，仅供回看。Codex 建议手切东。Akagi 建议摸切四筒。手切东后为四向听，最多还有35张有效进张。","expired");
             // Inject display notes only, after completing the two real synthetic decisions.
@@ -181,19 +241,23 @@ static class Midpoint
         {
             Check(Visible().StartsWith("本巡 Codex 建议手切东。") && Visible().Contains("Akagi 建议摸切五万。"),"split copy");
             await Until(()=>snapshot.Turn?.Candidates!=null);
-            var model=ComparisonModel.FromPublished(snapshot,new())!;
-            var other=model.Rows.First(x=>!x.Primary);
+            Check(Model().Trial && Model().Focus?.Tile?.Code=="2m" && Model().Split,"same-turn update");
+            Console.WriteLine(Model().ActionText+" / Trial="+Model().Trial);
+            await Return();
             const string summary="本巡 Codex 建议手切东。Akagi 建议摸切五万。";
-            Check(Visible()==summary && model.Focus?.Facts?.UnseenUpper==86,"primary evidence");
-            var five=model.Rows.Single(x=>x.Tile?.Code=="5m" && x.Selection.Action.Kind=="discard");
-            var fiveSnapshot=snapshot with {Trial=five.Selection};
-            pane.Publish!(fiveSnapshot);
-            var fiveTrial=ComparisonModel.FromPublished(fiveSnapshot,new())!;
-            Check(fiveTrial.Trial && fiveTrial.Focus?.Facts?.UnseenUpper==76 && Visible()==summary,"five trial");
-            Console.WriteLine(fiveTrial.ActionText+" / "+fiveTrial.Focus!.Count+" / "+Visible());
-            var trial=ComparisonModel.FromPublished(snapshot with {Trial=other.Selection},new())!;
-            Check(model.Split && trial.Trial && trial.Focus?.Selection==other.Selection,"trial");
-            Console.WriteLine(model.ActionText+" / "+trial.ActionText);
+            Check(Visible()==summary && Model().Focus?.Facts?.UnseenUpper==86,"primary evidence");
+            string recommendation=panel.Recommendation;
+            await Select("5m");
+            Check(Model().Focus?.Facts?.UnseenUpper==76 && Visible()==summary &&
+                panel.Recommendation==recommendation,"five trial");
+            Console.WriteLine(Model().ActionText+" / "+Model().Focus!.Count+" / "+Visible());
+            await Return();
+            await Select("2m");
+            pane.Publish!(new());
+            Check(!panel.HasTrial && comparison.DataContext==null,"trial on stop");
+            Call(pane,"PublishTimed",snapshot,clock);
+            Check(!panel.HasTrial,"trial restored after stop");
+            await Select("2m");
             Check(brief.Children.Count>0,"same turn closed");
             await Push([rows[4]]);
             Print("discard");

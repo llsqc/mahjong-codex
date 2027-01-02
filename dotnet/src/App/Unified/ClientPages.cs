@@ -1,7 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Input;
 using MahjongCodex.Desktop.MainPanel;
+using MahjongCodex.Desktop.Presentation;
 using MahjongCodex.Practice;
 
 namespace MahjongCodex.App.Unified;
@@ -23,11 +25,51 @@ public sealed partial class ClientPages
     public MainPanelWindow Window => window;
     readonly Desktop.Comparison.ComparisonView comparison;
     bool locked;
+    DisplaySnapshot displayed=new();
+
+    sealed class TrialCommand(Action<object?> execute) : ICommand
+    {
+        public event EventHandler? CanExecuteChanged { add {} remove {} }
+        public bool CanExecute(object? parameter)=>true;
+        public void Execute(object? parameter)=>execute(parameter);
+    }
+
+    void Present(DisplaySnapshot snapshot,TrialSelection? selection)
+    {
+        // A refresh may add facts or a new primary to the same decision.
+        // Only the selection can survive it, never the old advice or evidence.
+        var turn=snapshot.Turn;
+        if(selection!=null && (turn==null || selection.Key!=turn.Key ||
+            !turn.Allows(selection.Action) || selection.Action.Id==turn.Primary?.Action.Id))
+            selection=null;
+        displayed=snapshot with {Trial=selection};
+        window.Present(displayed);
+        comparison.Present(displayed);
+    }
+
+    void Trial(object? parameter,bool reset)
+    {
+        if(displayed.Turn==null || practice.DisplayClock is not {} clock) return;
+        var current=displayed.At(clock.Now);
+        if(current.Turn is not {} turn)
+        {
+            Present(current,null);
+            return;
+        }
+        if(parameter is TrialSelection selection)
+        {
+            if(selection.Key!=turn.Key || !turn.Allows(selection.Action)) return;
+            Present(current,reset ? null : selection);
+        }
+        else if(reset && parameter==null) Present(current,null);
+    }
 
     public ClientPages(string home)
     {
         this.home=home;
-        var commands=new Desktop.Presentation.DisplayCommands();
+        var commands=new DisplayCommands(
+            SelectTrial:new TrialCommand(p=>Trial(p,false)),
+            ResetTrial:new TrialCommand(p=>Trial(p,true)));
         comparison=new(commands);
         window=new(new(comparison),commands,true) { WindowStartupLocation=WindowStartupLocation.CenterScreen };
         tabs=(TabControl)window.FindName("Surface");
@@ -36,7 +78,7 @@ public sealed partial class ClientPages
             ReviewRequested=slot=>Navigate(1,slot),
             HomeRequested=()=>Navigate(0),
             RecoveryTools=RecoverTools,
-            Publish=snapshot=> { window.Present(snapshot); comparison.Present(snapshot); }
+            Publish=snapshot=>Present(snapshot,displayed.Trial)
         };
         practice.BusyChanged+=()=>Lock(practice.Busy);
         tabs.SelectionChanged+=(_,e)=> { if(e.OriginalSource==tabs && tabs.SelectedIndex>=0 && !locked) Select(); };

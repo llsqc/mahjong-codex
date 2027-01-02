@@ -193,8 +193,10 @@ public sealed partial class PracticePane
     // Expire even while a browser read is pending. Stop and minimize disarm the timer.
     readonly DispatcherTimer expiry=new(DispatcherPriority.Normal);
     DisplaySnapshot? unmarked;
+    internal IClock? DisplayClock { get; private set; }
     void PublishTimed(DisplaySnapshot value,IClock clock)
     {
+        DisplayClock=clock;
         expiry.Stop();
         unmarked=value.Turn==null ? null : value with { Turn=null, Trial=null };
         Publish?.Invoke(value);

@@ -1,6 +1,6 @@
 # TASK-413 第四阶段中期三词查阅与双巡联通
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-412
@@ -21,4 +21,4 @@ features 子总控在 integration/features 复验。见 management/orders/TASK-4
 
 ## 进度
 
-待指派。
+已完成三词、双巡和复盘最小联通。离屏模拟通过，见 reports/TASK-413/midpoint.md 和 progress/handoffs/TASK-413.md。待 features 复验、visual 和 qa 跨线复核。

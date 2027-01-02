@@ -116,7 +116,7 @@ public sealed partial class PracticePane
         int turn = i - Array.FindIndex(game.Plays,x => x.Hand == p.Hand) + 1;
         var r = game.Rounds?[p.Hand-1];
 #if UNIFIED
-        if(desk!=null) ReviewDesk(PracticeFrames.Review(game,i));
+        if(desk!=null) ReviewDesk(PracticeFrames.Review(game,i),p,game.Details?[i]);
         else
 #endif
         board.Present(PracticeFrames.Review(game,i));
@@ -134,6 +134,13 @@ public sealed partial class PracticePane
 
     void OnKey(object sender, KeyEventArgs e)
     {
+#if UNIFIED
+        if(desk!=null)
+        {
+            TermKey(e);
+            if(reading || e.Handled) return;
+        }
+#endif
         if (game == null || Keyboard.FocusedElement is ComboBox ||
             e.Key is not (Key.Left or Key.Right)) return;
         Step(e.Key == Key.Left ? -1 : 1);

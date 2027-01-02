@@ -6,6 +6,7 @@ using IClock = MahjongCodex.Domain.IClock;
 using MahjongCodex.Desktop.Practice;
 using MahjongCodex.Desktop.Presentation;
 using MahjongCodex.Desktop.Theme;
+using MahjongCodex.Replay;
 
 namespace MahjongCodex.Practice;
 
@@ -68,6 +69,8 @@ public sealed partial class PracticePane
 
     void ResetDesk(string title,string action,string detail)
     {
+        ResetReading();
+        analysisStatus=null;
         area.Children.Clear();
         foreach(var child in new FrameworkElement[]{caption,controls})
             if(child.Parent is System.Windows.Controls.Panel parent) parent.Children.Remove(child);
@@ -77,7 +80,15 @@ public sealed partial class PracticePane
         caption.FontSize=29;
         caption.FontWeight=FontWeights.Bold;
         caption.Margin=new(0,0,0,15);
-        desk.Children.Add(caption);
+        if(!Busy)
+        {
+            var heading=new DockPanel();
+            var library=LibraryButton(review);
+            DockPanel.SetDock(library,Dock.Right);
+            heading.Children.Add(library);
+            heading.Children.Add(caption);
+            desk.Children.Add(heading);
+        }
         progress.Visibility=Visibility.Collapsed;
         if(review)
         {
@@ -88,6 +99,8 @@ public sealed partial class PracticePane
             area.Children.Add(Panel(Text("暂无完整练习记录","Heading"),
                 Text("这里显示本目录内已保存的练习。","Caption")));
             desk.Children.Add(info);
+            desk.Children.Add(TermRow(true));
+            desk.Children.Add(brief);
             if(RecoveryTools!=null) desk.Children.Add(RecoveryTools());
             return;
         }
@@ -103,6 +116,8 @@ public sealed partial class PracticePane
             bar.Children.Add(caption);
             desk.Children.Add(bar);
             desk.Children.Add(info);
+            desk.Children.Add(TermRow(false));
+            desk.Children.Add(brief);
             return;
         }
         desk.Children.Add(area);
@@ -191,6 +206,7 @@ public sealed partial class PracticePane
 
     void ClearExpired()
     {
+        CloseBrief();
         expiry.Stop();
         Publish?.Invoke(unmarked ?? new());
         unmarked=null;
@@ -200,34 +216,48 @@ public sealed partial class PracticePane
 
     void ShowAnalysis(Session session,string? status,bool joint,bool core,bool previousPending=false,string? previousFailure=null,bool expired=false)
     {
+        var key=expired ? null : session.Flow.Snapshot?.Key;
+        if(expired || !Equals(termTurn,key)) CloseBrief();
+        termTurn=key;
+        // Preserve the status contract independently of visible copy.
         if(session.Note is {} note)
         {
             bool review=expired || session.Flow.Suggestion==null;
             if(review) caption.Text="本巡分析 · 仅供回看";
-            info.Text=note.Text + (note.Codex==null && joint && !review ? "    " + status : "");
+            analysisStatus=note.Text + (note.Codex==null && joint && !review ? "    " + status : "");
         }
         else
         {
             if(expired) caption.Text="等待下一次决策";
-            info.Text=status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志");
+            analysisStatus=status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志");
         }
         if(session.PreviousNote is {} previous)
         {
-            if(previousPending && session.Note==null && !expired) info.Text="等待本巡 Akagi 参考";
-            info.Text+="\n上一巡 · 仅供回看    "+previous.Text +
+            if(previousPending && session.Note==null && !expired) analysisStatus="等待本巡 Akagi 参考";
+            analysisStatus+="\n上一巡 · 仅供回看    "+previous.Text +
                 (previous.Codex!=null ? "" : previousPending ? "    Codex 分析中" :
                     previousFailure!=null ? $"    Codex 未返回（{previousFailure}）" : "");
         }
+        string copy=AnalysisCopy(session,status,joint,core,previousPending,previousFailure,expired);
+        if(session.CheckpointFailed)
+        {
+            const string warning="检查点写入失败 · ";
+            analysisStatus=warning+analysisStatus;
+            copy=warning+copy;
+        }
+        info.Text=copy;
     }
 
     void LiveDesk(BoardFrame frame)
     {
         caption.Text=frame.Action.Contains("已过期") ? "等待下一次决策" : frame.Status+"   ·   "+frame.Action;
+        if(frame.SuggestedIndex>=0) caption.Text=frame.Round+"   ·   "+frame.Score;
         if(frame.Dora.Length>0) caption.Text+="      宝牌指示  "+string.Join("  ",frame.Dora.Select(PracticeText.TileName));
     }
 
-    void ReviewDesk(BoardFrame frame)
+    void ReviewDesk(BoardFrame frame,PracticeDiscard? play=null,PracticeDetail? detail=null)
     {
+        CloseBrief();
         progress.Visibility=Visibility.Visible;
         area.Children.Clear();
         if(frame.Tiles.Length>0)
@@ -241,6 +271,7 @@ public sealed partial class PracticePane
                 new Viewbox{Child=faces,StretchDirection=StretchDirection.DownOnly},
                 Light("宝牌指示   "+string.Join("  ",frame.Dora.Select(PracticeText.TileName)),"Caption"))));
         }
-        area.Children.Add(Panel(Text(frame.Status,"Caption"),Text(frame.Review ? "建议  "+frame.Action : frame.Action,"Heading"),Text(frame.Detail)));
+        if(play==null) area.Children.Add(Panel(Text(frame.Action,"Heading"),Text(frame.Detail)));
+        else area.Children.Add(Panel(Text(ReviewTitle(play),"Heading"),Text(ReviewCopy(play,detail))));
     }
 }

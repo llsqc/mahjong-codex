@@ -27,7 +27,11 @@ public sealed partial class PracticePane : UserControl
     bool closed, needsPaint;
     public bool ConsoleRequested { get; private set; }
     public Session? Current { get; private set; }
-    public string Status => info.Text;
+    public string Status =>
+#if UNIFIED
+        analysisStatus ??
+#endif
+        info.Text;
     public long? SavedSlot { get; private set; }
     public long Rows { get; private set; }
     public long Responses { get; private set; }
@@ -108,7 +112,7 @@ public sealed partial class PracticePane : UserControl
             expiry.Stop();
             unmarked=null;
             Publish?.Invoke(new());
-            if(desk!=null) { caption.Text="同步中"; info.Text=""; }
+            if(desk!=null) { caption.Text="同步中"; info.Text=""; CloseBrief(); analysisStatus=null; }
             restored=true;
 #endif
             board.Present(PracticeFrames.Idle("同步中","更新牌面",""));
@@ -337,7 +341,6 @@ public sealed partial class PracticePane : UserControl
                     if(desk!=null)
                     {
                         ShowAnalysis(s,status,joint!=null,core,previousPending,previousFailure);
-                        if(s.CheckpointFailed) info.Text="检查点写入失败 · " + info.Text;
                     }
 #endif
                     if (s.Flow.Suggestion != null)

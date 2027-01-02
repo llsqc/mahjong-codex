@@ -128,10 +128,12 @@ static class Midpoint
         Check(PracticeFrames.Live(session,joint).SuggestedIndex==13 && snapshot.Turn is {Primary:not null} turn && turn.Primary==turn.Akagi && joint.Result==null,"first suggestion");
         Check(Visible()=="本巡 Akagi 建议摸切五万。Codex 正在分析本巡局面。","initial copy");
         Print("Akagi");
+        Check(Walk<TextBlock>(pane).Any(t=>t.Text=="常用术语"),"term label");
         Click(pane,"现物");
         Check(brief.Children.Count>0 && pane.Busy && !((TabItem)tabs.Items[1]).IsEnabled,"inline");
         await Until(()=>probe.Count==1);
         if(late) { await Push([rows[4]]); Print("discard"); }
+        const string previous="上一巡仅供回看。Codex 建议手切东。Akagi 建议摸切五万。手切东后为五向听，最多还有86张有效进张。";
         if(mode=="overlap")
         {
             string Event(int ts,string kind,int actor,string tile)=>System.Text.Json.JsonSerializer.Serialize(new {
@@ -149,10 +151,26 @@ static class Midpoint
             await Until(()=>joint.PreviousResult!=null);
             Print("overlap");
             Check(quick.Count==1 && probe.Count==1 && joint.Requests==2 && joint.Result==decision &&
-                active.Contains("摸切四筒") && Current()==active && brief.Children.Count>0 &&
-                Field<TextBlock>(pane,"info").Text.Split('\n')[1].Contains("摸切五万"),"late cross-turn");
+                active=="本巡 Codex 建议手切东。Akagi 建议摸切四筒。" && Current()==active && brief.Children.Count>0 &&
+                Visible().Split('\n')[1]==previous,"late cross-turn");
             Call(pane,"ShowAnalysis",session,null,false,false,false,null,true);
-            Check(brief.Children.Count==0 && Current().Contains("已失效"),"expired");
+            Check(brief.Children.Count==0 && Current()=="本巡建议已失效，仅供回看。Codex 建议手切东。Akagi 建议摸切四筒。手切东后为四向听，最多还有35张有效进张。","expired");
+            // Inject display notes only, after completing the two real synthetic decisions.
+            var prop=typeof(Session).GetProperty("Note",Hidden)!;
+            var note=prop.GetValue(session)!;
+            var codex=note.GetType().GetProperty("Codex")!;
+            void Review(string reason,string expected)
+            {
+                codex.SetValue(note,"Codex · 手切 东    "+reason);
+                Call(pane,"ShowAnalysis",session,null,false,false,false,null,true);
+                Check(Current()=="本巡建议已失效，仅供回看。Codex 建议手切东。Akagi 建议摸切四筒。"+expected,"review reason "+Current());
+            }
+            const string defense="对家未确认现物，仍需防范荣和。";
+            Review(defense,defense);
+            Review("打出1z后向听数为4，改善牌中未见35张（含他家暗手等）。"+defense,
+                "手切东后为四向听，最多还有35张有效进张。"+defense);
+            const string unknown="舍牌后向听数为未知，另有依据。";
+            Review(unknown,unknown);
             Busy(null);
             return;
         }
@@ -165,6 +183,14 @@ static class Midpoint
             await Until(()=>snapshot.Turn?.Candidates!=null);
             var model=ComparisonModel.FromPublished(snapshot,new())!;
             var other=model.Rows.First(x=>!x.Primary);
+            const string summary="本巡 Codex 建议手切东。Akagi 建议摸切五万。";
+            Check(Visible()==summary && model.Focus?.Facts?.UnseenUpper==86,"primary evidence");
+            var five=model.Rows.Single(x=>x.Tile?.Code=="5m" && x.Selection.Action.Kind=="discard");
+            var fiveSnapshot=snapshot with {Trial=five.Selection};
+            pane.Publish!(fiveSnapshot);
+            var fiveTrial=ComparisonModel.FromPublished(fiveSnapshot,new())!;
+            Check(fiveTrial.Trial && fiveTrial.Focus?.Facts?.UnseenUpper==76 && Visible()==summary,"five trial");
+            Console.WriteLine(fiveTrial.ActionText+" / "+fiveTrial.Focus!.Count+" / "+Visible());
             var trial=ComparisonModel.FromPublished(snapshot with {Trial=other.Selection},new())!;
             Check(model.Split && trial.Trial && trial.Focus?.Selection==other.Selection,"trial");
             Console.WriteLine(model.ActionText+" / "+trial.ActionText);
@@ -173,7 +199,7 @@ static class Midpoint
             Print("discard");
         }
         Check(brief.Children.Count==0,"stale brief");
-        Check(snapshot.Turn==null && joint.Requests==1 && probe.Count==1 && Visible().Contains("上一巡仅供回看。Codex 建议手切东。"),"rotation");
+        Check(snapshot.Turn==null && joint.Requests==1 && probe.Count==1 && Visible().Split('\n')[1]==previous,"rotation");
         var saved=(PracticeGame)Call(session,"Snapshot")!;
         var frame=PracticeFrames.Review(saved,0);
         Console.WriteLine("review "+frame.Status+" / "+frame.Action+" / "+frame.Detail);

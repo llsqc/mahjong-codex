@@ -1,4 +1,5 @@
 using MahjongCodex.Replay;
+using System.Text.RegularExpressions;
 
 namespace MahjongCodex.Practice;
 
@@ -16,7 +17,20 @@ public sealed partial class PracticePane
 
     // The note is already checked against its decision and reference by Session.
     // Only separate its fixed source prefix and reason for display. Never derive facts from prose.
-    static string AdviceText(Session.AnalysisNote note)
+    static string ReviewReason(string choice,string reason)
+    {
+        // Match only the two fixed prefixes emitted by Evidence.Check. Keep any following defense clauses.
+        var match=Regex.Match(reason,
+            @"^(?:舍牌|(?:立直)?打出(?<tile>[0-9][mps]|[1-7]z))后向听数为([0-8])，改善牌中未见(0|[1-9][0-9]{0,2})张（含他家暗手等）。");
+        if(!match.Success) return reason;
+        if(match.Groups["tile"].Value is {Length:>0} tile &&
+            !choice.EndsWith(MoveText(PracticeText.TileName(tile)),StringComparison.Ordinal)) return reason;
+        int distance=match.Groups[1].Value[0]-'0';
+        string shape=distance==0 ? "听牌" : $"为{"一二三四五六七八"[distance-1]}向听";
+        return $"{choice}后{shape}，最多还有{match.Groups[2].Value}张有效进张。"+reason[match.Length..];
+    }
+
+    static string AdviceText(Session.AnalysisNote note,bool review)
     {
         string local=MoveText(note.Akagi);
         if(note.Codex==null) return $"Akagi 建议{local}。";
@@ -24,9 +38,9 @@ public sealed partial class PracticePane
         if(!note.Codex.StartsWith(prefix,StringComparison.Ordinal)) return $"Akagi 建议{local}。"+note.Codex;
         var parts=note.Codex[prefix.Length..].Split("    ",2);
         string choice=MoveText(parts[0]);
-        string reason=parts.Length==2 ? parts[1] : "";
-        return choice==local ? $"Akagi 和 Codex 都建议{choice}。{reason}" :
-            $"Codex 建议{choice}。{reason}Akagi 建议{local}。";
+        string summary=choice==local ? $"Akagi 和 Codex 都建议{choice}。" :
+            $"Codex 建议{choice}。Akagi 建议{local}。";
+        return review && parts.Length==2 ? summary+ReviewReason(choice,parts[1]) : summary;
     }
 
     static string AnalysisCopy(Session session,string? status,bool joint,bool core,bool pending,string? failure,bool expired)
@@ -35,7 +49,7 @@ public sealed partial class PracticePane
         if(session.Note is {} note)
         {
             bool review=expired || session.Flow.Suggestion==null;
-            line=(review ? "本巡建议已失效，仅供回看。":"本巡 ")+AdviceText(note);
+            line=(review ? "本巡建议已失效，仅供回看。":"本巡 ")+AdviceText(note,review);
             if(!review && joint && note.Codex==null)
                 line+=status=="Codex 分析中" ? "Codex 正在分析本巡局面。" : status;
         }
@@ -43,7 +57,7 @@ public sealed partial class PracticePane
             ? "正在等待本巡的 Akagi 参考。" : status??(core ? "正在使用本地 Akagi。" : "当前以只读方式读取原版 Akagi 日志。");
         if(session.PreviousNote is {} previous)
         {
-            line+="\n上一巡仅供回看。"+AdviceText(previous);
+            line+="\n上一巡仅供回看。"+AdviceText(previous,true);
             if(previous.Codex==null)
                 line+=pending ? "Codex 仍在分析上一巡。" :
                     failure!=null ? $"Codex 未返回上一巡的有效建议（{failure}）。" : "";

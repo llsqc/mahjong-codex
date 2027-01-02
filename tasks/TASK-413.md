@@ -22,3 +22,5 @@ features 子总控在 integration/features 复验。见 management/orders/TASK-4
 ## 进度
 
 已完成三词、双巡和复盘最小联通。离屏模拟通过，见 reports/TASK-413/midpoint.md 和 progress/handoffs/TASK-413.md。待 features 复验、visual 和 qa 跨线复核。
+
+原卡退回整改完成。本巡摘要去除重复牌效，保留回看依据，常用术语改名。补充试打五万与手切东的数值隔离、迟返、失效及未知格式离屏检查并重新送审。

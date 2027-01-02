@@ -79,7 +79,7 @@ public sealed partial class PracticePane
     WrapPanel TermRow(bool review)
     {
         var row=new WrapPanel();
-        row.Children.Add(Text(review?"复盘术语":"本巡术语","Caption"));
+        row.Children.Add(Text("常用术语","Caption"));
         foreach(var i in Enumerable.Range(0,terms.Length))
         {
             var term=terms[i];

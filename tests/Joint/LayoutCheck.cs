@@ -45,7 +45,7 @@ static partial class WindowCheck
             Check(overview==1 && advice==(trial?0:1),stage+" headings");
             if(trial) Check(visible.Count(t=>t.Text=="候选分析")==1,"trial heading");
         }
-        void Positions(TextBlock block,string expected,string token,bool verbose=true)
+        List<Rect> Positions(TextBlock block,string expected,string token,bool verbose=true)
         {
             string full=new TextRange(block.ContentStart,block.ContentEnd).Text;
             if(block.Text!=expected || full!=expected) throw new Exception($"changed source {block.Text} / {full}");
@@ -65,6 +65,7 @@ static partial class WindowCheck
                 string.Join(" ",group.Select((p,i)=>$"{token[i]}({p.X:F1},{p.Y:F1})")));
             Check(group.All(p=>Math.Abs(p.Y-group[0].Y)<1),"split "+token);
             Check(locations.All(p=>p.X>=-1 && p.X<block.ActualWidth+1 && p.Y>=-1 && p.Bottom<=block.ActualHeight+1),"clip "+token);
+            return locations;
         }
         window.WindowStartupLocation=WindowStartupLocation.Manual;
         window.Left=SystemParameters.VirtualScreenLeft-4000;
@@ -84,22 +85,87 @@ static partial class WindowCheck
                 var tabs=(TabControl)window.FindName("Surface");
                 tabs.SelectedIndex=1;
                 await Task.Delay(120);
-                var info=(TextBlock)typeof(PracticePane).GetField("info",hidden)!.GetValue(pane)!;
-                ((ComboBox)typeof(PracticePane).GetField("hands",hidden)!.GetValue(pane)!).SelectedIndex=1;
-                ((ComboBox)typeof(PracticePane).GetField("filter",hidden)!.GetValue(pane)!).SelectedIndex=1;
-                Press((Button)typeof(PracticePane).GetField("next",hidden)!.GetValue(pane)!);
-                const string title="逐巡复盘     /     记录 #1 · 全场4次舍牌中，3次有同巡参考，2次与参考不同";
-                const string position="第1局 · 本局第3次舍牌 · 第2条分歧，共2条。";
-                foreach(var (w,h) in new[]{(580,740),(760,720),(1120,760),(1440,900)})
+                void SelectReview(PracticePane view)
                 {
-                    window.Width+=w-content.ActualWidth;
-                    window.Height+=h-content.ActualHeight;
-                    await Task.Delay(180);
-                    content.UpdateLayout();
-                    Check(Math.Round(content.ActualWidth)==w && Math.Round(content.ActualHeight)==h,"review viewport");
-                    Console.WriteLine($"43 review {content.RenderSize} DPI {VisualTreeHelper.GetDpi(content).PixelsPerInchX}");
-                    foreach(string token in new[]{"4次","3次","2次"}) Positions(caption,title,token);
-                    foreach(string token in new[]{"1局","3次","2条","共2条"}) Positions(info,position,token);
+                    ((ComboBox)typeof(PracticePane).GetField("hands",hidden)!.GetValue(view)!).SelectedIndex=1;
+                    ((ComboBox)typeof(PracticePane).GetField("filter",hidden)!.GetValue(view)!).SelectedIndex=1;
+                    Press((Button)typeof(PracticePane).GetField("next",hidden)!.GetValue(view)!);
+                }
+                SelectReview(pane);
+                bool grouped=caption.Parent.GetType().GetMethod("TrackReviewTitle",hidden)!=null;
+                Console.WriteLine("review phrase grouping="+grouped);
+                var sample120=new ClientPages(root);
+                var screen=(FrameworkElement)sample120.Window.Content;
+                var offscreen=(PracticePane)typeof(ClientPages).GetField("practice",hidden)!.GetValue(sample120)!;
+                ((TabControl)sample120.Window.FindName("Surface")).SelectedIndex=1;
+                SelectReview(offscreen);
+                void Inspect(PracticePane view,FrameworkElement page,string tag,bool multi,bool wide)
+                {
+                    string title=multi ? "逐巡复盘     /     记录 #2 · 全场27次舍牌中，23次有同巡参考，12次与参考不同" :
+                        "逐巡复盘     /     记录 #1 · 全场4次舍牌中，3次有同巡参考，2次与参考不同";
+                    var block=(TextBlock)typeof(PracticePane).GetField("caption",hidden)!.GetValue(view)!;
+                    var scale=VisualTreeHelper.GetDpi(block);
+                    if(view==offscreen && scale.PixelsPerInchX!=120)
+                        throw new Exception($"wrong offscreen DPI {scale.PixelsPerInchX}, page {VisualTreeHelper.GetDpi(page).PixelsPerInchX}");
+                    Check(block.FontSize==29 && block.FontWeight==FontWeights.Bold && block.ActualWidth>0,"review font and visibility");
+                    var tokens=multi ? new[]{"27次","23次","12次"} : new[]{"4次","3次","2次"};
+                    foreach(var token in tokens.Take(2)) Positions(block,title,token,false);
+                    var coords=Positions(block,title,tokens[2],false);
+                    string phrase=tokens[2]+"与参考不同";
+                    var tail=coords.TakeLast(phrase.Length).ToList();
+                    Console.WriteLine($"review {tag} {page.RenderSize} dpi={scale.PixelsPerInchX} {phrase} width={block.ActualWidth:F1} y="+
+                        string.Join("/",tail.Select(p=>p.Y.ToString("F1"))));
+                    if(grouped)
+                    {
+                        Check(tail.All(p=>Math.Abs(p.Y-tail[0].Y)<1),"split "+tag+" "+phrase);
+                        if(wide && !multi) Check(tail[^1].Y==coords[0].Y,"unnecessary break "+tag);
+                    }
+                    if(!multi)
+                    {
+                        var info=(TextBlock)typeof(PracticePane).GetField("info",hidden)!.GetValue(view)!;
+                        foreach(string token in new[]{"1局","3次","2条","共2条"})
+                            Positions(info,"第1局 · 本局第3次舍牌 · 第2条分歧，共2条。",token,false);
+                    }
+                    var image=new RenderTargetBitmap((int)Math.Round(page.ActualWidth*scale.DpiScaleX),
+                        (int)Math.Round(page.ActualHeight*scale.DpiScaleY),scale.PixelsPerInchX,scale.PixelsPerInchY,PixelFormats.Pbgra32);
+                    image.Render(page);
+                    var encoder=new PngBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(image));
+                    using var output=File.Create(Path.Combine(root,$"review-{tag}-{scale.PixelsPerInchX}-{tokens[2]}.png"));
+                    encoder.Save(output);
+                }
+                foreach(bool multi in new[]{false,true})
+                {
+                    if(multi)
+                    {
+                        long slot=PracticeJournal.Save(root,new("hanchan",1,Enumerable.Range(1,27)
+                            .Select(i=>new PracticeDiscard(1,i,"5m",true,i<=12?"1z":i<=23?"5m":null,
+                                i<=23?i>12:null)).ToArray()));
+                        pane.History(slot);
+                        offscreen.History(slot);
+                    }
+                    foreach(var (w,h,outer) in new[]{(580,740,false),(760,720,false),(1120,760,false),(1440,900,false),(1120,760,true)})
+                    {
+                        window.Width=outer?w:window.Width+w-content.ActualWidth;
+                        window.Height=outer?h:window.Height+h-content.ActualHeight;
+                        await Task.Delay(160);
+                        content.UpdateLayout();
+                        if(outer) Check(window.Width==w && window.Height==h,"outer review size");
+                        else Check(Math.Round(content.ActualWidth)==w && Math.Round(content.ActualHeight)==h,"review viewport");
+                        string tag=outer?"outer1120":"client"+w;
+                        Inspect(pane,content,tag,multi,w==1440);
+                        // Offscreen has no nonclient frame. Repeat the actual measured client area.
+                        var size=outer ? content.RenderSize : new Size(w,h);
+                        screen.Measure(size);
+                        screen.Arrange(new Rect(size));
+                        screen.UpdateLayout();
+                        // Apply DPI after the page template has attached the actual review controls.
+                        VisualTreeHelper.SetRootDpi(screen,new DpiScale(1.25,1.25));
+                        screen.Measure(size);
+                        screen.Arrange(new Rect(size));
+                        screen.UpdateLayout();
+                        Inspect(offscreen,screen,"off-"+tag,multi,w==1440);
+                    }
                 }
                 tabs.SelectedIndex=0;
                 await Task.Delay(120);

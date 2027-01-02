@@ -1,6 +1,6 @@
 # TASK-416 第34批 文案收尾及现有知识库复审
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-415

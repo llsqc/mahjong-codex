@@ -1,0 +1,9 @@
+{
+  "task": "TASK-504",
+  "sha": "967b22c4dce9e69213d2eb66aaa1a7d092e11180",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "M1 同包 Check.dll 离屏81项、合成窗口95项通过，正式页面21项牌图与1项表格挂载。",
+  "untested": "仅M1。未实发、未读真实日志、未对局、未全测、未发布。未验证完整106词、原生125%或读屏软件。独立EXE只验证启动和关闭，查词操作由同包WPF探针验证。",
+  "report": "management/reviews/qa/TASK-504/967b22c4dce9e69213d2eb66aaa1a7d092e11180.md"
+}

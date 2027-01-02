@@ -83,7 +83,7 @@ public partial class ComparisonView : UserControl, IDisplaySink
         SetBody(DifferenceBody, model.Comparison);
         var risk = River.DataContext as RiskRow;
         var safety = risk?.Safety ?? "";
-        SetBody(SafetyBody, model.Explanation.Contains(safety) ? "" : safety);
+        SetBody(SafetyBody, risk?.Declared == true || risk?.Level == "高危" ? "" : safety);
         SetBody(BasisBody, risk?.Basis ?? "");
     }
 
@@ -98,7 +98,7 @@ public partial class ComparisonView : UserControl, IDisplaySink
         Candidates.ItemsSource = model.Candidates(all);
         AllRows.Content = all ? "收起列表" : $"全部 {model.Rows.Length} 种";
         Sign.Text = Versus.IsChecked == true ? "−" : "＋";
-        Evidence.Content = Evidence.IsChecked == true ? "收起 −" : "判断依据 ＋";
+        Evidence.Content = Evidence.IsChecked == true ? "收起风险依据 −" : "查看风险依据 ＋";
         Reason.Content = Reason.IsChecked == true ? "收起牌理 −" : "查看牌理 ＋";
     }
 

@@ -1,6 +1,6 @@
 # TASK-504 知识库牌组、支付表和同巡比较 M1
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 ui
 依赖 -

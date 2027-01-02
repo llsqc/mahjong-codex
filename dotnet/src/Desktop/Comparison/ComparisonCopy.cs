@@ -53,49 +53,137 @@ internal static class ComparisonCopy
         }
     }
 
+    // Only compare the two alternatives published together in this decision.
+    private static ComparisonRow? Alternative(ComparisonModel model)
+    {
+        if (!model.ShowSplit || model.CloudMove is not { } cloud || model.ReferenceMove is not { } reference)
+            return null;
+        return cloud.Primary ? reference : reference.Primary ? cloud : null;
+    }
+
+    private static string Outcome(ComparisonRow row, bool trial)
+    {
+        var shape = row.Facts?.Shanten switch
+        {
+            0 => "能听牌", >= 1 and int n => $"是{Shape(n)}", _ => ""
+        };
+        var count = row.Facts?.UnseenUpper is >= 0 and int upper ? $"未见的有效进张最多有{upper}张" : "";
+        if (shape == "" && count == "") return "";
+        var prefix = trial ? $"如果改为{row.Play}，" + (shape.Length == 0 ? "" : "手牌") : $"{row.Play}后";
+        return prefix + shape + (shape.Length > 0 && count.Length > 0 ? "，" : "") + count + "。";
+    }
+
+    private static string? Difference(ComparisonRow row, ComparisonRow other)
+    {
+        if (row.Tile == other.Tile || row.Facts?.Shanten is not (>= 0 and int x) ||
+            other.Facts?.Shanten is not (>= 0 and int y)) return null;
+        if (x != y)
+        {
+            var nearer = x < y ? row : other;
+            var farther = x < y ? other : row;
+            return x == 0 || y == 0
+                ? $"{nearer.Play}后能听牌，{farther.Play}后还是{Shape(Math.Max(x, y))}。"
+                : $"{nearer.Play}后是{Shape(Math.Min(x, y))}，比{farther.Play}更接近听牌。";
+        }
+        var same = x == 0 ? $"{row.Play}和{other.Play}后都能听牌" : $"{row.Play}和{other.Play}都是{Shape(x)}";
+        if (row.Facts.UnseenUpper is not (>= 0 and int a) || other.Facts.UnseenUpper is not (>= 0 and int b))
+            return same + "。";
+        if (a == b) return same + "，进张上限也相同。";
+        return $"{same}，但{(a > b ? row : other).Play}的进张上限多{Math.Abs(a-b)}张。";
+    }
+
+    private static string Threats(ComparisonRow row)
+    {
+        var threats = row.Risks.Where(r => r.Declared == true || r.Level == "高危").ToArray();
+        if (row.Tile != null && threats.Length == 2 && threats.All(r => r.Declared == true) &&
+            threats.FirstOrDefault(r => r.Level == "现物") is { } safe &&
+            threats.FirstOrDefault(r => r.Level == "高危") is { } danger)
+        {
+            var tile = TileLabel.Describe(row.Tile).Name;
+            return $"{safe.Seat}和{danger.Seat}都已立直。{tile}是{safe.Seat}的现物，" +
+                $"但系统估计打{tile}向{danger.Seat}放铳的风险仍然较高。";
+        }
+        if (row.Tile != null && threats.Length == 2 && threats.All(r => r.Declared == true && r.Level == "高危"))
+            return $"系统估计打出{TileLabel.Describe(row.Tile).Name}时，向已立直的{threats[0].Seat}和{threats[1].Seat}放铳的风险都较高。";
+        return string.Concat(threats.Select(r => r.Safety));
+    }
+
     public static string Explain(ComparisonModel model)
     {
         if (model.Focus is not { } row) return "本巡尚未收到可用的建议。";
-        var result = row.Facts?.Shanten is int n ? $"为{Shape(n)}" : "";
-        if (row.Facts?.UnseenUpper is >= 0 and int count)
-            result += (result.Length > 0 ? "，" : "") + $"最多还有{count}张有效进张";
-        var facts = row.IsDiscard && result.Length > 0 ? $"{row.Play}后{result}。" : "";
-        var risk = string.Concat(row.Risks.Where(r => r.Declared == true || r.Level == "高危")
-            .Select(r => r.Safety));
-        var summary = facts + row.Effect + LockedWait(model) + risk;
+        var facts = "";
+        if (row.IsDiscard)
+        {
+            var other = Alternative(model);
+            facts = other?.IsDiscard == true ? Difference(row, other) ?? "" : "";
+            if (facts.Length == 0) facts = Outcome(row, model.Trial);
+        }
+        var summary = Threats(row) + facts + row.Effect + LockedWait(model);
         if (summary.Length > 0) return summary;
         if (Reason(model) is { } reason) return reason;
-        if (row.Facts is { PointsRange.Length: > 0 } or { PlacementGoal.Length: > 0 })
-            return "可展开查看这项操作的打点或顺位信息。";
-        if (model.Trial) return "尚无这项候选操作的分析数据。";
+        var more = (!string.IsNullOrWhiteSpace(row.Facts?.PointsRange),
+                    !string.IsNullOrWhiteSpace(row.Facts?.PlacementGoal)) switch
+        {
+            (true, true) => "打点和顺位", (true, false) => "打点", (false, true) => "顺位", _ => ""
+        };
+        if (more.Length != 0) return $"点“查看牌理”可查看这项操作的{more}信息。";
+        if (model.Trial)
+        {
+            var reset = model.Commands.ResetTrial?.CanExecute(null) == true && model.Rows.Any(r => r.Primary);
+            var another = row.Selection.Action.Kind == "discard" && model.Rows.Any(r =>
+                !r.Selected && !r.Primary && r.Selection.Action.Kind == "discard" &&
+                model.Commands.SelectTrial?.CanExecute(r.Selection) == true);
+            return "暂时没有这项操作的分析数据。" + ((reset, another) switch
+            {
+                (true, true) => "你可以返回首选，或试打其他候选牌。",
+                (true, false) => "你可以返回首选。",
+                (false, true) => "你可以试打其他候选牌。",
+                _ => ""
+            });
+        }
         if (model.ShowSplit && model.CloudMove?.Tile != model.ReferenceMove?.Tile)
-            return "两方建议不同，目前没有足够的信息比较这两种打法。";
+            return "目前只能确认两方的建议不同，现有数据不足以判断哪种打法更合适。";
         return "";
     }
 
+    private static string Numbers(ComparisonRow row)
+    {
+        var facts = row.Facts!;
+        if (facts.Shanten == 0) return row.Play + "后能听牌" +
+            (facts.UnseenUpper is >= 0 and int waits ? $"，未见的待牌最多有{waits}张。" : "。");
+        var kinds = facts.Improvements is { IsDefault: false } items ? $"{items.Length}种有效进张" : "";
+        if (facts.UnseenUpper is not (>= 0 and int count)) return $"{row.Play}后是{Shape(facts.Shanten!.Value)}。";
+        return kinds.Length > 0 ? $"{row.Play}有{kinds}，最多{count}张。" : $"{row.Play}的进张上限为{count}张。";
+    }
+
+    private static string SameTile(string label, bool? first, bool? second) =>
+        first == null || second == null
+            ? $"双方都建议打出{label}，但缺少手切或摸切信息，无法比较出牌方式。"
+            : $"双方都选择了{label}，出牌方式不同。";
+
     public static string Compare(ComparisonModel model)
     {
-        if (!model.ShowSplit || model.CloudMove is not { } c || model.ReferenceMove is not { } a) return "";
-        var other = c.Primary ? a : c;
-        if (c.IsDiscard && a.IsDiscard)
+        if (Alternative(model) is not { } other || model.Focus is not { } row) return "";
+        if (row.IsDiscard && other.IsDiscard)
         {
-            if (a.Tile == c.Tile && a.Selection.Action.Kind == c.Selection.Action.Kind)
-                return c.Selection.Action.Move.Tsumogiri == null || a.Selection.Action.Move.Tsumogiri == null
-                    ? $"双方都选择了{c.ShortLabel}，无法比较出牌方式。" : $"双方选择了{c.ShortLabel}，出牌方式不同。";
-            if (c.Facts?.Shanten is int x && a.Facts?.Shanten is int y)
+            if (row.Tile == other.Tile && row.Selection.Action.Kind == other.Selection.Action.Kind)
+                return SameTile(row.ShortLabel, row.Selection.Action.Move.Tsumogiri, other.Selection.Action.Move.Tsumogiri);
+            if (row.Facts?.Shanten is >= 0 and int x && other.Facts?.Shanten is >= 0 and int y)
             {
-                var shape = x == y ? $"两种打法都是{Shape(x)}。" : $"{c.Play}后为{Shape(x)}，{a.Play}后为{Shape(y)}。";
-                if (x == y && c.Facts.UnseenUpper is >= 0 and int p && a.Facts.UnseenUpper is >= 0 and int q)
-                    shape += p == q ? "两种打法的进张上限相同。" :
-                        $"{(p > q ? c : a).Play}的进张上限比{(p > q ? a : c).Play}多{Math.Abs(p - q)}张。";
-                return shape + other.Effect +
-                    string.Concat(other.Risks.Where(r => r.Declared == true || r.Level == "高危").Select(r => r.Safety));
+                string description;
+                if (x != y)
+                    description = Outcome(row, false) + Outcome(other, false) + "两种打法的向听数不同，不能直接比较进张上限。";
+                else if (row.Facts.UnseenUpper is >= 0 && other.Facts.UnseenUpper is >= 0)
+                    description = "按整手牌计算，" + Numbers(row) + Numbers(other);
+                else
+                    description = "缺少完整的进张数据，无法比较两种打法的进张上限。";
+                return description + other.Effect + Threats(other);
             }
+            if (row.Facts?.Shanten != null || other.Facts?.Shanten != null)
+                return $"缺少{(row.Facts?.Shanten == null ? row : other).Play}后的向听数，无法比较两种打法的进张上限。";
         }
-        if (other.Effect.Length > 0 && !model.Explanation.Contains(other.Effect))
-            return other.Effect;
-        return model.Focus?.Facts == null && Reason(model) == null && model.Explanation.Length > 0
-            ? "" : "目前没有足够的信息比较这两种打法。";
+        if (other.Effect.Length > 0 && !model.Explanation.Contains(other.Effect)) return other.Effect;
+        return model.Explanation.StartsWith("目前只能确认") ? "" : "现有数据不足以判断哪种打法更合适。";
     }
 
     private static string LockedWait(ComparisonModel model)
@@ -148,7 +236,7 @@ internal static class ComparisonCopy
         return string.Concat(parts);
     }
 
-    public static (string Safety, string Basis) Risk(string seat, bool? ready, GameAction? action, SeatRisk? risk)
+    public static (string Safety, string Basis) Risk(string seat, bool? ready, GameAction? action, SeatRisk? risk, State state, int index)
     {
         if (action is not { Kind: "discard" or "riichi", Move.Tile: { } tile }) return ("", "");
         var name = TileLabel.Describe(tile).Name;
@@ -156,21 +244,28 @@ internal static class ComparisonCopy
         var evidence = risk?.RiverEvidence;
         var safe = risk?.Text == "现物";
         var level = risk?.Text switch { "高危" => "较高", "中危" => "中等", "低危" => "较低", _ => null };
+        var family = tile.Base[0] == '5' ? TileLabel.Describe(new Tile(tile.Base)).Name + "（含赤五）" : name;
         var safety = safe ? $"{intro}{name}是{seat}的现物。" :
-            level != null ? $"{intro}系统估计打出{name}时向{seat}放铳的风险{level}。" :
+            level != null ? $"{intro}如果打出{name}，系统估计你向{seat}放铳的风险{(level == "中等" ? "为" : "")}{level}。" :
                 $"{intro}目前无法判断打出{name}时向{seat}放铳的风险。";
         // The exact defence fact and the model's estimate are separate signals.
+        var oneDiscard = state.Discards[index].Count(d => d.Tile.Base == tile.Base) == 1 &&
+            state.Discards[index].Any(d => d.Tile == tile);
         var basis = evidence switch
         {
-            { } s when safe && s.Contains("该家曾舍同种牌") => $"{seat}此前打出过与{name}同种的牌。",
+            { } s when safe && s.Contains("该家曾舍同种牌") =>
+                oneDiscard ? $"{seat}已经打过一张{name}。" : $"{seat}此前打出过与{name}同种的牌。",
             { } s when safe && s.Contains("该家立直后同种牌已通过") =>
-                $"{seat}立直后，已有同种牌通过，未被{seat}荣和。",
-            { } s when !safe && s.Contains("未确认现物") => $"{name}尚未确认为{seat}的现物。",
+                $"{seat}立直后，已经有人打出过与{name}同种的牌，{seat}当时没有荣和。",
+            { } s when !safe && s.Contains("未确认现物") => $"目前还不能确认{name}是{seat}的现物。",
             _ => ""
         };
         if (evidence != null && System.Text.RegularExpressions.Regex.Match(evidence,
             @"同种牌已知可见([0-4])张（含手牌）") is { Success: true } count)
-            basis += $"计入手牌，与{name}同种的牌已知可见{count.Groups[1].Value}张。";
+            basis += count.Groups[1].Value == "2" && oneDiscard && state.Hand.Count(t => t?.Base == tile.Base) == 1 &&
+                state.Hand.Contains(tile) && safe && evidence.Contains("该家曾舍同种牌")
+                ? $"算上你手里的这张，一共能看到两张{name}。"
+                : $"算上你手里的牌，目前能看到{count.Groups[1].Value}张{family}。";
         if (!safe && level != null && risk?.Estimate?.Contains("中张无筋") == true)
             basis += $"{name}是无筋中张，系统估计风险时已考虑这一点。";
         return (safety, basis);

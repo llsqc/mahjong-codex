@@ -1,6 +1,6 @@
 # TASK-417 第35批 逐巡复盘标题尾部短语换行
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 TASK-416
@@ -19,3 +19,9 @@ features，遵循 docs/review-title-scope.md 和 management/orders/TASK-417.json
 ## 进度
 
 依赖已验收，按第35批授权登记。
+
+本树 scratch/base 保留改前，scratch/art 为候选，scratch/sdk、tmp、packages、local.config 隔离工具配置，scratch/joint-* 保留合成验证与定向图。
+
+生产 1c81309，探针 884d911。离线 Release 与 --layout 通过，四档及1120外窗对应内容区、两档 DPI 和两组计数共20组坐标见 reports/TASK-417/README.md，交接 progress/handoffs/TASK-417.md。待指定同包复核。
+
+第35批功能线正式验收完成。开发 e15bd2d15e48b17c6cf09d4a36677cf941e29a26，features、visual、qa 同包 PASS。accept 通过，合并后三项定向复测全部通过，20组标题坐标均同行，证据见本卡交接和同 SHA 审核报告。

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>../../scratch/compare/obj/</BaseIntermediateOutputPath>
+    <BaseOutputPath>../../scratch/compare/bin/</BaseOutputPath>
+  </PropertyGroup>
+</Project>

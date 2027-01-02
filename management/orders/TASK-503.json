@@ -1,0 +1,1 @@
+{"route":"desktop","goal":"第四阶段完整交付的本巡说明、分歧取舍、试打、风险、鸣牌立直、去重与原位查词接入，按 docs/full-delivery-scope.md 组织定向复验，不改宿主、契约及推理。","paths":["dotnet/src/Desktop/Comparison/","dotnet/src/Desktop/MainPanel/"],"ui":true,"reviews":["visual","qa"]}

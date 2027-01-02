@@ -1,0 +1,9 @@
+{
+  "task": "TASK-503",
+  "sha": "595f16c94c3e838c6e81ffe3b17263dabb398ba1",
+  "reviewer": "visual",
+  "result": "PASS",
+  "checks": "Compare --window 43 项通过，交付版六档试打、查词与布局通过。",
+  "untested": "系统 125% 原生边框、实机、真实推理、实际输入法及全测。",
+  "report": "management/reviews/visual/TASK-503/595f16c94c3e838c6e81ffe3b17263dabb398ba1.md"
+}

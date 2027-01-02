@@ -1,6 +1,8 @@
-# 项目进度 · 第36批本地构建验收
+# 项目进度 · 第37批许可、隐私与发行规范
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
+
+第37批 [TASK-707](../reports/TASK-707/README.md) 本地验收通过。[许可范围](../NOTICE)、[第三方组件](../THIRD_PARTY_NOTICES.md)、[隐私](../PRIVACY.md)、[发行流程](../RELEASE.md)及 Apache-2.0 正文随统一版交付。[一级复核](../management/reviews/control/TASK-707/DEV37.md)确认 526 项，未推送或发布。
 
 第36批 [TASK-706](../reports/TASK-706/README.md) 在本地完成 [Windows x64 一键构建](../migration/package/Build.md)。构建入口、依赖缓存、dist 和历史归档分离。未改产品功能，尚未推送。线上空缓存及离线复建范围见[一级验收](../management/reviews/control/TASK-706/b9842189d9ea024be64d1c3838df482721e2dee6.md)。
 

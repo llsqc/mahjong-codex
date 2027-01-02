@@ -1,6 +1,6 @@
 # TASK-708 中文项目首页与初次使用指南
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 release
 依赖 TASK-707
@@ -38,4 +38,4 @@ management/orders/TASK-708.json，纯文档，非客户端 UI。只用指定合�
 
 ## 进度
 
-待指派。
+已核对绑定，正在核对合成素材与统一版实际行为。

@@ -1,0 +1,9 @@
+{
+  "task": "TASK-505",
+  "sha": "dce1f4b79317c900d4c1b92678fff7f29d9f7e64",
+  "reviewer": "desktop",
+  "result": "FAIL",
+  "checks": "第二包第33项未立直时过牌与同牌碰错误断言解除时间，退回原卡。清单523/523，旧断言31/31，查词5/5。",
+  "untested": "真实房规、实机、物理输入、整页视觉",
+  "report": "management/reviews/desktop/TASK-505/dce1f4b79317c900d4c1b92678fff7f29d9f7e64.md"
+}

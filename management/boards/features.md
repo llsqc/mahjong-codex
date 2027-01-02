@@ -18,3 +18,4 @@
 | [TASK-411 联合推理失败排查与持续接收](../../tasks/TASK-411.md) | P0 | DONE | feat-411 | - |
 | [TASK-412 练习按实际操作结束决策](../../tasks/TASK-412.md) | P0 | DONE | feat-412 | - |
 | [TASK-413 第四阶段中期三词查阅与双巡联通](../../tasks/TASK-413.md) | P0 | DONE | feat-413 | TASK-412 |
+| [TASK-414 第32批分析正文排版与本巡标题](../../tasks/TASK-414.md) | P0 | READY | - | TASK-413 TASK-503 |

@@ -9,4 +9,4 @@
 | [TASK-502 图形练习牌面与复盘标记](../../tasks/TASK-502.md) | P0 | DONE | desktop502 | - |
 | [TASK-503 中期对比区建议、分歧、试打与风险说明](../../tasks/TASK-503.md) | P0 | DONE | desktop503 | - |
 | [TASK-504 知识库牌组、支付表和同巡比较 M1](../../tasks/TASK-504.md) | P0 | DONE | desktop504 | - |
-| [TASK-505 桌面比较及顺位文案终审](../../tasks/TASK-505.md) | P0 | READY | - | TASK-504 |
+| [TASK-505 桌面比较及顺位文案终审](../../tasks/TASK-505.md) | P0 | ASSIGNED | desktop505 | TASK-504 |

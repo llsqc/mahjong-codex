@@ -254,7 +254,7 @@ public sealed partial class PracticePane
         if(frame.Dora.Length>0) caption.Text+="      宝牌指示  "+string.Join("  ",frame.Dora.Select(t=>MoveText(PracticeText.TileName(t))));
     }
 
-    void ReviewDesk(BoardFrame frame,PracticeDiscard? play=null,PracticeDetail? detail=null)
+    void ReviewDesk(BoardFrame frame,PracticeDiscard? play=null,PracticeDetail? detail=null,bool rebuilt=false)
     {
         CloseBrief();
         progress.Visibility=Visibility.Visible;
@@ -275,7 +275,7 @@ public sealed partial class PracticePane
         {
             var summary=Text("");
             var host=new QuantityPanel { Children={summary} };
-            LinkWords(summary,ReviewCopy(play,detail),host,true);
+            LinkWords(summary,ReviewCopy(play,detail,rebuilt),host,true);
             area.Children.Add(Panel(Text(ReviewTitle(play),"Heading"),host,
                 Text("匹配只表示收到了同巡参考。分歧包括不同的舍牌和同牌的不同出法，不能据此判断对错。","Caption")));
         }

@@ -87,15 +87,20 @@ static partial class WindowCheck
                 search.RaiseEvent(args);
                 await Task.Delay(200);
             }
+            var extra=Descendants(pane).OfType<Expander>().Where(e=>e.IsVisible).ToArray();
+            foreach(var section in extra) section.IsExpanded=true;
+            await Task.Delay(200);
             double first=await Move();
             await Task.Delay(500);
             CheckPosition("manual",first);
-            Press("相关术语　筋");
+            bool modern=Descendants(pane).OfType<Button>().Any(b=>Equals(b.Content,"没有现物时怎么看筋？"));
+            Press(modern?"没有现物时怎么看筋？":"相关术语　筋");
             await Task.Delay(350);
             CheckPosition("related",0,"返回对局助手");
-            Press("返回上一词");
+            Press(modern?"返回「现物」":"返回上一词");
             await Task.Delay(750);
             CheckPosition("back",first);
+            if(modern && Descendants(pane).OfType<Expander>().Any(e=>e.IsVisible && !e.IsExpanded)) throw new Exception("lost expander");
             if(search.Text!="现") throw new Exception("lost query");
             Press("返回对局助手");
             await Task.Delay(300);

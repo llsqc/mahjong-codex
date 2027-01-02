@@ -180,13 +180,13 @@ public sealed partial class ClientPages
     static bool Expected(Exception e)=> e is IOException or InvalidDataException or ArgumentException or
         UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException or
         System.ComponentModel.Win32Exception or FormatException or OverflowException or KeyNotFoundException;
-    static void Try(TextBlock status,System.Action work)
+    static void Try(TextBlock status,System.Action work,string? error=null)
     {
-        try { work(); }
+        try { status.Text=""; work(); }
         catch(Exception e) when(Expected(e))
         {
-            status.Text=e is IOException or UnauthorizedAccessException ?
-                "无法读写本机文件。请检查文件位置和目录权限。导出时会保留同名文件。" : "无法完成这项操作。请核对文件路径、练习记录和局巡范围后重试。";
+            status.Text=error??(e is IOException or UnauthorizedAccessException ?
+                "无法读写本机文件。请检查文件位置和目录权限。" : "无法完成这项操作。请核对文件路径、练习记录和局巡范围后重试。");
         }
     }
 
@@ -201,7 +201,7 @@ public sealed partial class ClientPages
             exe.Text=setup.Exe??"";
             logs.Text=setup.Logs??"";
             discover.IsChecked=setup.Discover;
-        });
+        },"无法读取 Akagi 设置。请检查设置文件和目录权限。");
         string? Value(TextBox box)=>string.IsNullOrWhiteSpace(box.Text)?null:box.Text.Trim();
         AkagiSetup Read()=>new(Value(exe),Value(logs),discover.IsChecked==true);
         return Card("Akagi 路径",Label("程序位置用于启动原版 Akagi，logs 目录用于查找练习会话。留空的项目会使用默认位置。"),
@@ -212,13 +212,18 @@ public sealed partial class ClientPages
                 var d=new Microsoft.Win32.OpenFolderDialog{Title="选择 logs 目录"};
                 if(d.ShowDialog(window)==true)logs.Text=d.FolderName;
             })),discover,
-            Row(Button("保存设置",()=>Try(status,()=>{Read().Save(home);status.Text="设置已保存。请返回对局助手，刷新会话后选择本次练习。";}),true),
+            Row(Button("保存设置",()=>Try(status,()=>{
+                var setup=Read();
+                setup.Save(home);
+                status.Text=setup.Discover ? "设置已保存。请回到“对局助手”，刷新并选择本次练习。" :
+                    "设置已保存。请回到“对局助手”，点击“选文件”手动选择本次练习的日志。";
+            },"未能保存 Akagi 设置。请检查路径和设置目录的写入权限后重试。"),true),
                 Button("启动完整 Akagi",()=>Try(status,()=>{
                     var setup=Read();
                     var path=setup.Resolve(home);
                     if(MessageBox.Show(window,path,"确认启动原版 Akagi",MessageBoxButton.OKCancel,MessageBoxImage.Question,
                         MessageBoxResult.Cancel)==MessageBoxResult.OK)
                         status.Text=setup.Launch(home)?"已启动原版 Akagi。":"原版 Akagi 已在运行。";
-                }))),status);
+                },"未能启动 Akagi。请检查程序位置和访问权限。"))),status);
     }
 }

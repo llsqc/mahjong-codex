@@ -1,6 +1,6 @@
 # TASK-415 第33批 M1 麻将知识库与复盘文案
 
-状态 ASSIGNED
+状态 ACTIVE
 优先级 P0
 模块 ui
 依赖 TASK-414

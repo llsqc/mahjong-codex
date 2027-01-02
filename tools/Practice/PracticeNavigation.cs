@@ -112,6 +112,9 @@ public sealed partial class PracticePane
         progress.Maximum = Math.Max(1,indices.Length);
         progress.Value = indices.Length == 0 ? 0 : position+1;
         caption.Text = $"逐巡复盘     /     {(game == null ? "无法打开" : summary)}";
+#if UNIFIED
+        if(caption.Parent is QuantityPanel header) header.Track(caption,caption.Text);
+#endif
         string hint=filter.SelectedIndex==2 ? " "+PracticeReview.IssueScope : "";
         if (game == null || indices.Length == 0)
         {
@@ -146,6 +149,7 @@ public sealed partial class PracticePane
             };
             info.Text=$"{result} · 本局第{turn}次舍牌 · {progressText}。"+hint;
             if(game.LivePlays is int live && i>=live) info.Text+="本巡由日志重建，无法确认建议当时的首次显示时间。";
+            if(info.Parent is QuantityPanel location) location.Track(info,info.Text);
             return;
         }
 #endif

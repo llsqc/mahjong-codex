@@ -86,7 +86,7 @@ public sealed partial class PracticePane
             var library=LibraryButton(review);
             DockPanel.SetDock(library,Dock.Right);
             heading.Children.Add(library);
-            heading.Children.Add(caption);
+            heading.Children.Add(review ? new QuantityPanel { Children={caption} } : caption);
             desk.Children.Add(heading);
         }
         progress.Visibility=Visibility.Collapsed;
@@ -98,7 +98,7 @@ public sealed partial class PracticePane
             desk.Children.Add(area);
             area.Children.Add(Panel(Text("还没有完整的练习记录","Heading"),
                 Text("完成练习后，可以在这里逐巡查看自己的舍牌和 Akagi 的建议。中途退出的对局可在下方查找临时记录。","Caption")));
-            desk.Children.Add(info);
+            desk.Children.Add(new QuantityPanel { Children={info} });
             if(RecoveryTools!=null) desk.Children.Add(RecoveryTools());
             return;
         }

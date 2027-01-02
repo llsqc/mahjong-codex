@@ -10,7 +10,7 @@ namespace MahjongCodex.Practice;
 internal sealed class QuantityPanel : StackPanel
 {
     static readonly Regex Amount=new(
-        @"[多少]?[+\-−]?[0-9]+(?:[,，][0-9]{3})*(?:\.[0-9]+)?(?:张|种|点|番|符|次|巡|局|场|枚|家|人|本场|向听|毫秒|秒|分钟|ms|%|％)");
+        @"[多少]?[+\-−]?[0-9]+(?:[,，][0-9]{3})*(?:\.[0-9]+)?(?:张|种|点|番|符|次|条|巡|局|场|枚|家|人|本场|向听|毫秒|秒|分钟|ms|%|％)");
     readonly List<(TextPointer First,TextPointer Last)> spans=[];
     double width;
 

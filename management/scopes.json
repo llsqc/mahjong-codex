@@ -148,6 +148,7 @@
       "qa/",
       "migration/package/"
     ],
+    "exceptions": { "TASK-706": ["build.cmd", ".gitignore"] },
     "enabled": true
   }
 }

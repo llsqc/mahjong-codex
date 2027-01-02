@@ -1,6 +1,6 @@
 # TASK-709 发行候选离线复建和静态验收
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 release
 依赖 TASK-708
@@ -38,4 +38,4 @@ qa，integration/qa，control 独立复核。
 
 ## 进度
 
-待指派。
+已复建并完成非窗口定向核验。526 项、10 个异常与基准探针及文档检查通过。公开前风险见 reports/TASK-709/README.md。QA 73bca31 与 control c0e84f1 通过，accept 核对 80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7。预合并后复跑 package.py、screen.py 和独立比对，主包与同源复建包 526/526 文件一致。窗口及回退证据见一级报告。仅本地验收，未授权公开。

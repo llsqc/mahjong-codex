@@ -111,9 +111,6 @@ public sealed partial class PracticePane
         next.IsEnabled = position + 1 < indices.Length;
         progress.Maximum = Math.Max(1,indices.Length);
         progress.Value = indices.Length == 0 ? 0 : position+1;
-#if UNIFIED
-        if(desk!=null) caption.FontSize=20;
-#endif
         caption.Text = $"逐巡复盘     /     {(game == null ? "无法打开" : summary)}";
         string hint=filter.SelectedIndex==2 ? " "+PracticeReview.IssueScope : "";
         if (game == null || indices.Length == 0)
@@ -137,7 +134,7 @@ public sealed partial class PracticePane
         else
 #endif
         board.Present(PracticeFrames.Review(game,i));
-        string result = r == null ? $"第{p.Hand}局" : PracticeReview.Round(r,game.Self);
+        string result = r == null ? $"第{p.Hand}局" : PracticeReview.Round(r,game.Self).TrimEnd('。');
 #if UNIFIED
         if(desk!=null)
         {

@@ -1,12 +1,12 @@
 # 第一次使用 MahjongCodex
 
-适用于 Windows x64 统一日志版。可以只查词，也可以连接本人获准的四人 AI 练习。请先阅读[隐私说明](../PRIVACY.md)。
+适用于 Windows x64 统一日志版。可以只查词，也可以连接本人获准的雀魂网页四人 AI 练习。请先阅读[隐私说明](../PRIVACY.md)。
 
 ## 构建与启动
 
 1. 准备可信、干净的 Git 克隆，确认包含本指南和根目录的 `build.cmd`。使用 Windows x64、系统自带的 Windows PowerShell 5.1 和 PATH 中的 Git for Windows，建议预留 4 GB 空间。
 2. 在仓库根目录打开 64 位 PowerShell，运行 `.\build.cmd`。首次默认联网获取构建依赖，无需预装 .NET、Python 或 PowerShell 7。离线准备见[构建说明](../migration/package/Build.md#离线构建)。
-3. 只使用返回码为 0 的本次输出。脚本已核对目录和 ZIP。记下构建提交和输出的 ZIP SHA-256，分开保存。打开 `dist` 下本次新目录，直接双击 `MahjongCodex.exe`，不加参数。不要单独移动 EXE。
+3. 构建结束后立即在 PowerShell 输入 `$LASTEXITCODE` 查看返回码。只使用返回码为 0 的本次输出。脚本已核对目录和 ZIP。记下构建提交和输出的 ZIP SHA-256，分开保存。打开 `dist` 下本次新目录，直接双击 `MahjongCodex.exe`，不加参数。不要单独移动 EXE。
 
 **如果使用 ZIP**，先在 PowerShell 里输入 `Get-FileHash -Algorithm SHA256 -LiteralPath '完整的 ZIP 路径'`，将引号内文字替换为实际路径。核对结果与独立保存的可信摘要，不能仅凭同目录的 `.zip.sha256` 判断来源。来源不明或摘要不符就停用。核对通过后，右键 ZIP 选“全部解压”，解到新的、仅本人可读写的目录，再打开其中的 `MahjongCodex.exe`。完整复验和旧版回退见[发行检查](../RELEASE.md)。
 
@@ -16,7 +16,7 @@
 
 ## 连接一场练习
 
-准备另行安装的原版 Akagi，确认它正在记录本人本次四人 AI 练习的 `inspector.jsonl`。只打开网页不会生成这种日志。**先不要发牌。**
+本包不含 [原版 Akagi 程序和模型](../THIRD_PARTY_NOTICES.md#包外依赖)。请另行安装原版 Akagi，确认它正在记录本次练习的 `inspector.jsonl`。助手读取日志，无需 Chrome 扩展。只打开网页不会生成这种日志。**先不要发牌。**
 
 在“对局助手”选“四人东风”或“四人半庄”，与练习桌一致。每场都要核对分析方式。选好后从列表或手动选择本场日志。
 

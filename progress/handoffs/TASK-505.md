@@ -1,0 +1,14 @@
+# TASK-505 · REVIEW 交接
+
+- desktop505，dev/task-505，基线 40c5b53，实现 98a5f0079a4717ea6734f2854d7dd9cb0ce51e28。按第34批授权只改 ComparisonCopy 与 HomeModel 的展示文案、Desktop.Tests 内对应断言、本卡探针及文档。无接口、功能、策略、词库、依赖变化。
+- 18项终稿、条件、理由、实测与复跑见 reports/TASK-505/README.md。Release 211 单例由基线失败改为1/1通过，旧504定向81/81，505离屏23/23、含窗31/31。只用合成输入。未验联合包、正式宿主及完整视觉，等二级和 visual、qa 独立复核。
+- 本树 scratch/home、scratch/packages 为隔离环境，scratch/m1、scratch/copy 为探针及证据。另保留 scratch/*.txt、dotnet/src/{Desktop,Domain,Parity,Strategy,Tiles}/{bin,obj} 及 dotnet/tests/Desktop.Tests/{bin,obj}。本次合计约83.6 MiB，无清理。原 M1-2 与回退包未触及，双版本核对归上级。
+- 已停在 REVIEW，未合并或推送。
+
+## desktop 二级复验
+
+开发 SHA dce1f4b79317c900d4c1b92678fff7f29d9f7e64，audit 9 路径，已核 reports/TASK-505/README.md 22–39 全18行及展示代码。基线 40c5b53，生产只改 ComparisonCopy 和 HomeModel。Desktop.Tests 中 211 的示例确实指定试打，核对打点隐藏与精确顺位。未改策略和数据。
+
+本线 scratch/review505 用 git archive 导出开发提交的相关项目，按报告离线 Release 复跑。211 指定单例 1/1，504 离屏 81/81，505 离屏 23/23、持锁合成窗 31/31（含离屏）。见 211.txt、m1.txt、off.txt、window.txt、scratch/copy/{ready,call,ron,narrow}.png。人工核对 1120 碰牌和 580 窄窗 125% 内容布局，实际 175% DPI，顺位与点数同排。额外 tests/Probe/Compare.csproj 合成展示检查对照 scratch/final505/base.txt 与 scratch/review505/extra.txt，8 组持点、6 组动作。本人同分待定，缺分未知，上方并列按最近更高分计算，首位无差距。立直和默听同牌互换仅说明另一选择，放弃荣和先讲临时振听。额外样本为展示分支注入，不作合法牌理验证。
+
+待一级协调同包复验，未验最终宿主、完整视觉、物理输入及真实环境。保持 REVIEW，未 accept、未合入。

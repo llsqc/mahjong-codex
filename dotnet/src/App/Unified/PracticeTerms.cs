@@ -1,0 +1,166 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using Entry=MahjongCodex.Practice.MahjongTerms.Entry;
+using static MahjongCodex.Practice.MahjongTerms;
+
+namespace MahjongCodex.Practice;
+
+public sealed partial class PracticePane
+{
+    readonly StackPanel brief=new();
+    Hyperlink? anchor;
+    IInputElement? origin;
+    double originOffset;
+    MahjongCodex.Domain.DecisionKey? termTurn;
+    bool reading,fromReview;
+    static readonly (string Word,Entry Term)[] vocabulary=ById.Values.SelectMany(t=>
+        t.Name switch
+        {
+            "赤宝牌"=>new[]{t.Name,"赤五"},
+            "向听数"=>new[]{t.Name,"向听"},
+            "副露"=>new[]{t.Name,"鸣牌"},
+            "未见进张上限"=>new[]{t.Name,"进张上限"},
+            _=>new[]{t.Name}
+        },(term,word)=>(Word:word,Term:term)).OrderByDescending(x=>x.Word.Length).ToArray();
+
+    ScrollViewer? PageScroll()
+    {
+        var tabs=(TabControl)owner.FindName("Surface");
+        return tabs.Template?.FindName("Scroll",tabs) as ScrollViewer;
+    }
+
+    void CloseBrief(bool focus=false)
+    {
+        brief.Children.Clear();
+        if(brief.Parent is StackPanel parent) parent.Children.Remove(brief);
+        if(focus) anchor?.Focus();
+        anchor=null;
+    }
+
+    void ResetReading()
+    {
+        CloseBrief();
+        termTurn=null;
+        trail.Clear();
+        origin=null;
+        reading=false;
+        Content=desk;
+    }
+
+    void TermKey(KeyEventArgs e)
+    {
+        if(e.Key!=Key.Escape) return;
+        if(reading)
+        {
+            if(composing || categories.IsDropDownOpen) return;
+            Back();
+        }
+        else if(anchor!=null) CloseBrief(true);
+        else return;
+        e.Handled=true;
+    }
+
+    Button LibraryButton(bool review)
+    {
+        var button=Button("麻将知识库",()=>{});
+        button.Click+=(_,_)=>OpenLibrary(button,null,review);
+        return button;
+    }
+
+    void ToggleBrief(StackPanel host,Hyperlink link,Entry term,bool review)
+    {
+        bool toggle=anchor==link;
+        CloseBrief();
+        if(toggle || reading) return;
+        anchor=link;
+        var actions=new WrapPanel();
+        actions.Children.Add(Button("收起",()=>CloseBrief(true)));
+        if(review && !Busy) actions.Children.Add(Button("查看完整词条",()=>OpenLibrary(link,term,true)));
+        brief.Children.Add(Panel(Text(term.Name,"Heading"),Text(term.Definition+term.Limit),actions));
+        host.Children.Add(brief);
+    }
+
+    // Use a text flow rather than a row of buttons so words wrap with the source sentence.
+    internal FrameworkElement TermText(string value)
+    {
+        var host=new StackPanel();
+        var body=new TextBlock{TextWrapping=TextWrapping.Wrap};
+        host.Children.Add(body);
+        LinkWords(body,value,host,false);
+        return host;
+    }
+
+    void LinkWords(TextBlock block,string value,StackPanel host,bool review)
+    {
+        var previous=brief.Parent==host ? anchor?.Tag as Entry : null;
+        block.Text=value;
+        block.Inlines.Clear();
+        var seen=new HashSet<string>();
+        int start=0;
+        for(int i=0;i<value.Length;)
+        {
+            var (word,term)=vocabulary.FirstOrDefault(pair=>value.AsSpan(i).StartsWith(pair.Word,StringComparison.OrdinalIgnoreCase));
+            if(term==null) { i++; continue; }
+            // Single-character terms are ambiguous in prose. Require a move or counting context.
+            if(word.Length==1 && !SingleWord(value,i,word[0])) { i++; continue; }
+            if(seen.Add(term.Id))
+            {
+                // A leading empty run keeps the first hyperlink inside WPF text ranges.
+                if(i>start || i==0) block.Inlines.Add(new Run(value[start..i]));
+                var line=new TextDecoration{Location=TextDecorationLocation.Underline,
+                    Pen=new Pen(Ink("#639784"),1){DashStyle=DashStyles.Dot},
+                    PenThicknessUnit=TextDecorationUnit.Pixel};
+                var link=new Hyperlink(){
+                    Tag=term,Focusable=true,Foreground=Ink("#116347"),TextDecorations=new(){line},
+                    ToolTip="查看“"+term.Name+"”的简释"};
+                link.Click+=(_,_)=>ToggleBrief(host,link,term,review);
+                if(previous==term) anchor=link;
+                block.Inlines.Add(link);
+                link.Inlines.Add(new Run(value.Substring(i,word.Length)));
+                start=i+word.Length;
+            }
+            i+=word.Length;
+        }
+        block.Inlines.Add(new Run(value[start..]));
+        if(previous!=null && !seen.Contains(previous.Id)) CloseBrief();
+    }
+
+    static bool SingleWord(string text,int i,char word)
+    {
+        if(text.Length==1) return true;
+        char next=i+1<text.Length ? text[i+1] : ' ';
+        char prior=i>0 ? text[i-1] : ' ';
+        return word switch
+        {
+            '吃' or '碰'=>char.IsWhiteSpace(next) || char.IsPunctuation(next) ||
+                "一二三四五六七八九东南西北白发中赤牌碰杠".Contains(next) || char.IsDigit(next),
+            '番' or '符'=>char.IsDigit(prior) || "一二三四五六七八九十几".Contains(prior) || next=='数',
+            '壁'=>prior!='隔' && next!='纸',
+            _=>true
+        };
+    }
+
+    void OpenLibrary(IInputElement source,Entry? term,bool review)
+    {
+        if(Busy || reading || desk==null) return;
+        origin=source;
+        originOffset=PageScroll()?.VerticalOffset??0;
+        reading=true;
+        fromReview=review;
+        BuildLibrary(term);
+    }
+
+    void ReturnToSource()
+    {
+        trail.Clear();
+        Content=desk;
+        reading=false;
+        if(origin is Hyperlink link) link.Focus();
+        else if(origin is Button button) button.Focus();
+        origin=null;
+        PageScroll()?.ScrollToVerticalOffset(originOffset);
+    }
+}

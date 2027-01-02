@@ -1,0 +1,9 @@
+{
+  "report": "management/reviews/features/TASK-413/1813ffa3437779facf3ddad1f608cd324ce8296a.md",
+  "untested": "本线未开窗或复核联合图，待新提交复测及跨线复核。",
+  "reviewer": "features",
+  "result": "FAIL",
+  "sha": "1813ffa3437779facf3ddad1f608cd324ce8296a",
+  "task": "TASK-413",
+  "checks": "离屏联通三场、独立四项通过。当前摘要重复牌效，试打混淆，按一级联合复核反馈退回原卡。"
+}

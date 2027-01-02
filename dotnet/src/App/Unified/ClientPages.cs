@@ -1,7 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Input;
 using MahjongCodex.Desktop.MainPanel;
+using MahjongCodex.Desktop.Presentation;
 using MahjongCodex.Practice;
 
 namespace MahjongCodex.App.Unified;
@@ -23,11 +25,51 @@ public sealed partial class ClientPages
     public MainPanelWindow Window => window;
     readonly Desktop.Comparison.ComparisonView comparison;
     bool locked;
+    DisplaySnapshot displayed=new();
+
+    sealed class TrialCommand(Action<object?> execute) : ICommand
+    {
+        public event EventHandler? CanExecuteChanged { add {} remove {} }
+        public bool CanExecute(object? parameter)=>true;
+        public void Execute(object? parameter)=>execute(parameter);
+    }
+
+    void Present(DisplaySnapshot snapshot,TrialSelection? selection)
+    {
+        // A refresh may add facts or a new primary to the same decision.
+        // Only the selection can survive it, never the old advice or evidence.
+        var turn=snapshot.Turn;
+        if(selection!=null && (turn==null || selection.Key!=turn.Key ||
+            !turn.Allows(selection.Action) || selection.Action.Id==turn.Primary?.Action.Id))
+            selection=null;
+        displayed=snapshot with {Trial=selection};
+        window.Present(displayed);
+        comparison.Present(displayed);
+    }
+
+    void Trial(object? parameter,bool reset)
+    {
+        if(displayed.Turn==null || practice.DisplayClock is not {} clock) return;
+        var current=displayed.At(clock.Now);
+        if(current.Turn is not {} turn)
+        {
+            Present(current,null);
+            return;
+        }
+        if(parameter is TrialSelection selection)
+        {
+            if(selection.Key!=turn.Key || !turn.Allows(selection.Action)) return;
+            Present(current,reset ? null : selection);
+        }
+        else if(reset && parameter==null) Present(current,null);
+    }
 
     public ClientPages(string home)
     {
         this.home=home;
-        var commands=new Desktop.Presentation.DisplayCommands();
+        var commands=new DisplayCommands(
+            SelectTrial:new TrialCommand(p=>Trial(p,false)),
+            ResetTrial:new TrialCommand(p=>Trial(p,true)));
         comparison=new(commands);
         window=new(new(comparison),commands,true) { WindowStartupLocation=WindowStartupLocation.CenterScreen };
         tabs=(TabControl)window.FindName("Surface");
@@ -36,8 +78,9 @@ public sealed partial class ClientPages
             ReviewRequested=slot=>Navigate(1,slot),
             HomeRequested=()=>Navigate(0),
             RecoveryTools=RecoverTools,
-            Publish=snapshot=> { window.Present(snapshot); comparison.Present(snapshot); }
+            Publish=snapshot=>Present(snapshot,displayed.Trial)
         };
+        window.Resources["MahjongCodex.TermText"]=(Func<string,FrameworkElement>)practice.TermText;
         practice.BusyChanged+=()=>Lock(practice.Busy);
         tabs.SelectionChanged+=(_,e)=> { if(e.OriginalSource==tabs && tabs.SelectedIndex>=0 && !locked) Select(); };
         Select();
@@ -143,7 +186,7 @@ public sealed partial class ClientPages
         catch(Exception e) when(Expected(e))
         {
             status.Text=e is IOException or UnauthorizedAccessException ?
-                "读写失败。请检查文件、目录和权限，导出不会覆盖已有文件。" : "无法完成操作。请核对路径、记录和局巡范围。";
+                "无法读写本机文件。请检查文件位置和目录权限。导出时会保留同名文件。" : "无法完成这项操作。请核对文件路径、练习记录和局巡范围后重试。";
         }
     }
 
@@ -161,7 +204,7 @@ public sealed partial class ClientPages
         });
         string? Value(TextBox box)=>string.IsNullOrWhiteSpace(box.Text)?null:box.Text.Trim();
         AkagiSetup Read()=>new(Value(exe),Value(logs),discover.IsChecked==true);
-        return Card("Akagi 路径",Label("选择原版 Akagi 的程序位置或 logs 目录。留空时使用默认位置。"),
+        return Card("Akagi 路径",Label("程序位置用于启动原版 Akagi，logs 目录用于查找练习会话。留空的项目会使用默认位置。"),
             Label("程序位置"),Row(exe,Button("选择程序",()=>{
                 var d=new Microsoft.Win32.OpenFileDialog{Filter="Akagi|akagi.exe"};
                 if(d.ShowDialog(window)==true)exe.Text=d.FileName;
@@ -169,13 +212,13 @@ public sealed partial class ClientPages
                 var d=new Microsoft.Win32.OpenFolderDialog{Title="选择 logs 目录"};
                 if(d.ShowDialog(window)==true)logs.Text=d.FolderName;
             })),discover,
-            Row(Button("保存设置",()=>Try(status,()=>{Read().Save(home);status.Text="已保存，返回对局助手后刷新会话。";}),true),
+            Row(Button("保存设置",()=>Try(status,()=>{Read().Save(home);status.Text="设置已保存。请返回对局助手，刷新会话后选择本次练习。";}),true),
                 Button("启动完整 Akagi",()=>Try(status,()=>{
                     var setup=Read();
                     var path=setup.Resolve(home);
                     if(MessageBox.Show(window,path,"确认启动原版 Akagi",MessageBoxButton.OKCancel,MessageBoxImage.Question,
                         MessageBoxResult.Cancel)==MessageBoxResult.OK)
-                        status.Text=setup.Launch(home)?"已启动原版 Akagi。":"原版 Akagi已在运行。";
+                        status.Text=setup.Launch(home)?"已启动原版 Akagi。":"原版 Akagi 已在运行。";
                 }))),status);
     }
 }

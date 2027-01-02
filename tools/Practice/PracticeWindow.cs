@@ -27,7 +27,11 @@ public sealed partial class PracticePane : UserControl
     bool closed, needsPaint;
     public bool ConsoleRequested { get; private set; }
     public Session? Current { get; private set; }
-    public string Status => info.Text;
+    public string Status =>
+#if UNIFIED
+        analysisStatus ??
+#endif
+        info.Text;
     public long? SavedSlot { get; private set; }
     public long Rows { get; private set; }
     public long Responses { get; private set; }
@@ -108,7 +112,7 @@ public sealed partial class PracticePane : UserControl
             expiry.Stop();
             unmarked=null;
             Publish?.Invoke(new());
-            if(desk!=null) { caption.Text="同步中"; info.Text=""; }
+            if(desk!=null) { caption.Text="同步中"; info.Text=""; CloseBrief(); analysisStatus=null; }
             restored=true;
 #endif
             board.Present(PracticeFrames.Idle("同步中","更新牌面",""));
@@ -154,22 +158,22 @@ public sealed partial class PracticePane : UserControl
             try
             {
                 var setup = AkagiSetup.Load(home);
-                if (!setup.Discover) { info.Text = "自动发现已关闭，可手动选文件。"; return; }
+                if (!setup.Discover) { info.Text = "自动发现已关闭。请手动选择本次练习的日志文件。"; return; }
                 candidates.AddRange(setup.Sessions(home).Take(10));
                 foreach (var c in candidates)
                     source.Items.Add(new ComboBoxItem { Content =
                         $"{Path.GetFileName(Path.GetDirectoryName(c.Path))}   {c.LastWriteUtc.ToLocalTime():HH:mm:ss}", ToolTip = c.Path });
                 if (candidates.Count > 0 && (candidates.Count == 1 || candidates[0].LastWriteUtc > candidates[1].LastWriteUtc))
                     source.SelectedIndex = 0;
-                info.Text = candidates.Count == 0 ? "未发现会话。可手动选文件，或在设置中配置 Akagi。" :
-                    "按最近写入时间排列。请确认本次练习桌，连接后再发牌。";
+                info.Text = candidates.Count == 0 ? "未发现会话。请确认 Akagi 正在记录本次练习，再刷新会话。也可以手动选择日志文件。" :
+                    "会话按最近写入时间排列。请核对练习桌，连接后再发牌。";
             }
             catch (Exception ex) when (Expected(ex)) { info.Text = "无法自动发现。请手动选文件或检查 Akagi 路径。"; }
         }
         void Confirm(PracticeSource? selected, string path)
         {
             var mode = format.SelectedIndex == 0 ? "east_only" : "hanchan";
-            var choice = MessageBox.Show(owner, $"{Mode(mode)} AI 练习桌\n{path}\n\n只读新追加的一场，在本机记录手牌、参考、时延与点数。\n\n是：启用 Codex。将本人手牌、公开牌局、合法动作、计算事实和 Akagi 参考发给 Codex，消耗当前订阅额度。每个有效决策最多一次。\n否：仅连接 Akagi。\n取消：不连接。",
+            var choice = MessageBox.Show(owner, $"{Mode(mode)} AI 练习桌\n{path}\n\n助手只读取所选文件中新追加的一场练习，在本机记录手牌、参考、时延与点数。助手不会代替你操作网页。\n\n是：启用 Codex。将本人手牌、公开牌局、合法动作、计算事实和 Akagi 参考发给 Codex，消耗当前订阅额度。每个有效决策最多一次。\n否：仅连接 Akagi。\n取消：不连接。",
                 "本场是否使用 Codex 联合分析？", MessageBoxButton.YesNoCancel,MessageBoxImage.Question,MessageBoxResult.Cancel);
             if (choice is MessageBoxResult.Yes or MessageBoxResult.No)
                 _ = RunAsync(selected,path,mode,choice == MessageBoxResult.Yes ? JointAnalysis.Connect : null);
@@ -183,14 +187,14 @@ public sealed partial class PracticePane : UserControl
                 var mode=format.SelectedIndex==0?"east_only":"hanchan";
                 bool cloud=analysis.SelectedIndex==0;
                 string consent=cloud ?
-                    "将本人手牌、公开局面、合法动作、计算事实和 Akagi 参考发送给 Codex，消耗订阅额度。每个有效决策最多一次。" :
-                    "只显示原版 Akagi 建议，不调用 Codex。";
-                if(MessageBox.Show(owner,$"{Mode(mode)} AI 练习桌 · {analysis.SelectedItem}\n{path}\n\n只读新追加的一场，在本机记录手牌、参考、时延与点数。\n{consent}",
+                    "助手会把你的手牌、公开局面、合法动作、计算事实和 Akagi 参考发送给 Codex。每个有效决策最多请求一次，消耗当前订阅额度。" :
+                    "本场只显示原版 Akagi 的建议，不调用 Codex，也不消耗 Codex 订阅额度。";
+                if(MessageBox.Show(owner,$"{Mode(mode)} AI 练习桌 · {analysis.SelectedItem}\n{path}\n\n助手只读取所选文件中新追加的一场练习，在本机记录手牌、参考、时延与点数。助手不会代替你操作网页。\n{consent}",
                     "确认开始分析",MessageBoxButton.OKCancel,MessageBoxImage.Question,MessageBoxResult.Cancel)==MessageBoxResult.OK)
                     _=RunAsync(selected,path,mode,cloud ? JointAnalysis.Connect : null);
             }
             LobbyDesk(format,analysis,source,Refresh,()=> {
-                if(source.SelectedIndex<0) { info.Text="请先刷新并选择本次会话，或直接选文件。"; return; }
+                if(source.SelectedIndex<0) { info.Text="请先刷新并选择本次练习会话，或手动选择日志文件。"; return; }
                 var c=candidates[source.SelectedIndex]; ConfirmLog(c,c.Path);
             },()=> {
                 var dialog=new Microsoft.Win32.OpenFileDialog{Filter="Akagi|inspector.jsonl",CheckFileExists=true};
@@ -330,14 +334,18 @@ public sealed partial class PracticePane : UserControl
 #endif
                     board.Present(frame);
                     double prepare = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+#if UNIFIED
+                    if(desk==null)
+#endif
+                    {
                     info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + $"已读 {s.Rows} 条   ·   响应 {s.Responses} 条   ·   本批读取 {s.ReadMs:F1} ms   ·   处理 {s.ProcessMs:F1} ms   ·   准备牌面 {prepare:F1} ms";
                     if (status != null) info.Text = (s.CheckpointFailed ? "检查点写入失败 · " : "") + status;
                     else if (core) info.Text="独立引擎 · 本地 Akagi · 不调用 Codex";
+                    }
 #if UNIFIED
                     if(desk!=null)
                     {
                         ShowAnalysis(s,status,joint!=null,core,previousPending,previousFailure);
-                        if(s.CheckpointFailed) info.Text="检查点写入失败 · " + info.Text;
                     }
 #endif
                     if (s.Flow.Suggestion != null)
@@ -357,11 +365,11 @@ public sealed partial class PracticePane : UserControl
         }
         catch (System.Net.HttpListenerException)
         {
-            outcome="本机接收端口不可用，请检查是否已启动另一场分析";
+            outcome="本机接收端口不可用。请检查是否已有另一场分析正在运行。";
         }
         catch (IOException e) when (e.Message=="read_unavailable")
         {
-            outcome="未找到连续可读的牌局记录，已停止分析，游戏不受影响";
+            outcome="记录不连续，助手已停止分析。请检查所选会话和日志文件，游戏不受影响。";
         }
         catch (IOException e) when (e.Message=="core_missing")
         {
@@ -374,16 +382,16 @@ public sealed partial class PracticePane : UserControl
         }
         catch (IOException e) when (e.Message=="codex_missing")
         {
-            outcome = "未找到本机 Codex 桌面客户端，请核对安装";
+            outcome = "未找到本机 Codex 桌面客户端。请检查安装位置，或改用仅本地 Akagi。";
         }
         catch (MahjongCodex.Codex.CodexFailure e)
         {
-            outcome = $"Codex 预检失败（{e.Code}），未开始联合分析";
+            outcome = $"Codex 预检失败（{e.Code}）。本场未开始联合分析，请检查客户端或选择仅本地 Akagi。";
         }
         catch (Exception e) when (Expected(e))
         {
-            outcome = e is OperationCanceledException ? "已停止或超时，请在逐巡复盘中查看未完成记录" :
-                "连接已停止，请检查未完成记录和原日志";
+            outcome = e is OperationCanceledException ? "本场已停止或超时。请在逐巡复盘的“记录恢复与明细”中查看未完成记录。" :
+                "连接已停止。请核对原日志，并在逐巡复盘中查看未完成记录。";
         }
         finally
         {
@@ -402,7 +410,7 @@ public sealed partial class PracticePane : UserControl
         if (saved != null) { if(ReviewRequested==null) History(saved); else ReviewRequested(saved); }
         else
         {
-            Reset(Mode(format),outcome,"请从下一场重新连接");
+            Reset(Mode(format),outcome,"请在下一场开始前重新连接。");
             controls.Children.Add(Button("返回首页",Lobby,true));
         }
     }

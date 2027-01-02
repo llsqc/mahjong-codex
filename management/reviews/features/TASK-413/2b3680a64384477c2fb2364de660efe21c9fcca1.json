@@ -1,0 +1,9 @@
+{
+  "task": "TASK-413",
+  "sha": "2b3680a64384477c2fb2364de660efe21c9fcca1",
+  "reviewer": "features",
+  "result": "FAIL",
+  "checks": "退回。视觉线发现冷启动返回按钮被卷走，本线独立复现两档均失败。先前阶段检查保留在报告，但未覆盖冷启动布局稳定后的按钮位置。",
+  "untested": "系统输入法、125%、完整视觉对照、便携 exe 启动与回退、真实对局和真实推理。仅本卡功能复核。",
+  "report": "management/reviews/features/TASK-413/2b3680a64384477c2fb2364de660efe21c9fcca1.md"
+}

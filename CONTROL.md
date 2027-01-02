@@ -4,16 +4,17 @@
 
 ## 当前交接快照
 
-- 2027-01-03 02:43（本机 UTC+8），一级复核全文。[第39批第四阶段](docs/batch39.md) TASK-709 本地候选验收通过，未批准公开。复用 QA 和原三级，验收材料 80fdbca、QA 44ba81f、一级整合 b12b2ef。三级已停工解绑，收回派单，六冻结不变。此次分发及离线开窗授权到期。main 与上次确认的 GitHub 仍为 [PR #9](https://github.com/llsqc/mahjong-codex/pull/9) 6cbdde7，本次未刷新远端。总控、QA、dev/task-706 至 709 含本地成果。未推送、未发 PR、未打标签或发布，无在派任务。
-- [一级复核](management/reviews/control/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md)与[草稿](reports/TASK-709/RELEASE-DRAFT.md)。只用固定 553544e 的原始 scratch/p39/dist/MahjongCodex-20270103-023201-74820c09e8.zip，SHA-256 12BB88DD6652F154CE490DA1A724B62F450EC6D82D8ED354389101CA3BD38943。独立复建包内 526 项一致。隔离副本无参数启动、输入查词、合成日志练习、复盘、回退第37批、返回新包验证通过，证据在总控树 scratch/p39/scratch。管理 check、verify、Git 差异检查通过。未验净机、外部程序、真实日志、游戏和推理。草稿 v0.1.0-rc.1 与程序内嵌 1.0.0+提交号不同。公开前核对版本、签名、历史身份和路径披露、微软及其他授权条件，变更后重验。推送、发布、真实对局待单独确认。
+- 2027-01-03 03:03（本机 UTC+8），一级复核全文。[第40批](docs/batch40.md) TASK-710 本地验收通过。复用 QA 与原三级，内部构建 e1a1b9c、材料 1efc612、QA e8db5ff、整合 a0650ad。三级已停工解绑，收回派单，六冻结不变。本次分发和启动查词授权已结束。main 与上次确认的 GitHub 仍为 [PR #9](https://github.com/llsqc/mahjong-codex/pull/9) 6cbdde7，未刷新远端。总控、QA 和 dev/task-706 至 710 未同步。未推送、未开 PR、未打标签、未发布。
+- [一级验收](management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md)与[本地发行草稿](reports/TASK-710/RELEASE-DRAFT.md)。主候选只认总控树 scratch/p40/dist/MahjongCodex-v0.1.0-rc.1-local2-20270103-025505-cfbec7cb57.zip 与 scratch/MahjongCodex-v0.1.0-rc.1-source.bundle。匿名根 8d35cbef2112483380ac0afce31e20a9076445da 与内部历史无父子关系，bundle 已从新目录克隆。两次离线构建 526 项一致。16 项产品版本 v0.1.0-rc.1 加匿名 SHA，数字文件版本 0.1.0.1。实测隔离启动、查词和退出。未验净机、新版合成练习回退、真实对局和推理。微软组件签名不覆盖未签名的项目。管理 check、verify 及差异检查通过。
+- 第39批 [TASK-709](docs/batch39.md) 核验 80fdbca、QA 44ba81f、整合 b12b2ef。[当时的一级验收](management/reviews/control/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md)记录原工程 553544e 旧包，限内部回退。合成日志练习、复盘与第37批隔离切换已验。其来源、版本和摘要不代表第40批。
 - 第38批 [TASK-708](docs/batch38.md) 开发 9b26497，QA 2a2842f、整合 7830964。[项目首页](README.md)、[使用指南](docs/usage.md)、贡献指南、变更记录及 Issue / PR 模板见[一级审核](management/reviews/control/TASK-708/9b26497f5aea33b3d2dc2c63fd2cc68e67e645ab.md)。只读复用第35批合成复盘图。按已提交文件核对链接、控件与隐私说明。未验线上渲染。
 - 第37批 [TASK-707](docs/batch37.md) 开发 cca722e、QA 8804505、整合 e87324d。[一级复核](management/reviews/control/TASK-707/cca722ecf8f1346cc97635e43573a7c26547e6ba.md)记录离线复建及摘要。总控树 scratch/p37/dist 以 MahjongCodex-20270103-020307-5cc9614722.zip 为第37批候选，526 项，统一包去掉旧 RC3 脚本和摘要。仅对有权许可的自有部分使用 Apache-2.0。按[发行规范](RELEASE.md)先确认贡献及第三方权利、微软分发条件和独立验收。第39批已在隔离副本验证回退。
 - 第36批 [TASK-706](docs/batch36.md) 开发 b984218、QA 4d5f1e9、整合 b6bf6ea。[构建指南](migration/package/Build.md)及[一级复核](management/reviews/control/TASK-706/b9842189d9ea024be64d1c3838df482721e2dee6.md)。克隆主线后检出本地提交，3a88dcd 默认在线空缓存通过，最终 SHA 离线复建两轮，旧版 524 个文件逐一相同。历史候选在总控树 scratch/phase36 clean/dist。系统 PowerShell 须明确加载校验模块，运行时 createdump.exe 不计入用户入口。
 - 当前只对本人四人 AI 练习设计，其他三家起手和摸牌投影为未知。未验证真人桌兼容性或平台许可，不以可解析推断可用于真人实时辅助。第35批[TASK-417](reports/TASK-417/README.md)已本地交付主仓 scratch/Batch35-ReviewTitle-1。1120宽复盘标题末尾“不同”孤行已解决。原文、字号与统计不变。上版[第34批](docs/copy-final-review.md) Batch34-Copy-Final-3 保留回退。70项文案和74词复审已结项，不续扩。
 - 复用原 features、visual、qa 与原三级。开发 e15bd2d，features e2c3bbc、visual ca20bd7、qa 7af9168 已整合至 21c939e，业务及定向测试与验收来源一致。总控独立解压运行 EXE，使用合成记录打开逐巡复盘，定向截图见总控树 scratch/title-e15bd2d15e/client.png、outer.png。交付包 CheckJoint --layout 20组通过，175%原窗、125%离屏。未测跨屏，未实发、未读真实日志或对局。管理 refresh/check/verify 及差异检查通过。
 - 本机主仓 scratch/archives/INDEX.md 按任务定位已回收现场。27 条分支均为 6cbdde7 的祖先，tasks-6cbdde7.bundle 已在隔离仓库恢复 27 个原始 SHA 并通过 fsck。各任务 ZIP 与清单逐项回读匹配 11,045 份文件（含 467 张 PNG），两处测试连接仅记关系，未跟随。SHA256SUMS.txt 自身 SHA-256 为 f6846a38c4aa6ae5830dc7f17a8a17b225ad0074bcf1a85a0e73b3361a670196。仅本机保存，换机须单独安排，不能从 GitHub 恢复忽略文件。
-- [总表](tasks/INDEX.md)182张 DONE，另5张 BLOCKED、12张 WAIT、1张 READY，六冻结包含099。按[迁移衔接](docs/migration/README.md#旧任务衔接)区分历史验收、Steam补缺与可选扩展。建议优先确认当前网页日志版完整练习和联合分析证据。真实验证需另获授权，不启动封存的070。 [段位场数据调查](https://github.com/shinkuan/Akagi/blob/v3.10.0/src/bridge/majsoul/mod.rs#L2050-L2129)发现 game_meta 不随标准 MJAI 开局事件序列化，当前无法可靠辨别房型，未验证段位场适配。
-- 上批工作树与本地分支从各 40 降至 13，现增加 qa-706 至 qa-709，共各 17，保留主仓、总控、六路线及五棵冻结树。仅计上批 27 树普通文件 649,492,608 字节，替换为归档 215,649,507 字节。同期卷可用增加约 526 MiB，会受其他进程影响。705 临时样本在原环境核验 114 份后回收，未改权限，目标树无未核验项。双版本总清单和运行时复验通过。[集中归档与回收](docs/space-management.md#三级任务集中归档与回收)已纳入长期规范，清理和远端操作须分别核实当次授权。以下为更早批次的历史证据。
+- [总表](tasks/INDEX.md)183张 DONE，另5张 BLOCKED、12张 WAIT、1张 READY，六冻结包含099。按[迁移衔接](docs/migration/README.md#旧任务衔接)区分历史验收、Steam补缺与可选扩展。建议优先确认当前网页日志版完整练习和联合分析证据。真实验证需另获授权，不启动封存的070。 [段位场数据调查](https://github.com/shinkuan/Akagi/blob/v3.10.0/src/bridge/majsoul/mod.rs#L2050-L2129)发现 game_meta 不随标准 MJAI 开局事件序列化，当前无法可靠辨别房型，未验证段位场适配。
+- 上批工作树与本地分支从各 40 降至 13，现增加 qa-706 至 qa-710，共各 18，保留主仓、总控、六路线及五棵冻结树。仅计上批 27 树普通文件 649,492,608 字节，替换为归档 215,649,507 字节。同期卷可用增加约 526 MiB，会受其他进程影响。705 临时样本在原环境核验 114 份后回收，未改权限，目标树无未核验项。双版本总清单和运行时复验通过。[集中归档与回收](docs/space-management.md#三级任务集中归档与回收)已纳入长期规范，清理和远端操作须分别核实当次授权。以下为更早批次的历史证据。
 - 主仓 scratch 的 Batch30-Action-1 与 Batch30-TwoTurns-1 各 523 项清单通过。保留 Akagi、模型、历史对局、配置、截图、扩展和开发工具。51 份旧包或验证目录的重复 runtime 已移除，旧包重新运行需按清单补回。仅清理已核验的临时副本、压缩包和编译缓存。3 套独立旧 PR 恢复验证克隆已回收，不含主仓登记树。
 - 可测目录按同一范围逻辑大小从 18.88 降至 5.23 GiB（含内嵌引擎）。另排除内嵌引擎后逻辑约 5.00 GiB，硬链接去重与标准 NTFS 压缩后估算约 4.00 GiB。D 盘可用空间增加约 14.58 GiB。21 个访问受限的临时目录未统计，跳过 4 个链接，未修改权限。不能保证全量达标。
 - 1709 个工具和缓存文件压缩前后哈希相同，.NET 10.0.405、Rust 1.101.0、Python 3.13.9 和 3.13.17 版本检查通过。按[待办](progress/NEXT.md)等待用户安排，未经新授权不继续清理。
@@ -72,6 +73,8 @@ git diff --stat main...HEAD
 项目首页优先服务第一次接触本项目的玩家，维护和换机指引保留独立入口。涉及操作顺序时核对实际调用路径，尤其手选日志会直接进入确认。公开截图只用核实来源的合成示例，核对画面和元数据。
 
 验收时固定源码提交和主包摘要，独立复建按去除顶层目录后的文件集合逐件比对。只在解压副本开窗，切回旧版后再回到新包核对记录哈希。切勿用测试过的目录制作发行包。复用三级时核对宿主线程标识，不能只看显示名或文字报告。
+
+用户希望尽可能匿名，首个预发布版以简便为先。新提交使用进程级匿名作者与提交者，避免旧配置带出个人值，不改历史或全局设置。对外候选采用白名单、独立无父提交，保持必要署名。仅匿名新提交或增加映射不能隐藏旧身份。原 main 含既有地址，勿把内部历史或旧远端带入匿名仓。匿名快照只对应固定构建，不是内部仓库备份。换机前另行备份未跟踪的 bundle、摘要、ZIP 和证据，不能只复制工作树的 .git 指针。
 
 ## 一级收工要求
 

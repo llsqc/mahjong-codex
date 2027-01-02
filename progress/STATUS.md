@@ -1,6 +1,8 @@
-# 项目进度 · 第39批本地发行包验收
+# 项目进度 · 第40批匿名候选与发布前核对
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
+
+第40批 [TASK-710](../reports/TASK-710/README.md) 统一为 v0.1.0-rc.1 本地候选 2。[一级复核](../management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md)记录独立匿名源码、两次复建、签名与查词。以[本批草稿](../reports/TASK-710/RELEASE-DRAFT.md)所列匿名主包为准。未签名、未批准发布。
 
 第39批 [TASK-709](../reports/TASK-709/README.md) 使用 553544e 离线构建，独立复建逐文件一致。[一级开窗与回退记录](../management/reviews/control/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md)覆盖查词、合成练习、复盘和跨目录回退。[发行草稿](../reports/TASK-709/RELEASE-DRAFT.md)仅供本地评审。未改产品，未公开。
 

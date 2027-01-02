@@ -1,0 +1,9 @@
+{
+  "task": "TASK-417",
+  "sha": "e15bd2d15e48b17c6cf09d4a36677cf941e29a26",
+  "reviewer": "features",
+  "result": "PASS",
+  "checks": "第35批同包清单523/523和运行时479/479。锁超时后重跑正式布局20/20，1120两尺寸双缩放整段纵差0。独立18/18、扫描348/348，词库和回看回归均通过。",
+  "untested": "125%仅离屏，未模拟原生边框。未独立启动产品EXE、执行回退、全页视觉、全测或实发。",
+  "report": "management/reviews/features/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md"
+}

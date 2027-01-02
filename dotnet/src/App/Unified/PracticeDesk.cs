@@ -6,6 +6,7 @@ using IClock = MahjongCodex.Domain.IClock;
 using MahjongCodex.Desktop.Practice;
 using MahjongCodex.Desktop.Presentation;
 using MahjongCodex.Desktop.Theme;
+using MahjongCodex.Replay;
 
 namespace MahjongCodex.Practice;
 
@@ -68,8 +69,10 @@ public sealed partial class PracticePane
 
     void ResetDesk(string title,string action,string detail)
     {
+        ResetReading();
+        analysisStatus=null;
         area.Children.Clear();
-        foreach(var child in new FrameworkElement[]{caption,controls})
+        foreach(var child in new FrameworkElement[]{caption,controls,info})
             if(child.Parent is System.Windows.Controls.Panel parent) parent.Children.Remove(child);
         desk!.Children.Clear();
         var review=title=="练习复盘";
@@ -77,7 +80,15 @@ public sealed partial class PracticePane
         caption.FontSize=29;
         caption.FontWeight=FontWeights.Bold;
         caption.Margin=new(0,0,0,15);
-        desk.Children.Add(caption);
+        if(!Busy)
+        {
+            var heading=new DockPanel();
+            var library=LibraryButton(review);
+            DockPanel.SetDock(library,Dock.Right);
+            heading.Children.Add(library);
+            heading.Children.Add(review ? new QuantityPanel { Children={caption} } : caption);
+            desk.Children.Add(heading);
+        }
         progress.Visibility=Visibility.Collapsed;
         if(review)
         {
@@ -85,9 +96,9 @@ public sealed partial class PracticePane
             progress.Margin=new(0,12,0,16);
             desk.Children.Add(progress);
             desk.Children.Add(area);
-            area.Children.Add(Panel(Text("暂无完整练习记录","Heading"),
-                Text("这里显示本目录内已保存的练习。","Caption")));
-            desk.Children.Add(info);
+            area.Children.Add(Panel(Text("还没有完整的练习记录","Heading"),
+                Text("完成练习后，可以在这里逐巡查看自己的舍牌和 Akagi 的建议。中途退出的对局可在下方查找临时记录。","Caption")));
+            desk.Children.Add(new QuantityPanel { Children={info} });
             if(RecoveryTools!=null) desk.Children.Add(RecoveryTools());
             return;
         }
@@ -102,7 +113,7 @@ public sealed partial class PracticePane
             bar.Children.Add(controls);
             bar.Children.Add(caption);
             desk.Children.Add(bar);
-            desk.Children.Add(info);
+            desk.Children.Add(new QuantityPanel { Children={info} });
             return;
         }
         desk.Children.Add(area);
@@ -141,7 +152,7 @@ public sealed partial class PracticePane
         pin.Margin=new(20,0,0,16);
         if(pin.Parent is System.Windows.Controls.Panel parent) parent.Children.Remove(pin);
         return Panel(Text("练习偏好","Heading"),Inputs(f,a,pin),
-            Text("本次运行有效。开始分析前仍需确认，选择本地模式不会调用 Codex。","Caption"));
+            Text("赛制、分析方式和窗口置顶仅在本次运行期间有效。每场开始前仍需确认。选择“仅本地 Akagi”时不会调用 Codex。","Caption"));
     }
 
     void LobbyDesk(ComboBox format,ComboBox analysis,ComboBox source,System.Action refresh,System.Action connect,System.Action file)
@@ -155,8 +166,8 @@ public sealed partial class PracticePane
         DockPanel.SetDock(art,Dock.Right);
         hero.Children.Add(art);
         hero.SizeChanged+=(_,_)=>art.Visibility=hero.ActualWidth<650?Visibility.Collapsed:Visibility.Visible;
-        var copy=Column(Light("雀魂  ·  四人 AI 练习","Caption"),Light("准备开始对局","Title"),
-            Light("连接后在这里查看手牌、推荐操作和判断依据。"));
+        var copy=Column(Light("雀魂  ·  四人 AI 练习","Caption"),Light("准备连接练习桌","Title"),
+            Light("连接后，你可以在这里查看手牌、建议和判断依据。"));
         copy.VerticalAlignment=VerticalAlignment.Center;
         hero.Children.Add(copy);
         area.Children.Add(Felt(hero));
@@ -165,21 +176,23 @@ public sealed partial class PracticePane
         source.VerticalAlignment=VerticalAlignment.Center;
         row.Children.Add(source);
         row.Children.Add(Button("刷新会话",refresh));
-        row.Children.Add(Button("选文件",file));
+        row.Children.Add(Button("选择日志文件",file));
         var start=Button("开始分析   →",connect,true);
         start.MinHeight=42;
         area.Children.Add(Panel(Text("原版 Akagi 会话","Heading"),
-            Text("先确认 Akagi 已在记录本次练习桌，再刷新并选择会话。也可以直接选择 inspector.jsonl。"),
+            Text("请确认 Akagi 正在记录本次练习，再刷新并选择会话。也可手动选择 inspector.jsonl，核对路径后确认开始分析。"),
             row,Inputs(format,analysis,start),
-            Text("看到「已连接 · 等待开局」后再发牌。助手只读新增记录，不操作网页。","Caption")));
+            Text("请等到助手显示“已连接”和“等待开局”后再发牌。助手只读取所选日志中新追加的一场练习，不会操作网页。","Caption")));
         info.Text="";
     }
 
     // Expire even while a browser read is pending. Stop and minimize disarm the timer.
     readonly DispatcherTimer expiry=new(DispatcherPriority.Normal);
     DisplaySnapshot? unmarked;
+    internal IClock? DisplayClock { get; private set; }
     void PublishTimed(DisplaySnapshot value,IClock clock)
     {
+        DisplayClock=clock;
         expiry.Stop();
         unmarked=value.Turn==null ? null : value with { Turn=null, Trial=null };
         Publish?.Invoke(value);
@@ -191,6 +204,7 @@ public sealed partial class PracticePane
 
     void ClearExpired()
     {
+        CloseBrief();
         expiry.Stop();
         Publish?.Invoke(unmarked ?? new());
         unmarked=null;
@@ -200,34 +214,49 @@ public sealed partial class PracticePane
 
     void ShowAnalysis(Session session,string? status,bool joint,bool core,bool previousPending=false,string? previousFailure=null,bool expired=false)
     {
+        var key=expired ? null : session.Flow.Snapshot?.Key;
+        if(expired || !Equals(termTurn,key)) CloseBrief();
+        termTurn=key;
+        // Preserve the status contract independently of visible copy.
         if(session.Note is {} note)
         {
             bool review=expired || session.Flow.Suggestion==null;
             if(review) caption.Text="本巡分析 · 仅供回看";
-            info.Text=note.Text + (note.Codex==null && joint && !review ? "    " + status : "");
+            analysisStatus=note.Text + (note.Codex==null && joint && !review ? "    " + status : "");
         }
         else
         {
             if(expired) caption.Text="等待下一次决策";
-            info.Text=status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志");
+            analysisStatus=status ?? (core ? "独立引擎 · 本地 Akagi" : "原版 Akagi · 只读日志");
         }
         if(session.PreviousNote is {} previous)
         {
-            if(previousPending && session.Note==null && !expired) info.Text="等待本巡 Akagi 参考";
-            info.Text+="\n上一巡 · 仅供回看    "+previous.Text +
+            if(previousPending && session.Note==null && !expired) analysisStatus="等待本巡 Akagi 参考";
+            analysisStatus+="\n上一巡 · 仅供回看    "+previous.Text +
                 (previous.Codex!=null ? "" : previousPending ? "    Codex 分析中" :
                     previousFailure!=null ? $"    Codex 未返回（{previousFailure}）" : "");
         }
+        string copy=AnalysisCopy(session,status,joint,core,previousPending,previousFailure,expired);
+        if(session.CheckpointFailed)
+        {
+            const string warning="检查点写入失败 · ";
+            analysisStatus=warning+analysisStatus;
+            copy="当前对局的临时记录保存失败。若程序意外退出，部分进度可能无法恢复。\n"+copy;
+        }
+        if(info.Parent is StackPanel host) LinkWords(info,copy,host,false);
+        else info.Text=copy;
     }
 
     void LiveDesk(BoardFrame frame)
     {
         caption.Text=frame.Action.Contains("已过期") ? "等待下一次决策" : frame.Status+"   ·   "+frame.Action;
-        if(frame.Dora.Length>0) caption.Text+="      宝牌指示  "+string.Join("  ",frame.Dora.Select(PracticeText.TileName));
+        if(frame.SuggestedIndex>=0) caption.Text="本巡概览";
+        if(frame.Dora.Length>0) caption.Text+="      宝牌指示  "+string.Join("  ",frame.Dora.Select(t=>MoveText(PracticeText.TileName(t))));
     }
 
-    void ReviewDesk(BoardFrame frame)
+    void ReviewDesk(BoardFrame frame,PracticeDiscard? play=null,PracticeDetail? detail=null,bool rebuilt=false)
     {
+        CloseBrief();
         progress.Visibility=Visibility.Visible;
         area.Children.Clear();
         if(frame.Tiles.Length>0)
@@ -239,8 +268,16 @@ public sealed partial class PracticePane
                     Margin=new(i==frame.DrawIndex?16:2,9,2,5)});
             area.Children.Add(Felt(Column(Light(frame.Round+"     "+frame.Score,"Heading"),
                 new Viewbox{Child=faces,StretchDirection=StretchDirection.DownOnly},
-                Light("宝牌指示   "+string.Join("  ",frame.Dora.Select(PracticeText.TileName)),"Caption"))));
+                Light(frame.Dora.Length==0 ? "未记录宝牌指示牌" : "宝牌指示   "+string.Join("  ",frame.Dora.Select(t=>MoveText(PracticeText.TileName(t)))),"Caption"))));
         }
-        area.Children.Add(Panel(Text(frame.Status,"Caption"),Text(frame.Review ? "建议  "+frame.Action : frame.Action,"Heading"),Text(frame.Detail)));
+        if(play==null) area.Children.Add(Panel(Text(frame.Action,"Heading"),Text(frame.Detail)));
+        else
+        {
+            var summary=Text("");
+            var host=new QuantityPanel { Children={summary} };
+            LinkWords(summary,ReviewCopy(play,detail,rebuilt),host,true);
+            area.Children.Add(Panel(Text(ReviewTitle(play),"Heading"),host,
+                Text("同巡参考是 Akagi 在这一巡给出的建议。舍牌不同，或同种牌的手切、摸切方式不同，都算分歧。分歧本身不能说明谁打错了。","Caption")));
+        }
     }
 }

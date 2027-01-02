@@ -36,9 +36,17 @@ public sealed class JournalCommands(string home,IReadOnlyDictionary<string,DemoM
         switch (cmd)
         {
             case ["export", _]:
-                var data = MatchJournal.Export(home, slot, Validate);
-                using (var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                try
+                {
+                    var data = MatchJournal.Export(home, slot, Validate);
+                    using var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None);
                     output.Write(data);
+                }
+                catch(Exception e) when(e is IOException or UnauthorizedAccessException or InvalidDataException)
+                {
+                    writer.WriteLine("导出失败。请检查记录、目录权限和文件名。已有同名文件不会被覆盖。");
+                    throw;
+                }
                 writer.WriteLine($"已导出 {Path.GetFileName(file)}");
                 break;
             case ["import", _]:

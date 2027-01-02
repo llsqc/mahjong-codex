@@ -1,6 +1,16 @@
-# 项目进度 · 第30批
+# 项目进度 · 第35批本地交付
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
+
+第35批 [TASK-417](../reports/TASK-417/README.md) 已完成。当前本地版本为 Batch35-ReviewTitle-1。1120宽复盘标题按完整末句换行，保留原统计和字号。[视觉](../management/reviews/visual/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md)及[质量](../management/reviews/qa/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md)复验通过。ZIP SHA-256 `D336DECE6D34A95C79A02D52C2D5B24A2369A4889837A64D89FC09188025C4BD`。
+
+第34批[最终验收](../docs/copy-final-review.md)已完成，使用 Batch34-Copy-Final-3。70项文案全部结清，74词统一复审。无新增词条、功能或远端发布。
+
+第33批[中期检查](../docs/knowledge-m1-review.md)使用 Batch33-Knowledge-M1-2，可独立回退。TASK-415 和 TASK-504 本轮已合入。两入口仅把实时段纳入提示异常，全部舍牌保留重建段。
+
+第32批版本为 Batch32-Layout-1。TASK-414 已在 c2c418c 整合，修复推荐标题重复及分析正文数字单位断行，见[第32批验收](../docs/layout-review.md)。
+
+第31批为 Batch31-Readability-2。业务整合 0477240，TASK-413 与 503 已完成。未连接时从对局助手或逐巡复盘打开七类 49 项麻将知识库，练习中可点术语查看简释。文案调整覆盖建议、分歧、三家风险、试打、复盘、设置和异常提示。[交付与验收](../docs/full-delivery-review.md)记录校验值、截图、限制和回退。
 
 ## 现在能做什么
 

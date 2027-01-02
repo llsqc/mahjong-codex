@@ -36,6 +36,10 @@ public sealed partial class PanelModel
     public bool ShowDecision => HasTurn && !Call;
     public bool ShowFallback => ShowDecision && !HasComparison;
     public bool ShowMatrix => ShowDecision && HasComparison;
+    // Older hosts without the comparison control still need the local action list.
+    public bool SeparateActions => !ShowMatrix || Slots.Comparison is not Comparison.ComparisonView;
+    public bool ShowProcess => ShowDecision && SeparateActions;
+    public bool ShowActions => CanTry && SeparateActions;
     public bool CanTry => HasTurn && CanSelect && !Exercise;
     public bool Exercise => Call && Demo?.Exercise != null;
     public string ExerciseTitle => Demo?.Exercise switch { "pon" => "若选择碰", "daiminkan" => "若选择杠", _ => "若选择吃" };
@@ -60,7 +64,7 @@ public sealed partial class PanelModel
     public string PlaybackState => IsDemo ? Demo?.Playing == true ? "自动轮转中" : "已暂停" : "";
     public string Footer => IsDemo ? "合成牌例 · 仅供界面预览，未连接游戏或模型" : Synthetic ? $"合成日志 · 模拟建议 · {Status}" : Status;
     public string Timing => IsDemo ? "模拟耗时未知" : "耗时未知";
-    public string Process => IsDemo ? Demo?.Explanation ?? Reason ?? "暂无模拟说明" : Turn?.ChoiceReason ?? Reason ?? "暂无说明";
+    public string Process => Primary?.Source == Domain.AdviceSource.Akagi && Reason == "Akagi 模型参考" ? "本巡仅收到 Akagi 的动作建议。" : IsDemo ? Demo?.Explanation ?? Reason ?? "暂无模拟说明" : Turn?.ChoiceReason ?? Reason ?? "暂无说明";
     public string CallAdvice => Exercise && Primary?.Action.Kind == "pass" ? "建议过" : ShowCallOptions ? Recommendation : "暂无已核验的鸣牌机会";
     public string Wind => current.Position is { Dealer: int dealer } p
         ? "东南西北"[(p.Self - dealer + 4) % 4].ToString() : "？";
@@ -96,11 +100,15 @@ public sealed partial class PanelModel
             if (current.Position is not { } p || p.Scores.Any(s => s == null)) return "顺位未知";
             var mine = p.Scores[p.Self]!.Value;
             var above = p.Scores.Where(s => s > mine).ToArray();
-            if (p.Scores.Count(s => s == mine) > 1) return "同分 · 顺位未知";
-            return above.Length == 0 ? "暂列第 1" : $"暂列第 {above.Length + 1} · 落后 {above.Min() - (long)mine:N0} 点";
+            if (p.Scores.Count(s => s == mine) > 1) return "同分，顺位待定";
+            if (above.Length == 0) return "暂列第1";
+            var target = above.Distinct().Count() == above.Length ? "上一名" : "上一档分数";
+            var gap = (above.Min()!.Value - (long)mine).ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+            return $"暂列第{above.Length + 1}，距{target}还差{gap}点";
         }
     }
-    public string Points => Other ? "对手回合" : Primary is { } best && Turn?.Candidates is { IsDefault: false } rows &&
+    public string Points => HasTrial ? "" : Other ? "对手回合" : Primary is { } best && Turn?.Candidates is { IsDefault: false } rows &&
+        rows.Count(c => c.Action.Id == best.Action.Id) == 1 &&
         rows.FirstOrDefault(c => c.Action.Id == best.Action.Id && DisplayTurn.SameMove(c.Action, best.Action))?.PointsRange is { } range
         ? "预估打点 " + range : Managed ? "" : "打点未知";
 

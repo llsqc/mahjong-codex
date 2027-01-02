@@ -1,0 +1,9 @@
+{
+  "task": "TASK-413",
+  "sha": "2b3680a64384477c2fb2364de660efe21c9fcca1",
+  "reviewer": "visual",
+  "result": "FAIL",
+  "checks": "CheckJoint 三组通过，六档知识库首屏 2 过 4 失败，冷启动确认返回按钮裁剪。",
+  "untested": "系统 125% 原生边框、实机、真实推理、实际输入法及全测。",
+  "report": "management/reviews/visual/TASK-413/2b3680a64384477c2fb2364de660efe21c9fcca1.md"
+}

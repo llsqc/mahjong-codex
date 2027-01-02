@@ -1,0 +1,9 @@
+{
+  "task": "TASK-415",
+  "sha": "26ad59370869c9af5e053f03a73277e788db555d",
+  "reviewer": "visual",
+  "result": "FAIL",
+  "checks": "M1 首开目录定位失败 1 类。175% 四档中三档当前项在首屏外。联合探针 5/5，知识库 74 项、10 类、204 条关联可达。",
+  "untested": "未独立启动产品 EXE，未测系统125%原生窗、跨屏、真实输入法、系统读屏、独立悬浮窗、完整播放控制、全部词条逐屏、真实对局、推理或全测。",
+  "report": "management/reviews/visual/TASK-415/26ad59370869c9af5e053f03a73277e788db555d.md"
+}

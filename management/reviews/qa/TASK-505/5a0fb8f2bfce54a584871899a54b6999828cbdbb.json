@@ -1,0 +1,9 @@
+{
+  "task": "TASK-505",
+  "sha": "5a0fb8f2bfce54a584871899a54b6999828cbdbb",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "18项复审，Check.dll 81项、Copy.dll --window 31项通过，临时振听与回看条件一致。",
+  "untested": "仅合成定向。未实发、未对局、未读取真实日志、未查额度、未启动外部 Akagi、未实际恢复用户存档、未联网核对规则、未全测或发布。未测原生125%与读屏软件。逐页视觉由 visual 独立判定。",
+  "report": "management/reviews/qa/TASK-505/5a0fb8f2bfce54a584871899a54b6999828cbdbb.md"
+}

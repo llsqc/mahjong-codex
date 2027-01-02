@@ -175,9 +175,17 @@
 | [TASK-410 当前与上一巡建议并存](TASK-410.md) | P0 | DONE | feat-410 | - |
 | [TASK-411 联合推理失败排查与持续接收](TASK-411.md) | P0 | DONE | feat-411 | - |
 | [TASK-412 练习按实际操作结束决策](TASK-412.md) | P0 | DONE | feat-412 | - |
+| [TASK-413 第四阶段中期三词查阅与双巡联通](TASK-413.md) | P0 | DONE | feat-413 | TASK-412 |
+| [TASK-414 第32批分析正文排版与本巡标题](TASK-414.md) | P0 | DONE | feat-414 | TASK-413 TASK-503 |
+| [TASK-415 第33批 M1 麻将知识库与复盘文案](TASK-415.md) | P0 | DONE | feat-415 | TASK-414 |
+| [TASK-416 第34批 文案收尾及现有知识库复审](TASK-416.md) | P0 | DONE | feat-416 | TASK-415 |
+| [TASK-417 第35批 逐巡复盘标题尾部短语换行](TASK-417.md) | P0 | DONE | feat-417 | TASK-416 |
 | [TASK-500 离线整场播放与复盘](TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
 | [TASK-501 独立中文验证中心与合成宿主](TASK-501.md) | P0 | DONE | desktop501 | - |
 | [TASK-502 图形练习牌面与复盘标记](TASK-502.md) | P0 | DONE | desktop502 | - |
+| [TASK-503 中期对比区建议、分歧、试打与风险说明](TASK-503.md) | P0 | DONE | desktop503 | - |
+| [TASK-504 知识库牌组、支付表和同巡比较 M1](TASK-504.md) | P0 | DONE | desktop504 | - |
+| [TASK-505 桌面比较及顺位文案终审](TASK-505.md) | P0 | DONE | desktop505 | TASK-504 |
 | [TASK-600 冻结合成对局事件源](TASK-600.md) | P0 | DONE | frozen600 | - |
 | [TASK-601 合成牌桌像素分析与拒识](TASK-601.md) | P0 | DONE | vision601 | - |
 | [TASK-602 练习桌事件处理与本人舍牌记录](TASK-602.md) | P0 | DONE | practice602 | - |

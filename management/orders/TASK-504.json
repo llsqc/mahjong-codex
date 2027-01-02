@@ -1,0 +1,1 @@
+{"route":"desktop","goal":"第33批 M1 D1–D3 分组牌例与支付表、22–29和34–37项比较及控件复验，止于 REVIEW","paths":["dotnet/src/Desktop/Theme/","dotnet/src/Desktop/Comparison/","dotnet/src/Desktop/MainPanel/","dotnet/tests/Desktop.Tests/"],"ui":true,"reviews":["visual","qa"]}

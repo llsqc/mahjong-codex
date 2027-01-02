@@ -1,0 +1,9 @@
+{
+  "task": "TASK-415",
+  "sha": "26ad59370869c9af5e053f03a73277e788db555d",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "M1 同包 CheckJoint 74词、204边、49旧收藏、20个位置、3组时序、5组窗口、11个模拟场景通过。",
+  "untested": "仅M1。未实发、未读真实日志、未对局、未全测、未发布。未验证完整106词、原生125%或读屏软件。独立EXE只验证启动和关闭，查词操作由同包WPF探针验证。",
+  "report": "management/reviews/qa/TASK-415/26ad59370869c9af5e053f03a73277e788db555d.md"
+}

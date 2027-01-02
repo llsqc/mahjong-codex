@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "第33批M1七十四词、双入口实时异常筛选与重点文案，合成联通复验",
+  "paths": ["dotnet/src/App/Unified/", "tools/Practice/", "tests/Joint/"],
+  "ui": true,
+  "reviews": ["visual", "qa"]
+}

@@ -417,14 +417,14 @@
                 </Border>
                 <Border Style="{StaticResource Card}" Visibility="{Binding ShowFallback, Converter={StaticResource Visible}}">
                     <StackPanel>
-                        <TextBlock Text="{Binding Recommendation}" FontSize="22" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Recommendation}" TextWrapping="Wrap" FontSize="22" FontWeight="Bold"/>
                         <TextBlock Text="{Binding Reason}" TextWrapping="Wrap"/>
                         <TextBlock Text="{Binding Origin}"/>
                         <TextBlock Text="{Binding Metrics}" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="20,0" CornerRadius="13"
-                        Visibility="{Binding ShowDecision, Converter={StaticResource Visible}}">
+                        Visibility="{Binding ShowProcess, Converter={StaticResource Visible}}">
                     <StackPanel>
                         <ToggleButton x:Name="Details" Height="47">
                             <ToggleButton.Template>
@@ -445,7 +445,7 @@
                     </StackPanel>
                 </Border>
                 <Expander Header="{Binding Heading}" Margin="0,12,0,0" IsExpanded="{Binding Expanded, Mode=TwoWay}"
-                          Visibility="{Binding CanTry, Converter={StaticResource Visible}}">
+                          Visibility="{Binding ShowActions, Converter={StaticResource Visible}}">
                     <StackPanel>
                         <ItemsControl ItemsSource="{Binding Options}">
                             <ItemsControl.ItemsPanel>
@@ -463,7 +463,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <StackPanel Visibility="{Binding HasTrial, Converter={StaticResource Visible}}">
-                            <TextBlock Text="{Binding Trial}" Style="{StaticResource V31.Body}" Foreground="{StaticResource V31.Blue}"/>
+                            <TextBlock Text="{Binding Trial}" TextWrapping="Wrap" Style="{StaticResource V31.Body}" Foreground="{StaticResource V31.Blue}"/>
                             <Button Content="恢复首选" Command="{Binding Commands.ResetTrial}" IsEnabled="{Binding CanReset}"
                                     Style="{StaticResource V31.Button}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
                         </StackPanel>

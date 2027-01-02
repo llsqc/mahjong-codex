@@ -29,7 +29,7 @@ ASSIGNED → ACTIVE → REVIEW → DONE。出现外部依赖改 BLOCKED，保留
 1. 确认开发者已停写。总控读取交接和报告，执行 git status -sb、git worktree list、git log HEAD..dev/task-003 --oneline 和 git diff --stat HEAD...dev/task-003。以下以 003 为例。未提交或 BLOCKED 时不合并，不把模拟结论升级为实测。
 2. 在开发工作树复跑卡内测试，核对改动边界和敏感文件。总控在干净的所属集成分支 上逐个执行 git merge --no-ff --no-commit dev/task-003，检查 git diff --cached，解决冲突时保留双方有效变更。无法判断的冲突先记录并请求协调，不强制覆盖。
 3. 在合并状态下跑管理检查、该卡测试及受影响回归。验收证据齐全后改卡 DONE，保留工作树名作为历史记录，更新 progress、运行 refresh、verify 和 git diff --cached --check，逐项暂存并提交。不要在已有未完成合并时开始下一项。
-4. 保留已合并工作树，标为停用。后续按需清理前确认无未提交、未合入或需保留文件。禁止自动强删。未结束的并行任务只读取本分支快照，若依赖改动由总控协调同步。
+4. 已合并工作树标为停用，按[空间管理](space-management.md)记录临时产物与保留证据。获得当次清理授权且满足归档条件后再移除。禁止自动强删。未结束的并行任务只读取本分支快照，若依赖改动由总控协调同步。
 
 ## 中断
 写明当前文件、执行到哪一步、未提交内容和下次第一条命令。保留工作树，下一次从原路径恢复。若没有交接，先检查 git diff、git diff --cached、未跟踪文件及已有测试再继续。

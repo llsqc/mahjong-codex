@@ -1,0 +1,9 @@
+{
+  "task": "TASK-416",
+  "sha": "1f1287230d2638aea6fc4b419a0ec1303a4354b2",
+  "reviewer": "qa",
+  "result": "PASS",
+  "checks": "52项复审，CheckJoint --library 74词204关联，第42项7种恢复，--midpoint 三组和 --layout 四档通过。",
+  "untested": "仅合成定向。未实发、未对局、未读取真实日志、未查额度、未启动外部 Akagi、未实际恢复用户存档、未联网核对规则、未全测或发布。未测原生125%与读屏软件。逐页视觉由 visual 独立判定。",
+  "report": "management/reviews/qa/TASK-416/1f1287230d2638aea6fc4b419a0ec1303a4354b2.md"
+}

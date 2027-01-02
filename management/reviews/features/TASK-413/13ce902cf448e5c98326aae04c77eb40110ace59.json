@@ -1,0 +1,9 @@
+{
+  "task": "TASK-413",
+  "sha": "13ce902cf448e5c98326aae04c77eb40110ace59",
+  "reviewer": "features",
+  "result": "PASS",
+  "checks": "联合树 ebf9e59498d618147e97873950e5b4c77dcfe026，Batch31-Readability-2.zip SHA256 F1146616E10F444F5A16D666503F05A399A40E16F3F229CDEE98A3040E2F8CA0。15/15 DLL，四个 Joint 入口及三类独立探针通过，挂窗位置20/20和独立冷开查询10/10，正文与检索各49/49，失败0。",
+  "untested": "120 DPI、真实系统输入法、逐页视觉对照、便携 exe 直接启动及回退、真实对局与实发。",
+  "report": "management/reviews/features/TASK-413/13ce902cf448e5c98326aae04c77eb40110ace59.md"
+}

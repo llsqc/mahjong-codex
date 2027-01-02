@@ -16,6 +16,10 @@ python -B scripts/manage.py handover
 
 `permissions.json` 的 delegation 记录长期授权边界，角色列表约束管理命令。只有二级具有 assign 和 open 权限。脚本不能读取用户对话，宿主和父级必须在创建、唤醒、发消息或派单前核实本次授权。dispatch、冻结表、委托与分支校验仍须全部通过。以下命令示例不构成授权。
 
+## 空间交接
+
+验收与换机前按[本机空间管理](../docs/space-management.md)核对空间预算、可用双版本和待回收目录。管理检查通过不代表可删除。
+
 ## 本机绑定
 
 逻辑标识为 control、路线名、TASK-NNN。对应树的分支头是最新已提交进度，卡和交接保留任务上下文。available 只表示管理树存在。bound 只表示有本机登记，stale 表示逻辑岗位已消失。不得据此推断聊天在线或授权。

@@ -20,6 +20,8 @@
 
 ## 边界
 
+构建前复用已核验的开发环境，验收后按[空间管理](docs/space-management.md)登记临时产物、保留版本与占用。未经当次授权不清理。
+
 - 四麻网页优先，只看选定桌，不代打。联合模式每次参考 Akagi，由 Codex 判断，不回退付费 API。
 - 新生产默认 C# / .NET 10，桌面 WPF/MVVM x64，复用 Rust worker。Python 限工具、测试与实验。按[流程](docs/05-workflow.md)记录选型，不重复实现。
 - 三级限本卡，ASSIGNED → ACTIVE，定向测试并写交接，完成转 REVIEW，阻塞转 BLOCKED，不刷新总表。管理 check 和 git diff --check 后仅提交本人改动，标题含任务编号。按流程汇报。

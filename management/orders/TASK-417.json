@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "第35批仅修正逐巡复盘标题末段孤行，保留原文、字号和统计，补合成行坐标验证",
+  "paths": ["dotnet/src/App/Unified/QuantityPanel.cs", "dotnet/src/App/Unified/PracticeDesk.cs", "tools/Practice/PracticeNavigation.cs", "tests/Joint/LayoutCheck.cs"],
+  "ui": true,
+  "reviews": ["visual", "qa"]
+}

@@ -3,25 +3,59 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 using System.Windows.Media;
 using System.Windows.Threading;
+using System.Windows.Input;
 using MahjongCodex.Domain;
 using MahjongCodex.Practice;
 
-static class WindowCheck
+static partial class WindowCheck
 {
-    public static Task Run(string root,string[] rows)
+    public static Task Run(string root,string[] rows,bool library=false,bool layout=false)
     {
         var done=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread=new Thread(() =>
         {
+            // WPF keyboard focus is shared by windows in the interactive session.
+            // Serialize only synthetic window probes, including copies of another build.
+            using var focus=new Mutex(false,@"Local\MahjongCodex.CheckJoint.WindowFocus");
+            try
+            {
+                if(!focus.WaitOne(TimeSpan.FromMinutes(2)))
+                {
+                    done.SetException(new TimeoutException("Timed out waiting for the WPF probe focus lock."));
+                    return;
+                }
+            }
+            catch(AbandonedMutexException) { /* The OS transferred ownership to this thread. */ }
+            try { RunDispatcher(); }
+            finally { focus.ReleaseMutex(); }
+        });
+
+        void RunDispatcher()
+        {
             var dispatcher=Dispatcher.CurrentDispatcher;
             dispatcher.InvokeAsync(async () =>
             {
-                try { await Show(root,rows); done.SetResult(); }
+                try
+                {
+                    if(layout) await LayoutCheck(root,rows);
+                    else if(library)
+                    {
+                        await ScrollChecks(root,1120,760);
+                        await ScrollChecks(root,760,720);
+                        if(typeof(PracticePane).GetMethod("RevealResult",BindingFlags.Instance|BindingFlags.NonPublic)!=null)
+                        {
+                            await ScrollChecks(root,580,740);
+                            await ScrollChecks(root,1440,900);
+                        }
+                    }
+                    else await Show(root,rows);
+                    done.SetResult();
+                }
                 catch(Exception e) { done.SetException(e); }
                 finally { dispatcher.InvokeShutdown(); }
             });
             Dispatcher.Run();
-        });
+        }
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         return done.Task;
@@ -82,6 +116,74 @@ static class WindowCheck
             if(((System.Windows.Controls.ComboBoxItem)picker.SelectedItem).ToolTip as string!=path || pane.Busy)
                 throw new Exception("log discovery "+pane.Status);
             Capture("selected");
+            // Route synthetic key events only through the owned WPF tree.
+            void KeyPress(UIElement target,Key key)
+            {
+                var e=new KeyEventArgs(Keyboard.PrimaryDevice,PresentationSource.FromVisual(target)!,0,key)
+                    {RoutedEvent=Keyboard.PreviewKeyDownEvent};
+                target.RaiseEvent(e);
+                if(!e.Handled) throw new Exception("key not handled "+key);
+            }
+            Click("麻将知识库");
+            await Task.Delay(150);
+            Capture("dictionary-wide");
+            await Resize(580,740);
+            var search=Descendants(pane).OfType<System.Windows.Controls.TextBox>().Single();
+            search.Text="genbutsu";
+            await Task.Delay(100);
+            Capture("dictionary-query");
+            KeyPress(search,Key.Enter);
+            await Task.Delay(100);
+            var favorite=Descendants(pane).OfType<System.Windows.Controls.Button>().Single(b=>Equals(b.Content,"收藏词条"));
+            if(!favorite.IsVisible || search.IsVisible) throw new Exception("narrow article");
+            Capture("dictionary-narrow");
+            KeyPress(favorite,Key.Escape);
+            await Task.Delay(100);
+            if(!search.IsVisible || search.Text!="genbutsu") throw new Exception("lost query");
+            if(typeof(PracticePane).GetField("outside",BindingFlags.NonPublic|BindingFlags.Instance)!=null)
+            {
+                foreach(var (word,key) in new[]{("立直","riichi"),("有效进张","ukeire"),("振听","furiten"),("顺位","juni"),("平和","pinfu")})
+                {
+                    search.Text=word;
+                    KeyPress(search,Key.Enter);
+                    await Task.Delay(150);
+                    if(!Descendants(pane).OfType<System.Windows.Controls.TextBlock>().Any(x=>x.IsVisible && x.Text==word))
+                        throw new Exception("not open "+word);
+                    if(word=="振听" && Midpoint.FinalCopy)
+                    {
+                        const string label="你打的二索被碰";
+                        var tag=Descendants(pane).OfType<System.Windows.Controls.TextBlock>()
+                            .Single(x=>x.IsVisible && x.Text.StartsWith(label,StringComparison.Ordinal));
+                        if(tag.Text==label && tag.ActualHeight>=30) throw new Exception("wrapped furiten "+tag.ActualHeight);
+                        double Measure(string text)
+                        {
+                            var sample=new System.Windows.Controls.TextBlock { Text=text,FontSize=15,
+                                FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap };
+                            sample.Measure(new Size(130.29,double.PositiveInfinity));
+                            return sample.DesiredSize.Height;
+                        }
+                        var before=Measure("你打出的二索被碰走");
+                        var after=Measure(label);
+                        if(before<=after || after!=Measure("走")) throw new Exception("furiten line count");
+                        Console.WriteLine($"furiten 130.29 DIP {before}->{after}, rendered {tag.Text} {tag.ActualHeight}");
+                    }
+                    Capture("dictionary-"+key);
+                    if(word=="平和")
+                    {
+                        pane.LayoutTransform=new ScaleTransform(1.25,1.25);
+                        await Task.Delay(180);
+                        Capture("dictionary-pinfu-125");
+                        pane.LayoutTransform=Transform.Identity;
+                        await Task.Delay(100);
+                    }
+                    KeyPress(Descendants(pane).OfType<System.Windows.Controls.Button>().Single(b=>Equals(b.Content,"收藏词条")),Key.Escape);
+                    await Task.Delay(120);
+                }
+            }
+            KeyPress(search,Key.Escape);
+            await Resize(1440,900);
+            if(!picker.IsVisible || picker.SelectedItem==null) throw new Exception("lost session");
+            Console.WriteLine("PASS dictionary Enter, Escape, original selection");
             var source=AkagiSetup.Load(root).Sessions(root).Single(s=>s.Path==path);
             var gate=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             var fake=new Probe { Gate=gate.Task };
@@ -172,7 +274,7 @@ static class WindowCheck
             {
                 tabs.SelectedIndex=i;
                 await Task.Delay(80);
-                if(i==1 && !pane.Status.Contains("1 / 1")) throw new Exception("review "+pane.Status);
+                if(i==1 && !pane.Status.Contains(Midpoint.OneTurn)) throw new Exception("review "+pane.Status);
                 Capture("tab"+i);
                 if(i!=0)
                 {

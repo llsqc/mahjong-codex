@@ -1,0 +1,7 @@
+{
+  "route": "features",
+  "goal": "第34批完成32项文案并复审20项与现有74词，修正振听图签，保留筛选口径及合成定向验证",
+  "paths": ["dotnet/src/App/Unified/", "tools/Practice/", "tests/Joint/"],
+  "ui": true,
+  "reviews": ["visual", "qa"]
+}

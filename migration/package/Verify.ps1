@@ -15,7 +15,7 @@ foreach ($line in Get-Content -LiteralPath "$Folder/SHA256SUMS.txt") {
 }
 if ($expected.Count -ne 523 -or @($expected.Keys -like 'runtime/*').Count -ne 479 -or
     @($expected.Keys -like 'demo-v1/*').Count -ne 20 -or @($expected.Keys -like 'MahjongCodex.*.dll').Count -ne 15 -or
-    @($expected.Keys -like '*.exe').Count -ne 1 -or !$expected.ContainsKey('MahjongCodex.exe')) {
+    @($expected.Keys -match '^[^/]+\.exe$').Count -ne 1 -or !$expected.ContainsKey('MahjongCodex.exe')) {
     throw 'Unexpected Unified inventory'
 }
 foreach ($line in Get-Content -LiteralPath "$PSScriptRoot/runtime-10.0.16.sha256") {

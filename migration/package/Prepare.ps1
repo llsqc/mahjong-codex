@@ -1,4 +1,5 @@
 #requires -Version 5.1
+Import-Module "$PSHOME\Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1"
 # Keep ASCII for Windows PowerShell 5.1. No persistent policy or PATH changes.
 $ErrorActionPreference = 'Stop'
 if (![Environment]::Is64BitProcess -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') {

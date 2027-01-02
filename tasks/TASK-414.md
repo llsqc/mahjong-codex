@@ -1,6 +1,6 @@
 # TASK-414 第32批分析正文排版与本巡标题
 
-状态 ASSIGNED
+状态 REVIEW
 优先级 P0
 模块 ui
 依赖 TASK-413 TASK-503

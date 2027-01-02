@@ -1,1 +1,1 @@
-{"route":"desktop","goal":"第四阶段中期对比区按同巡证据组织建议、分歧、试打和风险说明，不改装配、契约和推理。","paths":["dotnet/src/Desktop/Comparison/"],"ui":true,"reviews":["visual","qa"]}
+{"route":"desktop","goal":"第四阶段完整交付的本巡说明、分歧取舍、试打、风险、鸣牌立直、去重与原位查词接入，按 docs/full-delivery-scope.md 组织定向复验，不改宿主、契约及推理。","paths":["dotnet/src/Desktop/Comparison/","dotnet/src/Desktop/MainPanel/"],"ui":true,"reviews":["visual","qa"]}

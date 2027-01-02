@@ -1,6 +1,8 @@
-# 项目进度 · 第37批许可、隐私与发行规范
+# 项目进度 · 第38批项目首页与使用文档
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
+
+第38批 [TASK-708](../management/reviews/control/TASK-708/DEV38.md) 本地验收通过。[首页](../README.md)和[使用指南](../docs/usage.md)以本人四人 AI 练习为范围，补充合成复盘图、贡献与反馈模板、未发布变更记录。未改应用或候选包，未向 GitHub 推送。
 
 第37批 [TASK-707](../reports/TASK-707/README.md) 本地验收通过。[许可范围](../NOTICE)、[第三方组件](../THIRD_PARTY_NOTICES.md)、[隐私](../PRIVACY.md)、[发行流程](../RELEASE.md)及 Apache-2.0 正文随统一版交付。[一级复核](../management/reviews/control/TASK-707/DEV37.md)确认 526 项，未推送或发布。
 

@@ -1,0 +1,9 @@
+{
+  "task": "TASK-416",
+  "sha": "0fb7c7895ee150517b9f32415811632d926ca013",
+  "reviewer": "features",
+  "result": "FAIL",
+  "checks": "首包五项定向探针通过，独立复盘控件实测第42项全场无匹配仍提示换局且重复引导已选筛选，退回。",
+  "untested": "首包未继续逐图和125%核验，未全测或实发。",
+  "report": "management/reviews/features/TASK-416/0fb7c7895ee150517b9f32415811632d926ca013.md"
+}

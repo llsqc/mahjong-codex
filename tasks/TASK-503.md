@@ -1,6 +1,6 @@
 # TASK-503 中期对比区建议、分歧、试打与风险说明
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 ui
 依赖 -
@@ -30,3 +30,8 @@ desktop 子总控 integration/desktop 复验，management/orders/TASK-503.json�
 ## 完整候选进度
 
 本卡已完成本地定向复测，合成离屏 22+15 项、自建窗 22+21 项通过。保留中期记录。见 reports/TASK-503/README.md 续派节。等待 desktop 复验及一级协调联合候选，未代签 visual、qa 或合并。
+
+## 本线正式验收
+
+TASK-503 开发 SHA 595f16c94c3e838c6e81ffe3b17263dabb398ba1。第二版 desktop a17b058、visual c8c6cc8、qa 48cc648 均签署 PASS，核对配对 TASK-413 13ce902cf448e5c98326aae04c77eb40110ace59、联合树 ebf9e59498d618147e97873950e5b4c77dcfe026、Batch31-Readability-2.zip SHA-256 F1146616E10F444F5A16D666503F05A399A40E16F3F229CDEE98A3040E2F8CA0。管理 accept 通过。仅合入 TASK-503，生产和测试与开发 SHA 一致。按 reports/TASK-503/README.md 用离线 feed 锁定还原、Release 构建零警告零错误。合并候选 Compare.dll 离屏 22+15，--window 自建合成窗 22+21 均通过，两组共用原 22 项。日志保留于本树 scratch/merge503，窗口图在 scratch/compare/full。
+本线 DONE。正式联合验收证据见 management/reviews/desktop/TASK-503/595f16c94c3e838c6e81ffe3b17263dabb398ba1.md 及对应跨线报告。1120 宽度下量词换行不影响完整阅读。未验真实对局、真实推理、物理输入及跨屏切换。工作树和原始证据保留，未清理、推送或发布。

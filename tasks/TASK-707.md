@@ -1,6 +1,6 @@
 # TASK-707 统一日志版许可隐私与本地发行验收
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 release
 依赖 TASK-706
@@ -38,4 +38,4 @@ qa，integration/qa，QA 二级复验后交 control 独立复核。仅 docs/batc
 
 ## 进度
 
-待指派。
+开发完成。统一包离线冷、热构建与清单复核各 2/2，定向探针 10/10。见 reports/TASK-707/README.md。QA 与 control 已独立通过 cca722ecf8f1346cc97635e43573a7c26547e6ba，accept 成功。合并时已核对构建输入与审核提交一致，LICENSE 与官方正文一致。tests/TASK-706/verify.py 和 migration/package/Verify.ps1 -TrustedZipHash 分别复测冷、热两包，均通过526项。见 management/reviews/qa/TASK-707/ 同 SHA 报告。仅本地候选，尚未发布。

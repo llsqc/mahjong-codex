@@ -7,3 +7,6 @@ MahjongCodex  ·  Windows x64
 确认日志路径，看到「已连接 · 等待开局」后再发牌。仅分析新追加的一场。停止或退出助手不会操作网页或关闭 Akagi。
 联合分析使用已有订阅，将本人手牌、公开牌局、合法动作、计算事实与 Akagi 参考交给 Codex。仅本地模式不调用 Codex。
 逐巡复盘展示本目录已保存的练习，旧记录保留在原目录。无需 Chrome 扩展。
+
+使用前请阅读 PRIVACY.md。许可与组件见 LICENSE、NOTICE、THIRD_PARTY_NOTICES.md。
+本地候选，未批准公开。校验与回退见 RELEASE.md。不要分享使用过的程序目录。

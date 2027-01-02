@@ -85,7 +85,16 @@ foreach ($i in 1..20) {
     $file = 'demo-{0:D2}.json' -f $i
     Copy-VerifiedFile "$scratch/demo-v1/$file" "$out/demo-v1/$file" $hashes[$i-1].Value.Trim('"')
 }
-foreach ($doc in 'README.txt','NOTICE.txt','Rollback.ps1','RC3.sha256','runtime-10.0.16.sha256') { Copy-Item -LiteralPath "$PSScriptRoot/$doc" -Destination $out }
+if ($Unified) {
+    . "$PSScriptRoot/UnifiedManifest.ps1"
+    foreach ($doc in $documents.GetEnumerator()) {
+        Copy-Item -LiteralPath $doc.Value -Destination "$out/$($doc.Key)"
+    }
+} else {
+    foreach ($doc in 'README.txt','NOTICE.txt','Rollback.ps1','RC3.sha256','runtime-10.0.16.sha256') {
+        Copy-Item -LiteralPath "$PSScriptRoot/$doc" -Destination $out
+    }
+}
 [IO.File]::WriteAllText("$out/portable.flag","offline-demo-v1")
 function Add-OfflineTool([string]$Tool) {
     $project = "$root/tools/$Tool/$Tool.csproj"
@@ -105,7 +114,6 @@ if ($History) {
 }
 if ($Unified) {
     Rename-Item -LiteralPath "$out/MahjongCodex.App.exe" -NewName 'MahjongCodex.exe'
-    Copy-Item -LiteralPath "$PSScriptRoot/Unified.txt" -Destination "$out/README.txt" -Force
     if (@(Get-ChildItem -LiteralPath $out -File -Filter '*.exe').Count -ne 1) { throw 'Expected one user entry' }
 }
 $files = Get-ChildItem -LiteralPath $out -Force -File -Recurse | Sort-Object FullName
@@ -114,4 +122,7 @@ $files | ForEach-Object {
 } | Set-Content -LiteralPath "$out/SHA256SUMS.txt" -Encoding ascii
 [IO.Compression.ZipFile]::CreateFromDirectory($out,$zip,[IO.Compression.CompressionLevel]::Optimal,$true)
 '{0}  {1}' -f (Get-FileHash -LiteralPath $zip).Hash,"$Name.zip" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+if ($Unified) {
+    & "$PSScriptRoot/Verify.ps1" -Folder $out -Extract "$artifacts/check" -AppSource "$artifacts/bin/App/release"
+}
 Get-Content -LiteralPath "$zip.sha256"

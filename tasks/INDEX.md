@@ -179,6 +179,7 @@
 | [TASK-414 第32批分析正文排版与本巡标题](TASK-414.md) | P0 | DONE | feat-414 | TASK-413 TASK-503 |
 | [TASK-415 第33批 M1 麻将知识库与复盘文案](TASK-415.md) | P0 | DONE | feat-415 | TASK-414 |
 | [TASK-416 第34批 文案收尾及现有知识库复审](TASK-416.md) | P0 | DONE | feat-416 | TASK-415 |
+| [TASK-417 第35批 逐巡复盘标题尾部短语换行](TASK-417.md) | P0 | DONE | feat-417 | TASK-416 |
 | [TASK-500 离线整场播放与复盘](TASK-500.md) | P0 | DONE | desktop500 | TASK-228 |
 | [TASK-501 独立中文验证中心与合成宿主](TASK-501.md) | P0 | DONE | desktop501 | - |
 | [TASK-502 图形练习牌面与复盘标记](TASK-502.md) | P0 | DONE | desktop502 | - |

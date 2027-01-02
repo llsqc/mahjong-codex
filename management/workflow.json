@@ -1,5 +1,5 @@
 {
-  "dispatch": ["features", "visual", "qa"],
+  "dispatch": [],
   "frozen": {
     "TASK-070": "真实联合推理封存，禁止重建账本",
     "TASK-078": "第26批只做合成联调，真实日志须用户当次指定练习桌、赛制及文件",

@@ -1,6 +1,8 @@
-# 项目进度 · 第34批本地交付
+# 项目进度 · 第35批本地交付
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
+
+第35批 [TASK-417](../reports/TASK-417/README.md) 已完成。当前本地版本为 Batch35-ReviewTitle-1。1120宽复盘标题按完整末句换行，保留原统计和字号。[视觉](../management/reviews/visual/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md)及[质量](../management/reviews/qa/TASK-417/e15bd2d15e48b17c6cf09d4a36677cf941e29a26.md)复验通过。ZIP SHA-256 `D336DECE6D34A95C79A02D52C2D5B24A2369A4889837A64D89FC09188025C4BD`。
 
 第34批[最终验收](../docs/copy-final-review.md)已完成，使用 Batch34-Copy-Final-3。70项文案全部结清，74词统一复审。无新增词条、功能或远端发布。
 

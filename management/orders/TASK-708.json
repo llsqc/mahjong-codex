@@ -1,0 +1,18 @@
+{
+  "route": "qa",
+  "goal": "开源准备第三阶段，仅用已有合成图完善中文首页、使用文档、贡献与反馈模板，不发布、不改客户端。",
+  "paths": [
+    "README.md",
+    "docs/usage.md",
+    "docs/images/review.png",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    ".github/ISSUE_TEMPLATE/feature_request.md",
+    ".github/PULL_REQUEST_TEMPLATE.md"
+  ],
+  "ui": false,
+  "reviews": [
+    "control"
+  ]
+}

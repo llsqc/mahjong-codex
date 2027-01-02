@@ -1,0 +1,7 @@
+{
+  "route": "qa",
+  "goal": "固定提交离线复建与发行包静态验收，仅交付报告和本地发行草稿。",
+  "paths": [],
+  "ui": false,
+  "reviews": ["control"]
+}

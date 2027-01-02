@@ -1,0 +1,9 @@
+{
+  "task": "TASK-707",
+  "sha": "cca722ecf8f1346cc97635e43573a7c26547e6ba",
+  "reviewer": "control",
+  "result": "PASS",
+  "checks": "核对委托、许可原文与数据流，独立克隆离线构建和 526 项目录与 ZIP 复核",
+  "untested": "权利审核、签名、全新系统、UI、真实对局和外部推理、发布",
+  "report": "management/reviews/control/TASK-707/cca722ecf8f1346cc97635e43573a7c26547e6ba.md"
+}

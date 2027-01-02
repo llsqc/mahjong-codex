@@ -1,0 +1,7 @@
+MahjongCodex Lite
+Copyright (c) 2026–2027 MahjongCodex contributors
+
+本项目自有代码、文档及合成截图采用 Apache License, Version 2.0，全文见 LICENSE。
+未另行取得授权的第三方代码、数据、模型、商标及外部服务不在此许可范围。
+轻量版使用 Microsoft .NET apphost，MIT 原文见 THIRD_PARTY_NOTICES.md。
+相关上游声明见随包 ThirdPartyNotices.txt。系统运行时由用户另装。

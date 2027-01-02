@@ -1,0 +1,9 @@
+{
+  "task": "TASK-710",
+  "sha": "1efc61275e9fa3361b44f0ae8c14c4b819e9bc60",
+  "reviewer": "control",
+  "result": "PASS",
+  "checks": "核对匿名单根源码、两次离线构建、版本、隐私、许可、签名及隔离启动查词",
+  "untested": "最终授权、签名执行、全新系统、完整练习、真实对局和外部推理、发布",
+  "report": "management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md"
+}

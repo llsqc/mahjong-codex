@@ -1,0 +1,9 @@
+{
+  "task": "TASK-708",
+  "sha": "9b26497f5aea33b3d2dc2c63fd2cc68e67e645ab",
+  "reviewer": "control",
+  "result": "PASS",
+  "checks": "核对委托、链接与锚点、合成图、模板、控件及隐私边界",
+  "untested": "线上渲染、模板加载、应用启动、真实对局和外部推理、发布",
+  "report": "management/reviews/control/TASK-708/9b26497f5aea33b3d2dc2c63fd2cc68e67e645ab.md"
+}

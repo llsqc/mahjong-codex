@@ -4,7 +4,7 @@
 
 ## 当前交接快照
 
-- 2027-01-03 00:30（本机 UTC+8），一级复核交接全文、Git、总表、全路线看板及既有验收证据。以93eeaea核对第35批 ZIP 哈希一致，本次只盘点，无业务改动或新增实测。第35批[TASK-417](reports/TASK-417/README.md)已本地交付主仓 scratch/Batch35-ReviewTitle-1。1120宽复盘标题末尾“不同”孤行已解决。原文、字号与统计不变。上版[第34批](docs/copy-final-review.md) Batch34-Copy-Final-3 保留回退。70项文案和74词复审已结项，不续扩。
+- 2027-01-03 00:35（本机 UTC+8），一级复核交接、版本及读取边界。0aab7ee 上只读核对 Unified.txt、Projection 与 PracticeBoundary，未读实际日志、未开窗、未派单。当前只对本人四人 AI 练习设计，其他三家起手和摸牌投影为未知。未验证真人桌兼容性或平台许可，不以可解析推断可用于真人实时辅助。第35批[TASK-417](reports/TASK-417/README.md)已本地交付主仓 scratch/Batch35-ReviewTitle-1。1120宽复盘标题末尾“不同”孤行已解决。原文、字号与统计不变。上版[第34批](docs/copy-final-review.md) Batch34-Copy-Final-3 保留回退。70项文案和74词复审已结项，不续扩。
 - 复用原 features、visual、qa 与原三级。开发 e15bd2d，features e2c3bbc、visual ca20bd7、qa 7af9168 已整合至 21c939e，业务及定向测试与验收来源一致。总控独立解压运行 EXE，使用合成记录打开逐巡复盘，定向截图见总控树 scratch/title-e15bd2d15e/client.png、outer.png。交付包 CheckJoint --layout 20组通过，175%原窗、125%离屏。未测跨屏，未实发、未读真实日志或对局。管理 refresh/check/verify 及差异检查通过。
 - TASK-417 DONE。三级解绑，三线停工停派，六冻结不变。本次授权结束，等待用户安排。main、缓存 origin/main 与 origin/integration/control 仍为 PR #8 后 1ba1e4a。未刷新远端、推送或发布。handover 提示历史分支缺远端或有本地差异，换机前逐树核对，不重置。包、截图与未同步提交仅本机保留。
 - [总表](tasks/INDEX.md)178张 DONE，另5张 BLOCKED、12张 WAIT、1张 READY，六冻结包含099。按[迁移衔接](docs/migration/README.md#旧任务衔接)区分历史验收、Steam补缺与可选扩展。建议优先确认当前网页日志版完整练习和联合分析证据。真实验证需另获授权，不启动封存的070。

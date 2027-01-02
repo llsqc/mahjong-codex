@@ -1,6 +1,6 @@
 # TASK-708 中文项目首页与初次使用指南
 
-状态 REVIEW
+状态 DONE
 优先级 P0
 模块 release
 依赖 TASK-707
@@ -38,4 +38,4 @@ management/orders/TASK-708.json，纯文档，非客户端 UI。只用指定合�
 
 ## 进度
 
-待指派。
+已提交八项文档和定向检查，见 reports/TASK-708/README.md。39 处引用含 8 个锚点、指定图片、3 份模板、41 项用语核对通过。QA 41a4409 与 control 912b417 均通过。accept 核验开发提交 9b26497f5aea33b3d2dc2c63fd2cc68e67e645ab。本地预合并树 e844bc286d87813ca0d900949186e66bbf9ed6fe 运行 tests/TASK-708/check_docs.py 全项通过，另复核 32 项控件用语。未验线上渲染、模板加载、构建或实机使用。仅 QA 本地合入。

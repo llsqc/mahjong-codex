@@ -1,8 +1,10 @@
-# 项目进度 · 第41批轻量版与版权署名
+# 项目进度 · Lite 首次公开预发布
 
 [总控交接](../CONTROL.md)记录当前工作树和同步差异。[下一步](NEXT.md)只列待确认事项。以下按源码版本区分证据。
 
-第41批 [TASK-711](../reports/TASK-711/README.md) 已完成自有部分 Apache-2.0 署名和 apphost 声明。[当前候选](../reports/TASK-711/RELEASE-DRAFT.md)为 Lite v0.1.0-rc.1 本地候选 3，需另装 .NET 10 桌面运行时。[一级复验](../management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md)通过匿名重建、隔离启动与查词。未签名，未批准发布。
+[llsqc/MahjongCodex](https://github.com/llsqc/MahjongCodex) 已公开发布 [Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/MahjongCodex/releases/tag/v0.1.0-rc.1)。标签固定在独立匿名根 b6b5641，公开 main 92f421e 仅追加下载文档。GitHub 识别 Apache-2.0。匿名访问下载 ZIP 和摘要文件均与本地一致，未签名。
+
+第41批 [TASK-711](../reports/TASK-711/README.md) 已完成自有部分 Apache-2.0 署名和 apphost 声明。[本次构建记录](../reports/TASK-711/RELEASE-DRAFT.md)为 Lite v0.1.0-rc.1 本地候选 3，需另装 .NET 10 桌面运行时。[一级复验](../management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md)通过匿名重建、隔离启动与查词。当时未签名、待授权。
 
 第40批 [TASK-710](../reports/TASK-710/README.md) 统一为 v0.1.0-rc.1 本地候选 2。[一级复核](../management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md)记录独立匿名源码、两次复建、签名与查词。[当时的便携包](../reports/TASK-710/RELEASE-DRAFT.md)保留回退。未签名、未批准发布。
 

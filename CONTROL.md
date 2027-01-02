@@ -4,8 +4,9 @@
 
 ## 当前交接快照
 
-- 2027-01-03 03:18（本机 UTC+8），一级复核全文。[第41批](docs/batch41.md) TASK-711 本地验收通过。复用 QA 与原三级，内部源码 36de4b9、材料 097713d、QA edcd0a9、整合 88a3f25。三级已停工解绑，收回派单，六冻结不变。本轮分发与离线启动查词授权结束。main 与上次确认的 GitHub 仍为 [PR #9](https://github.com/llsqc/mahjong-codex/pull/9) 6cbdde7，未刷新远端。总控、QA 和 dev/task-706 至 711 未同步。未推送、开 PR、打标签或发布。
-- [一级验收](management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md)与[本地发行草稿](reports/TASK-711/RELEASE-DRAFT.md)。主候选只认总控树 scratch/p41/dist/MahjongCodex-Lite-v0.1.0-rc.1-local3-20270103-031129-5b8d4ba406.zip 与 scratch/MahjongCodex-v0.1.0-rc.1-Lite-source.bundle。独立匿名根 b6b5641，309 项源码，离线复建两次包内 47 项一致。隔离启动查词、退出及系统运行时来源已验。旧 TASK-708 禁外链，与新增官方运行时入口冲突，按本批引用检查复验。项目未签名。未验净机、Lite 完整练习回退、真实对局或推理。管理 check、verify 和差异检查通过。等待用户安排。
+- 2027-01-03 03:29（本机 UTC+8），一级复核全文，按本次明确授权直接完成首发，无分发。[llsqc/MahjongCodex](https://github.com/llsqc/MahjongCodex) 已公开发布 [Lite v0.1.0-rc.1 预发布版](https://github.com/llsqc/MahjongCodex/releases/tag/v0.1.0-rc.1)。标签固定在独立匿名根 b6b5641，公开 main 92f421e 仅追加下载文档。GitHub 识别 Apache-2.0。匿名访问下载 ZIP 和摘要文件均与本地一致，未签名。 GitHub Release ID 507989506，公开接口核对 prerelease=true、draft=false，git ls-remote 核对标签及 main。原 llsqc/mahjong-codex 和内部远端配置未改，内部未同步项同下。本次推送和发布授权已结束。未新增实测，等待安排。
+- 第41批发布前记录，[第41批](docs/batch41.md) TASK-711 本地验收通过。复用 QA 与原三级，内部源码 36de4b9、材料 097713d、QA edcd0a9、整合 88a3f25。三级已停工解绑，收回派单，六冻结不变。本轮分发与离线启动查词授权结束。main 与上次确认的 GitHub 仍为 [PR #9](https://github.com/llsqc/mahjong-codex/pull/9) 6cbdde7，未刷新远端。总控、QA 和 dev/task-706 至 711 未同步。未推送、开 PR、打标签或发布。
+- [一级验收](management/reviews/control/TASK-711/097713d17b33eb7770970c4d7b70c99c8f07d019.md)与[本地发行草稿](reports/TASK-711/RELEASE-DRAFT.md)。本次实际发布 ZIP 与留存源码只认总控树 scratch/p41/dist/MahjongCodex-Lite-v0.1.0-rc.1-local3-20270103-031129-5b8d4ba406.zip 与 scratch/MahjongCodex-v0.1.0-rc.1-Lite-source.bundle。独立匿名根 b6b5641，309 项源码，离线复建两次包内 47 项一致。隔离启动查词、退出及系统运行时来源已验。旧 TASK-708 禁外链，与新增官方运行时入口冲突，按本批引用检查复验。项目未签名。未验净机、Lite 完整练习回退、真实对局或推理。管理 check、verify 和差异检查通过。等待用户安排。
 - 第40批 [TASK-710](management/reviews/control/TASK-710/1efc61275e9fa3361b44f0ae8c14c4b819e9bc60.md) 内部源码 e1a1b9c、材料 1efc612、QA e8db5ff、整合 a0650ad。匿名根 8d35cbe 对应 scratch/p40/dist/ 旧便携包和 scratch/MahjongCodex-v0.1.0-rc.1-source.bundle 保留回退，摘要已核，不沿用 Lite 的分发结论。
 - 第39批 [TASK-709](docs/batch39.md) 核验 80fdbca、QA 44ba81f、整合 b12b2ef。[当时的一级验收](management/reviews/control/TASK-709/80fdbca3b0eeb5181f8f7e7466f15d6d6b7ef2d7.md)记录原工程 553544e 旧包，限内部回退。合成日志练习、复盘与第37批隔离切换已验。其来源、版本和摘要不代表第40批。
 - 第38批 [TASK-708](docs/batch38.md) 开发 9b26497，QA 2a2842f、整合 7830964。[项目首页](README.md)、[使用指南](docs/usage.md)、贡献指南、变更记录及 Issue / PR 模板见[一级审核](management/reviews/control/TASK-708/9b26497f5aea33b3d2dc2c63fd2cc68e67e645ab.md)。只读复用第35批合成复盘图。按已提交文件核对链接、控件与隐私说明。未验线上渲染。
@@ -75,7 +76,7 @@ git diff --stat main...HEAD
 
 验收时固定源码提交和主包摘要，独立复建按去除顶层目录后的文件集合逐件比对。只在解压副本开窗，切回旧版后再回到新包核对记录哈希。切勿用测试过的目录制作发行包。复用三级时核对宿主线程标识，不能只看显示名或文字报告。
 
-用户希望尽可能匿名，首个预发布版以简便为先。用户确认有权将自有代码、文档与合成截图按 Apache-2.0 发布，公开署名 MahjongCodex contributors。首选完整 Lite ZIP，用户另装 Windows x64 .NET 10 桌面运行时。保留 apphost 的 MIT 原文和上游声明，新增依赖或换包须重核。新提交使用进程级匿名作者与提交者，避免旧配置带出个人值，不改历史或全局设置。对外候选采用白名单、独立无父提交，保持必要署名。仅匿名新提交或增加映射不能隐藏旧身份。原 main 含既有地址，勿把内部历史或旧远端带入匿名仓。匿名快照只对应固定构建，不是内部仓库备份。换机前另行备份未跟踪的 bundle、摘要、ZIP 和证据，不能只复制工作树的 .git 指针。
+用户希望尽可能匿名，首个预发布版以简便为先。用户确认有权将自有代码、文档与合成截图按 Apache-2.0 发布，公开署名 MahjongCodex contributors。首选完整 Lite ZIP，用户另装 Windows x64 .NET 10 桌面运行时。保留 apphost 的 MIT 原文和上游声明，新增依赖或换包须重核。新提交使用进程级匿名作者与提交者，避免旧配置带出个人值，不改历史或全局设置。对外候选采用白名单、独立无父提交，保持必要署名。仅匿名新提交或增加映射不能隐藏旧身份。用户选用本人 llsqc 账号公开发行，账号资料可见。公开仓 MahjongCodex 与原开发仓 mahjong-codex 分离，后续更新先核对完整仓库名和标签，不覆盖已发布附件。原 main 含既有地址，勿把内部历史或旧远端带入匿名仓。匿名快照只对应固定构建，不是内部仓库备份。换机前另行备份未跟踪的 bundle、摘要、ZIP 和证据，不能只复制工作树的 .git 指针。
 
 ## 一级收工要求
 

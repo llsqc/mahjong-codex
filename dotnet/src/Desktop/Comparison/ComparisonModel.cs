@@ -24,8 +24,13 @@ public sealed record ComparisonRow(TrialSelection Selection, string Label, bool 
     public CandidateEvidence? Facts { get; init; }
     public string ShortLabel => Selection.Action.Kind == "discard" && Tile is { } t
         ? TileLabel.Describe(t).Name : Label;
-    public string Play => Selection.Action.Kind != "discard" ? Label :
-        (Selection.Action.Move.Tsumogiri switch { true => "摸切", false => "手切", _ => "打出" }) + ShortLabel;
+    public int ColumnSpan => IsDiscard ? 1 : 6;
+    public bool IsDiscard => Selection.Action.Kind is "discard" or "riichi";
+    public string Play => !IsDiscard || Tile == null ? Label :
+        (Selection.Action.Kind == "riichi" ? "立直并" : "") +
+        (Selection.Action.Move.Tsumogiri switch { true => "摸切", false => "手切", _ => "打出" }) +
+        TileLabel.Describe(Tile).Name;
+    public string Effect { get; init; } = "";
     public string Distance => Facts?.Shanten switch { null => "未知", 0 => "听牌", -1 => "和牌", var n => $"{n} 向听" };
     public string After => Facts?.Shanten == 0 ? "听牌 · 0 向听" : Distance;
     public ImmutableArray<Improvement> Outs => Facts?.Improvements is { IsDefault: false } items ? items : [];
@@ -56,7 +61,15 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
     public ComparisonRow? CloudMove { get; init; }
     public ComparisonRow? ReferenceMove { get; init; }
     public bool ShowSplit => Split && !Trial;
-    public string Headline => Focus == null ? "暂无建议" : Trial ? $"试打 {Focus.ShortLabel}" : Focus.Play;
+    public string Headline => Focus == null ? "暂无建议" : Trial && Focus.Selection.Action.Kind == "discard" ?
+        $"试打 {Focus.ShortLabel}" : Focus.Play;
+    public bool ShowMetrics => Focus?.IsDiscard == true && Focus.Facts != null;
+    public bool ShowOuts => ShowMetrics && Focus?.Facts?.Improvements is { IsDefault: false };
+    public bool ShowRiver => Focus?.IsDiscard == true;
+    public bool ManyRows => Rows.Length > 3;
+    public bool HasDiscards => Rows.Any(row => row.IsDiscard);
+    public string ActionColumn => Rows.All(row => row.Selection.Action.Kind == "discard") ? "舍牌" : "操作";
+    public bool ShowDetailsBar => HasExtra || Mode.Length > 0;
     public string Comparison => ComparisonCopy.Compare(this);
     public string Explanation => ComparisonCopy.Explain(this);
     public string Extra => ComparisonCopy.Detail(this);
@@ -66,7 +79,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
     public bool HasComparison => Comparison.Length > 0;
     public bool ShowSubtitle { get; init; }
     public bool Split => Triggers.HasFlag(DetailTrigger.Split);
-    public string Title => Trial ? "候选分析" : Triggers.HasFlag(DetailTrigger.Response) ? "合法应答" : "本巡建议";
+    public string Title => Trial ? "候选分析" : "本巡建议";
     public string ActionText => Focus is null ? "建议未知" : Trial ? $"试打 {Focus.ShortLabel}" :
         Focus.Selection.Action.Kind == "discard" ? $"打出 {Focus.ShortLabel}" : Focus.Label;
     public ImmutableArray<RiskRow> Seats { get; init; } = [];
@@ -120,7 +133,11 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
                 action.Id == turn.Primary?.Action.Id, action.Id == focus?.Id,
                 $"向听 {Value(facts?.Shanten)}　未见进张上限 {Value(facts?.UnseenUpper, " 张")}",
                 Outs(facts), $"打点范围 {Text(facts?.PointsRange)}　顺位目标 {Text(facts?.PlacementGoal)}",
-                facts?.Reason, Risks(state, facts, action)) { Facts = facts });
+                facts?.Reason, Risks(state, facts, action))
+            {
+                Facts = facts,
+                Effect = ComparisonCopy.Effect(state, turn.Legal, action, facts)
+            });
         }
 
         string? Advice(Suggestion? item) => item == null ? null :
@@ -147,8 +164,7 @@ public sealed record ComparisonModel(DecisionKey Key, DetailTrigger Triggers, st
             Seats = selected?.Risks ?? Risks(state, null),
             CloudMove = rows.FirstOrDefault(r => r.Selection.Action.Id == turn.Codex?.Action.Id),
             ReferenceMove = rows.FirstOrDefault(r => r.Selection.Action.Id == turn.Akagi?.Action.Id),
-            ShowSubtitle = current.Trial != null || current.Demo != null ||
-                (turn.Primary != null && (pair || turn.Primary.Source != AdviceSource.Akagi)),
+            ShowSubtitle = current.Trial != null || current.Demo != null || (turn.Primary != null && !split && turn.Primary.Source != AdviceSource.Akagi),
             Subtitle = current.Trial != null ? rows.FirstOrDefault(r => r.Primary) is { } pick ?
                 $"本巡首选仍为{pick.Play}。" : "本巡尚无首选。" :
                 (turn.Primary?.Source switch { AdviceSource.Cloud => "Codex 判断", AdviceSource.Akagi => "Akagi 参考",

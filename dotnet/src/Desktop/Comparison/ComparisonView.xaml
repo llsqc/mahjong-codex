@@ -63,7 +63,7 @@
                 <Viewbox Width="24" Height="34" Margin="6,0" x:Name="Face">
                     <ContentControl Tag="{Binding Tile}" Initialized="BindTile"/>
                 </Viewbox>
-                <TextBlock Text="{Binding Play}"/>
+                <TextBlock Text="{Binding Play}" MaxWidth="170" TextWrapping="Wrap"/>
             </StackPanel>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding Tile}" Value="{x:Null}">
@@ -150,7 +150,19 @@
                         <TextBlock Text="{Binding Subtitle}" Visibility="{Binding ShowSubtitle, Converter={StaticResource Visible}}" Style="{StaticResource Small}" Margin="0,5,0,0"/>
                     </StackPanel>
                 </DockPanel>
-                <Grid MinHeight="48">
+                <Border Background="#F3F7F2" Padding="13,10" CornerRadius="11" Margin="0,0,0,8" MinHeight="44" Visibility="{Binding ShowExplanation, Converter={StaticResource Visible}}">
+                    <StackPanel VerticalAlignment="Center">
+                        <ContentControl x:Name="ExplanationBody" HorizontalContentAlignment="Stretch" Visibility="{Binding HasExplanation, Converter={StaticResource Visible}}" FontWeight="SemiBold" Foreground="#116347"/>
+                        <StackPanel Visibility="{Binding IsChecked, ElementName=Reason, Converter={StaticResource Visible}}">
+                            <ContentControl x:Name="DetailBody" HorizontalContentAlignment="Stretch" Visibility="{Binding HasExtra, Converter={StaticResource Visible}}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <DockPanel Margin="0,0,0,8" Visibility="{Binding ShowDetailsBar, Converter={StaticResource Visible}}">
+                    <ToggleButton DockPanel.Dock="Right" x:Name="Reason" Visibility="{Binding HasExtra, Converter={StaticResource Visible}}" Style="{StaticResource Link}" Content="查看牌理 ＋" Click="ToggleText"/>
+                    <TextBlock Text="{Binding Mode}" Style="{StaticResource Small}"/>
+                </DockPanel>
+                <Grid MinHeight="48" Visibility="{Binding ShowMetrics, Converter={StaticResource Visible}}">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="100*"/><ColumnDefinition Width="132*"/><ColumnDefinition Width="118*"/></Grid.ColumnDefinitions>
                     <Border Grid.Column="0" BorderBrush="#DFE4DC" BorderThickness="0,0,0,0" Padding="0,0,0,0">
                         <StackPanel>
@@ -171,7 +183,7 @@
                         </StackPanel>
                     </Border>
                 </Grid>
-                <DockPanel Margin="0,12,0,9" MinHeight="36">
+                <DockPanel Margin="0,12,0,9" MinHeight="36" Visibility="{Binding ShowOuts, Converter={StaticResource Visible}}">
                     <TextBlock Margin="0,0,8,0">
                         <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource Small}">
                             <Setter Property="Text" Value="进张"/>
@@ -202,40 +214,28 @@
                                 <WrapPanel>
                                     <TextBlock Text="Codex"/>
                                     <ContentControl Content="{Binding CloudMove}" ContentTemplate="{StaticResource Move}"/>
-                                    <TextBlock Text="vs" Margin="12,0" Style="{StaticResource Small}"/>
+                                    <TextBlock Text="与" Margin="8,0" Style="{StaticResource Small}"/>
                                     <TextBlock Text="Akagi"/>
                                     <ContentControl Content="{Binding ReferenceMove}" ContentTemplate="{StaticResource Move}"/>
                                 </WrapPanel>
                             </DockPanel>
                         </ToggleButton>
                         <StackPanel Visibility="{Binding IsChecked, ElementName=Versus, Converter={StaticResource Visible}}">
-                            <TextBlock Text="{Binding Comparison}" Margin="0,6,0,0"/>
+                            <ContentControl x:Name="DifferenceBody" Margin="0,6,0,0" HorizontalContentAlignment="Stretch"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
-                <Border Background="#F3F7F2" Padding="13,10" CornerRadius="11" MinHeight="44" Visibility="{Binding ShowExplanation, Converter={StaticResource Visible}}">
-                    <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Explanation}" Visibility="{Binding HasExplanation, Converter={StaticResource Visible}}" FontWeight="SemiBold" Foreground="#116347"/>
-                        <StackPanel Visibility="{Binding IsChecked, ElementName=Reason, Converter={StaticResource Visible}}">
-                            <TextBlock Text="{Binding Extra}" Visibility="{Binding HasExtra, Converter={StaticResource Visible}}" Margin="0,6,0,0"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-                <DockPanel>
-                    <ToggleButton DockPanel.Dock="Right" x:Name="Reason" Visibility="{Binding HasExtra, Converter={StaticResource Visible}}" Style="{StaticResource Link}" Content="查看牌理 ＋" Click="ToggleText"/>
-                    <TextBlock Text="{Binding Mode}" Style="{StaticResource Small}"/>
-                </DockPanel>
             </StackPanel>
         </Border>
         <Border Grid.Column="2" x:Name="RightCard" Style="{StaticResource Card}">
             <StackPanel>
                 <DockPanel MinHeight="31">
-                    <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Link}" x:Name="AllRows" Click="ToggleText"/>
+                    <ToggleButton DockPanel.Dock="Right" Style="{StaticResource Link}" x:Name="AllRows" Visibility="{Binding ManyRows, Converter={StaticResource Visible}}" Click="ToggleText"/>
                     <TextBlock Style="{StaticResource Heading}" Text="{Binding Heading}"/>
                 </DockPanel>
-                <Grid Margin="7,14,7,10" TextElement.FontSize="12" TextElement.Foreground="#67776F">
+                <Grid Visibility="{Binding HasDiscards, Converter={StaticResource Visible}}" Margin="7,14,7,10" TextElement.FontSize="12" TextElement.Foreground="#67776F">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="136*"/><ColumnDefinition Width="90*"/><ColumnDefinition Width="107*"/><ColumnDefinition Width="100*"/><ColumnDefinition Width="100*"/><ColumnDefinition Width="100*"/></Grid.ColumnDefinitions>
-                    <TextBlock Text="舍牌"/>
+                    <TextBlock Text="{Binding ActionColumn}"/>
                     <TextBlock Grid.Column="1" Text="打出后"/>
                     <TextBlock Grid.Column="2" Text="进张上限"/>
                     <TextBlock Grid.Column="3" HorizontalAlignment="Center" Text="{Binding Seats[0].Header}" ToolTip="{Binding Seats[0].Riichi}">
@@ -284,7 +284,7 @@
                                 </Button.Style>
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="136*"/><ColumnDefinition Width="90*"/><ColumnDefinition Width="107*"/><ColumnDefinition Width="100*"/><ColumnDefinition Width="100*"/><ColumnDefinition Width="100*"/></Grid.ColumnDefinitions>
-                                    <DockPanel>
+                                    <DockPanel Grid.ColumnSpan="{Binding ColumnSpan}">
                                         <Viewbox Width="24" Height="34" Margin="0,0,6,0">
                                             <Viewbox.Style><Style TargetType="Viewbox"><Style.Triggers>
                                                 <DataTrigger Binding="{Binding Tile}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
@@ -293,19 +293,19 @@
                                         </Viewbox>
                                         <TextBlock DockPanel.Dock="Right" Text="◆" Foreground="#167857" FontSize="10" Margin="0,0,5,0"
                                                    Visibility="{Binding Primary, Converter={StaticResource Visible}}"/>
-                                        <TextBlock Text="{Binding Play}"/>
+                                        <TextBlock Text="{Binding Play}" TextWrapping="Wrap"/>
                                     </DockPanel>
-                                    <TextBlock Grid.Column="1" Text="{Binding Distance}"/>
-                                    <TextBlock Grid.Column="2" Text="{Binding CompactCount}"/>
-                                    <ContentControl Grid.Column="3" Content="{Binding Risks[0]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
-                                    <ContentControl Grid.Column="4" Content="{Binding Risks[1]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
-                                    <ContentControl Grid.Column="5" Content="{Binding Risks[2]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
+                                    <TextBlock Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="1" Text="{Binding Distance}"/>
+                                    <TextBlock Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="2" Text="{Binding CompactCount}"/>
+                                    <ContentControl Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="3" Content="{Binding Risks[0]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
+                                    <ContentControl Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="4" Content="{Binding Risks[1]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
+                                    <ContentControl Visibility="{Binding IsDiscard, Converter={StaticResource Visible}}" Grid.Column="5" Content="{Binding Risks[2]}" ContentTemplate="{StaticResource Risk}" HorizontalContentAlignment="Center"/>
                                 </Grid>
                             </Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <DockPanel Margin="0,15,0,10">
+                <DockPanel Margin="0,15,0,10" Visibility="{Binding ShowRiver, Converter={StaticResource Visible}}">
                     <ToggleButton x:Name="Evidence" Style="{StaticResource Link}" DockPanel.Dock="Right" Click="ToggleText" Content="判断依据 ＋"/>
                     <Border Background="#E6EBE5" CornerRadius="10" Padding="3" HorizontalAlignment="Left">
                         <WrapPanel>
@@ -315,7 +315,7 @@
                         </WrapPanel>
                     </Border>
                 </DockPanel>
-                <StackPanel x:Name="River">
+                <StackPanel x:Name="River" Visibility="{Binding DataContext.ShowRiver, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource Visible}}">
                     <ItemsControl ItemsSource="{Binding Tiles}" ItemsPanel="{StaticResource Wrap}" ToolTip="{Binding River}">
                         <ItemsControl.ItemTemplate><DataTemplate>
                             <Viewbox Width="26" Height="37" Margin="0,0,7,0"><ContentControl Tag="{Binding}" Initialized="BindTile"/></Viewbox>
@@ -323,12 +323,12 @@
                     </ItemsControl>
                     <DockPanel Margin="0,9,0,0" MinHeight="21">
                         <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Risk}" Margin="0,0,12,0"/>
-                        <TextBlock Text="{Binding Safety}" FontSize="13"/>
+                        <ContentControl x:Name="SafetyBody" HorizontalContentAlignment="Stretch" FontSize="13"/>
                     </DockPanel>
                     <StackPanel Margin="0,8,0,0" Visibility="{Binding IsChecked, ElementName=Evidence, Converter={StaticResource Visible}}">
                         <TextBlock Text="{Binding River}"/>
-                        <TextBlock Text="{Binding Basis}"/>
-                        <TextBlock Style="{StaticResource Small}" Text="风险分级不代表放铳概率。进张张数为未见上限。"/>
+                        <ContentControl x:Name="BasisBody" HorizontalContentAlignment="Stretch"/>
+                        <TextBlock Style="{StaticResource Small}" Text="风险等级是估计，无法据此确定放铳概率。未见的进张也可能在他家手中。"/>
                     </StackPanel>
                 </StackPanel>
             </StackPanel>

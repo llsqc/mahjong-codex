@@ -16,6 +16,7 @@ public partial class ComparisonView : UserControl, IDisplaySink
     {
         this.commands = commands;
         InitializeComponent();
+        Loaded += (_, _) => RefreshBodies();
         Present(new());
     }
 
@@ -46,6 +47,44 @@ public partial class ComparisonView : UserControl, IDisplaySink
     {
         seat = sender == Upper ? 0 : sender == Across ? 1 : 2;
         if (DataContext is ComparisonModel model) River.DataContext = model.Seats[seat.Value];
+        RefreshBodies();
+    }
+
+    // The host can register its reader after construction. Keep an open definition
+    // attached across status-only updates, but never reuse it on another decision.
+    private readonly Dictionary<ContentControl, (string Text, Func<string, FrameworkElement>? Factory)> bodies = [];
+
+    private void SetBody(ContentControl host, string text)
+    {
+        var factory = host.TryFindResource("MahjongCodex.TermText") as Func<string, FrameworkElement>;
+        if (bodies.TryGetValue(host, out var old) && old == (text, factory)) return;
+        bodies[host] = (text, factory);
+        if (text.Length == 0) { host.Content = null; return; }
+        if (factory != null)
+        {
+            try
+            {
+                if (factory(text) is { Parent: null } element)
+                {
+                    host.Content = element;
+                    return;
+                }
+            }
+            catch (Exception) { /* The optional dictionary must not block a decision. */ }
+        }
+        host.Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, LineHeight = 22 };
+    }
+
+    private void RefreshBodies()
+    {
+        if (DataContext is not ComparisonModel model) return;
+        SetBody(ExplanationBody, model.Explanation);
+        SetBody(DetailBody, model.Extra);
+        SetBody(DifferenceBody, model.Comparison);
+        var risk = River.DataContext as RiskRow;
+        var safety = risk?.Safety ?? "";
+        SetBody(SafetyBody, model.Explanation.Contains(safety) ? "" : safety);
+        SetBody(BasisBody, risk?.Basis ?? "");
     }
 
     private void ToggleText(object sender, RoutedEventArgs args)
@@ -74,6 +113,8 @@ public partial class ComparisonView : UserControl, IDisplaySink
         {
             AllRows.IsChecked = Reason.IsChecked = Evidence.IsChecked = Versus.IsChecked = false;
             seat = null;
+            foreach (var host in bodies.Keys) host.Content = null;
+            bodies.Clear();
         }
         DataContext = next;
         Visibility = next == null ? Visibility.Collapsed : Visibility.Visible;
@@ -87,5 +128,6 @@ public partial class ComparisonView : UserControl, IDisplaySink
         new[] { Upper, Across, Lower }[index].IsChecked = true;
         River.DataContext = next.Seats[index];
         RefreshDetails(next);
+        RefreshBodies();
     }
 }

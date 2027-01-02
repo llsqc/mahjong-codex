@@ -43,7 +43,7 @@ class Program
         var frame = new DisplaySnapshot { Session=session, Sync=SyncStatus.Synchronized, Live=true, Focused=true,
             Connected=true, TargetConfirmed=true, Position=position, Turn=initial };
         var ui = new ComparisonView(new());
-        var folder = "scratch/compare/frames";
+        var folder = "scratch/compare/full";
         Directory.CreateDirectory(folder);
         string Capture(string name, DisplaySnapshot snapshot, int width=1040)
         {
@@ -123,6 +123,7 @@ class Program
         var red=MoveAction.FromJson("""{"id":"red","kind":"discard","tile":"0m","tsumogiri":false}""");
         Check(Model(split with{Turn=duplicate with{Legal=new([first,red],true,[]),Primary=other with{Action=red}}}).Headline=="手切赤五万","red five");
         Console.WriteLine($"PASS {count} checks, synthetic display only");
+        DeliveryChecks.Run(split,pressure,folder,args.Contains("--window"));
 #endif
     }
 }

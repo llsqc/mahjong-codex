@@ -50,6 +50,11 @@ if ($LASTEXITCODE) { throw 'Git export failed' }
 [IO.Compression.ZipFile]::ExtractToDirectory("$cache/tools/sdk.zip","$job/sdk")
 [IO.Compression.ZipFile]::ExtractToDirectory("$cache/tools/python.zip","$job/python")
 $env:DOTNET_ROOT = "$job/sdk"
+$env:DOTNET_ROOT_X64 = $env:DOTNET_ROOT
+$env:DOTNET_GENERATE_ASPNET_CERTIFICATE = 'false'
+$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = 'false'
+$env:LOCALAPPDATA = [IO.Directory]::CreateDirectory("$job/local").FullName
+$env:APPDATA = [IO.Directory]::CreateDirectory("$job/roaming").FullName
 $env:DOTNET_CLI_HOME = "$stage/scratch/sdk"
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_NOLOGO = '1'
@@ -70,3 +75,8 @@ if ($LASTEXITCODE) { throw 'Demo export failed' }
 foreach ($suffix in '.zip','.zip.sha256') { [IO.File]::Move("$stage/scratch/$name$suffix","$dist/$name$suffix") }
 "Verified: $dist/$name/MahjongCodex.exe"
 "ZIP: $dist/$name.zip"
+Set-Location -LiteralPath $root
+$full = [IO.Path]::GetFullPath($job)
+if ($full -eq "$root\.build-cache\$id" -and $id -match '^[a-f0-9]{10}$') {
+    try { [IO.Directory]::Delete($full,$true) } catch { Write-Warning "Retained temporary directory: $full" }
+}

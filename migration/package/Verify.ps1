@@ -18,6 +18,10 @@ if ($expected.Count -ne 523 -or @($expected.Keys -like 'runtime/*').Count -ne 47
     @($expected.Keys -like '*.exe').Count -ne 1 -or !$expected.ContainsKey('MahjongCodex.exe')) {
     throw 'Unexpected Unified inventory'
 }
+foreach ($line in Get-Content -LiteralPath "$PSScriptRoot/runtime-10.0.16.sha256") {
+    $hash,$rel = $line -split '  ',2
+    if ($expected["runtime/$rel"] -ne $hash) { throw "Runtime mismatch: $rel" }
+}
 $expected.Add('SHA256SUMS.txt',(Get-FileHash -LiteralPath "$Folder/SHA256SUMS.txt").Hash)
 foreach ($base in $Folder,$Extract) {
     $files = @(Get-ChildItem -LiteralPath $base -File -Force -Recurse)
@@ -31,4 +35,4 @@ foreach ($base in $Folder,$Extract) {
         if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne $expected[$rel]) { throw "Hash mismatch: $rel" }
     }
 }
-'Verified 524 files in folder and ZIP (479 runtime, 20 demo, 15 assemblies, one EXE)'
+'Verified 524 files in folder and ZIP (479 runtime, 20 demo, 15 assemblies, one root EXE)'

@@ -265,8 +265,8 @@ public sealed partial class PracticePane
                 Mark=i==term.Key?TileMark.Primary:TileMark.None});
         string Name(string tile)=>MoveText(PracticeText.TileName(tile));
         var names=tiles.Select((t,i)=>i==term.Key?"【"+Name(t)+"】":Name(t));
-        detail.Children.Add(Felt(Column(Light("示例牌例   ·   【 】标出关键牌","Caption"),
-            new Viewbox{Child=faces,HorizontalAlignment=HorizontalAlignment.Left,StretchDirection=StretchDirection.DownOnly},
+        detail.Children.Add(Felt(Column(Light("牌例　【 】标出关键牌","Caption"),
+            new Viewbox{Child=faces,Margin=new(0,20,0,0),HorizontalAlignment=HorizontalAlignment.Left,StretchDirection=StretchDirection.DownOnly},
             Light(string.Join(" ",names),"Caption"),Light(term.Example))));
         var links=new WrapPanel();
         foreach(string id in term.Links)

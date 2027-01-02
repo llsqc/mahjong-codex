@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 using System.Windows.Media;
 using System.Windows.Threading;
+using System.Windows.Input;
 using MahjongCodex.Domain;
 using MahjongCodex.Practice;
 
@@ -82,6 +83,34 @@ static class WindowCheck
             if(((System.Windows.Controls.ComboBoxItem)picker.SelectedItem).ToolTip as string!=path || pane.Busy)
                 throw new Exception("log discovery "+pane.Status);
             Capture("selected");
+            // Route synthetic key events only through the owned WPF tree.
+            void KeyPress(UIElement target,Key key)
+            {
+                var e=new KeyEventArgs(Keyboard.PrimaryDevice,PresentationSource.FromVisual(target)!,0,key)
+                    {RoutedEvent=Keyboard.PreviewKeyDownEvent};
+                target.RaiseEvent(e);
+                if(!e.Handled) throw new Exception("key not handled "+key);
+            }
+            Click("麻将知识库");
+            await Task.Delay(150);
+            Capture("dictionary-wide");
+            await Resize(580,740);
+            var search=Descendants(pane).OfType<System.Windows.Controls.TextBox>().Single();
+            search.Text="genbutsu";
+            await Task.Delay(100);
+            Capture("dictionary-query");
+            KeyPress(search,Key.Enter);
+            await Task.Delay(100);
+            var favorite=Descendants(pane).OfType<System.Windows.Controls.Button>().Single(b=>Equals(b.Content,"收藏词条"));
+            if(!favorite.IsVisible || search.IsVisible) throw new Exception("narrow article");
+            Capture("dictionary-narrow");
+            KeyPress(favorite,Key.Escape);
+            await Task.Delay(100);
+            if(!search.IsVisible || search.Text!="genbutsu") throw new Exception("lost query");
+            KeyPress(search,Key.Escape);
+            await Resize(1440,900);
+            if(!picker.IsVisible || picker.SelectedItem==null) throw new Exception("lost session");
+            Console.WriteLine("PASS dictionary Enter, Escape, original selection");
             var source=AkagiSetup.Load(root).Sessions(root).Single(s=>s.Path==path);
             var gate=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             var fake=new Probe { Gate=gate.Task };

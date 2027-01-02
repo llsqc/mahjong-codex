@@ -179,6 +179,15 @@ static partial class Midpoint
         Check(PracticeFrames.Live(session,joint).SuggestedIndex==13 && snapshot.Turn is {Primary:not null} turn && turn.Primary==turn.Akagi && joint.Result==null,"first suggestion");
         Check(Visible()=="本巡 Akagi 建议摸切五万。Codex 正在分析本巡局面。","initial copy");
         Print("Akagi");
+        foreach(var (code,copy) in new[]{
+            ("Codex 未返回有效建议（timeout）· 仅显示 Akagi","Codex 未能及时返回结果（timeout），本巡仍显示 Akagi 的建议。"),
+            ("Codex 未返回有效建议（busy）· 仅显示 Akagi","Codex 未返回有效建议（busy）。本巡仍显示 Akagi 的建议。"),
+            ("本场 Codex 暂停（adapter_failure）· 仅显示 Akagi","本场 Codex 暂停（adapter_failure）。本场仅显示 Akagi 的建议。")})
+        {
+            Call(pane,"ShowAnalysis",session,code,true,false,false,null,false);
+            Check(Visible()=="本巡 Akagi 建议摸切五万。"+copy,"diagnostic "+Visible());
+        }
+        Paint();
         Check(!Walk<TextBlock>(pane).Any(t=>t.Text=="常用术语"),"fixed term row");
         Lookup(Field<TextBlock>(pane,"info"),"摸切");
         Check(brief.Children.Count>0 && pane.Busy && !((TabItem)tabs.Items[1]).IsEnabled,"inline");

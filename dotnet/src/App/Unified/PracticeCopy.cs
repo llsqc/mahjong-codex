@@ -56,9 +56,9 @@ public sealed partial class PracticePane
                     "Codex 分析中"=>"Codex 正在分析本巡局面。",
                     "Codex 未返回有效建议（timeout）· 仅显示 Akagi"=>"Codex 未能及时返回结果（timeout），本巡仍显示 Akagi 的建议。",
                     { } failureText when failureText.StartsWith("Codex 未返回有效建议（",StringComparison.Ordinal) =>
-                        failureText.Replace(" · 仅显示 Akagi","。本巡仍显示 Akagi 的建议。"),
+                        failureText.Replace("· 仅显示 Akagi","。本巡仍显示 Akagi 的建议。"),
                     { } paused when paused.StartsWith("本场 Codex 暂停",StringComparison.Ordinal) =>
-                        paused.Replace(" · 仅显示 Akagi","。本场仅显示 Akagi 的建议。"),
+                        paused.Replace("· 仅显示 Akagi","。本场仅显示 Akagi 的建议。"),
                     _=>status
                 };
         }
